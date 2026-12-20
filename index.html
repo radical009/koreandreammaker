@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
-  <meta name="description" content="Global Travel Platform · ELITE — wholesale travel rates and a global partner pipeline." />
+  <meta name="description" content="Free Guest Pass — compare member travel rates on your own trip before you join. Global Travel Platform · ELITE." />
   <title>Global ELITE · 글로벌 여행 플랫폼</title>
   <style>
     /* Look — three things this page could be, no two alike in material or color:
@@ -15,9 +15,8 @@
        (#F3EDE1) in daylight, printed in navy ink (#0C1B2E) with gold foil (#A5762B). When the
        lights go down, the same pass sits on the night-lounge table (#071221) and the gate
        boards glow with champagne letters (#F0CC85). Everything sits on it edge to edge as
-       panels of that pass: face (hero), fare panel (savings calculator), two gate stubs
-       (tracks), gates 01–03 (process). Every changing number is a split-flap tile, every
-       perforation is a punched notch. No external requests of any kind. */
+       panels of that pass: face (hero), structure table (compare), gate stubs (guest pass,
+       tracks), gates 01–03. No external requests of any kind. */
 
     :root {
       color-scheme: light dark;
@@ -268,7 +267,7 @@
     }
     .hero-title .gilt { color: var(--gold); }
     .hero-sub {
-      max-width: 31ch;
+      max-width: 34ch;
       font-size: clamp(17px, 2.1vw, 20.5px);
       font-weight: 600;
       line-height: 1.45;
@@ -336,7 +335,7 @@
 
     /* ---------- sections ---------- */
     .section { padding: 46px 0 10px; scroll-margin-top: 78px; }
-    .sec-head { display: grid; gap: 8px; margin-bottom: 20px; max-width: 36em; }
+    .sec-head { display: grid; gap: 8px; margin-bottom: 20px; max-width: 38em; }
     .sec-head h2 {
       font-family: "Bodoni Moda", Hahmlet, Georgia, "Times New Roman", serif;
       font-weight: 800;
@@ -347,183 +346,75 @@
     }
     .sec-head p { color: var(--quiet); font-size: 15.5px; line-height: 1.55; }
 
-    /* ---------- savings simulator ---------- */
-    .sim { --pad: 20px; display: grid; gap: 0; }
-    .sim-controls { display: grid; gap: 0; min-width: 0; }
-    .stay-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
-    .stay {
-      min-height: 78px;
-      padding: 10px 12px;
-      display: grid;
-      align-content: center;
-      gap: 3px;
-      text-align: left;
-      border: 1.5px solid var(--line);
-      border-radius: 14px;
-      background: var(--ground);
-      color: var(--text);
-      cursor: pointer;
-      transition: background .18s ease, border-color .18s ease, color .18s ease, transform .12s ease;
-    }
-    .stay:hover { border-color: var(--gold); }
-    .stay[aria-pressed="true"]:hover { border-color: var(--board); }
-    .stay:active { transform: scale(.98); }
-    .stay[aria-pressed="true"] { background: var(--board); border-color: var(--board); color: var(--board-text); }
-    .stay-name { font-weight: 800; font-size: 14px; line-height: 1.25; letter-spacing: -.01em; }
-    .stay-rate {
-      font-family: "Barlow Condensed", Pretendard, sans-serif;
-      font-weight: 600;
-      font-size: 13.5px;
-      letter-spacing: .02em;
-      line-height: 1.2;
-      color: var(--quiet);
-    }
-    .stay[aria-pressed="true"] .stay-rate { color: var(--board-quiet); }
-
-    .field { display: grid; gap: 0; margin-top: 16px; }
-    .field-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
-    .field-head label { font-weight: 700; font-size: 15px; }
-    .field-val {
-      font-family: "Barlow Condensed", Pretendard, sans-serif;
-      font-weight: 700;
-      font-size: 24px;
-      line-height: 1;
-      color: var(--gold);
-      white-space: nowrap;
-    }
-    input[type="range"] {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 100%;
-      height: 44px;
-      margin: 0;
-      background: transparent;
-      cursor: pointer;
-    }
-    input[type="range"]::-webkit-slider-runnable-track {
-      height: 8px;
-      border-radius: 99px;
-      background: linear-gradient(to right, var(--gold) 0 var(--fill, 50%), var(--line) var(--fill, 50%) 100%);
-    }
-    input[type="range"]::-webkit-slider-thumb {
-      -webkit-appearance: none;
-      appearance: none;
-      width: 30px;
-      height: 30px;
-      margin-top: -11px;
-      border-radius: 50%;
-      background: var(--card);
-      border: 3px solid var(--gold);
-      box-shadow: 0 4px 12px -4px rgba(0, 0, 0, .4);
-    }
-    input[type="range"]::-moz-range-track { height: 8px; border-radius: 99px; background: var(--line); }
-    input[type="range"]::-moz-range-progress { height: 8px; border-radius: 99px; background: var(--gold); }
-    input[type="range"]::-moz-range-thumb {
-      width: 24px;
-      height: 24px;
-      border-radius: 50%;
-      background: var(--card);
-      border: 3px solid var(--gold);
-    }
-
-    .sim-result {
-      position: relative;
+    /* ---------- structure comparison ---------- */
+    .cmp { --pad: 20px; display: grid; gap: 16px; }
+    .cmp-scroll {
+      margin: 0 calc(-1 * var(--pad));
+      padding: 0 var(--pad);
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
       min-width: 0;
-      display: grid;
-      gap: 12px;
-      align-content: start;
-      margin-top: 8px;
-      padding-top: 22px;
-      border-top: 1.5px dashed var(--dash);
     }
-    .sim-result::before, .sim-result::after {
-      content: "";
-      position: absolute;
-      top: -12px;
-      width: 22px;
-      height: 22px;
-      border-radius: 50%;
-      background: var(--notch);
-      border: 1px solid var(--line);
+    .cmp-table { width: 100%; min-width: 580px; border-collapse: collapse; text-align: left; }
+    .cmp-table th, .cmp-table td { padding: 12px 10px; vertical-align: top; font-size: 14px; line-height: 1.45; }
+    .cmp-table thead th {
+      padding-top: 2px;
+      padding-bottom: 10px;
+      font-family: "Barlow Condensed", Pretendard, "Arial Narrow", sans-serif;
+      font-weight: 700;
+      font-size: 15.5px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      color: var(--quiet);
+      border-bottom: 1.5px solid var(--line);
     }
-    .sim-result::before { left: calc(-1 * var(--pad) - 12px); }
-    .sim-result::after { right: calc(-1 * var(--pad) - 12px); }
+    .cmp-table thead th:first-child { width: 20%; }
+    .cmp-table thead th.cmp-elite-col { color: var(--gold); }
+    .cmp-table tbody th { font-weight: 800; font-size: 14px; color: var(--text); padding-left: 0; }
+    .cmp-table tbody td { color: var(--text-soft); width: 40%; }
+    .cmp-table td.cmp-elite-col { color: var(--text); font-weight: 700; background: var(--gold-soft); }
+    .cmp-table thead th.cmp-elite-col { background: var(--gold-soft); border-radius: 10px 10px 0 0; padding-left: 12px; }
+    .cmp-table td.cmp-elite-col { padding-left: 12px; padding-right: 12px; }
+    .cmp-table tbody tr:last-child td.cmp-elite-col { border-radius: 0 0 10px 10px; }
+    .cmp-table tbody td:not(.cmp-elite-col) { padding-right: 16px; }
+    .cmp-note { font-size: 12.5px; line-height: 1.5; color: var(--quiet); font-weight: 600; }
+    .cmp-cta { width: 100%; }
 
-    .flap-board {
-      display: flex;
-      align-items: baseline;
+    /* ---------- guest pass steps ---------- */
+    .gates { display: grid; gap: 12px; }
+    .gate {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 16px;
+      row-gap: 4px;
+      align-items: start;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+    }
+    .gate-no {
+      grid-row: span 2;
+      display: inline-flex;
+      align-items: center;
       justify-content: center;
-      width: 100%;
-      padding: 14px 16px 16px;
-      border-radius: 14px;
+      min-width: 62px;
+      padding: 12px 10px 10px;
+      border-radius: 12px;
       background: var(--board);
       color: var(--board-gold);
       font-family: "Barlow Condensed", Pretendard, sans-serif;
       font-weight: 700;
-      font-size: clamp(52px, 15vw, 70px);
-      line-height: 1;
-      letter-spacing: .015em;
-      font-variant-numeric: tabular-nums;
-      overflow: hidden;
-      position: relative;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07), inset 0 20px 24px -24px rgba(255, 255, 255, .3);
-      transform-origin: 50% 50%;
+      font-size: 42px;
+      line-height: .9;
+      letter-spacing: .02em;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
     }
-    .flap-board::after {
-      content: "";
-      position: absolute;
-      left: 0;
-      right: 0;
-      top: 50%;
-      height: 1.5px;
-      background: rgba(0, 0, 0, .5);
-      box-shadow: 0 1px 0 rgba(255, 255, 255, .06);
-      pointer-events: none;
-    }
-    .flap-board .cur { font-size: .52em; margin-right: 6px; color: var(--board-quiet); transform: translateY(-.08em); }
-    .flap-board.bump { animation: flip .34s ease; }
-    @keyframes flip {
-      0% { transform: perspective(520px) rotateX(-14deg); }
-      60% { transform: perspective(520px) rotateX(3deg); }
-      100% { transform: none; }
-    }
-
-    .compare { display: grid; gap: 8px; }
-    .bar-row {
-      display: grid;
-      grid-template-columns: 52px minmax(0, 1fr) 78px;
-      align-items: center;
-      gap: 10px;
-      font-size: 13px;
-      font-weight: 700;
-      color: var(--text-soft);
-    }
-    .bar-row b {
-      font-family: "Barlow Condensed", Pretendard, sans-serif;
-      font-weight: 700;
-      font-size: 20px;
-      line-height: 1;
-      text-align: right;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-    }
-    .bar-track { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
-    .bar { height: 100%; border-radius: 99px; transition: width .45s cubic-bezier(.2, .7, .2, 1); }
-    .bar.retail { background: var(--quiet); }
-    .bar.elite { background: var(--gold); }
-
-    .mini-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-top: 4px; }
-    .mini-stats div { display: grid; gap: 3px; min-width: 0; }
-    .mini-stats span { font-size: 12px; font-weight: 600; line-height: 1.3; color: var(--quiet); }
-    .mini-stats b {
-      font-family: "Barlow Condensed", Pretendard, sans-serif;
-      font-weight: 700;
-      font-size: 23px;
-      line-height: 1.05;
-      color: var(--text);
-      font-variant-numeric: tabular-nums;
-    }
-    .sim-note { font-size: 11.5px; line-height: 1.5; color: var(--quiet); }
+    .gate h3 { font-size: 17.5px; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; align-self: center; }
+    .gate p { font-size: 14.5px; line-height: 1.55; color: var(--text-soft); }
+    .gp-action { margin-top: 18px; display: grid; gap: 10px; justify-items: start; }
+    .gp-action .btn { width: 100%; }
+    .gp-fine { font-size: 12.5px; line-height: 1.5; color: var(--quiet); font-weight: 600; }
 
     /* ---------- tracks ---------- */
     .track-grid { display: grid; gap: 16px; }
@@ -565,39 +456,6 @@
     .track-2 .perf { border-top-color: var(--board-line); }
     .track-help { margin-top: 14px; font-size: 14.5px; line-height: 1.5; color: var(--quiet); font-weight: 600; }
 
-    /* ---------- gates (process) ---------- */
-    .gates { display: grid; gap: 12px; }
-    .gate {
-      display: grid;
-      grid-template-columns: auto minmax(0, 1fr);
-      column-gap: 16px;
-      row-gap: 4px;
-      align-items: start;
-      padding: 18px;
-      border: 1px solid var(--line);
-      border-radius: 16px;
-      background: var(--card);
-    }
-    .gate-no {
-      grid-row: span 2;
-      display: inline-flex;
-      align-items: center;
-      justify-content: center;
-      min-width: 62px;
-      padding: 12px 10px 10px;
-      border-radius: 12px;
-      background: var(--board);
-      color: var(--board-gold);
-      font-family: "Barlow Condensed", Pretendard, sans-serif;
-      font-weight: 700;
-      font-size: 42px;
-      line-height: .9;
-      letter-spacing: .02em;
-      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
-    }
-    .gate h3 { font-size: 17.5px; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; align-self: center; }
-    .gate p { font-size: 14.5px; line-height: 1.55; color: var(--text-soft); }
-
     /* ---------- faq ---------- */
     .faq { display: grid; gap: 10px; }
     .faq details { border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
@@ -627,7 +485,8 @@
       font-size: 20px;
       letter-spacing: .01em;
     }
-    .foot-note { margin-top: 8px; max-width: 72ch; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+    .foot-id { margin-top: 8px; font-size: 12.5px; line-height: 1.55; color: var(--text-soft); font-weight: 700; }
+    .foot-note { margin-top: 6px; max-width: 72ch; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
 
     /* ---------- sticky bottom CTA ---------- */
     .cta-bar {
@@ -659,22 +518,14 @@
       .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 44px; }
       .pass { --pad: 26px; margin: 0; }
       .section { padding: 62px 0 14px; }
-      .sim { --pad: 28px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
-      .sim-controls { padding-right: 28px; }
-      .sim-result {
-        margin-top: 0;
-        padding-top: 0;
-        padding-left: 28px;
-        border-top: 0;
-        border-left: 1.5px dashed var(--dash);
-      }
-      .sim-result::before { top: calc(-1 * var(--pad) - 12px); left: -12px; }
-      .sim-result::after { top: auto; bottom: calc(-1 * var(--pad) - 12px); left: -12px; right: auto; }
+      .cmp { --pad: 28px; }
       .track-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
       .track { --pad: 26px; }
       .gates { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
       .gate { grid-template-columns: minmax(0, 1fr); row-gap: 10px; padding: 22px; }
       .gate-no { grid-row: auto; justify-self: start; }
+      .gp-action { grid-template-columns: minmax(0, auto) minmax(0, 1fr); align-items: center; gap: 18px; }
+      .gp-action .btn { width: auto; }
       .cta-note { font-size: 14px; }
     }
     @media (max-width: 560px) {
@@ -682,9 +533,6 @@
       .hero-actions .btn { flex: 1 1 100%; }
       .cta-inner .btn { padding: 0 16px; font-size: 15.5px; }
       .cta-note { font-size: 12px; }
-      .stay { padding: 9px 9px; }
-      .stay-name { font-size: 13px; }
-      .stay-rate { font-size: 12.5px; }
     }
     @media (max-width: 420px) {
       .brand { font-size: 12.5px; letter-spacing: .07em; gap: 7px; }
@@ -744,26 +592,26 @@
         <div class="hero-grid">
           <div class="hero-copy">
             <h1 class="hero-title">
-              <span data-i18n="heroTitleA">Stop Paying Retail</span>
-              <span class="gilt" data-i18n="heroTitleB">for Luxury Travel.</span>
+              <span data-i18n="heroTitleA">Try Member Rates Free.</span>
+              <span class="gilt" data-i18n="heroTitleB">Start with a Guest Pass.</span>
             </h1>
-            <p class="hero-sub" data-i18n="heroSub">Unlock Wholesale ELITE Rates &amp; Build Your Global Pipeline.</p>
+            <p class="hero-sub" data-i18n="heroSub">Request a free Guest Pass by 1-minute form and compare member travel rates on your own trip — before you decide. Delivered 1:1 on WhatsApp or Telegram.</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" data-form-link href="https://docs.google.com/forms/d/e/1FAIpQLScJFh62rHnv4iLU956g_00kxvsUEED8QU3zzqOY5ihG1p5lwQ/viewform">
-                <span data-i18n="heroCta">Apply for ELITE access</span>
+              <a class="btn btn-primary" data-cta="guestpass_cta" data-position="hero" data-form-link target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLScJFh62rHnv4iLU956g_00kxvsUEED8QU3zzqOY5ihG1p5lwQ/viewform">
+                <span data-i18n="heroCta">Get my free Guest Pass</span>
                 <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
-              <a class="btn btn-ghost" href="#savings">
-                <span data-i18n="heroCta2">See your savings</span>
+              <a class="btn btn-ghost" href="#compare">
+                <span data-i18n="heroCta2">Compare booking structures</span>
                 <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v11M5.5 10.5L10 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
-            <p class="hero-trust" data-i18n="heroTrust">1-minute form · 1:1 WhatsApp / Telegram guidance · No obligation</p>
+            <p class="hero-trust" data-i18n="heroTrust">1-minute form · Free Guest Pass · No payment, no obligation</p>
           </div>
 
-          <aside class="pass ticket" data-i18n-aria="passAria" aria-label="ELITE boarding pass: retail vs ELITE wholesale rates">
+          <aside class="pass ticket" data-i18n-aria="passAria" aria-label="Guest Pass: retail vs ELITE member rates">
             <div class="pass-top">
-              <span class="board-label" data-i18n="passBoarding">BOARDING PASS</span>
+              <span class="board-label" data-i18n="passBoarding">GUEST PASS</span>
               <span class="pass-brand">ELITE</span>
             </div>
             <div class="pass-route">
@@ -786,7 +634,7 @@
               <div class="pass-grid">
                 <div><span class="board-label" data-i18n="passGate">GATE</span><b>E1</b></div>
                 <div><span class="board-label" data-i18n="passSeat">SEAT</span><b>01A</b></div>
-                <div><span class="board-label" data-i18n="passAccess">ACCESS</span><b data-i18n="passOpen">OPEN</b></div>
+                <div><span class="board-label" data-i18n="passAccess">ACCESS</span><b data-i18n="passOpen">FREE</b></div>
               </div>
               <div class="barcode" aria-hidden="true"></div>
               <p class="pass-note" data-i18n="passNote">Hotels · Flights · Resorts · Cruises</p>
@@ -796,76 +644,95 @@
       </div>
     </section>
 
-    <!-- ============ SAVINGS SIMULATOR ============ -->
-    <section class="section" id="savings">
+    <!-- ============ OTA STRUCTURE COMPARISON ============ -->
+    <section class="section" id="compare">
       <div class="wrap">
         <header class="sec-head">
-          <h2 data-i18n="simTitle">See what you stop overpaying.</h2>
-          <p data-i18n="simSub">Pick a stay type and set your trips per year. The difference is what ELITE members keep.</p>
+          <h2 data-i18n="cmpTitle">OTA booking vs. ELITE member rates — the structure.</h2>
+          <p data-i18n="cmpSub">A booking-structure comparison only. Brand names are not shown, and no price or discount is promised. Savings vary by trip.</p>
         </header>
 
-        <div class="sim ticket">
-          <div class="sim-controls">
-            <div class="stay-tabs" role="group" data-i18n-aria="stayGroup" aria-label="Stay type">
-              <button type="button" class="stay" data-stay="city" aria-pressed="true">
-                <span class="stay-name" data-i18n="stayCity">City Hotel</span>
-                <span class="stay-rate" data-stay-rate>avg $420/night</span>
-              </button>
-              <button type="button" class="stay" data-stay="resort" aria-pressed="false">
-                <span class="stay-name" data-i18n="stayResort">Beach Resort</span>
-                <span class="stay-rate" data-stay-rate>avg $680/night</span>
-              </button>
-              <button type="button" class="stay" data-stay="villa" aria-pressed="false">
-                <span class="stay-name" data-i18n="stayVilla">Pool Villa</span>
-                <span class="stay-rate" data-stay-rate>avg $1,250/night</span>
-              </button>
-            </div>
-
-            <div class="field">
-              <div class="field-head">
-                <label for="trips" data-i18n="tripsLabel">Trips per year</label>
-                <output class="field-val" id="tripsVal" for="trips">3 trips</output>
-              </div>
-              <input type="range" id="trips" min="1" max="8" step="1" value="3" />
-            </div>
-
-            <div class="field">
-              <div class="field-head">
-                <label for="nights" data-i18n="nightsLabel">Nights per trip</label>
-                <output class="field-val" id="nightsVal" for="nights">4 nights</output>
-              </div>
-              <input type="range" id="nights" min="2" max="10" step="1" value="4" />
-            </div>
+        <div class="cmp ticket">
+          <div class="cmp-scroll" role="region" aria-labelledby="cmpCaption" tabindex="0">
+            <table class="cmp-table">
+              <caption id="cmpCaption" class="sr-only" data-i18n="cmpCaption">Booking structure comparison: standard OTA vs ELITE member</caption>
+              <thead>
+                <tr>
+                  <th scope="col" data-i18n="cmpColItem">Compare</th>
+                  <th scope="col" data-i18n="cmpColOta">Standard OTA</th>
+                  <th scope="col" class="cmp-elite-col" data-i18n="cmpColElite">ELITE member</th>
+                </tr>
+              </thead>
+              <tbody>
+                <tr>
+                  <th scope="row" data-i18n="cmpR1">Price basis</th>
+                  <td data-i18n="cmpR1a">Public retail rate listed to everyone</td>
+                  <td class="cmp-elite-col" data-i18n="cmpR1b">Member rate quoted through your 1:1 rate desk</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="cmpR2">How you book</th>
+                  <td data-i18n="cmpR2a">Self-serve website or app</td>
+                  <td class="cmp-elite-col" data-i18n="cmpR2b">1:1 on WhatsApp / Telegram, in your language</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="cmpR3">Before you join</th>
+                  <td data-i18n="cmpR3a">No trial — you pay at checkout</td>
+                  <td class="cmp-elite-col" data-i18n="cmpR3b">Free Guest Pass to compare on your own dates</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="cmpR4">Coverage</th>
+                  <td data-i18n="cmpR4a">Separate sites for hotels, flights and resorts</td>
+                  <td class="cmp-elite-col" data-i18n="cmpR4b">Hotels · flights · resorts · cruises in one membership</td>
+                </tr>
+                <tr>
+                  <th scope="row" data-i18n="cmpR5">Actual price</th>
+                  <td data-i18n="cmpR5a">Varies by destination, dates and availability</td>
+                  <td class="cmp-elite-col" data-i18n="cmpR5b">Varies by trip — check it with your Guest Pass</td>
+                </tr>
+              </tbody>
+            </table>
           </div>
+          <p class="cmp-note" data-i18n="cmpNote">Structure comparison only — brand names are not shown. Savings vary by trip; discounts are not guaranteed.</p>
+          <a class="btn btn-primary cmp-cta" data-cta="guestpass_cta" data-position="compare" data-form-link target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLScJFh62rHnv4iLU956g_00kxvsUEED8QU3zzqOY5ihG1p5lwQ/viewform">
+            <span data-i18n="cmpCta">Request a free Guest Pass</span>
+            <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+        </div>
+      </div>
+    </section>
 
-          <div class="sim-result">
-            <span class="board-label" data-i18n="annualLabel">Estimated annual savings</span>
-            <div class="flap-board" id="flap">
-              <span class="cur">$</span><span id="saveVal">2,064</span>
-            </div>
-            <span class="sr-only" id="announce" role="status" aria-live="polite"></span>
+    <!-- ============ GUEST PASS 1:1 ISSUANCE ============ -->
+    <section class="section" id="guestpass">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 data-i18n="gpTitle">Your free Guest Pass, issued 1:1.</h2>
+          <p data-i18n="gpSub">Pass codes are never posted on this page. Every Guest Pass is issued individually after a 1-minute form — so it reaches the right person.</p>
+        </header>
 
-            <div class="compare">
-              <div class="bar-row">
-                <span data-i18n="retailRow">Retail</span>
-                <div class="bar-track"><div class="bar retail" style="width: 100%"></div></div>
-                <b id="retailTotal">$5,040</b>
-              </div>
-              <div class="bar-row">
-                <span data-i18n="eliteRow">ELITE</span>
-                <div class="bar-track"><div class="bar elite" id="barElite" style="width: 59%"></div></div>
-                <b id="eliteTotal">$2,976</b>
-              </div>
-            </div>
+        <ol class="gates">
+          <li class="gate">
+            <span class="gate-no" aria-hidden="true">01</span>
+            <h3 data-i18n="gp1Title">1-minute form</h3>
+            <p data-i18n="gp1Body">Share your name, email and WhatsApp or Telegram ID. Free — no payment, no obligation.</p>
+          </li>
+          <li class="gate">
+            <span class="gate-no" aria-hidden="true">02</span>
+            <h3 data-i18n="gp2Title">1:1 confirmation</h3>
+            <p data-i18n="gp2Body">We message you on WhatsApp or Telegram to confirm your travel details and answer questions about how the Guest Pass works.</p>
+          </li>
+          <li class="gate">
+            <span class="gate-no" aria-hidden="true">03</span>
+            <h3 data-i18n="gp3Title">Guest Pass sent privately</h3>
+            <p data-i18n="gp3Body">Your Guest Pass is delivered to you 1:1 on WhatsApp, Telegram or email — never exposed publicly. Compare rates on your own trip; ELITE onboarding only if it fits.</p>
+          </li>
+        </ol>
 
-            <div class="mini-stats">
-              <div><span data-i18n="perTrip">Per trip</span><b id="perTrip">$688</b></div>
-              <div><span data-i18n="pctOff">Effective discount</span><b id="pctOff">41%</b></div>
-              <div><span data-i18n="nightsTotal">Nights per year</span><b id="nightsTotal">12</b></div>
-            </div>
-
-            <p class="sim-note" data-i18n="simNote">Illustrative estimate based on typical ELITE wholesale rates vs. standard public retail rates. Actual prices and savings vary by destination, dates and availability.</p>
-          </div>
+        <div class="gp-action">
+          <a class="btn btn-primary" data-cta="guestpass_cta" data-event="submit_guestpass_form" data-position="guestpass" data-form-link target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLScJFh62rHnv4iLU956g_00kxvsUEED8QU3zzqOY5ihG1p5lwQ/viewform">
+            <span data-i18n="gpCta">Open the 1-minute form</span>
+            <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          </a>
+          <p class="gp-fine" data-i18n="gpFine">Guest Pass availability is limited and issued at our discretion. No payment is requested on this page.</p>
         </div>
       </div>
     </section>
@@ -892,7 +759,7 @@
               <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.3 10.2l2.5 2.5 4.9-5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="t1b4">Built for your own trips — family &amp; friends too</span></li>
             </ul>
             <div class="perf" aria-hidden="true"></div>
-            <a class="btn btn-primary track-cta" data-form-link href="https://docs.google.com/forms/d/e/1FAIpQLScJFh62rHnv4iLU956g_00kxvsUEED8QU3zzqOY5ihG1p5lwQ/viewform">
+            <a class="btn btn-primary track-cta" data-cta="track_cta" data-track="1" data-position="track1" data-form-link target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLScJFh62rHnv4iLU956g_00kxvsUEED8QU3zzqOY5ihG1p5lwQ/viewform">
               <span data-i18n="t1Cta">Start Track 01 · Travel Membership</span>
               <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -911,7 +778,7 @@
               <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.3 10.2l2.5 2.5 4.9-5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="t2b4">Travel benefits plus an ELITE leadership track</span></li>
             </ul>
             <div class="perf" aria-hidden="true"></div>
-            <a class="btn btn-primary track-cta" data-form-link href="https://docs.google.com/forms/d/e/1FAIpQLScJFh62rHnv4iLU956g_00kxvsUEED8QU3zzqOY5ihG1p5lwQ/viewform">
+            <a class="btn btn-primary track-cta" data-cta="track_cta" data-track="2" data-position="track2" data-form-link target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLScJFh62rHnv4iLU956g_00kxvsUEED8QU3zzqOY5ihG1p5lwQ/viewform">
               <span data-i18n="t2Cta">Start Track 02 · Global Partner</span>
               <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
             </a>
@@ -919,33 +786,6 @@
         </div>
 
         <p class="track-help" data-i18n="trackHelp">Not sure which one? Pick “Both” on the form — we’ll compare them on your 1:1.</p>
-      </div>
-    </section>
-
-    <!-- ============ 3-STEP PROCESS ============ -->
-    <section class="section" id="process">
-      <div class="wrap">
-        <header class="sec-head">
-          <h2 data-i18n="stepsTitle">Three gates to ELITE access.</h2>
-        </header>
-
-        <ol class="gates">
-          <li class="gate">
-            <span class="gate-no" aria-hidden="true">01</span>
-            <h3 data-i18n="s1Title">1-minute form</h3>
-            <p data-i18n="s1Body">Share your name, email and WhatsApp or Telegram ID. No payment, no obligation.</p>
-          </li>
-          <li class="gate">
-            <span class="gate-no" aria-hidden="true">02</span>
-            <h3 data-i18n="s2Title">1:1 guidance &amp; Guest Pass comparison</h3>
-            <p data-i18n="s2Body">We message you on WhatsApp or Telegram, answer your questions and show a Guest Pass so you can compare real rates yourself.</p>
-          </li>
-          <li class="gate">
-            <span class="gate-no" aria-hidden="true">03</span>
-            <h3 data-i18n="s3Title">ELITE onboarding</h3>
-            <p data-i18n="s3Body">Activate your wholesale travel rates — or your global partner pipeline — with step-by-step onboarding.</p>
-          </li>
-        </ol>
       </div>
     </section>
 
@@ -959,31 +799,38 @@
         <div class="faq">
           <details>
             <summary>
-              <span data-i18n="q1">Is it free to apply?</span>
+              <span data-i18n="q1">Is the Guest Pass really free?</span>
               <svg class="plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             </summary>
-            <p class="a" data-i18n="a1">Yes. The 1-minute form is free and puts you under no obligation. You decide only after your 1:1 and Guest Pass comparison.</p>
+            <p class="a" data-i18n="a1">Yes. The 1-minute form and the Guest Pass are free — no payment and no obligation. You decide only after comparing rates yourself.</p>
           </details>
           <details>
             <summary>
-              <span data-i18n="q2">How can I check the rates are real?</span>
+              <span data-i18n="q2">Where do I get my pass code?</span>
               <svg class="plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             </summary>
-            <p class="a" data-i18n="a2">Ask for a Guest Pass. Before you join, we compare public retail prices with ELITE member rates for your own upcoming trip.</p>
+            <p class="a" data-i18n="a2">Pass codes are never posted publicly on this page. Submit the 1-minute form and we send your Guest Pass to you 1:1 on WhatsApp, Telegram or email.</p>
           </details>
           <details>
             <summary>
-              <span data-i18n="q3">Do I need experience for the Partner track?</span>
+              <span data-i18n="q3">Will the member rate always be cheaper?</span>
               <svg class="plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             </summary>
-            <p class="a" data-i18n="a3">No. You get 1:1 onboarding, simple scripts and a repeatable system. As in any business, results depend on your own effort and consistency.</p>
+            <p class="a" data-i18n="a3">Not always. Rates vary by destination, dates and room type, and savings vary by trip — discounts are not guaranteed. That is exactly why there is a Guest Pass: check on your own trip before you decide.</p>
           </details>
           <details>
             <summary>
-              <span data-i18n="q4">Can I use both tracks together?</span>
+              <span data-i18n="q4">Do I need experience for the Partner track?</span>
               <svg class="plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
             </summary>
-            <p class="a" data-i18n="a4">Yes. Many start with Travel Membership for their own trips, then move into the Partner track. Choose “Both” on the form.</p>
+            <p class="a" data-i18n="a4">No. You get 1:1 onboarding, simple scripts and a repeatable system. As in any business, results depend on your own effort and consistency.</p>
+          </details>
+          <details>
+            <summary>
+              <span data-i18n="q5">Can I use both tracks together?</span>
+              <svg class="plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </summary>
+            <p class="a" data-i18n="a5">Yes. Many start with Travel Membership for their own trips, then move into the Partner track. Choose “Both” on the form.</p>
           </details>
         </div>
       </div>
@@ -993,15 +840,16 @@
   <footer>
     <div class="wrap">
       <p class="foot-brand" data-i18n="footerBrand">Global Travel Platform · ELITE</p>
-      <p class="foot-note" data-i18n="disclaimer">Individual savings and activity results vary by personal effort; no income is guaranteed. Rates shown are illustrative examples, not offers.</p>
+      <p class="foot-id" data-i18n="footerId">Independent Lifestyle Ambassador</p>
+      <p class="foot-note" data-i18n="disclaimer">Compensation may be received when you join through our links. Individual savings and activity results vary; savings vary by trip and discounts and earnings are not guaranteed. Nothing on this page is an offer of a specific price.</p>
     </div>
   </footer>
 
   <div class="cta-bar">
     <div class="cta-inner">
-      <p class="cta-note" data-i18n="stickyLabel">ELITE access · 1-minute application</p>
-      <a class="btn btn-primary" data-form-link href="https://docs.google.com/forms/d/e/1FAIpQLScJFh62rHnv4iLU956g_00kxvsUEED8QU3zzqOY5ihG1p5lwQ/viewform">
-        <span data-i18n="stickyCta">Apply now</span>
+      <p class="cta-note" data-i18n="stickyLabel">Free Guest Pass · 1-minute form</p>
+      <a class="btn btn-primary" data-cta="guestpass_cta" data-position="sticky" data-form-link target="_blank" rel="noopener" href="https://docs.google.com/forms/d/e/1FAIpQLScJFh62rHnv4iLU956g_00kxvsUEED8QU3zzqOY5ihG1p5lwQ/viewform">
+        <span data-i18n="stickyCta">Get my Guest Pass</span>
         <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
     </div>
@@ -1011,28 +859,106 @@
     (function () {
       "use strict";
 
+      /* ---------------------------------------------------------------
+         GA4 hook — put a measurement ID (G-XXXXXXXXXX) here to enable.
+         Left empty, the page makes no external request at all and events
+         fall back to window.dataLayer + console.
+      --------------------------------------------------------------- */
+      var GA4_ID = "";
+      if (/^G-[A-Z0-9]{4,}$/.test(GA4_ID)) {
+        var gs = document.createElement("script");
+        gs.async = true;
+        gs.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(GA4_ID);
+        document.head.appendChild(gs);
+        window.dataLayer = window.dataLayer || [];
+        window.gtag = function () { window.dataLayer.push(arguments); };
+        window.gtag("js", new Date());
+        window.gtag("config", GA4_ID);
+      }
+
+      /* ---------------- UTM capture ----------------
+         ?utm_source=youtube_dream&utm_medium=shorts_desc&utm_campaign=guestpass
+         (also utm_content, utm_term). Answers are sanitised, kept in
+         sessionStorage for the tab, and appended to every form CTA link. */
+      var UTM_KEYS = ["utm_source", "utm_medium", "utm_campaign", "utm_content", "utm_term"];
+      function cleanParam(v) {
+        if (!v) return "";
+        v = String(v).trim();
+        return /^[A-Za-z0-9._~-]{1,80}$/.test(v) ? v : "";
+      }
+      function readUtm() {
+        var out = {};
+        var q = null;
+        try { q = new URLSearchParams(window.location.search); } catch (e) {}
+        if (q) {
+          UTM_KEYS.forEach(function (k) {
+            var v = cleanParam(q.get(k));
+            if (v) out[k] = v;
+          });
+        }
+        var hasNew = Object.keys(out).length > 0;
+        if (!hasNew) {
+          try {
+            var stored = JSON.parse(sessionStorage.getItem("gel-utm") || "null");
+            if (stored && typeof stored === "object") {
+              UTM_KEYS.forEach(function (k) {
+                var v = cleanParam(stored[k]);
+                if (v) out[k] = v;
+              });
+            }
+          } catch (e) {}
+        } else {
+          try { sessionStorage.setItem("gel-utm", JSON.stringify(out)); } catch (e) {}
+        }
+        return out;
+      }
+      var utm = readUtm();
+      function utmQuery() {
+        var parts = [];
+        UTM_KEYS.forEach(function (k) {
+          if (utm[k]) parts.push(k + "=" + encodeURIComponent(utm[k]));
+        });
+        return parts.length ? "?" + parts.join("&") : "";
+      }
+
+      function track(eventName, params) {
+        var p = { page_path: window.location.pathname };
+        UTM_KEYS.forEach(function (k) { if (utm[k]) p[k] = utm[k]; });
+        if (params) {
+          for (var k in params) {
+            if (Object.prototype.hasOwnProperty.call(params, k) && params[k] !== "" && params[k] != null) p[k] = params[k];
+          }
+        }
+        try {
+          if (typeof window.gtag === "function") {
+            window.gtag("event", eventName, p);
+          } else {
+            window.dataLayer = window.dataLayer || [];
+            var flat = { event: eventName };
+            for (var pk in p) { if (Object.prototype.hasOwnProperty.call(p, pk)) flat[pk] = p[pk]; }
+            window.dataLayer.push(flat);
+            if (window.console && window.console.info) window.console.info("[GA4 event] " + eventName, p);
+          }
+        } catch (e) {}
+      }
+      window.gelTrack = track;
+
       var FORMS = {
         en: "https://docs.google.com/forms/d/e/1FAIpQLScJFh62rHnv4iLU956g_00kxvsUEED8QU3zzqOY5ihG1p5lwQ/viewform",
         ko: "https://docs.google.com/forms/d/e/1FAIpQLSfNIMo9kvWEY-N7a2Ki3TcSUtXlwMl_RSj0kcpwjpPoEuX83A/viewform"
       };
 
-      var STAYS = [
-        { id: "city",   retail: 420,  elite: 248 },
-        { id: "resort", retail: 680,  elite: 395 },
-        { id: "villa",  retail: 1250, elite: 760 }
-      ];
-
       var I18N = {
         en: {
           brand: "Global Travel Platform · ELITE",
-          passAria: "ELITE boarding pass: retail vs ELITE wholesale rates",
-          heroTitleA: "Stop Paying Retail",
-          heroTitleB: "for Luxury Travel.",
-          heroSub: "Unlock Wholesale ELITE Rates & Build Your Global Pipeline.",
-          heroCta: "Apply for ELITE access",
-          heroCta2: "See your savings",
-          heroTrust: "1-minute form · 1:1 WhatsApp / Telegram guidance · No obligation",
-          passBoarding: "BOARDING PASS",
+          passAria: "Guest Pass: retail vs ELITE member rates",
+          heroTitleA: "Try Member Rates Free.",
+          heroTitleB: "Start with a Guest Pass.",
+          heroSub: "Request a free Guest Pass by 1-minute form and compare member travel rates on your own trip — before you decide. Delivered 1:1 on WhatsApp or Telegram.",
+          heroCta: "Get my free Guest Pass",
+          heroCta2: "Compare booking structures",
+          heroTrust: "1-minute form · Free Guest Pass · No payment, no obligation",
+          passBoarding: "GUEST PASS",
           passRouteA: "RETAIL",
           passRouteACity: "Standard public rates",
           passRouteB: "ELITE",
@@ -1040,24 +966,41 @@
           passGate: "GATE",
           passSeat: "SEAT",
           passAccess: "ACCESS",
-          passOpen: "OPEN",
+          passOpen: "FREE",
           passNote: "Hotels · Flights · Resorts · Cruises",
-          simTitle: "See what you stop overpaying.",
-          simSub: "Pick a stay type and set your trips per year. The difference is what ELITE members keep.",
-          stayCity: "City Hotel",
-          stayResort: "Beach Resort",
-          stayVilla: "Pool Villa",
-          stayGroup: "Stay type",
-          tripsLabel: "Trips per year",
-          nightsLabel: "Nights per trip",
-          annualLabel: "Estimated annual savings",
-          retailRow: "Retail",
-          eliteRow: "ELITE",
-          perTrip: "Per trip",
-          pctOff: "Effective discount",
-          nightsTotal: "Nights per year",
-          simNote: "Illustrative estimate based on typical ELITE wholesale rates vs. standard public retail rates. Actual prices and savings vary by destination, dates and availability.",
-          saveAnnounce: "Estimated annual savings: {v}",
+          cmpTitle: "OTA booking vs. ELITE member rates — the structure.",
+          cmpSub: "A booking-structure comparison only. Brand names are not shown, and no price or discount is promised. Savings vary by trip.",
+          cmpCaption: "Booking structure comparison: standard OTA vs ELITE member",
+          cmpColItem: "Compare",
+          cmpColOta: "Standard OTA",
+          cmpColElite: "ELITE member",
+          cmpR1: "Price basis",
+          cmpR1a: "Public retail rate listed to everyone",
+          cmpR1b: "Member rate quoted through your 1:1 rate desk",
+          cmpR2: "How you book",
+          cmpR2a: "Self-serve website or app",
+          cmpR2b: "1:1 on WhatsApp / Telegram, in your language",
+          cmpR3: "Before you join",
+          cmpR3a: "No trial — you pay at checkout",
+          cmpR3b: "Free Guest Pass to compare on your own dates",
+          cmpR4: "Coverage",
+          cmpR4a: "Separate sites for hotels, flights and resorts",
+          cmpR4b: "Hotels · flights · resorts · cruises in one membership",
+          cmpR5: "Actual price",
+          cmpR5a: "Varies by destination, dates and availability",
+          cmpR5b: "Varies by trip — check it with your Guest Pass",
+          cmpNote: "Structure comparison only — brand names are not shown. Savings vary by trip; discounts are not guaranteed.",
+          cmpCta: "Request a free Guest Pass",
+          gpTitle: "Your free Guest Pass, issued 1:1.",
+          gpSub: "Pass codes are never posted on this page. Every Guest Pass is issued individually after a 1-minute form — so it reaches the right person.",
+          gp1Title: "1-minute form",
+          gp1Body: "Share your name, email and WhatsApp or Telegram ID. Free — no payment, no obligation.",
+          gp2Title: "1:1 confirmation",
+          gp2Body: "We message you on WhatsApp or Telegram to confirm your travel details and answer questions about how the Guest Pass works.",
+          gp3Title: "Guest Pass sent privately",
+          gp3Body: "Your Guest Pass is delivered to you 1:1 on WhatsApp, Telegram or email — never exposed publicly. Compare rates on your own trip; ELITE onboarding only if it fits.",
+          gpCta: "Open the 1-minute form",
+          gpFine: "Guest Pass availability is limited and issued at our discretion. No payment is requested on this page.",
           tracksTitle: "Two ELITE tracks. One 1-minute form.",
           tracksSub: "Choose the door that fits you now — or both. We help you compare on your 1:1.",
           track1No: "TRACK 01",
@@ -1077,37 +1020,33 @@
           t2b4: "Travel benefits plus an ELITE leadership track",
           t2Cta: "Start Track 02 · Global Partner",
           trackHelp: "Not sure which one? Pick “Both” on the form — we’ll compare them on your 1:1.",
-          stepsTitle: "Three gates to ELITE access.",
-          s1Title: "1-minute form",
-          s1Body: "Share your name, email and WhatsApp or Telegram ID. No payment, no obligation.",
-          s2Title: "1:1 guidance & Guest Pass comparison",
-          s2Body: "We message you on WhatsApp or Telegram, answer your questions and show a Guest Pass so you can compare real rates yourself.",
-          s3Title: "ELITE onboarding",
-          s3Body: "Activate your wholesale travel rates — or your global partner pipeline — with step-by-step onboarding.",
           faqTitle: "Before you apply",
-          q1: "Is it free to apply?",
-          a1: "Yes. The 1-minute form is free and puts you under no obligation. You decide only after your 1:1 and Guest Pass comparison.",
-          q2: "How can I check the rates are real?",
-          a2: "Ask for a Guest Pass. Before you join, we compare public retail prices with ELITE member rates for your own upcoming trip.",
-          q3: "Do I need experience for the Partner track?",
-          a3: "No. You get 1:1 onboarding, simple scripts and a repeatable system. As in any business, results depend on your own effort and consistency.",
-          q4: "Can I use both tracks together?",
-          a4: "Yes. Many start with Travel Membership for their own trips, then move into the Partner track. Choose “Both” on the form.",
-          stickyLabel: "ELITE access · 1-minute application",
-          stickyCta: "Apply now",
+          q1: "Is the Guest Pass really free?",
+          a1: "Yes. The 1-minute form and the Guest Pass are free — no payment and no obligation. You decide only after comparing rates yourself.",
+          q2: "Where do I get my pass code?",
+          a2: "Pass codes are never posted publicly on this page. Submit the 1-minute form and we send your Guest Pass to you 1:1 on WhatsApp, Telegram or email.",
+          q3: "Will the member rate always be cheaper?",
+          a3: "Not always. Rates vary by destination, dates and room type, and savings vary by trip — discounts are not guaranteed. That is exactly why there is a Guest Pass: check on your own trip before you decide.",
+          q4: "Do I need experience for the Partner track?",
+          a4: "No. You get 1:1 onboarding, simple scripts and a repeatable system. As in any business, results depend on your own effort and consistency.",
+          q5: "Can I use both tracks together?",
+          a5: "Yes. Many start with Travel Membership for their own trips, then move into the Partner track. Choose “Both” on the form.",
+          stickyLabel: "Free Guest Pass · 1-minute form",
+          stickyCta: "Get my Guest Pass",
           footerBrand: "Global Travel Platform · ELITE",
-          disclaimer: "Individual savings and activity results vary by personal effort; no income is guaranteed. Rates shown are illustrative examples, not offers."
+          footerId: "Independent Lifestyle Ambassador",
+          disclaimer: "Compensation may be received when you join through our links. Individual savings and activity results vary; savings vary by trip and discounts and earnings are not guaranteed. Nothing on this page is an offer of a specific price."
         },
         ko: {
           brand: "글로벌 여행 플랫폼 · ELITE",
-          passAria: "ELITE 탑승권: 정가 대비 ELITE 도매 멤버가",
-          heroTitleA: "럭셔리 여행에",
-          heroTitleB: "정가를 내지 마세요.",
-          heroSub: "ELITE 도매가로 여행하고, 글로벌 파이프라인을 함께 구축하세요.",
-          heroCta: "ELITE 신청하기",
-          heroCta2: "절약액 계산해보기",
-          heroTrust: "1분 폼 제출 · WhatsApp / 텔레그램 1:1 안내 · 부담 없음",
-          passBoarding: "ELITE 탑승권",
+          passAria: "게스트 패스: 정가 대비 ELITE 멤버가",
+          heroTitleA: "멤버가, 먼저 무료로.",
+          heroTitleB: "게스트 패스로 시작하세요.",
+          heroSub: "1분 폼으로 무료 게스트 패스를 신청하고, 내 여행 일정으로 멤버가를 직접 비교해 본 뒤 결정하세요. WhatsApp·텔레그램으로 1:1 전달해 드립니다.",
+          heroCta: "무료 게스트 패스 받기",
+          heroCta2: "예약 구조 비교해 보기",
+          heroTrust: "1분 폼 · 무료 게스트 패스 · 결제 없음, 의무 없음",
+          passBoarding: "게스트 패스",
           passRouteA: "정가",
           passRouteACity: "일반 공개 예약가",
           passRouteB: "ELITE",
@@ -1115,24 +1054,41 @@
           passGate: "게이트",
           passSeat: "좌석",
           passAccess: "이용",
-          passOpen: "가능",
+          passOpen: "무료",
           passNote: "호텔 · 항공 · 리조트 · 크루즈",
-          simTitle: "정가로 내던 돈, 얼마인지 보세요.",
-          simSub: "숙소 유형을 고르고 연간 여행 횟수를 맞춰 보세요. 차액이 ELITE 멤버가 아끼는 금액입니다.",
-          stayCity: "도심 호텔",
-          stayResort: "비치 리조트",
-          stayVilla: "풀빌라",
-          stayGroup: "숙소 유형",
-          tripsLabel: "연간 여행 횟수",
-          nightsLabel: "여행당 숙박",
-          annualLabel: "연간 예상 절약액",
-          retailRow: "정가",
-          eliteRow: "ELITE",
-          perTrip: "여행 1회당",
-          pctOff: "평균 할인율",
-          nightsTotal: "연간 총 숙박",
-          simNote: "일반 공개 예약가와 ELITE 도매 멤버가의 일반적인 예시를 바탕으로 한 참고용 추정치입니다. 실제 가격과 절약액은 목적지·날짜·예약 가능 여부에 따라 달라집니다.",
-          saveAnnounce: "연간 예상 절약액: {v}",
+          cmpTitle: "OTA 예약 vs ELITE 멤버가 — 구조 비교.",
+          cmpSub: "예약 구조만 비교한 표입니다. 브랜드명은 표시하지 않으며, 특정 가격이나 할인율을 약속하지 않습니다. 절약액은 여행마다 다릅니다.",
+          cmpCaption: "예약 구조 비교: 일반 OTA vs ELITE 멤버",
+          cmpColItem: "비교 항목",
+          cmpColOta: "일반 OTA",
+          cmpColElite: "ELITE 멤버",
+          cmpR1: "가격 기준",
+          cmpR1a: "모두에게 공개된 일반 정가",
+          cmpR1b: "1:1 요금 데스크를 통해 안내되는 멤버가",
+          cmpR2: "예약 방법",
+          cmpR2a: "셀프 웹사이트·앱",
+          cmpR2b: "WhatsApp·텔레그램 1:1, 내 언어로",
+          cmpR3: "가입 전 체험",
+          cmpR3a: "체험 없음 — 결제 시점에 지불",
+          cmpR3b: "무료 게스트 패스로 내 날짜에 직접 비교",
+          cmpR4: "커버 범위",
+          cmpR4a: "호텔·항공·리조트를 각각 다른 사이트에서",
+          cmpR4b: "호텔·항공·리조트·크루즈를 멤버십 하나로",
+          cmpR5: "실제 가격",
+          cmpR5a: "목적지·날짜·예약 가능 여부에 따라 다름",
+          cmpR5b: "여행마다 다름 — 게스트 패스로 직접 확인",
+          cmpNote: "구조 비교 전용 — 브랜드명은 표시하지 않습니다. 절약액은 여행마다 다르며 할인은 보장되지 않습니다.",
+          cmpCta: "무료 게스트 패스 신청하기",
+          gpTitle: "무료 게스트 패스, 1:1로 발급합니다.",
+          gpSub: "패스 코드는 이 페이지에 공개하지 않습니다. 모든 게스트 패스는 1분 폼 접수 후 한 사람씩 1:1로 발급됩니다.",
+          gp1Title: "1분 폼 제출",
+          gp1Body: "이름·이메일·WhatsApp 또는 텔레그램 ID만 남기면 끝. 무료이며 결제나 의무는 없습니다.",
+          gp2Title: "1:1 확인",
+          gp2Body: "WhatsApp·텔레그램으로 연락드려 여행 일정을 확인하고, 게스트 패스 이용 방법을 안내해 드립니다.",
+          gp3Title: "게스트 패스 비공개 전달",
+          gp3Body: "게스트 패스는 WhatsApp·텔레그램·이메일로 1:1 전달되며 공개되지 않습니다. 내 여행으로 직접 비교해 보고, 맞을 때만 ELITE 온보딩을 진행하세요.",
+          gpCta: "1분 폼 열기",
+          gpFine: "게스트 패스는 수량이 한정되어 있으며 심사 후 발급됩니다. 이 페이지에서는 어떤 결제도 요청하지 않습니다.",
           tracksTitle: "ELITE 두 가지 트랙, 폼 하나로 시작.",
           tracksSub: "지금 나에게 맞는 쪽을 고르세요. 둘 다 고르면 1:1 안내에서 함께 비교해 드립니다.",
           track1No: "트랙 01",
@@ -1152,26 +1108,22 @@
           t2b4: "여행 혜택 + ELITE 리더십 트랙",
           t2Cta: "트랙 02 신청 · 글로벌 파트너",
           trackHelp: "어느 쪽이 맞을지 모르겠다면? 폼에서 ‘Both(둘 다)’를 고르세요. 1:1 안내에서 함께 비교해 드립니다.",
-          stepsTitle: "ELITE 승급까지 세 개의 게이트.",
-          s1Title: "1분 폼 제출",
-          s1Body: "이름·이메일·WhatsApp 또는 텔레그램 ID만 남기면 끝. 결제나 의무는 없습니다.",
-          s2Title: "1:1 안내 & 게스트 패스 비교",
-          s2Body: "WhatsApp·텔레그램으로 연락드려 질문에 답하고, 게스트 패스로 실제 가격을 직접 비교해 볼 수 있게 해 드립니다.",
-          s3Title: "ELITE 온보딩",
-          s3Body: "단계별 온보딩으로 도매 여행 요금 또는 글로벌 파트너 파이프라인을 활성화합니다.",
           faqTitle: "신청 전에 자주 묻는 질문",
-          q1: "신청은 무료인가요?",
-          a1: "네. 1분 폼 제출은 무료이며 어떤 의무도 없습니다. 1:1 안내와 게스트 패스 비교를 본 뒤에 결정하시면 됩니다.",
-          q2: "요금이 진짜인지 어떻게 확인하나요?",
-          a2: "게스트 패스를 요청하세요. 가입 전에 실제 여행 일정으로 일반 예약 가격과 ELITE 멤버가를 직접 비교해 드립니다.",
-          q3: "파트너 트랙은 경험이 있어야 하나요?",
-          a3: "아니요. 1:1 온보딩과 간단한 스크립트, 반복 가능한 시스템을 드립니다. 다만 모든 사업이 그렇듯 결과는 개인의 노력과 꾸준함에 따라 다릅니다.",
-          q4: "여행 멤버십과 파트너 트랙을 함께 할 수 있나요?",
-          a4: "네. 본인 여행을 위해 여행 멤버십으로 시작한 뒤 파트너 트랙으로 넘어가는 경우가 많습니다. 폼에서 ‘Both(둘 다)’를 선택하세요.",
-          stickyLabel: "ELITE 신청 · 1분이면 충분합니다",
-          stickyCta: "지금 신청하기",
+          q1: "게스트 패스는 정말 무료인가요?",
+          a1: "네. 1분 폼과 게스트 패스는 무료이며 결제나 의무가 없습니다. 직접 가격을 비교해 본 뒤에 결정하시면 됩니다.",
+          q2: "패스 코드는 어디서 받나요?",
+          a2: "패스 코드는 이 페이지에 공개되지 않습니다. 1분 폼을 제출하면 WhatsApp·텔레그램·이메일로 1:1 전달해 드립니다.",
+          q3: "멤버가가 항상 더 저렴한가요?",
+          a3: "항상 그렇지는 않습니다. 요금은 목적지·날짜·객실 유형에 따라 다르고, 절약액은 여행마다 달라 할인이 보장되지 않습니다. 그래서 게스트 패스로 내 여행 기준으로 먼저 확인해 보시도록 안내합니다.",
+          q4: "파트너 트랙은 경험이 있어야 하나요?",
+          a4: "아니요. 1:1 온보딩과 간단한 스크립트, 반복 가능한 시스템을 드립니다. 다만 모든 사업이 그렇듯 결과는 개인의 노력과 꾸준함에 따라 다릅니다.",
+          q5: "여행 멤버십과 파트너 트랙을 함께 할 수 있나요?",
+          a5: "네. 본인 여행을 위해 여행 멤버십으로 시작한 뒤 파트너 트랙으로 넘어가는 경우가 많습니다. 폼에서 ‘Both(둘 다)’를 선택하세요.",
+          stickyLabel: "무료 게스트 패스 · 1분 폼",
+          stickyCta: "게스트 패스 받기",
           footerBrand: "글로벌 여행 플랫폼 · ELITE",
-          disclaimer: "개인 절약 및 활동 결과는 개인 노력에 따라 다릅니다. 수익은 보장되지 않습니다. 표시된 요금은 참고용 예시이며 실제 제공 조건이 아닙니다."
+          footerId: "Independent Lifestyle Ambassador",
+          disclaimer: "본인 링크를 통해 가입 시 커미션을 받을 수 있습니다. 개인 절약 및 활동 결과는 개인 노력에 따라 다르며, 절약액은 여행마다 다르고 할인·수익은 보장되지 않습니다. 이 페이지의 어떤 내용도 특정 가격의 제공 약속이 아닙니다."
         }
       };
 
@@ -1181,110 +1133,13 @@
         if (saved === "ko" || saved === "en") lang = saved;
       } catch (e) {}
 
-      var state = { stay: "city", trips: 3, nights: 4 };
-      var shownSave = null;
-      var reduceMotion = false;
-      try { reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
-
-      var tripsEl = document.getElementById("trips");
-      var nightsEl = document.getElementById("nights");
-      var tripsVal = document.getElementById("tripsVal");
-      var nightsVal = document.getElementById("nightsVal");
-      var saveEl = document.getElementById("saveVal");
-      var flapEl = document.getElementById("flap");
-      var retailEl = document.getElementById("retailTotal");
-      var eliteEl = document.getElementById("eliteTotal");
-      var barElite = document.getElementById("barElite");
-      var perTripEl = document.getElementById("perTrip");
-      var pctEl = document.getElementById("pctOff");
-      var nightsTotalEl = document.getElementById("nightsTotal");
-      var announceEl = document.getElementById("announce");
-
-      function withCommas(n) {
-        return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-      }
-      function fmt(n) {
-        return "$" + withCommas(n);
-      }
-      function num(n) {
-        return withCommas(n);
-      }
-      function stayById(id) {
-        for (var i = 0; i < STAYS.length; i++) { if (STAYS[i].id === id) return STAYS[i]; }
-        return STAYS[0];
-      }
-      function compute() {
-        var s = stayById(state.stay);
-        var nights = state.trips * state.nights;
-        var retail = nights * s.retail;
-        var elite = nights * s.elite;
-        var save = retail - elite;
-        return {
-          nights: nights,
-          retail: retail,
-          elite: elite,
-          save: save,
-          pct: Math.round(save / retail * 100),
-          perTrip: save / state.trips
-        };
-      }
-      function paintRange(input) {
-        var min = Number(input.getAttribute("min")), max = Number(input.getAttribute("max")), v = Number(input.value);
-        if (!(max > min)) return;
-        input.style.setProperty("--fill", ((v - min) / (max - min) * 100) + "%");
-      }
-      function updateDynamicLabels() {
-        document.querySelectorAll(".stay").forEach(function (b) {
-          var s = stayById(b.dataset.stay);
-          var rate = b.querySelector("[data-stay-rate]");
-          if (rate) rate.textContent = lang === "en" ? "avg " + fmt(s.retail) + "/night" : "정가 " + fmt(s.retail) + "/박";
+      function refreshFormLinks() {
+        var q = utmQuery();
+        document.querySelectorAll("a[data-form-link]").forEach(function (a) {
+          a.href = FORMS[lang] + q;
         });
-        tripsVal.textContent = lang === "en"
-          ? state.trips + (state.trips === 1 ? " trip" : " trips")
-          : state.trips + "회";
-        nightsVal.textContent = lang === "en"
-          ? state.nights + (state.nights === 1 ? " night" : " nights")
-          : state.nights + "박";
       }
-      function animateSave(target, animate) {
-        if (shownSave === null || !animate || reduceMotion) {
-          shownSave = target;
-          saveEl.textContent = num(target);
-          return;
-        }
-        var from = shownSave;
-        var start = performance.now();
-        var dur = 420;
-        flapEl.classList.remove("bump");
-        void flapEl.offsetWidth;
-        flapEl.classList.add("bump");
-        function frame(now) {
-          var t = Math.min(1, (now - start) / dur);
-          var e = 1 - Math.pow(1 - t, 3);
-          var v = Math.round(from + (target - from) * e);
-          shownSave = v;
-          saveEl.textContent = num(v);
-          if (t < 1) {
-            requestAnimationFrame(frame);
-          } else {
-            shownSave = target;
-            saveEl.textContent = num(target);
-          }
-        }
-        requestAnimationFrame(frame);
-      }
-      function render(animate) {
-        var r = compute();
-        animateSave(r.save, animate);
-        retailEl.textContent = fmt(r.retail);
-        eliteEl.textContent = fmt(r.elite);
-        barElite.style.width = (r.elite / r.retail * 100).toFixed(1) + "%";
-        perTripEl.textContent = fmt(r.perTrip);
-        pctEl.textContent = r.pct + "%";
-        nightsTotalEl.textContent = num(r.nights);
-        var d = I18N[lang];
-        announceEl.textContent = d.saveAnnounce.replace("{v}", fmt(r.save));
-      }
+
       function applyLang() {
         var d = I18N[lang];
         document.documentElement.lang = lang;
@@ -1296,37 +1151,12 @@
           var k = el.getAttribute("data-i18n-aria");
           if (Object.prototype.hasOwnProperty.call(d, k)) el.setAttribute("aria-label", d[k]);
         });
-        document.querySelectorAll("a[data-form-link]").forEach(function (a) {
-          a.href = FORMS[lang];
-        });
         document.querySelectorAll(".lang button").forEach(function (b) {
           b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
         });
-        updateDynamicLabels();
-        render(false);
+        refreshFormLinks();
       }
 
-      document.querySelectorAll(".stay").forEach(function (b) {
-        b.addEventListener("click", function () {
-          state.stay = b.dataset.stay;
-          document.querySelectorAll(".stay").forEach(function (x) {
-            x.setAttribute("aria-pressed", String(x === b));
-          });
-          render(true);
-        });
-      });
-      tripsEl.addEventListener("input", function () {
-        state.trips = Number(tripsEl.value);
-        paintRange(tripsEl);
-        updateDynamicLabels();
-        render(true);
-      });
-      nightsEl.addEventListener("input", function () {
-        state.nights = Number(nightsEl.value);
-        paintRange(nightsEl);
-        updateDynamicLabels();
-        render(true);
-      });
       document.querySelectorAll(".lang button").forEach(function (b) {
         b.addEventListener("click", function () {
           if (lang === b.dataset.lang) return;
@@ -1336,8 +1166,18 @@
         });
       });
 
-      paintRange(tripsEl);
-      paintRange(nightsEl);
+      /* Event logging — one delegated listener on every form CTA. */
+      document.addEventListener("click", function (e) {
+        var a = e.target && e.target.closest ? e.target.closest("a[data-form-link]") : null;
+        if (!a) return;
+        var cta = a.getAttribute("data-cta") || "form";
+        var eventName = a.getAttribute("data-event") ||
+          (cta === "guestpass_cta" ? "click_guestpass_cta" : cta === "track_cta" ? "click_track_cta" : "click_apply_form");
+        var params = { cta: cta, position: a.getAttribute("data-position") || "" };
+        if (a.getAttribute("data-track")) params.track = a.getAttribute("data-track");
+        track(eventName, params);
+      });
+
       applyLang();
     })();
   </script>
