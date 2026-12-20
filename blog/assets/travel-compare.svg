@@ -12,8 +12,8 @@
 
   <rect x="80" y="334" width="650" height="3" fill="#9A6B22" opacity="0.55"/>
 
-  <text x="80" y="392" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="600" fill="#35475D">Compare the retail price with the ELITE member rate</text>
-  <text x="80" y="434" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="600" fill="#35475D">on your own trip — before you decide to join.</text>
+  <text x="80" y="392" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="600" fill="#35475D">Compare retail and ELITE member rates</text>
+  <text x="80" y="434" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="600" fill="#35475D">on your own trip — before you join.</text>
 
   <rect x="80" y="486" width="318" height="56" rx="14" fill="#E7C57E" stroke="#60420E" stroke-width="2"/>
   <text x="239" y="522" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="800" fill="#0B1A2C">FREE GUEST PASS</text>
