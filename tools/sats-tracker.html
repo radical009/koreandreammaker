@@ -1,0 +1,562 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Satoshi &amp; Lightning Goal Tracker — Free Sats Tracker (ZBD Daily Poll, Games, Surveys)</title>
+  <meta name="description" content="Free Satoshi &amp; Lightning Goal Tracker: log daily sats from ZBD Daily Poll, games and surveys, set a goal, watch your progress bar, and compare with a real 270 sats withdrawal. Saves in your browser. Rewards vary; not financial advice." />
+  <link rel="canonical" href="https://radical009.github.io/koreandreammaker/tools/sats-tracker.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="keywords" content="satoshi tracker, sats tracker, Lightning goal tracker, ZBD daily poll, earn sats, bitcoin micro rewards" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="Satoshi &amp; Lightning Goal Tracker — Free Sats Tracker" />
+  <meta property="og:description" content="Log daily sats from Daily Poll, games and surveys, set a goal, and compare with a real 270 sats withdrawal. Free, no sign-up, saves in your browser." />
+  <meta property="og:url" content="https://radical009.github.io/koreandreammaker/tools/sats-tracker.html" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Satoshi & Lightning Goal Tracker","url":"https://radical009.github.io/koreandreammaker/tools/sats-tracker.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"description":"Free Satoshi & Lightning Goal Tracker: log daily sats from Daily Poll, games and surveys, set a goal, and compare with a real 270 sats withdrawal. ZBD official supported countries: US, CA, UK, AU, BR, MX, DE, NL, SG. Rewards vary; not financial advice."}</script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ground: #F3EDE1;
+      --card: #FBF7EE;
+      --card-2: #F6EFE0;
+      --text: #0C1B2E;
+      --text-soft: #35475D;
+      --quiet: #586779;
+      --line: rgba(12, 27, 46, .14);
+      --dash: rgba(12, 27, 46, .30);
+      --gold: #9A6B22;
+      --gold-soft: rgba(154, 107, 34, .13);
+      --btn: #E7C57E;
+      --btn-edge: rgba(96, 66, 14, .38);
+      --btn-text: #0B1A2C;
+      --btn-hover: #F1D491;
+      --bar-bg: rgba(243, 237, 225, .92);
+      --shadow: 0 22px 46px -28px rgba(12, 27, 46, .5);
+      --focus: #0C1B2E;
+      --track: rgba(12, 27, 46, .12);
+      --ok: #1E7A46;
+      --warn: #9A4B14;
+      --danger: #A12626;
+      --danger-soft: rgba(161, 38, 38, .10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #071221;
+        --card: #0C1D31;
+        --card-2: #0F2439;
+        --text: #F3ECDD;
+        --text-soft: #D2D9E4;
+        --quiet: #A3B0C1;
+        --line: rgba(243, 236, 221, .15);
+        --dash: rgba(243, 236, 221, .28);
+        --gold: #E0BE7C;
+        --gold-soft: rgba(224, 190, 124, .14);
+        --btn: #E7C57E;
+        --btn-edge: rgba(0, 0, 0, .45);
+        --btn-text: #08131F;
+        --btn-hover: #F2D492;
+        --bar-bg: rgba(7, 18, 33, .92);
+        --shadow: 0 24px 50px -26px rgba(0, 0, 0, .75);
+        --focus: #F3ECDD;
+        --track: rgba(243, 236, 221, .12);
+        --ok: #6FD69A;
+        --warn: #F0B070;
+        --danger: #F08A8A;
+        --danger-soft: rgba(240, 138, 138, .12);
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+    a { color: var(--gold); }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+    .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+    .topbar { position: sticky; top: 0; z-index: 30; background: var(--bar-bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .topbar-inner { max-width: 1040px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; line-height: 1.15; text-decoration: none; color: var(--text); }
+    .brand-mark { width: 22px; height: 22px; flex: none; color: var(--gold); }
+    .nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav a.navlink { padding: 8px 8px; font-size: 13.5px; font-weight: 700; color: var(--text-soft); text-decoration: none; border-radius: 8px; }
+    .nav a.navlink:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 16px; border-radius: 14px; border: 1px solid transparent; font-weight: 800; font-size: 15px; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: background .18s ease; font-family: inherit; }
+    .btn-primary { background: var(--btn); border-color: var(--btn-edge); color: var(--btn-text); box-shadow: 0 12px 24px -14px rgba(122, 86, 24, .8), inset 0 1px 0 rgba(255, 255, 255, .55); }
+    .btn-primary:hover { background: var(--btn-hover); }
+    .btn-ghost { background: transparent; border-color: var(--dash); color: var(--text); }
+    .btn-ghost:hover { background: var(--gold-soft); }
+    .btn-sm { min-height: 38px; padding: 0 12px; font-size: 13.5px; border-radius: 11px; }
+    .btn-danger { background: transparent; border-color: rgba(161, 38, 38, .45); color: var(--danger); }
+    .btn-danger:hover { background: var(--danger-soft); }
+    main { padding-bottom: 28px; }
+    .page-head { padding: 30px 0 6px; }
+    .kicker { font-size: 12.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+    h1 { margin-top: 8px; font-size: clamp(28px, 6vw, 44px); line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; }
+    .lede { margin-top: 12px; max-width: 66ch; font-size: 16.5px; color: var(--text-soft); }
+    .notice { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.6; color: var(--text-soft); }
+    .notice strong { color: var(--text); }
+    .layout { display: grid; gap: 14px; margin-top: 16px; }
+    @media (min-width: 860px) { .layout { grid-template-columns: 1.05fr .95fr; align-items: start; } .span-2 { grid-column: 1 / -1; } }
+    .card { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+    .card h2 { font-size: 18px; line-height: 1.3; font-weight: 800; }
+    .card .sub { margin-top: 4px; font-size: 13.5px; color: var(--quiet); }
+    .bench { margin-top: 12px; padding: 12px 14px; border-radius: 12px; background: var(--gold-soft); border: 1px solid var(--line); font-size: 14px; line-height: 1.55; color: var(--text-soft); }
+    .bench strong { color: var(--text); }
+    .bench-figures { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 12.5px; font-weight: 700; color: var(--text-soft); }
+    .chip.gold { color: var(--gold); }
+    /* goal */
+    .goal-row { display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; margin-top: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    label { font-size: 13px; font-weight: 800; color: var(--text-soft); letter-spacing: .01em; }
+    input[type="number"], input[type="date"], input[type="text"], select {
+      width: 100%; min-width: 0; min-height: 46px; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--dash); background: var(--card-2); color: var(--text); font: inherit; font-size: 16px;
+    }
+    input::placeholder { color: var(--quiet); opacity: .85; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 10px; }
+    .preset { min-height: 34px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card-2); color: var(--text-soft); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .preset:hover { border-color: var(--gold); color: var(--gold); }
+    .bar { margin-top: 14px; height: 20px; border-radius: 999px; background: var(--track); overflow: hidden; position: relative; }
+    .bar-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #E7C57E, #C9952F); transition: width .35s ease; min-width: 0; }
+    .bar-marker { position: absolute; top: -2px; bottom: -2px; width: 2px; background: var(--text-soft); opacity: .65; left: 0; }
+    .bar-caption { display: flex; justify-content: space-between; gap: 10px; margin-top: 8px; font-size: 13.5px; color: var(--text-soft); flex-wrap: wrap; }
+    .bar-caption strong { color: var(--text); font-variant-numeric: tabular-nums; }
+    .stats { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 8px; margin-top: 14px; }
+    @media (min-width: 480px) { .stats { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+    .stat { padding: 10px 12px; border-radius: 12px; background: var(--card-2); border: 1px solid var(--line); min-width: 0; }
+    .stat .k { font-size: 11.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; color: var(--quiet); }
+    .stat .v { margin-top: 2px; font-size: 18px; font-weight: 800; font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+    /* form */
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .amount-row { display: grid; grid-template-columns: 1fr auto; gap: 8px; align-items: end; }
+    .form-actions { margin-top: 12px; display: flex; gap: 8px; flex-wrap: wrap; }
+    .hint { margin-top: 8px; font-size: 12.5px; color: var(--quiet); }
+    .error { margin-top: 8px; font-size: 13px; font-weight: 700; color: var(--danger); min-height: 1.2em; }
+    /* entries */
+    .entries-head { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .entries-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+    .entry-list { list-style: none; margin: 12px 0 0; padding: 0; display: grid; gap: 8px; }
+    .entry { display: grid; grid-template-columns: auto 1fr auto; gap: 10px; align-items: center; padding: 10px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); }
+    .entry .date { font-size: 12px; font-weight: 800; color: var(--quiet); font-variant-numeric: tabular-nums; white-space: nowrap; }
+    .entry .mid { min-width: 0; }
+    .entry .cat { font-size: 14px; font-weight: 800; }
+    .entry .note { font-size: 12.5px; color: var(--quiet); overflow-wrap: anywhere; }
+    .entry .amt { font-size: 15px; font-weight: 800; font-variant-numeric: tabular-nums; color: var(--ok); white-space: nowrap; }
+    .entry .del { margin-left: 2px; width: 36px; height: 36px; border-radius: 10px; border: 1px solid var(--line); background: transparent; color: var(--quiet); font-size: 18px; line-height: 1; cursor: pointer; }
+    .entry .del:hover { color: var(--danger); border-color: var(--danger); }
+    .empty { margin-top: 12px; padding: 18px 14px; border: 1px dashed var(--dash); border-radius: 12px; text-align: center; color: var(--quiet); font-size: 14px; }
+    .cta-box { margin-top: 16px; padding: 18px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+    .cta-box h2 { font-size: 20px; font-weight: 800; }
+    .cta-box p { margin-top: 6px; font-size: 14.5px; color: var(--text-soft); }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .facts { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: 14px; color: var(--text-soft); }
+    .facts li { display: flex; gap: 8px; align-items: flex-start; }
+    .facts li::before { content: "•"; color: var(--gold); font-weight: 800; }
+    footer { margin-top: 30px; padding: 22px 0 30px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
+    footer .foot-links { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+    footer .foot-links a { font-weight: 700; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    @media (max-width: 620px) {
+      .nav a.navlink { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../blog/zbd.html">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="4.2" ry="9" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3.4 12h17.2M5 7.2h14M5 16.8h14" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+        <span>Satoshi &amp; Lightning · Free Tool</span>
+      </a>
+      <nav class="nav" aria-label="Site navigation">
+        <a class="navlink" href="../blog/zbd.html">ZBD Guides</a>
+        <a class="navlink" href="../blog/zbd-en.html">Read Guide</a>
+        <a class="btn btn-primary btn-sm" href="https://bit.ly/4jYuvG1" target="_blank" rel="noopener">Open ZBD invite link (PWXL24)</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-head">
+      <p class="kicker">Free · No sign-up · Mobile friendly</p>
+      <h1>Satoshi &amp; Lightning Goal Tracker</h1>
+      <p class="lede">Log every sat you earn from Daily Polls, games, surveys and quests, set a sats goal, and watch your progress bar fill. Everything is saved in your own browser — nothing is uploaded.</p>
+      <div class="notice" role="note">
+        <strong>Before you start:</strong> ZBD officially supports 9 countries — <strong>US · CA · UK · AU · BR · MX · DE · NL · SG</strong>. Rewards vary by region, device and in-app offers, and nothing is guaranteed. This page is not financial advice.
+      </div>
+    </section>
+
+    <div class="layout">
+      <!-- Goal card -->
+      <section class="card span-2" aria-labelledby="goal-title">
+        <h2 id="goal-title">Your goal</h2>
+        <p class="sub">Pick a sats goal and add entries below. Your progress is saved automatically on this device.</p>
+
+        <div class="goal-row">
+          <div class="field">
+            <label for="goalInput">Goal (sats)</label>
+            <input id="goalInput" type="number" inputmode="numeric" min="1" step="1" value="1000" autocomplete="off" />
+          </div>
+          <button id="saveGoal" class="btn btn-primary" type="button">Save goal</button>
+        </div>
+        <div class="presets" aria-label="Goal presets">
+          <button class="preset" type="button" data-goal="270">270 sats · real withdrawal benchmark</button>
+          <button class="preset" type="button" data-goal="1000">1,000 sats</button>
+          <button class="preset" type="button" data-goal="5000">5,000 sats</button>
+          <button class="preset" type="button" data-goal="10000">10,000 sats</button>
+        </div>
+
+        <div class="bar" role="progressbar" id="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Sats goal progress">
+          <div class="bar-fill" id="barFill"></div>
+          <div class="bar-marker" id="barMarker" title="270 sats real-withdrawal benchmark"></div>
+        </div>
+        <div class="bar-caption" aria-live="polite">
+          <span><strong id="progressText">0</strong> / <span id="goalText">1,000</span> sats · <span id="pctText">0%</span></span>
+          <span id="remainingText">1,000 sats to go</span>
+        </div>
+
+        <div class="stats">
+          <div class="stat"><div class="k">Total earned</div><div class="v" id="statTotal">0 sats</div></div>
+          <div class="stat"><div class="k">Entries</div><div class="v" id="statEntries">0</div></div>
+          <div class="stat"><div class="k">Days logged</div><div class="v" id="statDays">0</div></div>
+          <div class="stat"><div class="k">× 270 benchmark</div><div class="v" id="statBench">0.00×</div></div>
+        </div>
+
+        <div class="bench">
+          <strong>Real withdrawal benchmark: 270 sats (Dec 2026).</strong> Payment Sent −210 / −50 / −10 sats, with a Payment Failed attempt shown on the same screen. It is one honest reference point — not a promise of what you will earn.
+          <div class="bench-figures">
+            <span class="chip gold">−210 sats · Payment Sent</span>
+            <span class="chip gold">−50 sats · Payment Sent</span>
+            <span class="chip gold">−10 sats · Payment Sent</span>
+            <span class="chip">Payment Failed attempt</span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Add entry -->
+      <section class="card" aria-labelledby="add-title">
+        <h2 id="add-title">Add a sats entry</h2>
+        <p class="sub">Examples: Daily Poll +20 sats, a game milestone, a survey payout, or a short ad.</p>
+        <form id="entryForm" novalidate>
+          <div class="form-grid">
+            <div class="field">
+              <label for="dateInput">Date</label>
+              <input id="dateInput" type="date" required />
+            </div>
+            <div class="field">
+              <label for="catInput">Source</label>
+              <select id="catInput">
+                <option value="Daily Poll">Daily Poll</option>
+                <option value="Game">Game</option>
+                <option value="Survey">Survey</option>
+                <option value="Ad / Video">Ad / Video</option>
+                <option value="Quest">Quest</option>
+                <option value="Other">Other</option>
+              </select>
+            </div>
+            <div class="field full">
+              <label for="amountInput">Sats earned</label>
+              <div class="amount-row">
+                <input id="amountInput" type="number" inputmode="numeric" min="1" step="1" placeholder="e.g. 20" required autocomplete="off" />
+                <button class="btn btn-primary" type="submit">Add entry</button>
+              </div>
+            </div>
+            <div class="field full">
+              <label for="noteInput">Note (optional)</label>
+              <input id="noteInput" type="text" maxlength="80" placeholder="e.g. Tuesday poll, paint-by-numbers milestone" autocomplete="off" />
+            </div>
+          </div>
+          <p class="error" id="formError" role="alert"></p>
+          <p class="hint">Entries are stored only in this browser (localStorage). Clearing browser data removes them.</p>
+        </form>
+      </section>
+
+      <!-- Entries -->
+      <section class="card" aria-labelledby="entries-title">
+        <div class="entries-head">
+          <div>
+            <h2 id="entries-title">Your log</h2>
+            <p class="sub">Newest first. Delete any mistake with ×.</p>
+          </div>
+          <div class="entries-actions">
+            <button class="btn btn-ghost btn-sm" type="button" id="exportCsv">Export CSV</button>
+            <button class="btn btn-danger btn-sm" type="button" id="clearAll">Clear all</button>
+          </div>
+        </div>
+        <ul class="entry-list" id="entryList" aria-live="polite"></ul>
+        <p class="empty" id="emptyState">No entries yet. Add your first sats above — for example, a +20 sats Daily Poll.</p>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta-box span-2" aria-labelledby="cta-title">
+        <h2 id="cta-title">Want to start collecting sats?</h2>
+        <p>ZBD is a free mobile app that pays tiny amounts of Bitcoin (sats) for Daily Polls, sponsored games and short tasks over the Lightning Network. Signing up through an invite link connects your account to promotional pools when they are available.</p>
+        <ul class="facts">
+          <li><strong>Invite code:</strong> PWXL24 — <a href="https://bit.ly/4jYuvG1" target="_blank" rel="noopener">https://bit.ly/4jYuvG1</a></li>
+          <li><strong>Official supported countries:</strong> US · CA · UK · AU · BR · MX · DE · NL · SG (please check the in-app list for the latest updates).</li>
+          <li><strong>Referral rewards:</strong> limited-time and conditional — new users must complete in-app tasks; registration alone does not guarantee a reward.</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://bit.ly/4jYuvG1" target="_blank" rel="noopener">Open ZBD invite link (PWXL24)</a>
+          <a class="btn btn-ghost" href="https://bit.ly/4kqg79t" target="_blank" rel="noopener">ZBD guide hub (bit.ly/4kqg79t)</a>
+          <a class="btn btn-ghost" href="../blog/zbd-en.html">Read the English guide</a>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <p><strong>Rewards vary; not financial advice.</strong> ZBD and Wallet of Satoshi are third-party services; features, rates and availability may change. Compensation may be received when you join through our links. Rewards depend on new-user sign-up and in-app conditions and are not guaranteed. This page is not affiliated with ZBD.</p>
+      <p class="foot-links">
+        <a href="../blog/zbd.html">ZBD guide hub</a>
+        <a href="../blog/zbd-en.html">English guide</a>
+        <a href="../blog/index.html">All guides</a>
+        <a href="../hub/">All links hub</a>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      var STORAGE_KEY = "satsTracker.v1";
+      var BENCHMARK = 270;
+      var state = { goal: 1000, entries: [] };
+
+      var el = function (id) { return document.getElementById(id); };
+      var goalInput = el("goalInput"), saveGoalBtn = el("saveGoal");
+      var dateInput = el("dateInput"), catInput = el("catInput"), amountInput = el("amountInput"), noteInput = el("noteInput");
+      var entryForm = el("entryForm"), formError = el("formError");
+      var barFill = el("barFill"), barMarker = el("barMarker"), progressbar = el("progressbar");
+      var progressText = el("progressText"), goalText = el("goalText"), pctText = el("pctText"), remainingText = el("remainingText");
+      var statTotal = el("statTotal"), statEntries = el("statEntries"), statDays = el("statDays"), statBench = el("statBench");
+      var entryList = el("entryList"), emptyState = el("emptyState");
+      var exportCsv = el("exportCsv"), clearAllBtn = el("clearAll");
+
+      function fmt(n) { return Number(n).toLocaleString("en-US"); }
+
+      function todayStr() {
+        var d = new Date();
+        var m = String(d.getMonth() + 1).padStart(2, "0");
+        var day = String(d.getDate()).padStart(2, "0");
+        return d.getFullYear() + "-" + m + "-" + day;
+      }
+
+      function load() {
+        try {
+          var raw = window.localStorage.getItem(STORAGE_KEY);
+          if (!raw) return;
+          var parsed = JSON.parse(raw);
+          if (parsed && typeof parsed === "object") {
+            var g = Number(parsed.goal);
+            state.goal = (isFinite(g) && g > 0) ? Math.round(g) : 1000;
+            if (Array.isArray(parsed.entries)) {
+              state.entries = parsed.entries.filter(function (e) {
+                return e && typeof e.amount === "number" && isFinite(e.amount) && e.amount > 0 && typeof e.date === "string";
+              }).map(function (e) {
+                return {
+                  id: String(e.id || (Date.now() + Math.random())),
+                  date: /^\d{4}-\d{2}-\d{2}$/.test(e.date) ? e.date : todayStr(),
+                  cat: String(e.cat || "Other").slice(0, 24),
+                  amount: Math.round(e.amount),
+                  note: String(e.note || "").slice(0, 80)
+                };
+              });
+            }
+          }
+        } catch (err) { /* storage unavailable or corrupt: start fresh */ }
+      }
+
+      function save() {
+        try { window.localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch (err) { /* ignore quota / private mode */ }
+      }
+
+      function sortedEntries() {
+        return state.entries.slice().sort(function (a, b) {
+          if (a.date === b.date) return String(b.id).localeCompare(String(a.id));
+          return a.date < b.date ? 1 : -1;
+        });
+      }
+
+      function render() {
+        var total = state.entries.reduce(function (sum, e) { return sum + e.amount; }, 0);
+        var goal = state.goal;
+        var pct = goal > 0 ? (total / goal) * 100 : 0;
+        var width = Math.max(0, Math.min(100, pct));
+        var days = {};
+        state.entries.forEach(function (e) { days[e.date] = true; });
+        var dayCount = Object.keys(days).length;
+
+        goalInput.value = state.goal;
+        barFill.style.width = width + "%";
+        progressbar.setAttribute("aria-valuenow", String(Math.round(width)));
+        progressText.textContent = fmt(total);
+        pctText.textContent = (pct >= 10 ? Math.round(pct) : pct.toFixed(1)) + "%";
+        goalText.textContent = fmt(goal);
+        remainingText.textContent = total >= goal ? "Goal reached! 🎉" : fmt(goal - total) + " sats to go";
+        statTotal.textContent = fmt(total) + " sats";
+        statEntries.textContent = fmt(state.entries.length);
+        statDays.textContent = fmt(dayCount);
+        statBench.textContent = (total / BENCHMARK).toFixed(2) + "×";
+
+        if (goal > BENCHMARK) {
+          barMarker.style.display = "block";
+          barMarker.style.left = Math.min(99.5, (BENCHMARK / goal) * 100) + "%";
+        } else {
+          barMarker.style.display = "none";
+        }
+
+        entryList.innerHTML = "";
+        var list = sortedEntries();
+        emptyState.style.display = list.length ? "none" : "block";
+        list.forEach(function (e) {
+          var li = document.createElement("li");
+          li.className = "entry";
+          li.dataset.id = e.id;
+
+          var date = document.createElement("div");
+          date.className = "date";
+          date.textContent = e.date;
+
+          var mid = document.createElement("div");
+          mid.className = "mid";
+          var cat = document.createElement("div");
+          cat.className = "cat";
+          cat.textContent = e.cat;
+          mid.appendChild(cat);
+          if (e.note) {
+            var note = document.createElement("div");
+            note.className = "note";
+            note.textContent = e.note;
+            mid.appendChild(note);
+          }
+
+          var amt = document.createElement("div");
+          amt.className = "amt";
+          amt.textContent = "+" + fmt(e.amount) + " sats";
+
+          var del = document.createElement("button");
+          del.type = "button";
+          del.className = "del";
+          del.setAttribute("aria-label", "Delete entry: " + e.cat + " " + e.amount + " sats on " + e.date);
+          del.textContent = "×";
+
+          var right = document.createElement("div");
+          right.style.display = "flex";
+          right.style.alignItems = "center";
+          right.style.gap = "4px";
+          right.appendChild(amt);
+          right.appendChild(del);
+
+          li.appendChild(date);
+          li.appendChild(mid);
+          li.appendChild(right);
+          entryList.appendChild(li);
+        });
+      }
+
+      function setGoal(value) {
+        var g = Math.round(Number(value));
+        if (!isFinite(g) || g <= 0) { formError.textContent = ""; return; }
+        state.goal = Math.min(g, 100000000);
+        save(); render();
+      }
+
+      saveGoalBtn.addEventListener("click", function () {
+        var g = Math.round(Number(goalInput.value));
+        if (!isFinite(g) || g <= 0) {
+          goalInput.focus();
+          return;
+        }
+        state.goal = Math.min(g, 100000000);
+        save(); render();
+      });
+      goalInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); saveGoalBtn.click(); } });
+
+      Array.prototype.forEach.call(document.querySelectorAll(".preset"), function (btn) {
+        btn.addEventListener("click", function () { setGoal(btn.dataset.goal); });
+      });
+
+      entryForm.addEventListener("submit", function (e) {
+        e.preventDefault();
+        formError.textContent = "";
+        var amt = Math.round(Number(amountInput.value));
+        if (!isFinite(amt) || amt <= 0 || amt > 1000000) {
+          formError.textContent = "Enter a sats amount greater than 0 (max 1,000,000).";
+          amountInput.focus();
+          return;
+        }
+        var date = /^\d{4}-\d{2}-\d{2}$/.test(dateInput.value) ? dateInput.value : todayStr();
+        state.entries.push({
+          id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 7),
+          date: date,
+          cat: catInput.value || "Other",
+          amount: amt,
+          note: noteInput.value.trim().slice(0, 80)
+        });
+        save(); render();
+        amountInput.value = "";
+        noteInput.value = "";
+        amountInput.focus();
+      });
+
+      entryList.addEventListener("click", function (e) {
+        var btn = e.target.closest ? e.target.closest(".del") : null;
+        if (!btn) return;
+        var li = btn.closest(".entry");
+        if (!li) return;
+        var id = li.dataset.id;
+        state.entries = state.entries.filter(function (en) { return en.id !== id; });
+        save(); render();
+      });
+
+      exportCsv.addEventListener("click", function () {
+        var list = sortedEntries();
+        var rows = [["date", "source", "sats", "note"]];
+        list.forEach(function (en) {
+          rows.push([en.date, en.cat, String(en.amount), en.note.replace(/"/g, '""')]);
+        });
+        var csv = rows.map(function (r) {
+          return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(",");
+        }).join("\n");
+        try {
+          var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+          var url = URL.createObjectURL(blob);
+          var a = document.createElement("a");
+          a.href = url;
+          a.download = "sats-tracker.csv";
+          document.body.appendChild(a);
+          a.click();
+          document.body.removeChild(a);
+          setTimeout(function () { URL.revokeObjectURL(url); }, 1000);
+        } catch (err) { /* download blocked */ }
+      });
+
+      clearAllBtn.addEventListener("click", function () {
+        if (!state.entries.length) return;
+        var ok = window.confirm("Delete all " + state.entries.length + " entries? This cannot be undone.");
+        if (!ok) return;
+        state.entries = [];
+        save(); render();
+      });
+
+      load();
+      dateInput.value = todayStr();
+      render();
+    })();
+  </script>
+</body>
+</html>

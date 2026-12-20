@@ -1,0 +1,565 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>CCS 포지션·리스크 계산기 (ETHUSDT 무기한 선물) | Position &amp; Risk Calculator</title>
+  <meta name="description" content="ETHUSDT 무기한 선물용 무료 리스크·포지션 사이징 계산기. 계좌 잔고, 1회 허용 리스크(%), 진입가, 손절가, 목표가를 입력하면 포지션 크기(USDT/ETH), 최대 손실액, 필요 레버리지, 손익비(R:R)를 계산합니다. 투자 권유 아님 · 원금 손실 위험 · 수익 보장 없음." />
+  <link rel="canonical" href="https://radical009.github.io/koreandreammaker/tools/ccs-position-calculator.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="keywords" content="ETHUSDT 계산기, 포지션 사이징, 리스크 계산기, 선물 손익비, 손절 계산기, position size calculator, risk reward calculator" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CCS 포지션·리스크 계산기 (ETHUSDT 무기한 선물)" />
+  <meta property="og:description" content="계좌 잔고·허용 리스크·진입가·손절가·목표가로 포지션 크기, 최대 손실액, 필요 레버리지, 손익비를 계산합니다. 투자 권유 아님 · 원금 손실 위험 · 수익 보장 없음." />
+  <meta property="og:url" content="https://radical009.github.io/koreandreammaker/tools/ccs-position-calculator.html" />
+  <meta property="og:locale" content="ko_KR" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CCS Position & Risk Calculator (ETHUSDT Perpetual)","url":"https://radical009.github.io/koreandreammaker/tools/ccs-position-calculator.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":["ko","en"],"isAccessibleForFree":true,"description":"Free ETHUSDT perpetual futures position sizing and risk calculator. Not investment advice; risk of loss; no profit guaranteed."}</script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ground: #F3EDE1;
+      --card: #FBF7EE;
+      --card-2: #F6EFE0;
+      --text: #0C1B2E;
+      --text-soft: #35475D;
+      --quiet: #586779;
+      --line: rgba(12, 27, 46, .14);
+      --dash: rgba(12, 27, 46, .30);
+      --gold: #9A6B22;
+      --gold-soft: rgba(154, 107, 34, .13);
+      --btn: #E7C57E;
+      --btn-edge: rgba(96, 66, 14, .38);
+      --btn-text: #0B1A2C;
+      --btn-hover: #F1D491;
+      --bar-bg: rgba(243, 237, 225, .92);
+      --shadow: 0 22px 46px -28px rgba(12, 27, 46, .5);
+      --focus: #0C1B2E;
+      --track: rgba(12, 27, 46, .12);
+      --ok: #1E7A46;
+      --warn: #9A4B14;
+      --danger: #A12626;
+      --danger-soft: rgba(161, 38, 38, .10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #071221;
+        --card: #0C1D31;
+        --card-2: #0F2439;
+        --text: #F3ECDD;
+        --text-soft: #D2D9E4;
+        --quiet: #A3B0C1;
+        --line: rgba(243, 236, 221, .15);
+        --dash: rgba(243, 236, 221, .28);
+        --gold: #E0BE7C;
+        --gold-soft: rgba(224, 190, 124, .14);
+        --btn: #E7C57E;
+        --btn-edge: rgba(0, 0, 0, .45);
+        --btn-text: #08131F;
+        --btn-hover: #F2D492;
+        --bar-bg: rgba(7, 18, 33, .92);
+        --shadow: 0 24px 50px -26px rgba(0, 0, 0, .75);
+        --focus: #F3ECDD;
+        --track: rgba(243, 236, 221, .12);
+        --ok: #6FD69A;
+        --warn: #F0B070;
+        --danger: #F08A8A;
+        --danger-soft: rgba(240, 138, 138, .12);
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: "Pretendard", system-ui, -apple-system, "Segoe UI", Roboto, "Malgun Gothic", "Apple SD Gothic Neo", "Noto Sans KR", Arial, sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+    a { color: var(--gold); }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+    .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+    .topbar { position: sticky; top: 0; z-index: 30; background: var(--bar-bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .topbar-inner { max-width: 1040px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; line-height: 1.15; text-decoration: none; color: var(--text); }
+    .brand-mark { width: 22px; height: 22px; flex: none; color: var(--gold); }
+    .nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav a.navlink { padding: 8px 8px; font-size: 13.5px; font-weight: 700; color: var(--text-soft); text-decoration: none; border-radius: 8px; }
+    .nav a.navlink:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 16px; border-radius: 14px; border: 1px solid transparent; font-weight: 800; font-size: 15px; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: background .18s ease; font-family: inherit; }
+    .btn-primary { background: var(--btn); border-color: var(--btn-edge); color: var(--btn-text); box-shadow: 0 12px 24px -14px rgba(122, 86, 24, .8), inset 0 1px 0 rgba(255, 255, 255, .55); }
+    .btn-primary:hover { background: var(--btn-hover); }
+    .btn-ghost { background: transparent; border-color: var(--dash); color: var(--text); }
+    .btn-ghost:hover { background: var(--gold-soft); }
+    .btn-sm { min-height: 38px; padding: 0 12px; font-size: 13.5px; border-radius: 11px; }
+    main { padding-bottom: 28px; }
+    .page-head { padding: 26px 0 4px; display: flex; justify-content: space-between; align-items: flex-start; gap: 12px; flex-wrap: wrap; }
+    .kicker { font-size: 12.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+    h1 { margin-top: 8px; font-size: clamp(26px, 5.4vw, 40px); line-height: 1.14; letter-spacing: -.015em; text-wrap: balance; }
+    .lede { margin-top: 10px; max-width: 68ch; font-size: 16px; color: var(--text-soft); }
+    .lang-toggle { display: inline-flex; border: 1px solid var(--dash); border-radius: 999px; padding: 3px; background: var(--card); flex: none; }
+    .lang-toggle button { border: 0; background: transparent; color: var(--text-soft); font: inherit; font-size: 13px; font-weight: 800; padding: 6px 12px; border-radius: 999px; cursor: pointer; }
+    .lang-toggle button[aria-pressed="true"] { background: var(--btn); color: var(--btn-text); }
+    .risk-banner { margin-top: 16px; padding: 13px 15px; border-radius: 12px; background: var(--danger-soft); border: 1px solid var(--danger); border-left-width: 5px; color: var(--text); font-weight: 800; font-size: 14.5px; line-height: 1.5; }
+    .risk-banner .sub { display: block; margin-top: 4px; font-weight: 500; font-size: 13px; color: var(--text-soft); }
+    .layout { display: grid; gap: 14px; margin-top: 16px; }
+    @media (min-width: 880px) { .layout { grid-template-columns: 1fr 1fr; align-items: start; } .span-2 { grid-column: 1 / -1; } }
+    .card { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+    .card h2 { font-size: 18px; line-height: 1.3; font-weight: 800; }
+    .card .sub { margin-top: 4px; font-size: 13.5px; color: var(--quiet); }
+    .seg { display: grid; grid-template-columns: 1fr 1fr; gap: 6px; margin-top: 12px; }
+    .seg button { min-height: 44px; border-radius: 12px; border: 1px solid var(--dash); background: var(--card-2); color: var(--text-soft); font: inherit; font-weight: 800; cursor: pointer; }
+    .seg button[aria-pressed="true"] { border-color: var(--gold); background: var(--gold-soft); color: var(--text); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    label { font-size: 13px; font-weight: 800; color: var(--text-soft); }
+    label .opt { font-weight: 600; color: var(--quiet); font-size: 12px; margin-left: 4px; }
+    input[type="number"] { width: 100%; min-width: 0; min-height: 46px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--dash); background: var(--card-2); color: var(--text); font: inherit; font-size: 16px; font-variant-numeric: tabular-nums; }
+    input::placeholder { color: var(--quiet); opacity: .85; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 8px; }
+    .preset { min-height: 34px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card-2); color: var(--text-soft); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .preset:hover { border-color: var(--gold); color: var(--gold); }
+    .error { margin-top: 10px; font-size: 13.5px; font-weight: 700; color: var(--danger); min-height: 1.2em; }
+    .results { display: grid; gap: 8px; margin-top: 12px; }
+    .result { display: flex; justify-content: space-between; align-items: baseline; gap: 12px; padding: 11px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); }
+    .result .k { font-size: 13px; font-weight: 700; color: var(--text-soft); }
+    .result .k small { display: block; font-weight: 500; font-size: 11.5px; color: var(--quiet); }
+    .result .v { font-size: 17px; font-weight: 800; font-variant-numeric: tabular-nums; text-align: right; white-space: nowrap; }
+    .result.hero { background: var(--gold-soft); border-color: var(--gold); }
+    .result.hero .v { font-size: 20px; }
+    .result .v small { display: block; font-size: 12px; font-weight: 600; color: var(--quiet); white-space: normal; }
+    .meta { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 12.5px; font-weight: 700; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+    .chip.gold { color: var(--gold); }
+    .note { margin-top: 10px; font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
+    details { margin-top: 14px; border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); padding: 0 13px; }
+    details summary { cursor: pointer; padding: 11px 0; font-weight: 800; font-size: 14px; }
+    details .body { padding: 0 0 12px; font-size: 13.5px; line-height: 1.7; color: var(--text-soft); }
+    details code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; font-size: 12.5px; background: var(--card); padding: 2px 6px; border-radius: 6px; border: 1px solid var(--line); }
+    details ul { margin: 6px 0 0; padding-left: 18px; list-style: disc; }
+    details li { margin-bottom: 4px; }
+    .cta-box { margin-top: 16px; padding: 18px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+    .cta-box h2 { font-size: 20px; font-weight: 800; }
+    .cta-box p { margin-top: 6px; font-size: 14.5px; color: var(--text-soft); }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .disclaimer-bottom { margin-top: 16px; padding: 14px 16px; border: 1px solid var(--danger); border-radius: 12px; background: var(--card); font-size: 13px; line-height: 1.65; color: var(--text-soft); }
+    .disclaimer-bottom strong { color: var(--text); }
+    footer { margin-top: 26px; padding: 20px 0 30px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
+    footer .foot-links { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+    footer .foot-links a { font-weight: 700; }
+    @media (max-width: 620px) {
+      .nav a.navlink { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+      .page-head { flex-direction: column; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../blog/index.html">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="4.2" ry="9" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3.4 12h17.2M5 7.2h14M5 16.8h14" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+        <span data-i18n="brand">CCS · 리스크 계산 도구</span>
+      </a>
+      <nav class="nav" aria-label="Site navigation">
+        <a class="navlink" href="../hub/" data-i18n="navHub">전체 링크 허브</a>
+        <a class="btn btn-primary btn-sm" href="https://bit.ly/4jPnHud" target="_blank" rel="noopener" data-i18n="navCta">CCS 신청 폼</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-head">
+      <div>
+        <p class="kicker" data-i18n="kicker">Free · ETHUSDT 무기한 선물 · 한/영</p>
+        <h1 data-i18n="h1">CCS 포지션·리스크 계산기</h1>
+        <p class="lede" data-i18n="lede">계좌 잔고와 1회 허용 리스크(%)를 정하면, 진입가·손절가·목표가로 적정 포지션 크기, 1회 최대 손실액, 필요 레버리지, 손익비(R:R)를 계산합니다. 주문을 실행하지 않는 순수 계산 도구입니다.</p>
+      </div>
+      <div class="lang-toggle" role="group" aria-label="Language">
+        <button type="button" id="langKo" aria-pressed="true">한국어</button>
+        <button type="button" id="langEn" aria-pressed="false">English</button>
+      </div>
+    </section>
+
+    <div class="risk-banner" role="note">
+      <span data-i18n="riskTop">⚠ 투자 권유 아님 · 원금 손실 위험 · 수익 보장 없음</span>
+      <span class="sub" data-i18n="riskTopSub">이 계산기는 정보 제공용 도구이며 특정 종목·진입 시점·매매를 추천하지 않습니다. 선물·레버리지 거래는 가격 변동에 따라 원금 전액을 잃을 수 있습니다.</span>
+    </div>
+
+    <div class="layout">
+      <!-- Inputs -->
+      <section class="card" aria-labelledby="input-title">
+        <h2 id="input-title" data-i18n="inputTitle">입력</h2>
+        <p class="sub" data-i18n="inputSub">ETHUSDT 무기한 선물 기준. 숫자를 바꾸면 결과가 바로 갱신됩니다.</p>
+
+        <div class="seg" role="group" aria-label="Position direction">
+          <button type="button" id="dirLong" aria-pressed="true" data-i18n="long">롱 (Long)</button>
+          <button type="button" id="dirShort" aria-pressed="false" data-i18n="short">숏 (Short)</button>
+        </div>
+
+        <div class="form-grid">
+          <div class="field">
+            <label for="balance" data-i18n="lblBalance">계좌 잔고 (USDT)</label>
+            <input id="balance" type="number" inputmode="decimal" min="0" step="any" placeholder="1000" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="risk" data-i18n="lblRisk">1회 허용 리스크 (%)</label>
+            <input id="risk" type="number" inputmode="decimal" min="0.01" max="100" step="any" placeholder="1" autocomplete="off" />
+            <div class="presets" aria-label="Risk presets">
+              <button class="preset" type="button" data-risk="0.5">0.5%</button>
+              <button class="preset" type="button" data-risk="1">1%</button>
+              <button class="preset" type="button" data-risk="2">2%</button>
+            </div>
+          </div>
+          <div class="field">
+            <label for="entry" data-i18n="lblEntry">진입가 (USDT)</label>
+            <input id="entry" type="number" inputmode="decimal" min="0" step="any" placeholder="3000" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="stop" data-i18n="lblStop">손절가 (USDT)</label>
+            <input id="stop" type="number" inputmode="decimal" min="0" step="any" placeholder="2940" autocomplete="off" />
+          </div>
+          <div class="field full">
+            <label for="tp"><span data-i18n="lblTp">목표가 (USDT)</span> <span class="opt" data-i18n="optional">선택</span></label>
+            <input id="tp" type="number" inputmode="decimal" min="0" step="any" placeholder="3120" autocomplete="off" />
+          </div>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+        <p class="note" data-i18n="inputNote">수수료·펀딩비·슬리피지·유지증거금은 계산에 포함하지 않습니다. 실제 거래 전 거래소의 최신 규격을 확인하세요.</p>
+      </section>
+
+      <!-- Results -->
+      <section class="card" aria-labelledby="result-title">
+        <h2 id="result-title" data-i18n="resultTitle">결과</h2>
+        <p class="sub" data-i18n="resultSub">손절가에 도달했을 때 계좌 잔고의 허용 리스크(%)만큼만 손실나는 포지션 크기입니다.</p>
+
+        <div class="results" aria-live="polite">
+          <div class="result hero">
+            <div class="k" data-i18n="rPosition">적정 포지션 크기<small>Position size</small></div>
+            <div class="v" id="outNotional">—<small id="outNotionalSub"></small></div>
+          </div>
+          <div class="result">
+            <div class="k" data-i18n="rQty">수량 (ETH)<small>Position size in ETH</small></div>
+            <div class="v" id="outQty">—</div>
+          </div>
+          <div class="result">
+            <div class="k" data-i18n="rMaxLoss">1회 최대 손실액<small>Max loss at stop</small></div>
+            <div class="v" id="outMaxLoss">—<small id="outMaxLossSub"></small></div>
+          </div>
+          <div class="result">
+            <div class="k" data-i18n="rLeverage">권장 레버리지<small>Needed leverage (notional ÷ balance)</small></div>
+            <div class="v" id="outLev">—<small id="outLevSub"></small></div>
+          </div>
+          <div class="result">
+            <div class="k" data-i18n="rRR">손익비 (R:R)<small>Risk : Reward</small></div>
+            <div class="v" id="outRR">—<small id="outRRSub"></small></div>
+          </div>
+        </div>
+
+        <div class="meta">
+          <span class="chip" id="chipStopPct">—</span>
+          <span class="chip" id="chipRiskAmt">—</span>
+          <span class="chip gold" id="chipReward">—</span>
+        </div>
+
+        <p class="note" data-i18n="levNote">레버리지는 같은 손실 한도를 더 적은 증거금으로 담보하게 해 줄 뿐, 손절 시 손실액 자체를 바꾸지 않습니다. 변동성이 큰 구간에서는 증거금 부족(강제 청산)에 유의하세요.</p>
+
+        <details>
+          <summary data-i18n="formulaTitle">계산 공식 보기</summary>
+          <div class="body">
+            <ul>
+              <li data-i18n="f1">허용 손실액 = 계좌 잔고 × 1회 허용 리스크(%)</li>
+              <li data-i18n="f2">손절 거리(%) = |진입가 − 손절가| ÷ 진입가</li>
+              <li data-i18n="f3">포지션 크기(USDT) = 허용 손실액 ÷ 손절 거리(%)</li>
+              <li data-i18n="f4">수량(ETH) = 포지션 크기(USDT) ÷ 진입가</li>
+              <li data-i18n="f5">필요 레버리지 = 포지션 크기(USDT) ÷ 계좌 잔고</li>
+              <li data-i18n="f6">손익비(R:R) = |목표가 − 진입가| ÷ |진입가 − 손절가|</li>
+            </ul>
+          </div>
+        </details>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta-box span-2" aria-labelledby="cta-title">
+        <h2 id="cta-title" data-i18n="ctaTitle">CCS 트레이딩 훈련이 궁금하다면</h2>
+        <p data-i18n="ctaBody">CCS(Cookie Cutter System)는 ETHUSDT 무기한 선물의 오더플로우·풋프린트 확인 도구(CCS X-Ray), 체계적 실행·부분익절(CCS Bot v2), 규칙과 기록 중심의 훈련을 제공하는 트레이딩 훈련 시스템입니다. 이 계산기는 그 훈련의 리스크 관리 부분을 돕기 위한 무료 도구입니다.</p>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://bit.ly/4jPnHud" target="_blank" rel="noopener" data-i18n="ctaBtn">CCS 신청 폼 (bit.ly/4jPnHud)</a>
+          <a class="btn btn-ghost" href="../hub/" data-i18n="ctaHub">전체 링크 허브</a>
+        </div>
+      </section>
+
+      <div class="disclaimer-bottom span-2" role="note">
+        <strong data-i18n="riskBottom">투자 권유 아님 · 원금 손실 위험 · 수익 보장 없음.</strong>
+        <span data-i18n="riskBottomSub"> 이 페이지의 계산 결과는 입력값에 따른 산술적 참고치일 뿐이며, 어떤 거래의 결과도 보장하지 않습니다. 가상자산 선물 거래는 규제·세금·거래소 정책이 국가마다 다르며, 손실이 발생해도 책임을 지지 않습니다. 반드시 본인의 판단과 책임으로 결정하세요.</span>
+      </div>
+    </div>
+
+    <footer>
+      <p data-i18n="footNote">CCS Position &amp; Risk Calculator — 무료 정보 제공 도구. 투자 권유 아님 · 원금 손실 위험 · 수익 보장 없음. 이 페이지는 어떠한 거래소·브로커와도 제휴 관계를 의미하지 않습니다.</p>
+      <p class="foot-links">
+        <a href="../tools/travel-budget-calculator.html" data-i18n="footTravel">여행 예산 계산기</a>
+        <a href="../tools/sats-tracker.html" data-i18n="footSats">Satoshi Tracker</a>
+        <a href="../blog/index.html" data-i18n="footGuides">전체 가이드</a>
+        <a href="../hub/" data-i18n="footHub">All Links Hub</a>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      var I18N = {
+        ko: {
+          brand: "CCS · 리스크 계산 도구",
+          navHub: "전체 링크 허브",
+          navCta: "CCS 신청 폼",
+          kicker: "Free · ETHUSDT 무기한 선물 · 한/영",
+          h1: "CCS 포지션·리스크 계산기",
+          lede: "계좌 잔고와 1회 허용 리스크(%)를 정하면, 진입가·손절가·목표가로 적정 포지션 크기, 1회 최대 손실액, 필요 레버리지, 손익비(R:R)를 계산합니다. 주문을 실행하지 않는 순수 계산 도구입니다.",
+          riskTop: "⚠ 투자 권유 아님 · 원금 손실 위험 · 수익 보장 없음",
+          riskTopSub: "이 계산기는 정보 제공용 도구이며 특정 종목·진입 시점·매매를 추천하지 않습니다. 선물·레버리지 거래는 가격 변동에 따라 원금 전액을 잃을 수 있습니다.",
+          inputTitle: "입력",
+          inputSub: "ETHUSDT 무기한 선물 기준. 숫자를 바꾸면 결과가 바로 갱신됩니다.",
+          long: "롱 (Long)",
+          short: "숏 (Short)",
+          lblBalance: "계좌 잔고 (USDT)",
+          lblRisk: "1회 허용 리스크 (%)",
+          lblEntry: "진입가 (USDT)",
+          lblStop: "손절가 (USDT)",
+          lblTp: "목표가 (USDT)",
+          optional: "선택",
+          inputNote: "수수료·펀딩비·슬리피지·유지증거금은 계산에 포함하지 않습니다. 실제 거래 전 거래소의 최신 규격을 확인하세요.",
+          resultTitle: "결과",
+          resultSub: "손절가에 도달했을 때 계좌 잔고의 허용 리스크(%)만큼만 손실나는 포지션 크기입니다.",
+          rPosition: "적정 포지션 크기<small>Position size</small>",
+          rQty: "수량 (ETH)<small>Position size in ETH</small>",
+          rMaxLoss: "1회 최대 손실액<small>Max loss at stop</small>",
+          rLeverage: "권장 레버리지<small>Needed leverage (notional ÷ balance)</small>",
+          rRR: "손익비 (R:R)<small>Risk : Reward</small>",
+          levNote: "레버리지는 같은 손실 한도를 더 적은 증거금으로 담보하게 해 줄 뿐, 손절 시 손실액 자체를 바꾸지 않습니다. 변동성이 큰 구간에서는 증거금 부족(강제 청산)에 유의하세요.",
+          formulaTitle: "계산 공식 보기",
+          f1: "허용 손실액 = 계좌 잔고 × 1회 허용 리스크(%)",
+          f2: "손절 거리(%) = |진입가 − 손절가| ÷ 진입가",
+          f3: "포지션 크기(USDT) = 허용 손실액 ÷ 손절 거리(%)",
+          f4: "수량(ETH) = 포지션 크기(USDT) ÷ 진입가",
+          f5: "필요 레버리지 = 포지션 크기(USDT) ÷ 계좌 잔고",
+          f6: "손익비(R:R) = |목표가 − 진입가| ÷ |진입가 − 손절가|",
+          ctaTitle: "CCS 트레이딩 훈련이 궁금하다면",
+          ctaBody: "CCS(Cookie Cutter System)는 ETHUSDT 무기한 선물의 오더플로우·풋프린트 확인 도구(CCS X-Ray), 체계적 실행·부분익절(CCS Bot v2), 규칙과 기록 중심의 훈련을 제공하는 트레이딩 훈련 시스템입니다. 이 계산기는 그 훈련의 리스크 관리 부분을 돕기 위한 무료 도구입니다.",
+          ctaBtn: "CCS 신청 폼 (bit.ly/4jPnHud)",
+          ctaHub: "전체 링크 허브",
+          riskBottom: "투자 권유 아님 · 원금 손실 위험 · 수익 보장 없음.",
+          riskBottomSub: " 이 페이지의 계산 결과는 입력값에 따른 산술적 참고치일 뿐이며, 어떤 거래의 결과도 보장하지 않습니다. 가상자산 선물 거래는 규제·세금·거래소 정책이 국가마다 다르며, 손실이 발생해도 책임을 지지 않습니다. 반드시 본인의 판단과 책임으로 결정하세요.",
+          footNote: "CCS Position & Risk Calculator — 무료 정보 제공 도구. 투자 권유 아님 · 원금 손실 위험 · 수익 보장 없음. 이 페이지는 어떠한 거래소·브로커와도 제휴 관계를 의미하지 않습니다.",
+          footTravel: "여행 예산 계산기",
+          footSats: "Satoshi Tracker",
+          footGuides: "전체 가이드",
+          footHub: "All Links Hub",
+          errNeed: "계좌 잔고·허용 리스크·진입가·손절가를 모두 0보다 크게 입력하세요.",
+          errRiskRange: "허용 리스크는 0% 초과 100% 이하로 입력하세요.",
+          errStopLong: "롱 포지션은 손절가가 진입가보다 낮아야 합니다.",
+          errStopShort: "숏 포지션은 손절가가 진입가보다 높아야 합니다.",
+          errTpLong: "롱 포지션의 목표가는 진입가보다 높아야 합니다.",
+          errTpShort: "숏 포지션의 목표가는 진입가보다 낮아야 합니다.",
+          subUsdt: "USDT",
+          subEth: "ETH",
+          subPct: "잔고의 {p}%",
+          subLevHint: "현재 잔고 기준",
+          subRREmpty: "목표가를 입력하면 표시됩니다",
+          subRR: "목표가 도달 시 계산상 +{usdt} USDT (수수료 전)",
+          chipStopPct: "손절 거리 {p}% ({d} USDT)",
+          chipRiskAmt: "허용 손실 {usdt} USDT",
+          chipReward: "보상/위험 {r}R · 계산상 +{usdt} USDT",
+          chipRewardEmpty: "목표가 미입력",
+          levHigh: "높은 레버리지 · 증거금 여유 확인",
+          num: function (v, d) { return Number(v).toLocaleString("ko-KR", { maximumFractionDigits: d === undefined ? 2 : d, minimumFractionDigits: 0 }); }
+        },
+        en: {
+          brand: "CCS · Risk Tools",
+          navHub: "All links hub",
+          navCta: "CCS application form",
+          kicker: "Free · ETHUSDT perpetual · KO / EN",
+          h1: "CCS Position & Risk Calculator",
+          lede: "Set your account balance and the risk you allow per trade (%), then enter your entry, stop-loss and (optional) take-profit to get the position size, maximum loss, needed leverage and risk-to-reward ratio. It is a pure calculator — it never places an order.",
+          riskTop: "⚠ Not investment advice · Risk of loss · No profit guaranteed",
+          riskTopSub: "This calculator is an informational tool and does not recommend any asset, entry point or trade. Futures and leveraged trading can lose your entire capital when prices move against you.",
+          inputTitle: "Inputs",
+          inputSub: "Based on ETHUSDT perpetual futures. Results update as you type.",
+          long: "Long",
+          short: "Short",
+          lblBalance: "Account balance (USDT)",
+          lblRisk: "Risk allowed per trade (%)",
+          lblEntry: "Entry price (USDT)",
+          lblStop: "Stop-loss price (USDT)",
+          lblTp: "Take-profit price (USDT)",
+          optional: "optional",
+          inputNote: "Fees, funding, slippage and maintenance margin are not included. Check your exchange's latest contract specs before trading.",
+          resultTitle: "Results",
+          resultSub: "This position size loses only the allowed risk (%) of your balance if the stop-loss price is hit.",
+          rPosition: "Position size<small>Notional in USDT</small>",
+          rQty: "Quantity (ETH)<small>Position size in ETH</small>",
+          rMaxLoss: "Max loss per trade<small>At stop-loss</small>",
+          rLeverage: "Needed leverage<small>Notional ÷ balance</small>",
+          rRR: "Risk : Reward (R:R)<small>Reward ÷ risk</small>",
+          levNote: "Leverage only lets you back the same loss limit with less margin — it does not change the loss when your stop is hit. Watch for margin calls in volatile markets.",
+          formulaTitle: "Show formulas",
+          f1: "Risk amount = account balance × risk (%)",
+          f2: "Stop distance (%) = |entry − stop| ÷ entry",
+          f3: "Position size (USDT) = risk amount ÷ stop distance (%)",
+          f4: "Quantity (ETH) = position size (USDT) ÷ entry price",
+          f5: "Needed leverage = position size (USDT) ÷ account balance",
+          f6: "Risk : Reward = |take-profit − entry| ÷ |entry − stop|",
+          ctaTitle: "Curious about CCS trading training?",
+          ctaBody: "CCS (Cookie Cutter System) is a trading training system for ETHUSDT perpetual futures: an order-flow / footprint reading tool (CCS X-Ray), systematic execution with partial take-profit (CCS Bot v2), and rules-and-journal practice. This calculator is a free tool to support the risk-management part of that practice.",
+          ctaBtn: "CCS application form (bit.ly/4jPnHud)",
+          ctaHub: "All links hub",
+          riskBottom: "Not investment advice · Risk of loss · No profit guaranteed.",
+          riskBottomSub: " Results are arithmetic references based on your inputs and do not guarantee any trade outcome. Crypto futures regulation, taxes and exchange policies differ by country; you are responsible for your own decisions.",
+          footNote: "CCS Position & Risk Calculator — a free informational tool. Not investment advice · Risk of loss · No profit guaranteed. This page does not imply any partnership with an exchange or broker.",
+          footTravel: "Travel budget calculator",
+          footSats: "Satoshi Tracker",
+          footGuides: "All guides",
+          footHub: "All Links Hub",
+          errNeed: "Enter positive values for balance, risk, entry and stop-loss.",
+          errRiskRange: "Enter a risk between 0% and 100%.",
+          errStopLong: "For a long position the stop-loss must be below the entry price.",
+          errStopShort: "For a short position the stop-loss must be above the entry price.",
+          errTpLong: "For a long position the take-profit must be above the entry price.",
+          errTpShort: "For a short position the take-profit must be below the entry price.",
+          subUsdt: "USDT",
+          subEth: "ETH",
+          subPct: "{p}% of balance",
+          subLevHint: "at current balance",
+          subRREmpty: "Enter a take-profit to see R:R",
+          subRR: "Calculated +{usdt} USDT at target (before fees)",
+          chipStopPct: "Stop distance {p}% ({d} USDT)",
+          chipRiskAmt: "Risk allowed {usdt} USDT",
+          chipReward: "Reward/risk {r}R · calc. +{usdt} USDT",
+          chipRewardEmpty: "No take-profit entered",
+          levHigh: "High leverage · check margin buffer",
+          num: function (v, d) { return Number(v).toLocaleString("en-US", { maximumFractionDigits: d === undefined ? 2 : d, minimumFractionDigits: 0 }); }
+        }
+      };
+
+      var lang = "ko";
+      var direction = "long";
+      var t = I18N.ko;
+
+      var $ = function (id) { return document.getElementById(id); };
+      var balanceEl = $("balance"), riskEl = $("risk"), entryEl = $("entry"), stopEl = $("stop"), tpEl = $("tp");
+      var errorEl = $("error");
+      var outNotional = $("outNotional"), outNotionalSub = $("outNotionalSub"), outQty = $("outQty");
+      var outMaxLoss = $("outMaxLoss"), outMaxLossSub = $("outMaxLossSub");
+      var outLev = $("outLev"), outLevSub = $("outLevSub"), outRR = $("outRR"), outRRSub = $("outRRSub");
+      var chipStopPct = $("chipStopPct"), chipRiskAmt = $("chipRiskAmt"), chipReward = $("chipReward");
+      var dirLong = $("dirLong"), dirShort = $("dirShort");
+
+      function applyLang(next) {
+        lang = next; t = I18N[lang];
+        document.documentElement.lang = lang;
+        document.title = lang === "ko" ? "CCS 포지션·리스크 계산기 (ETHUSDT 무기한 선물) | Position & Risk Calculator" : "CCS Position & Risk Calculator (ETHUSDT Perpetual) | CCS 포지션·리스크 계산기";
+        Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (node) {
+          var key = node.getAttribute("data-i18n");
+          if (Object.prototype.hasOwnProperty.call(t, key) && typeof t[key] === "string") node.innerHTML = t[key];
+        });
+        $("langKo").setAttribute("aria-pressed", lang === "ko" ? "true" : "false");
+        $("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+        compute();
+      }
+
+      function setDir(next) {
+        direction = next;
+        dirLong.setAttribute("aria-pressed", direction === "long" ? "true" : "false");
+        dirShort.setAttribute("aria-pressed", direction === "short" ? "true" : "false");
+        compute();
+      }
+
+      function fmt(v, d) { return t.num(v, d); }
+
+      function compute() {
+        errorEl.textContent = "";
+        var B = parseFloat(balanceEl.value);
+        var R = parseFloat(riskEl.value);
+        var E = parseFloat(entryEl.value);
+        var S = parseFloat(stopEl.value);
+        var T = parseFloat(tpEl.value);
+        var hasT = isFinite(T) && T > 0;
+
+        function blank() {
+          outNotional.innerHTML = "—"; outNotionalSub.textContent = "";
+          outQty.textContent = "—";
+          outMaxLoss.innerHTML = "—"; outMaxLossSub.textContent = "";
+          outLev.innerHTML = "—"; outLevSub.textContent = "";
+          outRR.innerHTML = "—"; outRRSub.textContent = "";
+          chipStopPct.textContent = "—"; chipRiskAmt.textContent = "—"; chipReward.textContent = "—";
+        }
+
+        if (!(isFinite(B) && B > 0 && isFinite(R) && R > 0 && isFinite(E) && E > 0 && isFinite(S) && S > 0)) {
+          blank();
+          if (balanceEl.value !== "" || riskEl.value !== "" || entryEl.value !== "" || stopEl.value !== "") {
+            /* partial input: keep quiet until all are present */
+          }
+          return;
+        }
+        if (R > 100) { blank(); errorEl.textContent = t.errRiskRange; return; }
+        if (direction === "long" && S >= E) { blank(); errorEl.textContent = t.errStopLong; return; }
+        if (direction === "short" && S <= E) { blank(); errorEl.textContent = t.errStopShort; return; }
+        if (hasT && direction === "long" && T <= E) { blank(); errorEl.textContent = t.errTpLong; return; }
+        if (hasT && direction === "short" && T >= E) { blank(); errorEl.textContent = t.errTpShort; return; }
+
+        var riskAmt = B * (R / 100);
+        var stopDist = Math.abs(E - S);
+        var stopPct = stopDist / E;
+        var notional = riskAmt / stopPct;
+        var qty = notional / E;
+        var lev = notional / B;
+        var rr = hasT ? Math.abs(T - E) / stopDist : null;
+        var rewardUsdt = hasT ? riskAmt * rr : null;
+
+        outNotional.innerHTML = fmt(notional, 2) + " <small>" + t.subUsdt + "</small>";
+        outNotionalSub.textContent = t.subPct.replace("{p}", fmt(R, 2));
+        outQty.textContent = fmt(qty, 6) + " " + t.subEth;
+        outMaxLoss.innerHTML = fmt(riskAmt, 2) + " <small>" + t.subUsdt + "</small>";
+        outMaxLossSub.textContent = t.subPct.replace("{p}", fmt(R, 2));
+        outLev.innerHTML = fmt(lev, 2) + "× <small>" + t.subLevHint + "</small>";
+        outLevSub.textContent = lev >= 20 ? t.levHigh : "";
+        if (hasT) {
+          outRR.innerHTML = "1 : " + fmt(rr, 2);
+          outRRSub.textContent = t.subRR.replace("{usdt}", fmt(rewardUsdt, 2));
+          chipReward.textContent = t.chipReward.replace("{r}", fmt(rr, 2)).replace("{usdt}", fmt(rewardUsdt, 2));
+        } else {
+          outRR.textContent = "—";
+          outRRSub.textContent = t.subRREmpty;
+          chipReward.textContent = t.chipRewardEmpty;
+        }
+        chipStopPct.textContent = t.chipStopPct.replace("{p}", fmt(stopPct * 100, 2)).replace("{d}", fmt(stopDist, 4));
+        chipRiskAmt.textContent = t.chipRiskAmt.replace("{usdt}", fmt(riskAmt, 2));
+      }
+
+      [balanceEl, riskEl, entryEl, stopEl, tpEl].forEach(function (el) {
+        el.addEventListener("input", compute);
+      });
+      dirLong.addEventListener("click", function () { setDir("long"); });
+      dirShort.addEventListener("click", function () { setDir("short"); });
+      $("langKo").addEventListener("click", function () { applyLang("ko"); });
+      $("langEn").addEventListener("click", function () { applyLang("en"); });
+      Array.prototype.forEach.call(document.querySelectorAll(".preset[data-risk]"), function (btn) {
+        btn.addEventListener("click", function () { riskEl.value = btn.dataset.risk; compute(); });
+      });
+
+      /* default language: Korean unless the browser clearly prefers English */
+      var navLang = (navigator.language || "ko").toLowerCase();
+      applyLang(navLang.indexOf("ko") === 0 ? "ko" : (navLang.indexOf("en") === 0 ? "en" : "ko"));
+      balanceEl.value = "1000"; riskEl.value = "1"; entryEl.value = "3000"; stopEl.value = "2940";
+      compute();
+    })();
+  </script>
+</body>
+</html>

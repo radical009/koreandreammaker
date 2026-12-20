@@ -1,0 +1,451 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>2026 Hotel &amp; Flight Total Cost Comparison Calculator — Free Travel Budget Tool</title>
+  <meta name="description" content="Free 2026 Hotel &amp; Flight Total Cost Comparison Calculator: compare the real total of an OTA booking (room rate, taxes, resort fees, flight and baggage) with a comparison rate. Savings vary by trip; discounts are not guaranteed." />
+  <link rel="canonical" href="https://radical009.github.io/koreandreammaker/tools/travel-budget-calculator.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="keywords" content="travel budget calculator, hotel and flight total cost, OTA fees comparison, resort fee calculator, trip cost comparison 2026" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="2026 Hotel &amp; Flight Total Cost Comparison Calculator" />
+  <meta property="og:description" content="Compare the real total of an OTA booking with a comparison rate — room, taxes, resort fees, flight and baggage. Savings vary by trip; discounts are not guaranteed." />
+  <meta property="og:url" content="https://radical009.github.io/koreandreammaker/tools/travel-budget-calculator.html" />
+  <meta property="og:locale" content="en_US" />
+  <meta name="twitter:card" content="summary" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"2026 Hotel & Flight Total Cost Comparison Calculator","url":"https://radical009.github.io/koreandreammaker/tools/travel-budget-calculator.html","applicationCategory":"TravelApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"description":"Free calculator comparing the real total of an OTA booking (room, taxes, resort fees, flight and baggage) with a comparison rate. Savings vary by trip; discounts are not guaranteed."}</script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ground: #F3EDE1;
+      --card: #FBF7EE;
+      --card-2: #F6EFE0;
+      --text: #0C1B2E;
+      --text-soft: #35475D;
+      --quiet: #586779;
+      --line: rgba(12, 27, 46, .14);
+      --dash: rgba(12, 27, 46, .30);
+      --gold: #9A6B22;
+      --gold-soft: rgba(154, 107, 34, .13);
+      --btn: #E7C57E;
+      --btn-edge: rgba(96, 66, 14, .38);
+      --btn-text: #0B1A2C;
+      --btn-hover: #F1D491;
+      --bar-bg: rgba(243, 237, 225, .92);
+      --shadow: 0 22px 46px -28px rgba(12, 27, 46, .5);
+      --focus: #0C1B2E;
+      --track: rgba(12, 27, 46, .12);
+      --ok: #1E7A46;
+      --warn: #9A4B14;
+      --danger: #A12626;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #071221;
+        --card: #0C1D31;
+        --card-2: #0F2439;
+        --text: #F3ECDD;
+        --text-soft: #D2D9E4;
+        --quiet: #A3B0C1;
+        --line: rgba(243, 236, 221, .15);
+        --dash: rgba(243, 236, 221, .28);
+        --gold: #E0BE7C;
+        --gold-soft: rgba(224, 190, 124, .14);
+        --btn: #E7C57E;
+        --btn-edge: rgba(0, 0, 0, .45);
+        --btn-text: #08131F;
+        --btn-hover: #F2D492;
+        --bar-bg: rgba(7, 18, 33, .92);
+        --shadow: 0 24px 50px -26px rgba(0, 0, 0, .75);
+        --focus: #F3ECDD;
+        --track: rgba(243, 236, 221, .12);
+        --ok: #6FD69A;
+        --warn: #F0B070;
+        --danger: #F08A8A;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "Noto Sans", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+    a { color: var(--gold); }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+    .wrap { width: 100%; max-width: 1040px; margin: 0 auto; padding: 0 16px; }
+    .topbar { position: sticky; top: 0; z-index: 30; background: var(--bar-bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .topbar-inner { max-width: 1040px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; line-height: 1.15; text-decoration: none; color: var(--text); }
+    .brand-mark { width: 22px; height: 22px; flex: none; color: var(--gold); }
+    .nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav a.navlink { padding: 8px 8px; font-size: 13.5px; font-weight: 700; color: var(--text-soft); text-decoration: none; border-radius: 8px; }
+    .nav a.navlink:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 16px; border-radius: 14px; border: 1px solid transparent; font-weight: 800; font-size: 15px; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: background .18s ease; font-family: inherit; }
+    .btn-primary { background: var(--btn); border-color: var(--btn-edge); color: var(--btn-text); box-shadow: 0 12px 24px -14px rgba(122, 86, 24, .8), inset 0 1px 0 rgba(255, 255, 255, .55); }
+    .btn-primary:hover { background: var(--btn-hover); }
+    .btn-ghost { background: transparent; border-color: var(--dash); color: var(--text); }
+    .btn-ghost:hover { background: var(--gold-soft); }
+    .btn-sm { min-height: 38px; padding: 0 12px; font-size: 13.5px; border-radius: 11px; }
+    main { padding-bottom: 28px; }
+    .page-head { padding: 28px 0 4px; }
+    .kicker { font-size: 12.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+    h1 { margin-top: 8px; font-size: clamp(27px, 5.6vw, 42px); line-height: 1.13; letter-spacing: -.015em; text-wrap: balance; }
+    .lede { margin-top: 10px; max-width: 68ch; font-size: 16.5px; color: var(--text-soft); }
+    .notice { margin-top: 16px; padding: 13px 15px; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.6; color: var(--text-soft); }
+    .notice strong { color: var(--text); }
+    .layout { display: grid; gap: 14px; margin-top: 16px; }
+    @media (min-width: 880px) { .layout { grid-template-columns: 1fr 1fr; align-items: start; } .span-2 { grid-column: 1 / -1; } }
+    .card { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+    .card h2 { font-size: 18px; line-height: 1.3; font-weight: 800; display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .card .sub { margin-top: 4px; font-size: 13.5px; color: var(--quiet); }
+    .tag { display: inline-block; padding: 2px 9px; border-radius: 999px; font-size: 11.5px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; border: 1px solid var(--line); background: var(--card-2); color: var(--text-soft); }
+    .tag.a { background: var(--card-2); }
+    .tag.b { background: var(--gold-soft); border-color: var(--gold); color: var(--gold); }
+    .form-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; margin-top: 12px; }
+    .form-grid .full { grid-column: 1 / -1; }
+    .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    label { font-size: 13px; font-weight: 800; color: var(--text-soft); }
+    input[type="number"] { width: 100%; min-width: 0; min-height: 46px; padding: 10px 12px; border-radius: 12px; border: 1px solid var(--dash); background: var(--card-2); color: var(--text); font: inherit; font-size: 16px; font-variant-numeric: tabular-nums; }
+    input::placeholder { color: var(--quiet); opacity: .85; }
+    .nights-box { margin-top: 12px; padding: 12px 13px; border-radius: 12px; border: 1px solid var(--line); background: var(--card-2); display: grid; grid-template-columns: 1fr auto; gap: 10px; align-items: end; }
+    .presets { display: flex; flex-wrap: wrap; gap: 6px; }
+    .preset { min-height: 34px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text-soft); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
+    .preset:hover { border-color: var(--gold); color: var(--gold); }
+    .error { margin-top: 10px; font-size: 13.5px; font-weight: 700; color: var(--danger); min-height: 1.2em; }
+    /* results */
+    .total-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
+    .total { padding: 12px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); min-width: 0; }
+    .total .k { font-size: 12px; font-weight: 800; letter-spacing: .05em; text-transform: uppercase; color: var(--quiet); }
+    .total .v { margin-top: 2px; font-size: 22px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .total .s { font-size: 12px; color: var(--quiet); font-variant-numeric: tabular-nums; }
+    .total.b { background: var(--gold-soft); border-color: var(--gold); }
+    .diff { margin-top: 10px; padding: 14px 15px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+    .diff .big { font-size: 20px; font-weight: 800; font-variant-numeric: tabular-nums; line-height: 1.3; }
+    .diff .small { margin-top: 2px; font-size: 13px; color: var(--text-soft); }
+    .diff.b-cheaper { border-color: var(--ok); }
+    .diff.a-cheaper { border-color: var(--warn); }
+    .diff.same { border-color: var(--line); }
+    .breakdown { margin-top: 12px; display: grid; gap: 8px; }
+    .bd { border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); padding: 10px 12px; }
+    .bd h3 { font-size: 13px; font-weight: 800; color: var(--text-soft); letter-spacing: .02em; }
+    .bd ul { list-style: none; margin: 6px 0 0; padding: 0; display: grid; gap: 3px; font-size: 13.5px; }
+    .bd li { display: flex; justify-content: space-between; gap: 10px; color: var(--text-soft); }
+    .bd li strong { color: var(--text); font-variant-numeric: tabular-nums; }
+    .meta { margin-top: 10px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { display: inline-flex; align-items: center; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 12.5px; font-weight: 700; color: var(--text-soft); font-variant-numeric: tabular-nums; }
+    .note { margin-top: 10px; font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
+    .neutral { margin-top: 12px; padding: 11px 13px; border: 1px dashed var(--dash); border-radius: 12px; font-size: 13px; color: var(--text-soft); }
+    .cta-box { margin-top: 16px; padding: 18px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+    .cta-box h2 { font-size: 20px; font-weight: 800; }
+    .cta-box p { margin-top: 6px; font-size: 14.5px; color: var(--text-soft); }
+    .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .facts { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: 14px; color: var(--text-soft); }
+    .facts li { display: flex; gap: 8px; align-items: flex-start; }
+    .facts li::before { content: "•"; color: var(--gold); font-weight: 800; }
+    footer { margin-top: 28px; padding: 20px 0 30px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
+    footer .foot-links { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+    footer .foot-links a { font-weight: 700; }
+    @media (max-width: 620px) {
+      .nav a.navlink { display: none; }
+      .form-grid { grid-template-columns: 1fr; }
+    }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../blog/index.html">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="4.2" ry="9" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3.4 12h17.2M5 7.2h14M5 16.8h14" fill="none" stroke="currentColor" stroke-width="1.2"/></svg>
+        <span>Global Travel · Free Tool</span>
+      </a>
+      <nav class="nav" aria-label="Site navigation">
+        <a class="navlink" href="../blog/index.html">Travel Guides</a>
+        <a class="navlink" href="../hub/">All Links Hub</a>
+        <a class="btn btn-primary btn-sm" href="https://bit.ly/4Aw01jD" target="_blank" rel="noopener">Get my free Guest Pass</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-head">
+      <p class="kicker">Free · No sign-up · Works in your browser</p>
+      <h1>2026 Hotel &amp; Flight Total Cost Comparison Calculator</h1>
+      <p class="lede">See what a trip actually costs before you book. Enter the nightly rate, taxes, resort fees, flight fare and baggage add-ons for a typical OTA booking (Option A) and for a comparison rate (Option B) — the calculator shows the real total and the difference.</p>
+      <div class="notice" role="note">
+        <strong>Neutral notice:</strong> Savings vary by trip; discounts are not guaranteed. Nothing on this page is an offer of a specific price. This calculator only does the arithmetic on the numbers you enter.
+      </div>
+    </section>
+
+    <div class="layout">
+      <!-- Inputs: trip + both options -->
+      <section class="card span-2" aria-labelledby="input-title">
+        <h2 id="input-title">Your trip</h2>
+        <p class="sub">Use one currency for every field (values are shown in $ for convenience). All amounts are per booking — enter the flight and baggage total for everyone on the booking.</p>
+
+        <div class="nights-box">
+          <div class="field">
+            <label for="nights">Number of nights</label>
+            <input id="nights" type="number" inputmode="numeric" min="1" step="1" value="5" autocomplete="off" />
+          </div>
+          <div class="presets" aria-label="Night presets">
+            <button class="preset" type="button" data-nights="2">2</button>
+            <button class="preset" type="button" data-nights="3">3</button>
+            <button class="preset" type="button" data-nights="5">5</button>
+            <button class="preset" type="button" data-nights="7">7</button>
+            <button class="preset" type="button" data-nights="10">10</button>
+          </div>
+        </div>
+
+        <div class="form-grid" style="margin-top:14px;">
+          <div class="field">
+            <label for="aRate">Option A · OTA nightly room rate ($)</label>
+            <input id="aRate" type="number" inputmode="decimal" min="0" step="any" placeholder="180" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="bRate">Option B · Comparison nightly room rate ($)</label>
+            <input id="bRate" type="number" inputmode="decimal" min="0" step="any" placeholder="165" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="aTax">Option A · Taxes &amp; fees (%)</label>
+            <input id="aTax" type="number" inputmode="decimal" min="0" step="any" placeholder="15" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="bTax">Option B · Taxes &amp; fees (%)</label>
+            <input id="bTax" type="number" inputmode="decimal" min="0" step="any" placeholder="15" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="aResort">Option A · Resort / property fee per night ($)</label>
+            <input id="aResort" type="number" inputmode="decimal" min="0" step="any" placeholder="35" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="bResort">Option B · Resort / property fee per night ($)</label>
+            <input id="bResort" type="number" inputmode="decimal" min="0" step="any" placeholder="35" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="aFlight">Option A · Flight fare ($)</label>
+            <input id="aFlight" type="number" inputmode="decimal" min="0" step="any" placeholder="620" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="bFlight">Option B · Flight fare ($)</label>
+            <input id="bFlight" type="number" inputmode="decimal" min="0" step="any" placeholder="620" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="aBag">Option A · Baggage &amp; seat add-ons ($)</label>
+            <input id="aBag" type="number" inputmode="decimal" min="0" step="any" placeholder="90" autocomplete="off" />
+          </div>
+          <div class="field">
+            <label for="bBag">Option B · Baggage &amp; seat add-ons ($)</label>
+            <input id="bBag" type="number" inputmode="decimal" min="0" step="any" placeholder="90" autocomplete="off" />
+          </div>
+        </div>
+        <p class="error" id="error" role="alert"></p>
+        <p class="note">Tip: taxes &amp; fees in the OTA checkout are often calculated on the room subtotal. Resort fees are usually charged per night and are not always included in the headline rate.</p>
+      </section>
+
+      <!-- Results -->
+      <section class="card" aria-labelledby="result-title">
+        <h2 id="result-title">Actual total &amp; difference</h2>
+        <p class="sub">Total = room + taxes &amp; fees + resort fees + flight + baggage add-ons.</p>
+
+        <div class="total-row" aria-live="polite">
+          <div class="total a">
+            <div class="k">Option A · OTA</div>
+            <div class="v" id="outATotal">$0</div>
+            <div class="s" id="outAPerNight">$0 / night</div>
+          </div>
+          <div class="total b">
+            <div class="k">Option B · Comparison</div>
+            <div class="v" id="outBTotal">$0</div>
+            <div class="s" id="outBPerNight">$0 / night</div>
+          </div>
+        </div>
+
+        <div class="diff" id="diffBox">
+          <div class="big" id="outDiff">—</div>
+          <div class="small" id="outDiffPct"></div>
+        </div>
+
+        <div class="breakdown">
+          <div class="bd">
+            <h3><span class="tag a">Option A · OTA</span></h3>
+            <ul>
+              <li><span>Room (<span id="aNightsTxt">5</span> nights × <span id="aRateTxt">$0</span>)</span><strong id="aRoomSub">$0</strong></li>
+              <li><span>Taxes &amp; fees</span><strong id="aTaxSub">$0</strong></li>
+              <li><span>Resort / property fees</span><strong id="aResortSub">$0</strong></li>
+              <li><span>Flight fare</span><strong id="aFlightSub">$0</strong></li>
+              <li><span>Baggage &amp; seat add-ons</span><strong id="aBagSub">$0</strong></li>
+            </ul>
+          </div>
+          <div class="bd">
+            <h3><span class="tag b">Option B · Comparison</span></h3>
+            <ul>
+              <li><span>Room (<span id="bNightsTxt">5</span> nights × <span id="bRateTxt">$0</span>)</span><strong id="bRoomSub">$0</strong></li>
+              <li><span>Taxes &amp; fees</span><strong id="bTaxSub">$0</strong></li>
+              <li><span>Resort / property fees</span><strong id="bResortSub">$0</strong></li>
+              <li><span>Flight fare</span><strong id="bFlightSub">$0</strong></li>
+              <li><span>Baggage &amp; seat add-ons</span><strong id="bBagSub">$0</strong></li>
+            </ul>
+          </div>
+        </div>
+
+        <div class="meta">
+          <span class="chip" id="chipPerNightDiff">—</span>
+          <span class="chip" id="chipPct">—</span>
+        </div>
+
+        <div class="neutral">
+          <strong>Savings vary by trip; discounts are not guaranteed.</strong> Prices, availability, resort fees and taxes change by date, destination and partner. Always verify the final checkout price before paying.
+        </div>
+        <p class="note">This tool does not include currency conversion, travel insurance, airport transfers, luggage weight limits or loyalty-point value.</p>
+      </section>
+
+      <!-- CTA -->
+      <section class="cta-box span-2" aria-labelledby="cta-title">
+        <h2 id="cta-title">Compare member travel rates on your own trip</h2>
+        <p>A Private Global Travel Club negotiates rates directly with hotels, airlines, resorts and cruise lines. You can request a free Guest Pass, browse the platform, or send a 1-minute ELITE application — then compare the same room and the same date before you decide.</p>
+        <ul class="facts">
+          <li><strong>Free Guest Pass:</strong> <a href="https://bit.ly/4Aw01jD" target="_blank" rel="noopener">bit.ly/4Aw01jD</a></li>
+          <li><strong>Global landing page:</strong> <a href="https://bit.ly/4jQMRsj" target="_blank" rel="noopener">bit.ly/4jQMRsj</a></li>
+          <li><strong>ELITE application form:</strong> <a href="https://bit.ly/4AxXQMc" target="_blank" rel="noopener">bit.ly/4AxXQMc</a></li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://bit.ly/4Aw01jD" target="_blank" rel="noopener">Get my free Guest Pass</a>
+          <a class="btn btn-ghost" href="https://bit.ly/4jQMRsj" target="_blank" rel="noopener">Global landing page</a>
+          <a class="btn btn-ghost" href="https://bit.ly/4AxXQMc" target="_blank" rel="noopener">ELITE application form</a>
+        </div>
+      </section>
+    </div>
+
+    <footer>
+      <p><strong>Savings vary by trip; discounts are not guaranteed.</strong> Independent Lifestyle Ambassador. Compensation may be received when you join through our links. Nothing on this page is an offer of a specific price. Individual savings and results vary by trip, region, season and partner availability.</p>
+      <p class="foot-links">
+        <a href="../blog/index.html">Global Travel Guides</a>
+        <a href="../blog/pt.html">Português</a>
+        <a href="../blog/es.html">Español</a>
+        <a href="../blog/zh-tw.html">繁體中文</a>
+        <a href="../blog/ja.html">日本語</a>
+        <a href="../hub/">All Links Hub</a>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+    (function () {
+      "use strict";
+      var $ = function (id) { return document.getElementById(id); };
+      var nightsEl = $("nights");
+      var fields = {
+        aRate: $("aRate"), bRate: $("bRate"),
+        aTax: $("aTax"), bTax: $("bTax"),
+        aResort: $("aResort"), bResort: $("bResort"),
+        aFlight: $("aFlight"), bFlight: $("bFlight"),
+        aBag: $("aBag"), bBag: $("bBag")
+      };
+      var errorEl = $("error");
+      var money = function (v) {
+        return "$" + (isFinite(v) ? Number(v) : 0).toLocaleString("en-US", { minimumFractionDigits: 0, maximumFractionDigits: 2 });
+      };
+      var num = function (el) { var v = parseFloat(el.value); return isFinite(v) && v >= 0 ? v : 0; };
+
+      function option(prefix, nights) {
+        var rate = num(fields[prefix + "Rate"]);
+        var tax = num(fields[prefix + "Tax"]);
+        var resort = num(fields[prefix + "Resort"]);
+        var flight = num(fields[prefix + "Flight"]);
+        var bag = num(fields[prefix + "Bag"]);
+        var room = rate * nights;
+        var taxAmt = room * (tax / 100);
+        var resortAmt = resort * nights;
+        var total = room + taxAmt + resortAmt + flight + bag;
+        return { rate: rate, tax: tax, resort: resort, flight: flight, bag: bag, room: room, taxAmt: taxAmt, resortAmt: resortAmt, total: total };
+      }
+
+      function compute() {
+        errorEl.textContent = "";
+        var nights = parseFloat(nightsEl.value);
+        if (!isFinite(nights) || nights < 1) {
+          nights = 1;
+        }
+        nights = Math.floor(nights);
+        if (nights > 365) { nights = 365; errorEl.textContent = "Please enter 365 nights or fewer."; }
+
+        var A = option("a", nights);
+        var B = option("b", nights);
+
+        $("outATotal").textContent = money(A.total);
+        $("outBTotal").textContent = money(B.total);
+        $("outAPerNight").textContent = nights > 0 ? money(A.total / nights) + " / night" : "—";
+        $("outBPerNight").textContent = nights > 0 ? money(B.total / nights) + " / night" : "—";
+
+        $("aNightsTxt").textContent = nights;
+        $("bNightsTxt").textContent = nights;
+        $("aRateTxt").textContent = money(A.rate);
+        $("bRateTxt").textContent = money(B.rate);
+        $("aRoomSub").textContent = money(A.room);
+        $("bRoomSub").textContent = money(B.room);
+        $("aTaxSub").textContent = money(A.taxAmt) + " (" + fmtPct(A.tax) + ")";
+        $("bTaxSub").textContent = money(B.taxAmt) + " (" + fmtPct(B.tax) + ")";
+        $("aResortSub").textContent = money(A.resortAmt);
+        $("bResortSub").textContent = money(B.resortAmt);
+        $("aFlightSub").textContent = money(A.flight);
+        $("bFlightSub").textContent = money(B.flight);
+        $("aBagSub").textContent = money(A.bag);
+        $("bBagSub").textContent = money(B.bag);
+
+        var diff = A.total - B.total; /* positive = B is cheaper */
+        var absDiff = Math.abs(diff);
+        var diffBox = $("diffBox");
+        diffBox.className = "diff";
+        if (absDiff < 0.005) {
+          diffBox.classList.add("same");
+          $("outDiff").textContent = "Same total — " + money(A.total);
+          $("outDiffPct").textContent = "No difference between Option A and Option B with these numbers.";
+          $("chipPerNightDiff").textContent = "$0 / night difference";
+          $("chipPct").textContent = "0% difference";
+        } else if (diff > 0) {
+          diffBox.classList.add("b-cheaper");
+          $("outDiff").textContent = "Option B is " + money(absDiff) + " less in total";
+          $("outDiffPct").textContent = "Option B costs " + money(B.total) + " versus " + money(A.total) + " for Option A (" + fmtPct(A.total > 0 ? (absDiff / A.total) * 100 : 0) + " difference).";
+          $("chipPerNightDiff").textContent = money(absDiff / nights) + " / night difference";
+          $("chipPct").textContent = fmtPct(A.total > 0 ? (absDiff / A.total) * 100 : 0) + " of Option A total";
+        } else {
+          diffBox.classList.add("a-cheaper");
+          $("outDiff").textContent = "Option B is " + money(absDiff) + " more in total";
+          $("outDiffPct").textContent = "Option A costs " + money(A.total) + " versus " + money(B.total) + " for Option B (" + fmtPct(B.total > 0 ? (absDiff / B.total) * 100 : 0) + " difference).";
+          $("chipPerNightDiff").textContent = money(absDiff / nights) + " / night difference";
+          $("chipPct").textContent = fmtPct(B.total > 0 ? (absDiff / B.total) * 100 : 0) + " of Option B total";
+        }
+      }
+
+      function fmtPct(v) {
+        if (!isFinite(v)) v = 0;
+        return (Math.round(v * 100) / 100).toLocaleString("en-US", { maximumFractionDigits: 2 }) + "%";
+      }
+
+      nightsEl.addEventListener("input", compute);
+      Object.keys(fields).forEach(function (k) { fields[k].addEventListener("input", compute); });
+      Array.prototype.forEach.call(document.querySelectorAll(".preset[data-nights]"), function (btn) {
+        btn.addEventListener("click", function () { nightsEl.value = btn.dataset.nights; compute(); });
+      });
+
+      /* sensible example defaults so the page is useful on first load */
+      nightsEl.value = "5";
+      fields.aRate.value = "180"; fields.bRate.value = "165";
+      fields.aTax.value = "15"; fields.bTax.value = "15";
+      fields.aResort.value = "35"; fields.bResort.value = "35";
+      fields.aFlight.value = "620"; fields.bFlight.value = "620";
+      fields.aBag.value = "90"; fields.bBag.value = "90";
+      compute();
+    })();
+  </script>
+</body>
+</html>
