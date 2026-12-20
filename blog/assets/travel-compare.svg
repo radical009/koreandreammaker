@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="630" viewBox="0 0 1200 630" role="img" aria-label="Same room, same date — compare retail and ELITE member rates before you join. Free Guest Pass code WinstonKim.">
+  <rect width="1200" height="630" fill="#F3EDE1"/>
+  <rect x="36" y="36" width="1128" height="558" rx="30" fill="#FBF7EE" stroke="#0C1B2E" stroke-width="3"/>
+  <line x1="800" y1="36" x2="800" y2="594" stroke="#0C1B2E" stroke-width="2" stroke-dasharray="10 10" opacity="0.35"/>
+  <circle cx="800" cy="36" r="16" fill="#F3EDE1" stroke="#0C1B2E" stroke-width="3"/>
+  <circle cx="800" cy="594" r="16" fill="#F3EDE1" stroke="#0C1B2E" stroke-width="3"/>
+
+  <text x="82" y="104" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="20" font-weight="700" letter-spacing="4" fill="#9A6B22">GLOBAL TRAVEL PLATFORM · ELITE</text>
+
+  <text x="80" y="206" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="800" fill="#0C1B2E">SAME ROOM.</text>
+  <text x="80" y="286" font-family="Georgia, 'Times New Roman', serif" font-size="72" font-weight="800" fill="#0C1B2E">SAME DATE.</text>
+
+  <rect x="80" y="334" width="650" height="3" fill="#9A6B22" opacity="0.55"/>
+
+  <text x="80" y="392" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="600" fill="#35475D">Compare the retail price with the ELITE member rate</text>
+  <text x="80" y="434" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="28" font-weight="600" fill="#35475D">on your own trip — before you decide to join.</text>
+
+  <rect x="80" y="486" width="318" height="56" rx="14" fill="#E7C57E" stroke="#60420E" stroke-width="2"/>
+  <text x="239" y="522" text-anchor="middle" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="24" font-weight="800" fill="#0B1A2C">FREE GUEST PASS</text>
+
+  <text x="426" y="522" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="21" font-weight="700" fill="#586779">1-minute form</text>
+
+  <text x="842" y="122" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="700" letter-spacing="3" fill="#9A6B22">GUEST PASS</text>
+  <text x="842" y="190" font-family="Georgia, 'Times New Roman', serif" font-size="52" font-weight="800" fill="#0C1B2E">ELITE</text>
+  <text x="842" y="236" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="600" fill="#35475D">Hotels · Flights</text>
+  <text x="842" y="268" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="22" font-weight="600" fill="#35475D">Resorts · Cruises</text>
+
+  <rect x="842" y="314" width="262" height="92" rx="14" fill="#EFE6D4" stroke="#9A6B22" stroke-width="2"/>
+  <text x="862" y="350" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="16" font-weight="700" letter-spacing="2" fill="#586779">ACCESS CODE</text>
+  <text x="862" y="388" font-family="ui-monospace, Menlo, Consolas, monospace" font-size="30" font-weight="800" fill="#0C1B2E">WinstonKim</text>
+
+  <text x="842" y="466" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#35475D">Compare first.</text>
+  <text x="842" y="494" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="18" font-weight="600" fill="#35475D">Join only if it fits.</text>
+
+  <line x1="80" y1="560" x2="1120" y2="560" stroke="#0C1B2E" stroke-width="1" opacity="0.2"/>
+  <text x="80" y="582" font-family="system-ui, -apple-system, 'Segoe UI', sans-serif" font-size="15" fill="#586779">Independent Lifestyle Ambassador · Savings vary by trip · Discounts not guaranteed.</text>
+</svg>
