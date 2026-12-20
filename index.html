@@ -1,0 +1,1345 @@
+<!DOCTYPE html>
+<html lang="en" data-wide>
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <meta name="description" content="Global Travel Platform · ELITE — wholesale travel rates and a global partner pipeline." />
+  <title>Global ELITE · 글로벌 여행 플랫폼</title>
+  <style>
+    /* Look — three things this page could be, no two alike in material or color:
+       1. A first-class boarding pass: thick ivory card stock, navy security ink, gold foil.
+       2. A split-flap departure board: charcoal tiles, amber flipping letters.
+       3. A sunset infinity-pool terrace: terracotta stone, turquoise water, champagne sky.
+       Chosen: 1 meeting 2 — one long ELITE boarding pass laid on an ivory card-stock ground
+       (#F3EDE1) in daylight, printed in navy ink (#0C1B2E) with gold foil (#A5762B). When the
+       lights go down, the same pass sits on the night-lounge table (#071221) and the gate
+       boards glow with champagne letters (#F0CC85). Everything sits on it edge to edge as
+       panels of that pass: face (hero), fare panel (savings calculator), two gate stubs
+       (tracks), gates 01–03 (process). Every changing number is a split-flap tile, every
+       perforation is a punched notch. No external requests of any kind. */
+
+    :root {
+      color-scheme: light dark;
+      --ground: #F3EDE1;
+      --card: #FBF7EE;
+      --text: #0C1B2E;
+      --text-soft: #35475D;
+      --quiet: #586779;
+      --line: rgba(12, 27, 46, .14);
+      --dash: rgba(12, 27, 46, .30);
+      --gold: #9A6B22;
+      --gold-soft: rgba(154, 107, 34, .13);
+      --btn: #E7C57E;
+      --btn-edge: rgba(96, 66, 14, .38);
+      --btn-text: #0B1A2C;
+      --btn-hover: #F1D491;
+      --board: #0B1B2F;
+      --board-text: #F4EAD4;
+      --board-gold: #EBC77D;
+      --board-quiet: rgba(244, 234, 212, .70);
+      --board-line: rgba(244, 234, 212, .18);
+      --bar-bg: rgba(243, 237, 225, .9);
+      --notch: #F3EDE1;
+      --shadow: 0 22px 46px -28px rgba(12, 27, 46, .5);
+      --focus: #0C1B2E;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #071221;
+        --card: #0C1D31;
+        --text: #F3ECDD;
+        --text-soft: #D2D9E4;
+        --quiet: #A3B0C1;
+        --line: rgba(243, 236, 221, .15);
+        --dash: rgba(243, 236, 221, .28);
+        --gold: #E0BE7C;
+        --gold-soft: rgba(224, 190, 124, .14);
+        --btn: #E7C57E;
+        --btn-edge: rgba(0, 0, 0, .45);
+        --btn-text: #08131F;
+        --btn-hover: #F2D492;
+        --board: #040C17;
+        --board-text: #F4EAD4;
+        --board-gold: #F0CC85;
+        --board-quiet: rgba(244, 234, 212, .70);
+        --board-line: rgba(244, 234, 212, .16);
+        --bar-bg: rgba(7, 18, 33, .9);
+        --notch: #071221;
+        --shadow: 0 24px 50px -26px rgba(0, 0, 0, .75);
+        --focus: #F3ECDD;
+      }
+    }
+
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.55;
+      word-break: keep-all;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+      -webkit-tap-highlight-color: transparent;
+      padding-bottom: calc(92px + env(safe-area-inset-bottom));
+    }
+    h1, h2, h3, p, ul, ol, li { margin: 0; padding: 0; }
+    ul, ol { list-style: none; }
+    a { color: inherit; }
+    button { font: inherit; color: inherit; -webkit-appearance: none; appearance: none; }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+    .sr-only { position: absolute; width: 1px; height: 1px; margin: -1px; padding: 0; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; border: 0; }
+
+    .display {
+      font-family: "Bodoni Moda", Hahmlet, Georgia, "Times New Roman", serif;
+      font-weight: 800;
+      letter-spacing: -.015em;
+      text-wrap: balance;
+    }
+    .cond {
+      font-family: "Barlow Condensed", Pretendard, "Arial Narrow", sans-serif;
+    }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 20px; }
+
+    /* ---------- top bar ---------- */
+    .topbar {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      padding-top: env(safe-area-inset-top);
+      background: var(--bar-bg);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-bottom: 1px solid var(--line);
+    }
+    .topbar-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 9px 20px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      min-width: 0;
+      font-family: "Barlow Condensed", Pretendard, "Arial Narrow", sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: .1em;
+      text-transform: uppercase;
+      line-height: 1.15;
+      color: var(--text);
+    }
+    .brand-mark { width: 22px; height: 22px; flex: none; color: var(--gold); }
+    .lang {
+      display: inline-flex;
+      flex: none;
+      padding: 3px;
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      background: var(--card);
+    }
+    .lang button {
+      min-height: 44px;
+      min-width: 52px;
+      padding: 0 13px;
+      border: 0;
+      border-radius: 999px;
+      background: transparent;
+      color: var(--quiet);
+      font-family: "Barlow Condensed", Pretendard, sans-serif;
+      font-weight: 700;
+      font-size: 14.5px;
+      letter-spacing: .06em;
+      cursor: pointer;
+      transition: background .18s ease, color .18s ease;
+    }
+    .lang button[aria-pressed="true"] { background: var(--text); color: var(--ground); }
+    .lang button:active { transform: scale(.97); }
+
+    /* ---------- buttons ---------- */
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 9px;
+      min-height: 54px;
+      padding: 0 22px;
+      border-radius: 14px;
+      border: 1px solid transparent;
+      font-weight: 800;
+      font-size: 16.5px;
+      letter-spacing: -.01em;
+      line-height: 1.2;
+      text-align: center;
+      text-decoration: none;
+      cursor: pointer;
+      transition: transform .14s ease, background .18s ease, border-color .18s ease;
+    }
+    .btn:active { transform: scale(.98); }
+    .btn-ico { width: 19px; height: 19px; flex: none; }
+    .btn-primary {
+      background: var(--btn);
+      border-color: var(--btn-edge);
+      color: var(--btn-text);
+      box-shadow: 0 12px 24px -14px rgba(122, 86, 24, .8), inset 0 1px 0 rgba(255, 255, 255, .55);
+    }
+    .btn-primary:hover { background: var(--btn-hover); }
+    .btn-ghost {
+      background: transparent;
+      border-color: var(--dash);
+      color: var(--text);
+    }
+    .btn-ghost:hover { background: var(--gold-soft); }
+
+    /* ---------- ticket shell ---------- */
+    .ticket {
+      --pad: 22px;
+      position: relative;
+      min-width: 0;
+      padding: var(--pad);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      background: var(--card);
+      box-shadow: var(--shadow);
+    }
+    .perf {
+      position: relative;
+      border-top: 1.5px dashed var(--dash);
+      margin: 0;
+      height: 0;
+    }
+    .perf::before, .perf::after {
+      content: "";
+      position: absolute;
+      top: -12px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--notch);
+      border: 1px solid var(--line);
+    }
+    .perf::before { left: calc(-1 * var(--pad) - 12px); }
+    .perf::after { right: calc(-1 * var(--pad) - 12px); }
+
+    .board-label {
+      font-family: "Barlow Condensed", Pretendard, "Arial Narrow", sans-serif;
+      font-weight: 600;
+      font-size: 12.5px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      color: var(--quiet);
+      line-height: 1.2;
+    }
+
+    /* ---------- hero ---------- */
+    .hero { position: relative; padding: 34px 0 14px; }
+    .hero-wrap { position: relative; }
+    .hero-art {
+      position: absolute;
+      top: -150px;
+      right: -170px;
+      width: 560px;
+      height: 560px;
+      color: var(--gold);
+      opacity: .30;
+      pointer-events: none;
+      z-index: 0;
+    }
+    .hero-grid { position: relative; z-index: 1; display: grid; gap: 30px; align-items: center; }
+    .hero-grid > * { min-width: 0; }
+    .hero-copy { display: grid; gap: 18px; justify-items: start; }
+    .hero-title {
+      font-family: "Bodoni Moda", Hahmlet, Georgia, "Times New Roman", serif;
+      font-weight: 800;
+      font-size: clamp(40px, 9.2vw, 74px);
+      line-height: 1.03;
+      letter-spacing: -.022em;
+      text-wrap: balance;
+      margin: 0;
+    }
+    .hero-title .gilt { color: var(--gold); }
+    .hero-sub {
+      max-width: 31ch;
+      font-size: clamp(17px, 2.1vw, 20.5px);
+      font-weight: 600;
+      line-height: 1.45;
+      color: var(--text-soft);
+      letter-spacing: -.01em;
+    }
+    .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; }
+    .hero-trust { font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--quiet); }
+
+    /* boarding pass */
+    .pass { max-width: 470px; width: 100%; margin: 0 auto; display: grid; gap: 14px; }
+    .pass-top { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; }
+    .pass-brand {
+      font-family: "Bodoni Moda", Georgia, serif;
+      font-weight: 800;
+      font-size: 27px;
+      line-height: 1;
+      letter-spacing: .05em;
+      color: var(--gold);
+    }
+    .pass-route {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr);
+      align-items: center;
+      gap: 8px;
+      padding-top: 2px;
+    }
+    .port { display: grid; gap: 3px; min-width: 0; }
+    .port-end { text-align: right; justify-items: end; }
+    .port-code {
+      font-family: "Barlow Condensed", Hahmlet, Pretendard, "Arial Narrow", sans-serif;
+      font-weight: 700;
+      font-size: clamp(29px, 8vw, 36px);
+      letter-spacing: .04em;
+      line-height: 1;
+      color: var(--text);
+    }
+    .port-end .port-code { color: var(--gold); }
+    .port-city { font-size: 12px; line-height: 1.3; color: var(--quiet); font-weight: 600; }
+    .route-line { width: 84px; height: 34px; color: var(--gold); flex: none; }
+    .pass .perf { margin-top: 14px; margin-bottom: 2px; }
+    .pass-stub { display: grid; gap: 12px; padding-top: 2px; }
+    .pass-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+    .pass-grid div { display: grid; gap: 3px; }
+    .pass-grid b {
+      font-family: "Barlow Condensed", Pretendard, "Arial Narrow", sans-serif;
+      font-weight: 700;
+      font-size: 25px;
+      line-height: 1;
+      letter-spacing: .03em;
+      color: var(--text);
+    }
+    .barcode {
+      height: 42px;
+      border-radius: 3px;
+      opacity: .82;
+      background: repeating-linear-gradient(90deg,
+        var(--text) 0 2px, transparent 2px 4px,
+        var(--text) 4px 5px, transparent 5px 9px,
+        var(--text) 9px 12px, transparent 12px 14px,
+        var(--text) 14px 15px, transparent 15px 18px,
+        var(--text) 18px 21px, transparent 21px 23px);
+    }
+    .pass-note { font-size: 13px; font-weight: 600; color: var(--quiet); letter-spacing: .01em; }
+
+    /* ---------- sections ---------- */
+    .section { padding: 46px 0 10px; scroll-margin-top: 78px; }
+    .sec-head { display: grid; gap: 8px; margin-bottom: 20px; max-width: 36em; }
+    .sec-head h2 {
+      font-family: "Bodoni Moda", Hahmlet, Georgia, "Times New Roman", serif;
+      font-weight: 800;
+      font-size: clamp(28px, 5.2vw, 44px);
+      line-height: 1.09;
+      letter-spacing: -.018em;
+      text-wrap: balance;
+    }
+    .sec-head p { color: var(--quiet); font-size: 15.5px; line-height: 1.55; }
+
+    /* ---------- savings simulator ---------- */
+    .sim { --pad: 20px; display: grid; gap: 0; }
+    .sim-controls { display: grid; gap: 0; min-width: 0; }
+    .stay-tabs { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+    .stay {
+      min-height: 78px;
+      padding: 10px 12px;
+      display: grid;
+      align-content: center;
+      gap: 3px;
+      text-align: left;
+      border: 1.5px solid var(--line);
+      border-radius: 14px;
+      background: var(--ground);
+      color: var(--text);
+      cursor: pointer;
+      transition: background .18s ease, border-color .18s ease, color .18s ease, transform .12s ease;
+    }
+    .stay:hover { border-color: var(--gold); }
+    .stay[aria-pressed="true"]:hover { border-color: var(--board); }
+    .stay:active { transform: scale(.98); }
+    .stay[aria-pressed="true"] { background: var(--board); border-color: var(--board); color: var(--board-text); }
+    .stay-name { font-weight: 800; font-size: 14px; line-height: 1.25; letter-spacing: -.01em; }
+    .stay-rate {
+      font-family: "Barlow Condensed", Pretendard, sans-serif;
+      font-weight: 600;
+      font-size: 13.5px;
+      letter-spacing: .02em;
+      line-height: 1.2;
+      color: var(--quiet);
+    }
+    .stay[aria-pressed="true"] .stay-rate { color: var(--board-quiet); }
+
+    .field { display: grid; gap: 0; margin-top: 16px; }
+    .field-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    .field-head label { font-weight: 700; font-size: 15px; }
+    .field-val {
+      font-family: "Barlow Condensed", Pretendard, sans-serif;
+      font-weight: 700;
+      font-size: 24px;
+      line-height: 1;
+      color: var(--gold);
+      white-space: nowrap;
+    }
+    input[type="range"] {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 100%;
+      height: 44px;
+      margin: 0;
+      background: transparent;
+      cursor: pointer;
+    }
+    input[type="range"]::-webkit-slider-runnable-track {
+      height: 8px;
+      border-radius: 99px;
+      background: linear-gradient(to right, var(--gold) 0 var(--fill, 50%), var(--line) var(--fill, 50%) 100%);
+    }
+    input[type="range"]::-webkit-slider-thumb {
+      -webkit-appearance: none;
+      appearance: none;
+      width: 30px;
+      height: 30px;
+      margin-top: -11px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 3px solid var(--gold);
+      box-shadow: 0 4px 12px -4px rgba(0, 0, 0, .4);
+    }
+    input[type="range"]::-moz-range-track { height: 8px; border-radius: 99px; background: var(--line); }
+    input[type="range"]::-moz-range-progress { height: 8px; border-radius: 99px; background: var(--gold); }
+    input[type="range"]::-moz-range-thumb {
+      width: 24px;
+      height: 24px;
+      border-radius: 50%;
+      background: var(--card);
+      border: 3px solid var(--gold);
+    }
+
+    .sim-result {
+      position: relative;
+      min-width: 0;
+      display: grid;
+      gap: 12px;
+      align-content: start;
+      margin-top: 8px;
+      padding-top: 22px;
+      border-top: 1.5px dashed var(--dash);
+    }
+    .sim-result::before, .sim-result::after {
+      content: "";
+      position: absolute;
+      top: -12px;
+      width: 22px;
+      height: 22px;
+      border-radius: 50%;
+      background: var(--notch);
+      border: 1px solid var(--line);
+    }
+    .sim-result::before { left: calc(-1 * var(--pad) - 12px); }
+    .sim-result::after { right: calc(-1 * var(--pad) - 12px); }
+
+    .flap-board {
+      display: flex;
+      align-items: baseline;
+      justify-content: center;
+      width: 100%;
+      padding: 14px 16px 16px;
+      border-radius: 14px;
+      background: var(--board);
+      color: var(--board-gold);
+      font-family: "Barlow Condensed", Pretendard, sans-serif;
+      font-weight: 700;
+      font-size: clamp(52px, 15vw, 70px);
+      line-height: 1;
+      letter-spacing: .015em;
+      font-variant-numeric: tabular-nums;
+      overflow: hidden;
+      position: relative;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .07), inset 0 20px 24px -24px rgba(255, 255, 255, .3);
+      transform-origin: 50% 50%;
+    }
+    .flap-board::after {
+      content: "";
+      position: absolute;
+      left: 0;
+      right: 0;
+      top: 50%;
+      height: 1.5px;
+      background: rgba(0, 0, 0, .5);
+      box-shadow: 0 1px 0 rgba(255, 255, 255, .06);
+      pointer-events: none;
+    }
+    .flap-board .cur { font-size: .52em; margin-right: 6px; color: var(--board-quiet); transform: translateY(-.08em); }
+    .flap-board.bump { animation: flip .34s ease; }
+    @keyframes flip {
+      0% { transform: perspective(520px) rotateX(-14deg); }
+      60% { transform: perspective(520px) rotateX(3deg); }
+      100% { transform: none; }
+    }
+
+    .compare { display: grid; gap: 8px; }
+    .bar-row {
+      display: grid;
+      grid-template-columns: 52px minmax(0, 1fr) 78px;
+      align-items: center;
+      gap: 10px;
+      font-size: 13px;
+      font-weight: 700;
+      color: var(--text-soft);
+    }
+    .bar-row b {
+      font-family: "Barlow Condensed", Pretendard, sans-serif;
+      font-weight: 700;
+      font-size: 20px;
+      line-height: 1;
+      text-align: right;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .bar-track { height: 10px; border-radius: 99px; background: var(--line); overflow: hidden; }
+    .bar { height: 100%; border-radius: 99px; transition: width .45s cubic-bezier(.2, .7, .2, 1); }
+    .bar.retail { background: var(--quiet); }
+    .bar.elite { background: var(--gold); }
+
+    .mini-stats { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; padding-top: 4px; }
+    .mini-stats div { display: grid; gap: 3px; min-width: 0; }
+    .mini-stats span { font-size: 12px; font-weight: 600; line-height: 1.3; color: var(--quiet); }
+    .mini-stats b {
+      font-family: "Barlow Condensed", Pretendard, sans-serif;
+      font-weight: 700;
+      font-size: 23px;
+      line-height: 1.05;
+      color: var(--text);
+      font-variant-numeric: tabular-nums;
+    }
+    .sim-note { font-size: 11.5px; line-height: 1.5; color: var(--quiet); }
+
+    /* ---------- tracks ---------- */
+    .track-grid { display: grid; gap: 16px; }
+    .track { --pad: 22px; display: flex; flex-direction: column; gap: 14px; }
+    .track-head { display: grid; gap: 9px; justify-items: start; }
+    .stub-tag {
+      display: inline-flex;
+      align-items: center;
+      min-height: 30px;
+      padding: 0 12px;
+      border-radius: 8px;
+      background: var(--board);
+      color: var(--board-gold);
+      font-family: "Barlow Condensed", Pretendard, sans-serif;
+      font-weight: 700;
+      font-size: 14px;
+      letter-spacing: .16em;
+      text-transform: uppercase;
+      line-height: 1;
+    }
+    .track h3 {
+      font-family: "Bodoni Moda", Hahmlet, Georgia, serif;
+      font-weight: 800;
+      font-size: clamp(26px, 4.6vw, 34px);
+      line-height: 1.1;
+      letter-spacing: -.015em;
+    }
+    .track-sub { font-size: 15.5px; font-weight: 600; line-height: 1.45; color: var(--text-soft); }
+    .checks { display: grid; gap: 10px; }
+    .checks li { display: grid; grid-template-columns: 20px minmax(0, 1fr); gap: 10px; align-items: start; font-size: 15.5px; line-height: 1.45; }
+    .tick { width: 20px; height: 20px; margin-top: 2px; color: var(--gold); flex: none; }
+    .track .perf { margin-top: 4px; }
+    .track-cta { width: 100%; }
+
+    .track-2 { background: var(--board); border-color: var(--board); color: var(--board-text); }
+    .track-2 .stub-tag { background: rgba(244, 234, 212, .1); }
+    .track-2 .track-sub { color: var(--board-quiet); }
+    .track-2 .tick { color: var(--board-gold); }
+    .track-2 .perf { border-top-color: var(--board-line); }
+    .track-help { margin-top: 14px; font-size: 14.5px; line-height: 1.5; color: var(--quiet); font-weight: 600; }
+
+    /* ---------- gates (process) ---------- */
+    .gates { display: grid; gap: 12px; }
+    .gate {
+      display: grid;
+      grid-template-columns: auto minmax(0, 1fr);
+      column-gap: 16px;
+      row-gap: 4px;
+      align-items: start;
+      padding: 18px;
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      background: var(--card);
+    }
+    .gate-no {
+      grid-row: span 2;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      min-width: 62px;
+      padding: 12px 10px 10px;
+      border-radius: 12px;
+      background: var(--board);
+      color: var(--board-gold);
+      font-family: "Barlow Condensed", Pretendard, sans-serif;
+      font-weight: 700;
+      font-size: 42px;
+      line-height: .9;
+      letter-spacing: .02em;
+      box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
+    }
+    .gate h3 { font-size: 17.5px; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; align-self: center; }
+    .gate p { font-size: 14.5px; line-height: 1.55; color: var(--text-soft); }
+
+    /* ---------- faq ---------- */
+    .faq { display: grid; gap: 10px; }
+    .faq details { border: 1px solid var(--line); border-radius: 14px; background: var(--card); }
+    .faq summary {
+      min-height: 56px;
+      padding: 14px 16px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 14px;
+      cursor: pointer;
+      list-style: none;
+      font-weight: 800;
+      font-size: 15.5px;
+      line-height: 1.4;
+    }
+    .faq summary::-webkit-details-marker { display: none; }
+    .faq summary .plus { width: 20px; height: 20px; flex: none; color: var(--gold); transition: transform .2s ease; }
+    .faq details[open] summary .plus { transform: rotate(45deg); }
+    .faq .a { padding: 0 16px 16px; font-size: 14.5px; line-height: 1.6; color: var(--text-soft); }
+
+    /* ---------- footer ---------- */
+    footer { padding: 34px 0 26px; }
+    .foot-brand {
+      font-family: "Bodoni Moda", Hahmlet, Georgia, serif;
+      font-weight: 700;
+      font-size: 20px;
+      letter-spacing: .01em;
+    }
+    .foot-note { margin-top: 8px; max-width: 72ch; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+
+    /* ---------- sticky bottom CTA ---------- */
+    .cta-bar {
+      position: fixed;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      z-index: 40;
+      padding: 10px 14px calc(10px + env(safe-area-inset-bottom));
+      background: var(--bar-bg);
+      -webkit-backdrop-filter: blur(14px);
+      backdrop-filter: blur(14px);
+      border-top: 1px solid var(--line);
+    }
+    .cta-inner {
+      max-width: 1120px;
+      margin: 0 auto;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .cta-note { font-size: 13px; font-weight: 600; line-height: 1.3; color: var(--quiet); }
+    .cta-inner .btn { flex: none; min-height: 50px; padding: 0 20px; }
+
+    /* ---------- wide layouts ---------- */
+    @media (min-width: 880px) {
+      .hero { padding: 54px 0 18px; }
+      .hero-grid { grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: 44px; }
+      .pass { --pad: 26px; margin: 0; }
+      .section { padding: 62px 0 14px; }
+      .sim { --pad: 28px; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 0; }
+      .sim-controls { padding-right: 28px; }
+      .sim-result {
+        margin-top: 0;
+        padding-top: 0;
+        padding-left: 28px;
+        border-top: 0;
+        border-left: 1.5px dashed var(--dash);
+      }
+      .sim-result::before { top: calc(-1 * var(--pad) - 12px); left: -12px; }
+      .sim-result::after { top: auto; bottom: calc(-1 * var(--pad) - 12px); left: -12px; right: auto; }
+      .track-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+      .track { --pad: 26px; }
+      .gates { grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+      .gate { grid-template-columns: minmax(0, 1fr); row-gap: 10px; padding: 22px; }
+      .gate-no { grid-row: auto; justify-self: start; }
+      .cta-note { font-size: 14px; }
+    }
+    @media (max-width: 560px) {
+      .hero-art { width: 360px; height: 360px; top: -110px; right: -150px; opacity: .22; }
+      .hero-actions .btn { flex: 1 1 100%; }
+      .cta-inner .btn { padding: 0 16px; font-size: 15.5px; }
+      .cta-note { font-size: 12px; }
+      .stay { padding: 9px 9px; }
+      .stay-name { font-size: 13px; }
+      .stay-rate { font-size: 12.5px; }
+    }
+    @media (max-width: 420px) {
+      .brand { font-size: 12.5px; letter-spacing: .07em; gap: 7px; }
+      .brand-mark { width: 19px; height: 19px; }
+      .lang button { min-width: 46px; padding: 0 10px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { animation-duration: .001ms !important; animation-iteration-count: 1 !important; transition-duration: .001ms !important; }
+    }
+  </style>
+</head>
+<body>
+
+  <header class="topbar">
+    <div class="topbar-inner">
+      <div class="brand">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true">
+          <circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/>
+          <ellipse cx="12" cy="12" rx="4.2" ry="9" fill="none" stroke="currentColor" stroke-width="1.3"/>
+          <path d="M3.4 12h17.2M5 7.2h14M5 16.8h14" fill="none" stroke="currentColor" stroke-width="1.2"/>
+        </svg>
+        <span data-i18n="brand">Global Travel Platform · ELITE</span>
+      </div>
+      <div class="lang" role="group" aria-label="Language / 언어">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="ko" aria-pressed="false">KR</button>
+      </div>
+    </div>
+  </header>
+
+  <main>
+    <!-- ============ HERO ============ -->
+    <section class="hero">
+      <div class="wrap hero-wrap">
+        <svg class="hero-art" viewBox="0 0 640 640" aria-hidden="true">
+          <g fill="none" stroke="currentColor" stroke-width="1.6">
+            <circle cx="320" cy="320" r="230"/>
+            <ellipse cx="320" cy="320" rx="230" ry="86"/>
+            <ellipse cx="320" cy="320" rx="230" ry="160"/>
+            <ellipse cx="320" cy="320" rx="86" ry="230"/>
+            <ellipse cx="320" cy="320" rx="160" ry="230"/>
+            <path d="M90 320h460"/>
+          </g>
+          <g fill="none" stroke="currentColor" stroke-width="2.4" stroke-dasharray="2 10" stroke-linecap="round">
+            <path d="M170 240 C 260 90, 470 150, 520 300"/>
+            <path d="M150 380 C 300 520, 520 470, 540 350"/>
+          </g>
+          <g fill="currentColor">
+            <circle cx="170" cy="240" r="7"/>
+            <circle cx="520" cy="300" r="7"/>
+            <circle cx="150" cy="380" r="7"/>
+            <circle cx="540" cy="350" r="7"/>
+          </g>
+        </svg>
+
+        <div class="hero-grid">
+          <div class="hero-copy">
+            <h1 class="hero-title">
+              <span data-i18n="heroTitleA">Stop Paying Retail</span>
+              <span class="gilt" data-i18n="heroTitleB">for Luxury Travel.</span>
+            </h1>
+            <p class="hero-sub" data-i18n="heroSub">Unlock Wholesale ELITE Rates &amp; Build Your Global Pipeline.</p>
+            <div class="hero-actions">
+              <a class="btn btn-primary" data-form-link href="https://docs.google.com/forms/d/e/1FAIpQLScJFh62rHnv4iLU956g_00kxvsUEED8QU3zzqOY5ihG1p5lwQ/viewform">
+                <span data-i18n="heroCta">Apply for ELITE access</span>
+                <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+              <a class="btn btn-ghost" href="#savings">
+                <span data-i18n="heroCta2">See your savings</span>
+                <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v11M5.5 10.5L10 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+              </a>
+            </div>
+            <p class="hero-trust" data-i18n="heroTrust">1-minute form · 1:1 WhatsApp / Telegram guidance · No obligation</p>
+          </div>
+
+          <aside class="pass ticket" data-i18n-aria="passAria" aria-label="ELITE boarding pass: retail vs ELITE wholesale rates">
+            <div class="pass-top">
+              <span class="board-label" data-i18n="passBoarding">BOARDING PASS</span>
+              <span class="pass-brand">ELITE</span>
+            </div>
+            <div class="pass-route">
+              <div class="port">
+                <span class="port-code" data-i18n="passRouteA">RETAIL</span>
+                <span class="port-city" data-i18n="passRouteACity">Standard public rates</span>
+              </div>
+              <svg class="route-line" viewBox="0 0 104 40" aria-hidden="true">
+                <path d="M3 31 C 24 9, 61 6, 84 20" fill="none" stroke="currentColor" stroke-width="1.8" stroke-dasharray="1 6" stroke-linecap="round"/>
+                <circle cx="84" cy="20" r="3" fill="currentColor"/>
+                <path d="M92 11 l11 8 -13 3 3.5-4.5z" fill="currentColor"/>
+              </svg>
+              <div class="port port-end">
+                <span class="port-code" data-i18n="passRouteB">ELITE</span>
+                <span class="port-city" data-i18n="passRouteBCity">Wholesale member rates</span>
+              </div>
+            </div>
+            <div class="perf" aria-hidden="true"></div>
+            <div class="pass-stub">
+              <div class="pass-grid">
+                <div><span class="board-label" data-i18n="passGate">GATE</span><b>E1</b></div>
+                <div><span class="board-label" data-i18n="passSeat">SEAT</span><b>01A</b></div>
+                <div><span class="board-label" data-i18n="passAccess">ACCESS</span><b data-i18n="passOpen">OPEN</b></div>
+              </div>
+              <div class="barcode" aria-hidden="true"></div>
+              <p class="pass-note" data-i18n="passNote">Hotels · Flights · Resorts · Cruises</p>
+            </div>
+          </aside>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ SAVINGS SIMULATOR ============ -->
+    <section class="section" id="savings">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 data-i18n="simTitle">See what you stop overpaying.</h2>
+          <p data-i18n="simSub">Pick a stay type and set your trips per year. The difference is what ELITE members keep.</p>
+        </header>
+
+        <div class="sim ticket">
+          <div class="sim-controls">
+            <div class="stay-tabs" role="group" data-i18n-aria="stayGroup" aria-label="Stay type">
+              <button type="button" class="stay" data-stay="city" aria-pressed="true">
+                <span class="stay-name" data-i18n="stayCity">City Hotel</span>
+                <span class="stay-rate" data-stay-rate>avg $420/night</span>
+              </button>
+              <button type="button" class="stay" data-stay="resort" aria-pressed="false">
+                <span class="stay-name" data-i18n="stayResort">Beach Resort</span>
+                <span class="stay-rate" data-stay-rate>avg $680/night</span>
+              </button>
+              <button type="button" class="stay" data-stay="villa" aria-pressed="false">
+                <span class="stay-name" data-i18n="stayVilla">Pool Villa</span>
+                <span class="stay-rate" data-stay-rate>avg $1,250/night</span>
+              </button>
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="trips" data-i18n="tripsLabel">Trips per year</label>
+                <output class="field-val" id="tripsVal" for="trips">3 trips</output>
+              </div>
+              <input type="range" id="trips" min="1" max="8" step="1" value="3" />
+            </div>
+
+            <div class="field">
+              <div class="field-head">
+                <label for="nights" data-i18n="nightsLabel">Nights per trip</label>
+                <output class="field-val" id="nightsVal" for="nights">4 nights</output>
+              </div>
+              <input type="range" id="nights" min="2" max="10" step="1" value="4" />
+            </div>
+          </div>
+
+          <div class="sim-result">
+            <span class="board-label" data-i18n="annualLabel">Estimated annual savings</span>
+            <div class="flap-board" id="flap">
+              <span class="cur">$</span><span id="saveVal">2,064</span>
+            </div>
+            <span class="sr-only" id="announce" role="status" aria-live="polite"></span>
+
+            <div class="compare">
+              <div class="bar-row">
+                <span data-i18n="retailRow">Retail</span>
+                <div class="bar-track"><div class="bar retail" style="width: 100%"></div></div>
+                <b id="retailTotal">$5,040</b>
+              </div>
+              <div class="bar-row">
+                <span data-i18n="eliteRow">ELITE</span>
+                <div class="bar-track"><div class="bar elite" id="barElite" style="width: 59%"></div></div>
+                <b id="eliteTotal">$2,976</b>
+              </div>
+            </div>
+
+            <div class="mini-stats">
+              <div><span data-i18n="perTrip">Per trip</span><b id="perTrip">$688</b></div>
+              <div><span data-i18n="pctOff">Effective discount</span><b id="pctOff">41%</b></div>
+              <div><span data-i18n="nightsTotal">Nights per year</span><b id="nightsTotal">12</b></div>
+            </div>
+
+            <p class="sim-note" data-i18n="simNote">Illustrative estimate based on typical ELITE wholesale rates vs. standard public retail rates. Actual prices and savings vary by destination, dates and availability.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ============ TWO TRACKS ============ -->
+    <section class="section" id="tracks">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 data-i18n="tracksTitle">Two ELITE tracks. One 1-minute form.</h2>
+          <p data-i18n="tracksSub">Choose the door that fits you now — or both. We help you compare on your 1:1.</p>
+        </header>
+
+        <div class="track-grid">
+          <article class="track ticket track-1">
+            <div class="track-head">
+              <span class="stub-tag" data-i18n="track1No">TRACK 01</span>
+              <h3 data-i18n="t1Title">ELITE Travel Membership</h3>
+              <p class="track-sub" data-i18n="t1Sub">Wholesale rates on hotels, flights, resorts &amp; cruises.</p>
+            </div>
+            <ul class="checks">
+              <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.3 10.2l2.5 2.5 4.9-5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="t1b1">Wholesale hotel &amp; resort rates worldwide</span></li>
+              <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.3 10.2l2.5 2.5 4.9-5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="t1b2">Flights, cruises &amp; resort packages</span></li>
+              <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.3 10.2l2.5 2.5 4.9-5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="t1b3">Guest Pass comparison before you decide</span></li>
+              <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.3 10.2l2.5 2.5 4.9-5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="t1b4">Built for your own trips — family &amp; friends too</span></li>
+            </ul>
+            <div class="perf" aria-hidden="true"></div>
+            <a class="btn btn-primary track-cta" data-form-link href="https://docs.google.com/forms/d/e/1FAIpQLScJFh62rHnv4iLU956g_00kxvsUEED8QU3zzqOY5ihG1p5lwQ/viewform">
+              <span data-i18n="t1Cta">Start Track 01 · Travel Membership</span>
+              <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </article>
+
+          <article class="track ticket track-2">
+            <div class="track-head">
+              <span class="stub-tag" data-i18n="track2No">TRACK 02</span>
+              <h3 data-i18n="t2Title">Global ELITE Partner</h3>
+              <p class="track-sub" data-i18n="t2Sub">Build a global pipeline — anywhere, on your own time.</p>
+            </div>
+            <ul class="checks">
+              <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.3 10.2l2.5 2.5 4.9-5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="t2b1">Phone &amp; laptop only — no office, no borders</span></li>
+              <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.3 10.2l2.5 2.5 4.9-5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="t2b2">1:1 WhatsApp / Telegram onboarding &amp; ready-made scripts</span></li>
+              <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.3 10.2l2.5 2.5 4.9-5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="t2b3">Invite partners across time zones with a simple system</span></li>
+              <li><svg class="tick" viewBox="0 0 20 20" aria-hidden="true"><circle cx="10" cy="10" r="8.4" fill="none" stroke="currentColor" stroke-width="1.5"/><path d="M6.3 10.2l2.5 2.5 4.9-5.3" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg><span data-i18n="t2b4">Travel benefits plus an ELITE leadership track</span></li>
+            </ul>
+            <div class="perf" aria-hidden="true"></div>
+            <a class="btn btn-primary track-cta" data-form-link href="https://docs.google.com/forms/d/e/1FAIpQLScJFh62rHnv4iLU956g_00kxvsUEED8QU3zzqOY5ihG1p5lwQ/viewform">
+              <span data-i18n="t2Cta">Start Track 02 · Global Partner</span>
+              <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+            </a>
+          </article>
+        </div>
+
+        <p class="track-help" data-i18n="trackHelp">Not sure which one? Pick “Both” on the form — we’ll compare them on your 1:1.</p>
+      </div>
+    </section>
+
+    <!-- ============ 3-STEP PROCESS ============ -->
+    <section class="section" id="process">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 data-i18n="stepsTitle">Three gates to ELITE access.</h2>
+        </header>
+
+        <ol class="gates">
+          <li class="gate">
+            <span class="gate-no" aria-hidden="true">01</span>
+            <h3 data-i18n="s1Title">1-minute form</h3>
+            <p data-i18n="s1Body">Share your name, email and WhatsApp or Telegram ID. No payment, no obligation.</p>
+          </li>
+          <li class="gate">
+            <span class="gate-no" aria-hidden="true">02</span>
+            <h3 data-i18n="s2Title">1:1 guidance &amp; Guest Pass comparison</h3>
+            <p data-i18n="s2Body">We message you on WhatsApp or Telegram, answer your questions and show a Guest Pass so you can compare real rates yourself.</p>
+          </li>
+          <li class="gate">
+            <span class="gate-no" aria-hidden="true">03</span>
+            <h3 data-i18n="s3Title">ELITE onboarding</h3>
+            <p data-i18n="s3Body">Activate your wholesale travel rates — or your global partner pipeline — with step-by-step onboarding.</p>
+          </li>
+        </ol>
+      </div>
+    </section>
+
+    <!-- ============ FAQ ============ -->
+    <section class="section" id="faq">
+      <div class="wrap">
+        <header class="sec-head">
+          <h2 data-i18n="faqTitle">Before you apply</h2>
+        </header>
+
+        <div class="faq">
+          <details>
+            <summary>
+              <span data-i18n="q1">Is it free to apply?</span>
+              <svg class="plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </summary>
+            <p class="a" data-i18n="a1">Yes. The 1-minute form is free and puts you under no obligation. You decide only after your 1:1 and Guest Pass comparison.</p>
+          </details>
+          <details>
+            <summary>
+              <span data-i18n="q2">How can I check the rates are real?</span>
+              <svg class="plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </summary>
+            <p class="a" data-i18n="a2">Ask for a Guest Pass. Before you join, we compare public retail prices with ELITE member rates for your own upcoming trip.</p>
+          </details>
+          <details>
+            <summary>
+              <span data-i18n="q3">Do I need experience for the Partner track?</span>
+              <svg class="plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </summary>
+            <p class="a" data-i18n="a3">No. You get 1:1 onboarding, simple scripts and a repeatable system. As in any business, results depend on your own effort and consistency.</p>
+          </details>
+          <details>
+            <summary>
+              <span data-i18n="q4">Can I use both tracks together?</span>
+              <svg class="plus" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v12M4 10h12" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>
+            </summary>
+            <p class="a" data-i18n="a4">Yes. Many start with Travel Membership for their own trips, then move into the Partner track. Choose “Both” on the form.</p>
+          </details>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="foot-brand" data-i18n="footerBrand">Global Travel Platform · ELITE</p>
+      <p class="foot-note" data-i18n="disclaimer">Individual savings and activity results vary by personal effort; no income is guaranteed. Rates shown are illustrative examples, not offers.</p>
+    </div>
+  </footer>
+
+  <div class="cta-bar">
+    <div class="cta-inner">
+      <p class="cta-note" data-i18n="stickyLabel">ELITE access · 1-minute application</p>
+      <a class="btn btn-primary" data-form-link href="https://docs.google.com/forms/d/e/1FAIpQLScJFh62rHnv4iLU956g_00kxvsUEED8QU3zzqOY5ihG1p5lwQ/viewform">
+        <span data-i18n="stickyCta">Apply now</span>
+        <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+      </a>
+    </div>
+  </div>
+
+  <script>
+    (function () {
+      "use strict";
+
+      var FORMS = {
+        en: "https://docs.google.com/forms/d/e/1FAIpQLScJFh62rHnv4iLU956g_00kxvsUEED8QU3zzqOY5ihG1p5lwQ/viewform",
+        ko: "https://docs.google.com/forms/d/e/1FAIpQLSfNIMo9kvWEY-N7a2Ki3TcSUtXlwMl_RSj0kcpwjpPoEuX83A/viewform"
+      };
+
+      var STAYS = [
+        { id: "city",   retail: 420,  elite: 248 },
+        { id: "resort", retail: 680,  elite: 395 },
+        { id: "villa",  retail: 1250, elite: 760 }
+      ];
+
+      var I18N = {
+        en: {
+          brand: "Global Travel Platform · ELITE",
+          passAria: "ELITE boarding pass: retail vs ELITE wholesale rates",
+          heroTitleA: "Stop Paying Retail",
+          heroTitleB: "for Luxury Travel.",
+          heroSub: "Unlock Wholesale ELITE Rates & Build Your Global Pipeline.",
+          heroCta: "Apply for ELITE access",
+          heroCta2: "See your savings",
+          heroTrust: "1-minute form · 1:1 WhatsApp / Telegram guidance · No obligation",
+          passBoarding: "BOARDING PASS",
+          passRouteA: "RETAIL",
+          passRouteACity: "Standard public rates",
+          passRouteB: "ELITE",
+          passRouteBCity: "Wholesale member rates",
+          passGate: "GATE",
+          passSeat: "SEAT",
+          passAccess: "ACCESS",
+          passOpen: "OPEN",
+          passNote: "Hotels · Flights · Resorts · Cruises",
+          simTitle: "See what you stop overpaying.",
+          simSub: "Pick a stay type and set your trips per year. The difference is what ELITE members keep.",
+          stayCity: "City Hotel",
+          stayResort: "Beach Resort",
+          stayVilla: "Pool Villa",
+          stayGroup: "Stay type",
+          tripsLabel: "Trips per year",
+          nightsLabel: "Nights per trip",
+          annualLabel: "Estimated annual savings",
+          retailRow: "Retail",
+          eliteRow: "ELITE",
+          perTrip: "Per trip",
+          pctOff: "Effective discount",
+          nightsTotal: "Nights per year",
+          simNote: "Illustrative estimate based on typical ELITE wholesale rates vs. standard public retail rates. Actual prices and savings vary by destination, dates and availability.",
+          saveAnnounce: "Estimated annual savings: {v}",
+          tracksTitle: "Two ELITE tracks. One 1-minute form.",
+          tracksSub: "Choose the door that fits you now — or both. We help you compare on your 1:1.",
+          track1No: "TRACK 01",
+          t1Title: "ELITE Travel Membership",
+          t1Sub: "Wholesale rates on hotels, flights, resorts & cruises.",
+          t1b1: "Wholesale hotel & resort rates worldwide",
+          t1b2: "Flights, cruises & resort packages",
+          t1b3: "Guest Pass comparison before you decide",
+          t1b4: "Built for your own trips — family & friends too",
+          t1Cta: "Start Track 01 · Travel Membership",
+          track2No: "TRACK 02",
+          t2Title: "Global ELITE Partner",
+          t2Sub: "Build a global pipeline — anywhere, on your own time.",
+          t2b1: "Phone & laptop only — no office, no borders",
+          t2b2: "1:1 WhatsApp / Telegram onboarding & ready-made scripts",
+          t2b3: "Invite partners across time zones with a simple system",
+          t2b4: "Travel benefits plus an ELITE leadership track",
+          t2Cta: "Start Track 02 · Global Partner",
+          trackHelp: "Not sure which one? Pick “Both” on the form — we’ll compare them on your 1:1.",
+          stepsTitle: "Three gates to ELITE access.",
+          s1Title: "1-minute form",
+          s1Body: "Share your name, email and WhatsApp or Telegram ID. No payment, no obligation.",
+          s2Title: "1:1 guidance & Guest Pass comparison",
+          s2Body: "We message you on WhatsApp or Telegram, answer your questions and show a Guest Pass so you can compare real rates yourself.",
+          s3Title: "ELITE onboarding",
+          s3Body: "Activate your wholesale travel rates — or your global partner pipeline — with step-by-step onboarding.",
+          faqTitle: "Before you apply",
+          q1: "Is it free to apply?",
+          a1: "Yes. The 1-minute form is free and puts you under no obligation. You decide only after your 1:1 and Guest Pass comparison.",
+          q2: "How can I check the rates are real?",
+          a2: "Ask for a Guest Pass. Before you join, we compare public retail prices with ELITE member rates for your own upcoming trip.",
+          q3: "Do I need experience for the Partner track?",
+          a3: "No. You get 1:1 onboarding, simple scripts and a repeatable system. As in any business, results depend on your own effort and consistency.",
+          q4: "Can I use both tracks together?",
+          a4: "Yes. Many start with Travel Membership for their own trips, then move into the Partner track. Choose “Both” on the form.",
+          stickyLabel: "ELITE access · 1-minute application",
+          stickyCta: "Apply now",
+          footerBrand: "Global Travel Platform · ELITE",
+          disclaimer: "Individual savings and activity results vary by personal effort; no income is guaranteed. Rates shown are illustrative examples, not offers."
+        },
+        ko: {
+          brand: "글로벌 여행 플랫폼 · ELITE",
+          passAria: "ELITE 탑승권: 정가 대비 ELITE 도매 멤버가",
+          heroTitleA: "럭셔리 여행에",
+          heroTitleB: "정가를 내지 마세요.",
+          heroSub: "ELITE 도매가로 여행하고, 글로벌 파이프라인을 함께 구축하세요.",
+          heroCta: "ELITE 신청하기",
+          heroCta2: "절약액 계산해보기",
+          heroTrust: "1분 폼 제출 · WhatsApp / 텔레그램 1:1 안내 · 부담 없음",
+          passBoarding: "ELITE 탑승권",
+          passRouteA: "정가",
+          passRouteACity: "일반 공개 예약가",
+          passRouteB: "ELITE",
+          passRouteBCity: "도매 멤버가",
+          passGate: "게이트",
+          passSeat: "좌석",
+          passAccess: "이용",
+          passOpen: "가능",
+          passNote: "호텔 · 항공 · 리조트 · 크루즈",
+          simTitle: "정가로 내던 돈, 얼마인지 보세요.",
+          simSub: "숙소 유형을 고르고 연간 여행 횟수를 맞춰 보세요. 차액이 ELITE 멤버가 아끼는 금액입니다.",
+          stayCity: "도심 호텔",
+          stayResort: "비치 리조트",
+          stayVilla: "풀빌라",
+          stayGroup: "숙소 유형",
+          tripsLabel: "연간 여행 횟수",
+          nightsLabel: "여행당 숙박",
+          annualLabel: "연간 예상 절약액",
+          retailRow: "정가",
+          eliteRow: "ELITE",
+          perTrip: "여행 1회당",
+          pctOff: "평균 할인율",
+          nightsTotal: "연간 총 숙박",
+          simNote: "일반 공개 예약가와 ELITE 도매 멤버가의 일반적인 예시를 바탕으로 한 참고용 추정치입니다. 실제 가격과 절약액은 목적지·날짜·예약 가능 여부에 따라 달라집니다.",
+          saveAnnounce: "연간 예상 절약액: {v}",
+          tracksTitle: "ELITE 두 가지 트랙, 폼 하나로 시작.",
+          tracksSub: "지금 나에게 맞는 쪽을 고르세요. 둘 다 고르면 1:1 안내에서 함께 비교해 드립니다.",
+          track1No: "트랙 01",
+          t1Title: "ELITE 여행 멤버십",
+          t1Sub: "호텔·항공·리조트·크루즈 도매 멤버가.",
+          t1b1: "전 세계 호텔·리조트 도매 멤버가",
+          t1b2: "항공·크루즈·리조트 패키지",
+          t1b3: "가입 전 게스트 패스로 실제 가격 비교",
+          t1b4: "내 여행은 물론 가족·지인 여행까지",
+          t1Cta: "트랙 01 신청 · 여행 멤버십",
+          track2No: "트랙 02",
+          t2Title: "글로벌 ELITE 파트너",
+          t2Sub: "시간·장소 무관, 글로벌 파이프라인 구축.",
+          t2b1: "폰·노트북만으로 — 사무실도 국경도 없이",
+          t2b2: "WhatsApp·텔레그램 1:1 온보딩 + 바로 쓰는 스크립트",
+          t2b3: "간단한 시스템으로 시차 다른 파트너 모집",
+          t2b4: "여행 혜택 + ELITE 리더십 트랙",
+          t2Cta: "트랙 02 신청 · 글로벌 파트너",
+          trackHelp: "어느 쪽이 맞을지 모르겠다면? 폼에서 ‘Both(둘 다)’를 고르세요. 1:1 안내에서 함께 비교해 드립니다.",
+          stepsTitle: "ELITE 승급까지 세 개의 게이트.",
+          s1Title: "1분 폼 제출",
+          s1Body: "이름·이메일·WhatsApp 또는 텔레그램 ID만 남기면 끝. 결제나 의무는 없습니다.",
+          s2Title: "1:1 안내 & 게스트 패스 비교",
+          s2Body: "WhatsApp·텔레그램으로 연락드려 질문에 답하고, 게스트 패스로 실제 가격을 직접 비교해 볼 수 있게 해 드립니다.",
+          s3Title: "ELITE 온보딩",
+          s3Body: "단계별 온보딩으로 도매 여행 요금 또는 글로벌 파트너 파이프라인을 활성화합니다.",
+          faqTitle: "신청 전에 자주 묻는 질문",
+          q1: "신청은 무료인가요?",
+          a1: "네. 1분 폼 제출은 무료이며 어떤 의무도 없습니다. 1:1 안내와 게스트 패스 비교를 본 뒤에 결정하시면 됩니다.",
+          q2: "요금이 진짜인지 어떻게 확인하나요?",
+          a2: "게스트 패스를 요청하세요. 가입 전에 실제 여행 일정으로 일반 예약 가격과 ELITE 멤버가를 직접 비교해 드립니다.",
+          q3: "파트너 트랙은 경험이 있어야 하나요?",
+          a3: "아니요. 1:1 온보딩과 간단한 스크립트, 반복 가능한 시스템을 드립니다. 다만 모든 사업이 그렇듯 결과는 개인의 노력과 꾸준함에 따라 다릅니다.",
+          q4: "여행 멤버십과 파트너 트랙을 함께 할 수 있나요?",
+          a4: "네. 본인 여행을 위해 여행 멤버십으로 시작한 뒤 파트너 트랙으로 넘어가는 경우가 많습니다. 폼에서 ‘Both(둘 다)’를 선택하세요.",
+          stickyLabel: "ELITE 신청 · 1분이면 충분합니다",
+          stickyCta: "지금 신청하기",
+          footerBrand: "글로벌 여행 플랫폼 · ELITE",
+          disclaimer: "개인 절약 및 활동 결과는 개인 노력에 따라 다릅니다. 수익은 보장되지 않습니다. 표시된 요금은 참고용 예시이며 실제 제공 조건이 아닙니다."
+        }
+      };
+
+      var lang = "en";
+      try {
+        var saved = localStorage.getItem("gel-lang");
+        if (saved === "ko" || saved === "en") lang = saved;
+      } catch (e) {}
+
+      var state = { stay: "city", trips: 3, nights: 4 };
+      var shownSave = null;
+      var reduceMotion = false;
+      try { reduceMotion = window.matchMedia("(prefers-reduced-motion: reduce)").matches; } catch (e) {}
+
+      var tripsEl = document.getElementById("trips");
+      var nightsEl = document.getElementById("nights");
+      var tripsVal = document.getElementById("tripsVal");
+      var nightsVal = document.getElementById("nightsVal");
+      var saveEl = document.getElementById("saveVal");
+      var flapEl = document.getElementById("flap");
+      var retailEl = document.getElementById("retailTotal");
+      var eliteEl = document.getElementById("eliteTotal");
+      var barElite = document.getElementById("barElite");
+      var perTripEl = document.getElementById("perTrip");
+      var pctEl = document.getElementById("pctOff");
+      var nightsTotalEl = document.getElementById("nightsTotal");
+      var announceEl = document.getElementById("announce");
+
+      function withCommas(n) {
+        return String(Math.round(n)).replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+      }
+      function fmt(n) {
+        return "$" + withCommas(n);
+      }
+      function num(n) {
+        return withCommas(n);
+      }
+      function stayById(id) {
+        for (var i = 0; i < STAYS.length; i++) { if (STAYS[i].id === id) return STAYS[i]; }
+        return STAYS[0];
+      }
+      function compute() {
+        var s = stayById(state.stay);
+        var nights = state.trips * state.nights;
+        var retail = nights * s.retail;
+        var elite = nights * s.elite;
+        var save = retail - elite;
+        return {
+          nights: nights,
+          retail: retail,
+          elite: elite,
+          save: save,
+          pct: Math.round(save / retail * 100),
+          perTrip: save / state.trips
+        };
+      }
+      function paintRange(input) {
+        var min = Number(input.getAttribute("min")), max = Number(input.getAttribute("max")), v = Number(input.value);
+        if (!(max > min)) return;
+        input.style.setProperty("--fill", ((v - min) / (max - min) * 100) + "%");
+      }
+      function updateDynamicLabels() {
+        document.querySelectorAll(".stay").forEach(function (b) {
+          var s = stayById(b.dataset.stay);
+          var rate = b.querySelector("[data-stay-rate]");
+          if (rate) rate.textContent = lang === "en" ? "avg " + fmt(s.retail) + "/night" : "정가 " + fmt(s.retail) + "/박";
+        });
+        tripsVal.textContent = lang === "en"
+          ? state.trips + (state.trips === 1 ? " trip" : " trips")
+          : state.trips + "회";
+        nightsVal.textContent = lang === "en"
+          ? state.nights + (state.nights === 1 ? " night" : " nights")
+          : state.nights + "박";
+      }
+      function animateSave(target, animate) {
+        if (shownSave === null || !animate || reduceMotion) {
+          shownSave = target;
+          saveEl.textContent = num(target);
+          return;
+        }
+        var from = shownSave;
+        var start = performance.now();
+        var dur = 420;
+        flapEl.classList.remove("bump");
+        void flapEl.offsetWidth;
+        flapEl.classList.add("bump");
+        function frame(now) {
+          var t = Math.min(1, (now - start) / dur);
+          var e = 1 - Math.pow(1 - t, 3);
+          var v = Math.round(from + (target - from) * e);
+          shownSave = v;
+          saveEl.textContent = num(v);
+          if (t < 1) {
+            requestAnimationFrame(frame);
+          } else {
+            shownSave = target;
+            saveEl.textContent = num(target);
+          }
+        }
+        requestAnimationFrame(frame);
+      }
+      function render(animate) {
+        var r = compute();
+        animateSave(r.save, animate);
+        retailEl.textContent = fmt(r.retail);
+        eliteEl.textContent = fmt(r.elite);
+        barElite.style.width = (r.elite / r.retail * 100).toFixed(1) + "%";
+        perTripEl.textContent = fmt(r.perTrip);
+        pctEl.textContent = r.pct + "%";
+        nightsTotalEl.textContent = num(r.nights);
+        var d = I18N[lang];
+        announceEl.textContent = d.saveAnnounce.replace("{v}", fmt(r.save));
+      }
+      function applyLang() {
+        var d = I18N[lang];
+        document.documentElement.lang = lang;
+        document.querySelectorAll("[data-i18n]").forEach(function (el) {
+          var k = el.getAttribute("data-i18n");
+          if (Object.prototype.hasOwnProperty.call(d, k)) el.textContent = d[k];
+        });
+        document.querySelectorAll("[data-i18n-aria]").forEach(function (el) {
+          var k = el.getAttribute("data-i18n-aria");
+          if (Object.prototype.hasOwnProperty.call(d, k)) el.setAttribute("aria-label", d[k]);
+        });
+        document.querySelectorAll("a[data-form-link]").forEach(function (a) {
+          a.href = FORMS[lang];
+        });
+        document.querySelectorAll(".lang button").forEach(function (b) {
+          b.setAttribute("aria-pressed", String(b.dataset.lang === lang));
+        });
+        updateDynamicLabels();
+        render(false);
+      }
+
+      document.querySelectorAll(".stay").forEach(function (b) {
+        b.addEventListener("click", function () {
+          state.stay = b.dataset.stay;
+          document.querySelectorAll(".stay").forEach(function (x) {
+            x.setAttribute("aria-pressed", String(x === b));
+          });
+          render(true);
+        });
+      });
+      tripsEl.addEventListener("input", function () {
+        state.trips = Number(tripsEl.value);
+        paintRange(tripsEl);
+        updateDynamicLabels();
+        render(true);
+      });
+      nightsEl.addEventListener("input", function () {
+        state.nights = Number(nightsEl.value);
+        paintRange(nightsEl);
+        updateDynamicLabels();
+        render(true);
+      });
+      document.querySelectorAll(".lang button").forEach(function (b) {
+        b.addEventListener("click", function () {
+          if (lang === b.dataset.lang) return;
+          lang = b.dataset.lang;
+          try { localStorage.setItem("gel-lang", lang); } catch (e) {}
+          applyLang();
+        });
+      });
+
+      paintRange(tripsEl);
+      paintRange(nightsEl);
+      applyLang();
+    })();
+  </script>
+</body>
+</html>
