@@ -270,4 +270,10 @@
     <xhtml:link rel="alternate" hreflang="zh-SG" href="https://radical009.github.io/koreandreammaker/blog/zbd-zh-sg.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/blog/zbd.html" />
   </url>
+  <url>
+    <loc>https://radical009.github.io/koreandreammaker/hub/</loc>
+    <lastmod>2026-12-20</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.7</priority>
+  </url>
 </urlset>
