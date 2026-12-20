@@ -1,0 +1,251 @@
+<!DOCTYPE html>
+<html lang="zh-SG">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>玩游戏累积比特币 sats：ZBD 与 Wallet of Satoshi 入门</title>
+  <meta name="description" content="新加坡、马来西亚读者入门：用 ZBD 免费 App 玩手机游戏、答每日投票、做任务累积比特币 sats，并用 Wallet of Satoshi 钱包接收。本文并非针对中国大陆地区。" />
+  <link rel="canonical" href="https://radical009.github.io/koreandreammaker/blog/zbd-zh-sg.html" />
+  <meta name="keywords" content="玩游戏赚比特币, ZBD App, sats, 闪电网络, Wallet of Satoshi" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="玩游戏累积比特币 sats：ZBD 与 Wallet of Satoshi 入门" />
+  <meta property="og:description" content="新加坡、马来西亚读者入门：用 ZBD 免费 App 玩手机游戏、答每日投票、做任务累积比特币 sats，并用 Wallet of Satoshi 钱包接收。本文并非针对中国大陆地区。" />
+  <meta property="og:url" content="https://radical009.github.io/koreandreammaker/blog/zbd-zh-sg.html" />
+  <meta property="og:locale" content="zh_SG" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="alternate" hreflang="zh-SG" href="https://radical009.github.io/koreandreammaker/blog/zbd-zh-sg.html" />
+  <link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/blog/zbd.html" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "玩游戏累积比特币 sats：ZBD 与 Wallet of Satoshi 入门", "description": "新加坡、马来西亚读者入门：用 ZBD 免费 App 玩手机游戏、答每日投票、做任务累积比特币 sats，并用 Wallet of Satoshi 钱包接收。本文并非针对中国大陆地区。", "inLanguage": "zh-SG", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://radical009.github.io/koreandreammaker/blog/zbd-zh-sg.html"}, "url": "https://radical009.github.io/koreandreammaker/blog/zbd-zh-sg.html", "keywords": "玩游戏赚比特币, ZBD App, sats, 闪电网络, Wallet of Satoshi", "author": {"@type": "Organization", "name": "Play & Earn Sats · ZBD Guide"}, "publisher": {"@type": "Organization", "name": "Play & Earn Sats · ZBD Guide"}}</script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ground: #F3EDE1;
+      --card: #FBF7EE;
+      --text: #0C1B2E;
+      --text-soft: #35475D;
+      --quiet: #586779;
+      --line: rgba(12, 27, 46, .14);
+      --dash: rgba(12, 27, 46, .30);
+      --gold: #9A6B22;
+      --gold-soft: rgba(154, 107, 34, .13);
+      --btn: #E7C57E;
+      --btn-edge: rgba(96, 66, 14, .38);
+      --btn-text: #0B1A2C;
+      --btn-hover: #F1D491;
+      --bar-bg: rgba(243, 237, 225, .9);
+      --shadow: 0 22px 46px -28px rgba(12, 27, 46, .5);
+      --focus: #0C1B2E;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #071221;
+        --card: #0C1D31;
+        --text: #F3ECDD;
+        --text-soft: #D2D9E4;
+        --quiet: #A3B0C1;
+        --line: rgba(243, 236, 221, .15);
+        --dash: rgba(243, 236, 221, .28);
+        --gold: #E0BE7C;
+        --gold-soft: rgba(224, 190, 124, .14);
+        --btn: #E7C57E;
+        --btn-edge: rgba(0, 0, 0, .45);
+        --btn-text: #08131F;
+        --btn-hover: #F2D492;
+        --bar-bg: rgba(7, 18, 33, .9);
+        --shadow: 0 24px 50px -26px rgba(0, 0, 0, .75);
+        --focus: #F3ECDD;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol, li { margin: 0; padding: 0; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .display { font-family: "Bodoni Moda", Hahmlet, Georgia, "Times New Roman", serif; font-weight: 800; letter-spacing: -.015em; text-wrap: balance; }
+    .cond { font-family: "Barlow Condensed", Pretendard, "Arial Narrow", sans-serif; }
+
+    .topbar { position: sticky; top: 0; z-index: 30; background: var(--bar-bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .topbar-inner { max-width: 1080px; margin: 0 auto; padding: 9px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-family: "Barlow Condensed", Pretendard, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; line-height: 1.15; text-decoration: none; color: var(--text); }
+    .brand-mark { width: 22px; height: 22px; flex: none; color: var(--gold); }
+    .nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav a.navlink { padding: 8px 10px; font-size: 14px; font-weight: 700; color: var(--text-soft); text-decoration: none; border-radius: 8px; }
+    .nav a.navlink:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 14px; border: 1px solid transparent; font-weight: 800; font-size: 15px; line-height: 1.2; text-align: center; text-decoration: none; transition: background .18s ease; }
+    .btn-primary { background: var(--btn); border-color: var(--btn-edge); color: var(--btn-text); box-shadow: 0 12px 24px -14px rgba(122, 86, 24, .8), inset 0 1px 0 rgba(255, 255, 255, .55); }
+    .btn-primary:hover { background: var(--btn-hover); }
+    .btn-ghost { background: transparent; border-color: var(--dash); color: var(--text); }
+
+    .page-head { padding: 46px 0 8px; }
+    .kicker { font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+    .page-head h1 { margin-top: 10px; font-size: clamp(30px, 5vw, 46px); line-height: 1.16; max-width: 22ch; }
+    .lede { margin-top: 14px; max-width: 68ch; font-size: 17px; color: var(--text-soft); }
+    .head-actions { margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .post-wrap { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+    .post { padding: 34px 0 10px; }
+    .post-head { margin-bottom: 26px; }
+    .lang-badge { display: inline-block; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--gold); font-family: "Barlow Condensed", Pretendard, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+    .post-head h1 { margin-top: 14px; font-size: clamp(28px, 4.6vw, 42px); line-height: 1.2; }
+    .post-meta { margin-top: 12px; font-size: 13.5px; color: var(--quiet); }
+
+    .post-body { font-size: 17px; line-height: 1.8; }
+    .post-body h2 { margin: 34px 0 10px; font-size: clamp(21px, 2.8vw, 26px); line-height: 1.3; font-weight: 800; }
+    .post-body h3 { margin: 26px 0 8px; font-size: 19px; line-height: 1.35; font-weight: 800; }
+    .post-body p { margin: 0 0 16px; }
+    .post-body ul, .post-body ol { margin: 0 0 18px; padding-left: 24px; }
+    .post-body ul { list-style: disc; }
+    .post-body ol { list-style: decimal; }
+    .post-body li { margin: 0 0 8px; padding-left: 4px; }
+    .post-body strong { font-weight: 800; }
+    .post-body a { color: var(--gold); font-weight: 700; text-underline-offset: 3px; }
+    .post-body a:hover { text-decoration-thickness: 2px; }
+    .post-body .rule { margin: 30px 0 24px; border: 0; border-top: 1px dashed var(--dash); }
+    .post-body .cta-callout { padding: 16px 18px; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 12px; background: var(--card); }
+    .post-body .post-note { font-size: 13.5px; line-height: 1.65; color: var(--quiet); }
+    .tags { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .tags span.label { font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--quiet); }
+    .tags a, .tags span.tag { display: inline-block; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 12.5px; color: var(--text-soft); text-decoration: none; }
+
+    .post-nav { margin-top: 30px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; }
+    .post-nav a { color: var(--gold); font-weight: 700; text-decoration: none; }
+    .post-nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .other-langs { margin-top: 18px; font-size: 13.5px; color: var(--quiet); }
+    .other-langs a { color: var(--gold); font-weight: 700; text-decoration: none; margin-right: 10px; white-space: nowrap; }
+    .other-langs a:hover { text-decoration: underline; }
+
+    /* hub */
+    .lang-section { padding: 26px 0 6px; }
+    .lang-section > h2 { display: flex; align-items: baseline; gap: 10px; font-size: 22px; font-weight: 800; margin-bottom: 14px; }
+    .lang-section > h2 small { font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--quiet); }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+    .card h3 { font-size: 19px; line-height: 1.35; font-weight: 800; }
+    .card h3 a { text-decoration: none; }
+    .card h3 a:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+    .card p { font-size: 14.5px; line-height: 1.6; color: var(--text-soft); }
+    .card .more { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 800; color: var(--gold); text-decoration: none; }
+    .card .more:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    footer { margin-top: 46px; padding: 30px 0 34px; border-top: 1px solid var(--line); }
+    .foot-brand { font-family: "Bodoni Moda", Hahmlet, Georgia, serif; font-weight: 700; font-size: 19px; }
+    .foot-id { margin-top: 8px; font-size: 12.5px; line-height: 1.55; color: var(--text-soft); font-weight: 700; }
+    .foot-note { margin-top: 6px; max-width: 74ch; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+    .foot-links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; }
+    .foot-links a { color: var(--gold); font-weight: 700; text-underline-offset: 3px; }
+    @media (max-width: 560px) {
+      .nav a.navlink { display: none; }
+      .page-head { padding-top: 32px; }
+    }
+
+  </style>
+</head>
+<body>
+    <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="zbd.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="4.2" ry="9" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3.4 12h17.2M5 7.2h14M5 16.8h14" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>Play &amp; Earn Sats · ZBD Guide</span></a>
+      <nav class="nav" aria-label="Site navigation">
+        <a class="navlink" href="zbd.html">Track 3 Guides</a>
+        <a class="navlink" href="index.html">All Guides</a>
+        <a class="btn btn-primary" href="https://zbd.link/hcHi/invite?af_sub1=PWXL24" target="_blank" rel="noopener">Open ZBD invite link</a>
+      </nav>
+    </div>
+  </header>
+<main class="post-wrap">
+    <article class="post" lang="zh-SG">
+      <header class="post-head">
+        <span class="lang-badge">简体中文 · Track 3</span>
+        <h1 class="display">玩游戏累积比特币 sats：ZBD 与 Wallet of Satoshi 入门</h1>
+        <p class="post-meta">Play &amp; Earn Sats · ZBD Guide · 简体中文 · Simplified Chinese (Singapore / Malaysia)</p>
+      </header>
+      <div class="post-body">
+<p>本文面向新加坡与马来西亚读者，并非针对中国大陆地区；请读者依所在地法律法规与 App 使用条款自行判断是否适合使用。</p>
+<p>“玩手机游戏也能拿到比特币？”听起来像夸张广告，但如果你把它理解成“用零碎时间换取很少量、但真实的 satoshi（sats）”，就会比较接近现实。这篇文章介绍 ZBD 这款免费手机 App 的玩法、可以累积到什么程度、邀请链接与限时奖励的条件，以及第一次接触闪电网络时可以使用的 Wallet of Satoshi 钱包。</p>
+<h2>ZBD 是什么？免费 App 的玩法</h2>
+<p>ZBD 是一款可在应用商店下载的免费手机 App，透过比特币的闪电网络（Lightning Network）发送小额 sats。它的概念很简单：在 App 内完成指定活动，例如玩合作的手游、回答每日投票、完成任务或观看短广告，就能获得为数不多的 sats 奖励。</p>
+<p>闪电网络是比特币的支付网络，特点是转账速度快、手续费低，适合这种几 sats 到几十 sats 的小额发送。你不需要先买一整颗比特币，也不需要理解复杂的技术细节，只要按照 App 内的指示操作即可。</p>
+<h2>在 ZBD 累积 sats 的 4 种常见方式</h2>
+<p>不同时间、不同地区的 App 任务会有所变动，以下是常见的几种：</p>
+<ul>
+  <li><strong>玩指定的手机游戏</strong>：App 内会列出合作游戏与任务条件，依照指示下载并完成指定进度后，可依任务说明获得 sats。</li>
+  <li><strong>回答每日投票（Daily Poll）</strong>：每天花几秒回答一道简单问题，通常可获得少量 sats。</li>
+  <li><strong>完成 App 内任务</strong>：例如尝试新功能、连续登录或完成指定活动，依各任务公告为准。</li>
+  <li><strong>观看短广告</strong>：在 App 提供广告奖励时，观看数十秒的短片可获得少量 sats。</li>
+</ul>
+<p>请留意：每一项任务都有各自的条件与名额，<strong>不是每个任务都保证有奖励，也不是每个地区都提供相同活动</strong>；实际内容请以 App 内当下显示为准。</p>
+<h2>现实预期：小额、慢速、不保证</h2>
+<p>先说清楚最重要的事：ZBD 不是工作，不是被动收入，也不是快速致富的方法。每次活动的奖励通常只有几 sats 到几十 sats，需要慢慢累积，金额会因任务、地区与活动档期而异。</p>
+<p>另外也要知道：</p>
+<ul>
+  <li>奖励内容、汇率换算、可使用地区与提领规则都可能随时调整。</li>
+  <li>提领时偶尔可能因闪电网络状况或服务器问题而暂时失败；失败时请依 App 内说明处理，稍后再试。</li>
+  <li>本文是使用方式介绍，不是投资建议，也不保证任何收益或结果。</li>
+</ul>
+<p>把它当成打发零碎时间、顺便认识比特币闪电网络的娱乐，会是比较健康的心态。</p>
+<h2>邀请链接、邀请码与限时奖励</h2>
+<p>如果你想从邀请链接开始，可以使用以下链接与邀请码：</p>
+<ul>
+  <li>邀请链接：<a href="https://zbd.link/hcHi/invite?af_sub1=PWXL24" target="_blank" rel="noopener">https://zbd.link/hcHi/invite?af_sub1=PWXL24</a></li>
+  <li>邀请码：<strong>PWXL24</strong></li>
+</ul>
+<p>关于邀请奖励，请注意以下条件：新用户透过邀请链接注册后，仍需要在 App 内完成指定条件或任务，邀请人与被邀请人才有可能获得奖励；官方也可能不时推出限时邀请活动，例如双方各可获得约 $2 等值奖励的优惠，但这类活动属期间限定，资格、金额与结束时间以 App 内公告为准，可能随时结束或变更，<strong>并非注册就无条件获得，也不保证一定有</strong>。</p>
+<h2>Wallet of Satoshi：第一次体验闪电钱包</h2>
+<p>累积了 sats 之后，你需要一个可以接收闪电付款的钱包。Wallet of Satoshi 是一款操作简单的手机闪电钱包，支持 iOS 与 Android，可在应用商店下载；下载后依画面指示完成设置，就能取得个人的闪电地址（类似电子邮件地址的格式）并接收 sats。</p>
+<p>如果你是第一次接触闪电网络，可以先用 Wallet of Satoshi 体验一次收款：若你透过上方邀请链接注册 ZBD 并设置好 Wallet of Satoshi，有机会收到我个人自掏腰包发送的 1 sat 体验入账。这是个人小额测试、名额有限、送完为止，<strong>并非 ZBD 或 Wallet of Satoshi 官方活动</strong>，也不代表之后会持续赠送。想领取的话，可在留言或私讯提供你的闪电地址（或一张 1 sat 的闪电发票），我会依序处理。</p>
+<h2>常见问题 FAQ</h2>
+<h3>ZBD 的奖励会一直持续吗？</h3>
+<p>不一定。奖励与任务内容会依 App 内活动与营运状况调整，金额也可能时多时少，并非保证持续发放固定金额；请以 App 内实际显示为准。</p>
+<h3>我需要先买比特币或付钱才能开始吗？</h3>
+<p>不需要。ZBD 是免费 App，你可以透过 App 内提供的任务累积 sats，不必先投入本金。若游戏内有额外课金项目，则属个人选择，建议先在免费范围内使用。</p>
+<h3>提领失败怎么办？</h3>
+<p>如果遇到提领失败，可能与闪电网络状况或服务器有关。请先依 App 内显示的说明处理，稍后再试；若问题持续，请透过 App 内的客服渠道询问。</p>
+<h2>开始之前的最后提醒</h2>
+<ul>
+  <li>不要把 ZBD 当成稳定收入来源，也不要为了奖励而花钱课金。</li>
+  <li>只使用你信任的设备与钱包，不要将钱包信息提供给他人。</li>
+  <li>加密货币价格会波动，本文不构成投资建议。</li>
+</ul>
+<p>如果你想利用零碎时间试试看，可以从下方链接开始：</p>
+<p><strong>ZBD 邀请链接</strong>：<a href="https://zbd.link/hcHi/invite?af_sub1=PWXL24" target="_blank" rel="noopener">https://zbd.link/hcHi/invite?af_sub1=PWXL24</a>（邀请码：PWXL24）</p>
+<hr class="rule" />
+<p>披露：透过本文链接注册，当方可能获得推荐奖励。奖励依新用户注册与 App 内条件而定，并非保证收益，亦非投资建议。</p>
+      </div>
+      <div class="tags"><span class="label">Tags</span><span class="tag">玩游戏赚比特币</span><span class="tag">ZBD App</span><span class="tag">sats</span><span class="tag">闪电网络</span><span class="tag">Wallet of Satoshi</span></div>
+      <nav class="post-nav" aria-label="Guide navigation">
+        <a href="zbd.html">← All Track 3 Guides</a>
+        <a href="https://zbd.link/hcHi/invite?af_sub1=PWXL24" target="_blank" rel="noopener">Open ZBD invite link (PWXL24)</a>
+        <a href="index.html">All Guides</a>
+      </nav>
+      <div class="other-langs">Other Track 3 guides: 
+          <a href="zbd-en.html" hreflang="en" lang="en">English</a>
+          <a href="zbd-ja.html" hreflang="ja" lang="ja">日本語</a>
+          <a href="zbd-zh-tw.html" hreflang="zh-TW" lang="zh-TW">繁體中文</a></div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="foot-brand">Play &amp; Earn Sats · ZBD Guide</p>
+      <p class="foot-note">Compensation may be received when you join through our links. Rewards depend on new-user sign-up and in-app conditions and are not guaranteed. This is not financial advice. ZBD and Wallet of Satoshi are third-party services; features, rates and availability may change.</p>
+      <p class="foot-links">
+        <a href="https://zbd.link/hcHi/invite?af_sub1=PWXL24" target="_blank" rel="noopener">ZBD invite link (PWXL24)</a>
+        <a href="zbd.html">Track 3 Guides</a>
+        <a href="index.html">All Guides</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
