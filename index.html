@@ -289,7 +289,7 @@
       letter-spacing: -.01em;
     }
     .hero-actions { display: flex; flex-wrap: wrap; gap: 12px; width: 100%; }
-    .hero-trust { font-size: 13.5px; font-weight: 600; line-height: 1.45; color: var(--quiet); }
+    .hero-trust { font-size: 14.5px; font-weight: 700; line-height: 1.5; color: var(--text-soft); }
 
     /* boarding pass */
     .pass { max-width: 470px; width: 100%; margin: 0 auto; display: grid; gap: 14px; }
@@ -358,7 +358,7 @@
       letter-spacing: -.018em;
       text-wrap: balance;
     }
-    .sec-head p { color: var(--quiet); font-size: 15.5px; line-height: 1.55; }
+    .sec-head p { color: var(--quiet); font-size: 16px; line-height: 1.6; }
 
     /* ---------- structure comparison ---------- */
     .cmp { --pad: 20px; display: grid; gap: 16px; }
@@ -391,7 +391,7 @@
     .cmp-table td.cmp-elite-col { padding-left: 12px; padding-right: 12px; }
     .cmp-table tbody tr:last-child td.cmp-elite-col { border-radius: 0 0 10px 10px; }
     .cmp-table tbody td:not(.cmp-elite-col) { padding-right: 16px; }
-    .cmp-note { font-size: 12.5px; line-height: 1.5; color: var(--quiet); font-weight: 600; }
+    .cmp-note { font-size: 13.5px; line-height: 1.55; color: var(--quiet); font-weight: 600; }
     .cmp-cta { width: 100%; }
 
     /* ---------- guest pass steps ---------- */
@@ -425,23 +425,25 @@
       box-shadow: inset 0 0 0 1px rgba(255, 255, 255, .06);
     }
     .gate h3 { font-size: 17.5px; font-weight: 800; line-height: 1.3; letter-spacing: -.01em; align-self: center; }
-    .gate p { font-size: 14.5px; line-height: 1.55; color: var(--text-soft); }
+    .gate p { font-size: 15px; line-height: 1.6; color: var(--text-soft); }
     .gp-action { margin-top: 18px; display: grid; gap: 10px; justify-items: start; }
     .gp-action .btn { width: 100%; }
-    .gp-fine { font-size: 12.5px; line-height: 1.5; color: var(--quiet); font-weight: 600; }
+    .gp-fine { font-size: 13.5px; line-height: 1.55; color: var(--quiet); font-weight: 600; }
 
     /* ---------- measured proof cards (right before Guest Pass CTA) ---------- */
     .proof-cards { margin-top: 18px; display: grid; gap: 10px; }
     .proof-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
     .proof-head h3 { font-size: 16px; font-weight: 800; line-height: 1.3; }
-    .proof-head p { font-size: 12.5px; color: var(--quiet); font-weight: 600; }
+    .proof-head p { font-size: 13.5px; color: var(--quiet); font-weight: 600; }
     .proof-grid { display: grid; gap: 10px; grid-template-columns: 1fr; }
     @media (min-width: 640px) { .proof-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
     .proof-card { padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); display: grid; gap: 3px; align-content: start; }
     .proof-card .pc-city { font-size: 13px; font-weight: 800; letter-spacing: .02em; color: var(--text-soft); }
     .proof-card .pc-val { font-family: "Bodoni Moda", Hahmlet, Georgia, serif; font-size: 24px; font-weight: 800; line-height: 1.15; color: var(--gold); }
     .proof-card.pc-lose .pc-val { color: var(--text); }
-    .proof-card .pc-note { font-size: 12.5px; line-height: 1.45; color: var(--quiet); font-weight: 600; }
+    .proof-card .pc-note { font-size: 13.5px; line-height: 1.5; color: var(--quiet); font-weight: 600; }
+    .proof-cta { margin-top: 12px; text-align: center; font-size: 14.5px; font-weight: 700; }
+    .proof-cta a { color: var(--gold); text-underline-offset: 3px; }
 
     /* ---------- tracks ---------- */
     .track-grid { display: grid; gap: 16px; }
@@ -625,7 +627,7 @@
               <span data-i18n="heroTitleA">Try Member Rates Free.</span>
               <span class="gilt" data-i18n="heroTitleB">Start with a Guest Pass.</span>
             </h1>
-            <p class="hero-sub" data-i18n="heroSub">Request a free Guest Pass by 1-minute form and compare member travel rates on your own trip — before you decide. Delivered 1:1 on WhatsApp or Telegram.</p>
+            <p class="hero-sub" data-i18n="heroSub">Same room, same dates — measured 21 Dec 2026: Singapore 3 nights −$282 vs Agoda · Tokyo −$76+ · Bangkok +$15. Request a free Guest Pass and check your own dates before you pay.</p>
             <div class="hero-actions">
               <a class="btn btn-primary" data-cta="guestpass_cta" data-position="hero" data-form-link data-link="guestpass" target="_blank" rel="noopener" href="https://bit.ly/3YhX6xl">
                 <span data-i18n="heroCta">Get a Free Guest Pass</span>
@@ -636,8 +638,8 @@
                 <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M10 4v11M5.5 10.5L10 15l4.5-4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
             </div>
-            <p class="hero-trust" data-i18n="heroTrust">1-minute form · Free Guest Pass · No payment, no obligation</p>
-            <p class="gp-fine" data-i18n="gpPartnerNote">Opens a 1-minute Google Form — free to submit, no credit card required. We reply 1:1 within 24h with your Guest Pass and a rate breakdown for your trip.</p>
+            <p class="hero-trust" data-i18n="heroTrust">About 60 seconds · Name, email + consent only · No card required</p>
+            <p class="gp-fine" data-i18n="gpPartnerNote">Opens a 1-minute Google Form. The Guest Pass link appears right after you submit. We reply 1:1 within 24 hours with a rate breakdown for your trip.</p>
           </div>
 
           <aside class="pass ticket" data-i18n-aria="passAria" aria-label="Guest Pass: retail vs ELITE member rates">
@@ -728,7 +730,7 @@
             <span data-i18n="cmpCta">Get a Free Guest Pass</span>
             <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <p class="gp-fine" data-i18n="gpPartnerNote" style="margin-top:8px">Opens a 1-minute Google Form — free to submit, no credit card required. We reply 1:1 within 24h with your Guest Pass and a rate breakdown for your trip.</p>
+          <p class="gp-fine" data-i18n="gpPartnerNote" style="margin-top:8px">Opens a 1-minute Google Form. The Guest Pass link appears right after you submit. We reply 1:1 within 24 hours with a rate breakdown for your trip.</p>
         </div>
       </div>
     </section>
@@ -738,24 +740,24 @@
       <div class="wrap">
         <header class="sec-head">
           <h2 data-i18n="gpTitle">Your free Guest Pass, issued 1:1.</h2>
-          <p data-i18n="gpSub">Pass codes are never posted on this page. Every Guest Pass is issued individually after a 1-minute form — so it reaches the right person.</p>
+          <p data-i18n="gpSub">Pass codes are never posted here. Send the 1-minute form and we issue your Guest Pass 1:1.</p>
         </header>
 
         <ol class="gates">
           <li class="gate">
             <span class="gate-no" aria-hidden="true">01</span>
             <h3 data-i18n="gp1Title">1-minute form</h3>
-            <p data-i18n="gp1Body">Share your name, email and WhatsApp or Telegram ID. Free — no payment, no obligation.</p>
+            <p data-i18n="gp1Body">Enter your name and email (+ consent). Destination and WhatsApp are optional. Free — no payment, no obligation.</p>
           </li>
           <li class="gate">
             <span class="gate-no" aria-hidden="true">02</span>
-            <h3 data-i18n="gp2Title">1:1 confirmation</h3>
-            <p data-i18n="gp2Body">We message you on WhatsApp or Telegram to confirm your travel details and answer questions about how the Guest Pass works.</p>
+            <h3 data-i18n="gp2Title">Guest Pass link on screen</h3>
+            <p data-i18n="gp2Body">Submit the form and the official Guest Pass link appears on screen. No waiting for an email.</p>
           </li>
           <li class="gate">
             <span class="gate-no" aria-hidden="true">03</span>
-            <h3 data-i18n="gp3Title">Guest Pass sent privately</h3>
-            <p data-i18n="gp3Body">Your Guest Pass is delivered to you 1:1 on WhatsApp, Telegram or email — never exposed publicly. Compare rates on your own trip; ELITE onboarding only if it fits.</p>
+            <h3 data-i18n="gp3Title">Compare before you pay</h3>
+            <p data-i18n="gp3Body">Use the Guest Pass to compare member rates on your own dates. We also reply 1:1 within 24 hours with a rate breakdown. ELITE onboarding only if it fits.</p>
           </li>
         </ol>
 
@@ -778,17 +780,19 @@
             <div class="proof-card pc-lose">
               <span class="pc-city" data-i18n="pc3City">🇹🇭 Bangkok</span>
               <strong class="pc-val" data-i18n="pc3Val">+$15</strong>
-              <span class="pc-note" data-i18n="pc3Note">Agoda was $15 cheaper — honest comparison, shown on purpose</span>
+              <span class="pc-note" data-i18n="pc3Note">Agoda was $15 cheaper. Shown on purpose.</span>
             </div>
           </div>
         </div>
+
+        <p class="proof-cta"><a href="#guestpass" data-i18n="proofCta">Want to check rates on your own dates? Get a Free Guest Pass below.</a></p>
 
         <div class="gp-action">
           <a class="btn btn-primary" data-cta="guestpass_cta" data-event="submit_guestpass_form" data-position="guestpass" data-form-link data-link="guestpass" target="_blank" rel="noopener" href="https://bit.ly/3YhX6xl">
             <span data-i18n="gpCta">Get a Free Guest Pass</span>
             <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <p class="gp-fine" data-i18n="gpPartnerNote">Opens a 1-minute Google Form — free to submit, no credit card required. We reply 1:1 within 24h with your Guest Pass and a rate breakdown for your trip.</p>
+          <p class="gp-fine" data-i18n="gpPartnerNote">Opens a 1-minute Google Form. The Guest Pass link appears right after you submit. We reply 1:1 within 24 hours with a rate breakdown for your trip.</p>
           <p class="gp-fine" data-i18n="gpFine">Guest Pass availability is limited and issued at our discretion. No payment is requested on this page.</p>
         </div>
       </div>
@@ -906,7 +910,7 @@
 
   <div class="cta-bar">
     <div class="cta-inner">
-      <p class="cta-note" data-i18n="stickyLabel">Free Guest Pass · 1-minute form</p>
+      <p class="cta-note" data-i18n="stickyLabel">Free Guest Pass · 1-minute form · No credit card required</p>
       <a class="btn btn-primary" data-cta="guestpass_cta" data-position="sticky" data-form-link data-link="guestpass" target="_blank" rel="noopener" href="https://bit.ly/3YhX6xl">
         <span data-i18n="stickyCta">Get a Free Guest Pass</span>
         <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
@@ -1014,10 +1018,10 @@
           passAria: "Guest Pass: retail vs ELITE member rates",
           heroTitleA: "Try Member Rates Free.",
           heroTitleB: "Start with a Guest Pass.",
-          heroSub: "Request a free Guest Pass by 1-minute form and compare member travel rates on your own trip — before you decide. Delivered 1:1 on WhatsApp or Telegram.",
+          heroSub: "Same room, same dates — measured 21 Dec 2026: Singapore 3 nights −$282 vs Agoda · Tokyo −$76+ · Bangkok +$15. Request a free Guest Pass and check your own dates before you pay.",
           heroCta: "Get a Free Guest Pass",
           heroCta2: "Compare booking structures",
-          heroTrust: "1-minute form · Free Guest Pass · No payment, no obligation",
+          heroTrust: "About 60 seconds · Name, email + consent only · No card required",
           passBoarding: "GUEST PASS",
           passRouteA: "RETAIL",
           passRouteACity: "Standard public rates",
@@ -1052,13 +1056,13 @@
           cmpNote: "Structure comparison only. Company and brand names are not shown on this page; the partner's brand appears on the official Guest Pass page. Savings vary by trip and are not guaranteed.",
           cmpCta: "Get a Free Guest Pass",
           gpTitle: "Your free Guest Pass, issued 1:1.",
-          gpSub: "Pass codes are never posted on this page. Every Guest Pass is issued individually after a 1-minute form — so it reaches the right person.",
+          gpSub: "Pass codes are never posted here. Send the 1-minute form and we issue your Guest Pass 1:1.",
           gp1Title: "1-minute form",
-          gp1Body: "Share your name, email and WhatsApp or Telegram ID. Free — no payment, no obligation.",
-          gp2Title: "1:1 confirmation",
-          gp2Body: "We message you on WhatsApp or Telegram to confirm your travel details and answer questions about how the Guest Pass works.",
-          gp3Title: "Guest Pass sent privately",
-          gp3Body: "Your Guest Pass is delivered to you 1:1 on WhatsApp, Telegram or email — never exposed publicly. Compare rates on your own trip; ELITE onboarding only if it fits.",
+          gp1Body: "Enter your name and email (+ consent). Destination and WhatsApp are optional. Free — no payment, no obligation.",
+          gp2Title: "Guest Pass link on screen",
+          gp2Body: "Submit the form and the official Guest Pass link appears on screen. No waiting for an email.",
+          gp3Title: "Compare before you pay",
+          gp3Body: "Use the Guest Pass to compare member rates on your own dates. We also reply 1:1 within 24 hours with a rate breakdown. ELITE onboarding only if it fits.",
           gpCta: "Get a Free Guest Pass",
           gpFine: "Guest Pass availability is limited and issued at our discretion. No payment is requested on this page.",
           proofTitle: "Measured 21 Dec 2026 — same room, same dates.",
@@ -1071,8 +1075,9 @@
           pc2Note: "Member $719 vs Booking.com $795 + tax · Twin Room, 3 nights",
           pc3City: "🇹🇭 Bangkok",
           pc3Val: "+$15",
-          pc3Note: "Agoda was $15 cheaper — honest comparison, shown on purpose",
-          gpPartnerNote: "Opens a 1-minute Google Form — free to submit, no credit card required. We reply 1:1 within 24h with your Guest Pass and a rate breakdown for your trip.",
+          pc3Note: "Agoda was $15 cheaper. Shown on purpose.",
+          proofCta: "Want to check rates on your own dates? Get a Free Guest Pass below.",
+          gpPartnerNote: "Opens a 1-minute Google Form. The Guest Pass link appears right after you submit. We reply 1:1 within 24 hours with a rate breakdown for your trip.",
           tracksTitle: "Next: ELITE Membership Inquiry",
           tracksSub: "Already compared rates with your free Guest Pass? Send a 1-minute ELITE Membership Inquiry if a membership fits your travel plans — Travel Membership or the Global ELITE Partner track.",
           track1No: "TRACK 01",
@@ -1104,7 +1109,7 @@
           a4: "No. You get 1:1 onboarding, simple scripts and a repeatable system. As in any business, results depend on your own effort and consistency.",
           q5: "Can I use both tracks together?",
           a5: "Yes. Many start with Travel Membership for their own trips, then move into the Partner track. Choose “Both” on the form.",
-          stickyLabel: "Free Guest Pass · 1-minute form",
+          stickyLabel: "Free Guest Pass · 1-minute form · No credit card required",
           stickyCta: "Get a Free Guest Pass",
           footerBrand: "Global Travel Platform · ELITE",
           footerId: "Independent Lifestyle Ambassador",
@@ -1116,10 +1121,10 @@
           passAria: "게스트 패스: 정가 대비 ELITE 멤버가",
           heroTitleA: "멤버가, 먼저 무료로.",
           heroTitleB: "게스트 패스로 시작하세요.",
-          heroSub: "1분 폼으로 무료 게스트 패스를 신청하고, 내 여행 일정으로 멤버가를 직접 비교해 본 뒤 결정하세요. WhatsApp·텔레그램으로 1:1 전달해 드립니다.",
+          heroSub: "같은 호텔, 같은 날짜 — 2026-12-21 실측: 싱가포르 3박 −$282 vs Agoda · 도쿄 −$76+ · 방콕 +$15. 무료 게스트 패스로 내 날짜를 먼저 확인하세요.",
           heroCta: "무료 게스트 패스 받기",
           heroCta2: "예약 구조 비교해 보기",
-          heroTrust: "1분 폼 · 무료 게스트 패스 · 결제 없음, 의무 없음",
+          heroTrust: "약 60초 · 이름/이메일(+동의)만 · 카드 불필요",
           passBoarding: "게스트 패스",
           passRouteA: "정가",
           passRouteACity: "일반 공개 예약가",
@@ -1154,13 +1159,13 @@
           cmpNote: "구조 비교 전용 — 이 페이지에는 회사·브랜드명이 표시되지 않으며, 파트너 브랜드는 공식 게스트 패스 페이지에 표시됩니다. 절약액은 여행마다 다르며 할인은 보장되지 않습니다.",
           cmpCta: "무료 게스트 패스 받기",
           gpTitle: "무료 게스트 패스, 1:1로 발급합니다.",
-          gpSub: "패스 코드는 이 페이지에 공개하지 않습니다. 모든 게스트 패스는 1분 폼 접수 후 한 사람씩 1:1로 발급됩니다.",
+          gpSub: "패스 코드는 이 페이지에 공개하지 않습니다. 1분 폼을 보내면 게스트 패스를 1:1로 발급합니다.",
           gp1Title: "1분 폼 제출",
-          gp1Body: "이름·이메일·WhatsApp 또는 텔레그램 ID만 남기면 끝. 무료이며 결제나 의무는 없습니다.",
-          gp2Title: "1:1 확인",
-          gp2Body: "WhatsApp·텔레그램으로 연락드려 여행 일정을 확인하고, 게스트 패스 이용 방법을 안내해 드립니다.",
-          gp3Title: "게스트 패스 비공개 전달",
-          gp3Body: "게스트 패스는 WhatsApp·텔레그램·이메일로 1:1 전달되며 공개되지 않습니다. 내 여행으로 직접 비교해 보고, 맞을 때만 ELITE 온보딩을 진행하세요.",
+          gp1Body: "이름·이메일(+동의)만 입력하세요. 목적지·WhatsApp은 선택이에요. 무료이며 결제나 의무는 없습니다.",
+          gp2Title: "게스트 패스 링크 바로 표시",
+          gp2Body: "폼을 제출하면 공식 게스트 패스 링크가 화면에 바로 나옵니다. 이메일을 기다리지 않아도 됩니다.",
+          gp3Title: "결제 전에 직접 비교",
+          gp3Body: "게스트 패스로 내 날짜의 멤버가를 직접 비교해 보세요. 24시간 안에 1:1 요금 비교도 함께 보내 드립니다. ELITE 온보딩은 맞을 때만 진행하세요.",
           gpCta: "무료 게스트 패스 받기",
           gpFine: "게스트 패스는 수량이 한정되어 있으며 심사 후 발급됩니다. 이 페이지에서는 어떤 결제도 요청하지 않습니다.",
           proofTitle: "2026년 12월 21일 실측 — 같은 호텔, 같은 날짜.",
@@ -1173,8 +1178,9 @@
           pc2Note: "멤버 $719 vs Booking.com $795 + 세금 · 트윈룸, 3박",
           pc3City: "🇹🇭 방콕",
           pc3Val: "+$15",
-          pc3Note: "Agoda가 $15 더 저렴 — 솔직 비교, 일부러 표시",
-          gpPartnerNote: "1분 구글 폼으로 연결됩니다 — 무료이며 신용카드 정보는 필요하지 않습니다. 24시간 이내에 게스트 패스와 내 여행 기준 요금 비교를 1:1로 보내 드립니다.",
+          pc3Note: "Agoda가 $15 더 저렴. 일부러 표시.",
+          proofCta: "내 여행 날짜로 요금이 궁금하신가요? 아래에서 무료 게스트 패스를 신청하세요.",
+          gpPartnerNote: "1분 구글 폼으로 연결됩니다. 제출하면 게스트 패스 링크가 바로 나옵니다. 24시간 안에 1:1로 실측 요금 비교를 보내 드립니다.",
           tracksTitle: "다음 단계: ELITE 멤버십 문의",
           tracksSub: "무료 게스트 패스로 요금을 비교해 보셨나요? 멤버십이 여행 계획에 맞는다면 1분 ELITE 멤버십 문의를 보내세요. 여행 멤버십 또는 글로벌 ELITE 파트너 트랙 중에서 안내해 드립니다.",
           track1No: "트랙 01",
@@ -1206,7 +1212,7 @@
           a4: "아니요. 1:1 온보딩과 간단한 스크립트, 반복 가능한 시스템을 드립니다. 다만 모든 사업이 그렇듯 결과는 개인의 노력과 꾸준함에 따라 다릅니다.",
           q5: "여행 멤버십과 파트너 트랙을 함께 할 수 있나요?",
           a5: "네. 본인 여행을 위해 여행 멤버십으로 시작한 뒤 파트너 트랙으로 넘어가는 경우가 많습니다. 폼에서 ‘Both(둘 다)’를 선택하세요.",
-          stickyLabel: "무료 게스트 패스 · 1분 폼",
+          stickyLabel: "무료 게스트 패스 · 1분 작성 · 신용카드 불필요",
           stickyCta: "무료 게스트 패스 받기",
           footerBrand: "글로벌 여행 플랫폼 · ELITE",
           footerId: "Independent Lifestyle Ambassador",
