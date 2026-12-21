@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <title>2026 Hotel &amp; Flight Total Cost Comparison Calculator — Free Travel Budget Tool</title>
-  <meta name="description" content="Free 2026 Hotel &amp; Flight Total Cost Comparison Calculator: compare the real total of an OTA booking (room rate, taxes, resort fees, flight and baggage) with a comparison rate. Savings vary by trip; discounts are not guaranteed." />
+  <meta name="description" content="Free 2026 Hotel &amp; Flight Total Cost Comparison Calculator: compare the real total of an OTA booking (room rate, taxes, resort fees, flight and baggage) with a comparison rate. Savings vary by trip and are not guaranteed." />
   <link rel="canonical" href="https://radical009.github.io/koreandreammaker/tools/travel-budget-calculator.html" />
   <meta name="robots" content="index, follow" />
   <meta name="keywords" content="travel budget calculator, hotel and flight total cost, OTA fees comparison, resort fee calculator, trip cost comparison 2026" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="2026 Hotel &amp; Flight Total Cost Comparison Calculator" />
-  <meta property="og:description" content="Compare the real total of an OTA booking with a comparison rate — room, taxes, resort fees, flight and baggage. Savings vary by trip; discounts are not guaranteed." />
+  <meta property="og:description" content="Compare the real total of an OTA booking with a comparison rate — room, taxes, resort fees, flight and baggage. Savings vary by trip and are not guaranteed." />
   <meta property="og:url" content="https://radical009.github.io/koreandreammaker/tools/travel-budget-calculator.html" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"2026 Hotel & Flight Total Cost Comparison Calculator","url":"https://radical009.github.io/koreandreammaker/tools/travel-budget-calculator.html","applicationCategory":"TravelApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"description":"Free calculator comparing the real total of an OTA booking (room, taxes, resort fees, flight and baggage) with a comparison rate. Savings vary by trip; discounts are not guaranteed."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"2026 Hotel & Flight Total Cost Comparison Calculator","url":"https://radical009.github.io/koreandreammaker/tools/travel-budget-calculator.html","applicationCategory":"TravelApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"description":"Free calculator comparing the real total of an OTA booking (room, taxes, resort fees, flight and baggage) with a comparison rate. Savings vary by trip and are not guaranteed."}</script>
   <style>
     :root {
       color-scheme: light dark;
@@ -121,6 +121,10 @@
     .preset { min-height: 34px; padding: 0 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text-soft); font: inherit; font-size: 12.5px; font-weight: 700; cursor: pointer; }
     .preset:hover { border-color: var(--gold); color: var(--gold); }
     .error { margin-top: 10px; font-size: 13.5px; font-weight: 700; color: var(--danger); min-height: 1.2em; }
+    .example-note { margin-top: 8px; padding: 9px 12px; border: 1px dashed var(--dash); border-radius: 10px; font-size: 13px; line-height: 1.55; color: var(--text-soft); }
+    .example-note strong { color: var(--text); }
+    .example-note .preset { margin-left: 6px; }
+    input[aria-invalid="true"] { border-color: var(--danger); outline: 2px solid var(--danger); outline-offset: 1px; }
     /* results */
     .total-row { display: grid; grid-template-columns: 1fr 1fr; gap: 8px; margin-top: 12px; }
     .total { padding: 12px 13px; border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); min-width: 0; }
@@ -181,7 +185,7 @@
       <h1>2026 Hotel &amp; Flight Total Cost Comparison Calculator</h1>
       <p class="lede">See what a trip actually costs before you book. Enter the nightly rate, taxes, resort fees, flight fare and baggage add-ons for a typical OTA booking (Option A) and for a comparison rate (Option B) — the calculator shows the real total and the difference.</p>
       <div class="notice" role="note">
-        <strong>Neutral notice:</strong> Savings vary by trip; discounts are not guaranteed. Nothing on this page is an offer of a specific price. This calculator only does the arithmetic on the numbers you enter.
+        <strong>Neutral notice:</strong> Independent Lifestyle Ambassador. Savings vary by trip and are not guaranteed. Nothing on this page is an offer of a specific price. This calculator only does the arithmetic on the numbers you enter.
       </div>
       <!-- upgrade-proof -->
       <p style="font-size:1.24em;line-height:1.4;font-weight:800;margin:18px 0 6px;">Same hotel, same dates: Agoda US$921 vs member US$639 — that is −US$282 (−31%).</p>
@@ -204,6 +208,7 @@
       <section class="card span-2" aria-labelledby="input-title">
         <h2 id="input-title">Your trip</h2>
         <p class="sub">Use one currency for every field (values are shown in $ for convenience). All amounts are per booking — enter the flight and baggage total for everyone on the booking.</p>
+        <p class="example-note" role="note"><strong>Example values are pre-filled</strong> so you can see how the calculator works. They are not a quote — replace them with your own trip numbers, or <button class="preset" type="button" id="clearExamples">Clear example values</button></p>
 
         <div class="nights-box">
           <div class="field">
@@ -292,7 +297,7 @@
           <div class="bd">
             <h3><span class="tag a">Option A · OTA</span></h3>
             <ul>
-              <li><span>Room (<span id="aNightsTxt">5</span> nights × <span id="aRateTxt">$0</span>)</span><strong id="aRoomSub">$0</strong></li>
+              <li><span>Room (<span id="aNightsTxt">5</span> <span id="aNightsWord">nights</span> × <span id="aRateTxt">$0</span>)</span><strong id="aRoomSub">$0</strong></li>
               <li><span>Taxes &amp; fees</span><strong id="aTaxSub">$0</strong></li>
               <li><span>Resort / property fees</span><strong id="aResortSub">$0</strong></li>
               <li><span>Flight fare</span><strong id="aFlightSub">$0</strong></li>
@@ -302,7 +307,7 @@
           <div class="bd">
             <h3><span class="tag b">Option B · Comparison</span></h3>
             <ul>
-              <li><span>Room (<span id="bNightsTxt">5</span> nights × <span id="bRateTxt">$0</span>)</span><strong id="bRoomSub">$0</strong></li>
+              <li><span>Room (<span id="bNightsTxt">5</span> <span id="bNightsWord">nights</span> × <span id="bRateTxt">$0</span>)</span><strong id="bRoomSub">$0</strong></li>
               <li><span>Taxes &amp; fees</span><strong id="bTaxSub">$0</strong></li>
               <li><span>Resort / property fees</span><strong id="bResortSub">$0</strong></li>
               <li><span>Flight fare</span><strong id="bFlightSub">$0</strong></li>
@@ -317,7 +322,7 @@
         </div>
 
         <div class="neutral">
-          <strong>Savings vary by trip; discounts are not guaranteed.</strong> Prices, availability, resort fees and taxes change by date, destination and partner. Always verify the final checkout price before paying.
+          <strong>Savings vary by trip and are not guaranteed.</strong> Prices, availability, resort fees and taxes change by date, destination and partner. Always verify the final checkout price before paying.
         </div>
         <p class="note">This tool does not include currency conversion, travel insurance, airport transfers, luggage weight limits or loyalty-point value.</p>
       </section>
@@ -329,7 +334,7 @@
         <ul class="facts">
           <li><strong>Free Guest Pass:</strong> <a href="https://bit.ly/4Aw01jD" target="_blank" rel="noopener">bit.ly/4Aw01jD</a></li>
           <li><strong>Global landing page:</strong> <a href="https://bit.ly/4jQMRsj" target="_blank" rel="noopener">bit.ly/4jQMRsj</a></li>
-          <li><strong>Next: ELITE Membership Inquiry:</strong> <a href="https://bit.ly/4AxXQMc" target="_blank" rel="noopener">bit.ly/4AxXQMc</a> — 1-minute form, personal 1:1 reply usually within 24 hours. Optional one-time Turbo upgrade US$249.97 (wholesale hotel rates, 2× loyalty points, 1,500 bonus Guest Passes); entry membership listed at US$19.97/month (US$239.64/yr; activation fee may apply).</li>
+          <li><strong>Next: ELITE Membership Inquiry:</strong> <a href="https://bit.ly/4AxXQMc" target="_blank" rel="noopener">bit.ly/4AxXQMc</a> — 1-minute form, personal 1:1 reply usually within 24 hours. Optional one-time Turbo upgrade US$249.97 (wholesale hotel rates, 2× loyalty points, 1,500 bonus Guest Passes); entry membership listed at US$19.97/month (US$239.64/yr; activation fee may apply); ELITE membership listed at US$119.97/month.</li>
           <li><strong>Independent Travel Partner program:</strong> <a href="../partner.html">Global ELITE Partner (EN · ES · 日本語) →</a></li>
         </ul>
         <div class="cta-row">
@@ -338,7 +343,7 @@
           <a class="btn btn-ghost" href="https://bit.ly/4AxXQMc" target="_blank" rel="noopener">Next: ELITE Membership Inquiry</a>
           <a class="btn btn-ghost" href="../partner.html">Partner program →</a>
         </div>
-        <p class="note">Independent Lifestyle Ambassador. Membership pricing and savings vary by trip, dates, and availability and are not guaranteed.</p>
+        <p class="note">Independent Lifestyle Ambassador. Savings vary by trip and are not guaranteed. Membership pricing varies by dates and availability.</p>
       </section>
     </div>
 
@@ -386,14 +391,51 @@
         return { rate: rate, tax: tax, resort: resort, flight: flight, bag: bag, room: room, taxAmt: taxAmt, resortAmt: resortAmt, total: total };
       }
 
+      function blankResults() {
+        $("outATotal").textContent = "—";
+        $("outBTotal").textContent = "—";
+        $("outAPerNight").textContent = "—";
+        $("outBPerNight").textContent = "—";
+        $("outDiff").textContent = "—";
+        $("outDiffPct").textContent = "";
+        $("diffBox").className = "diff";
+        $("chipPerNightDiff").textContent = "—";
+        $("chipPct").textContent = "—";
+        $("aNightsTxt").textContent = "—";
+        $("bNightsTxt").textContent = "—";
+        $("aNightsWord").textContent = "";
+        $("bNightsWord").textContent = "";
+        ["aRateTxt", "bRateTxt", "aRoomSub", "bRoomSub", "aTaxSub", "bTaxSub", "aResortSub", "bResortSub", "aFlightSub", "bFlightSub", "aBagSub", "bBagSub"].forEach(function (id) {
+          $(id).textContent = "—";
+        });
+      }
+
       function compute() {
         errorEl.textContent = "";
-        var nights = parseFloat(nightsEl.value);
-        if (!isFinite(nights) || nights < 1) {
-          nights = 1;
+        var rawNights = String(nightsEl.value == null ? "" : nightsEl.value).trim();
+        var nights = NaN;
+        var nightsError = "";
+        if (rawNights === "") {
+          nightsError = "Enter the number of nights (whole number, 1 or more).";
+        } else if (!/^\d+$/.test(rawNights)) {
+          var parsed = Number(rawNights);
+          if (isFinite(parsed) && parsed > 0 && Math.floor(parsed) !== parsed) {
+            nightsError = "Enter a whole number of nights — decimals are not allowed (for example, 3).";
+          } else {
+            nightsError = "Enter the number of nights as a whole number, 1 or more.";
+          }
+        } else {
+          nights = Number(rawNights);
+          if (nights < 1) nightsError = "Enter at least 1 night.";
+          else if (nights > 365) { nights = 365; errorEl.textContent = "Please enter 365 nights or fewer — 365 nights are being used."; }
         }
-        nights = Math.floor(nights);
-        if (nights > 365) { nights = 365; errorEl.textContent = "Please enter 365 nights or fewer."; }
+        if (nightsError) {
+          nightsEl.setAttribute("aria-invalid", "true");
+          errorEl.textContent = nightsError;
+          blankResults();
+          return;
+        }
+        nightsEl.removeAttribute("aria-invalid");
 
         var A = option("a", nights);
         var B = option("b", nights);
@@ -403,8 +445,11 @@
         $("outAPerNight").textContent = nights > 0 ? money(A.total / nights) + " / night" : "—";
         $("outBPerNight").textContent = nights > 0 ? money(B.total / nights) + " / night" : "—";
 
+        var nightsWord = nights === 1 ? "night" : "nights";
         $("aNightsTxt").textContent = nights;
         $("bNightsTxt").textContent = nights;
+        $("aNightsWord").textContent = nightsWord;
+        $("bNightsWord").textContent = nightsWord;
         $("aRateTxt").textContent = money(A.rate);
         $("bRateTxt").textContent = money(B.rate);
         $("aRoomSub").textContent = money(A.room);
@@ -453,8 +498,14 @@
       Array.prototype.forEach.call(document.querySelectorAll(".preset[data-nights]"), function (btn) {
         btn.addEventListener("click", function () { nightsEl.value = btn.dataset.nights; compute(); });
       });
+      $("clearExamples").addEventListener("click", function () {
+        nightsEl.value = "";
+        Object.keys(fields).forEach(function (k) { fields[k].value = ""; });
+        compute();
+        nightsEl.focus();
+      });
 
-      /* sensible example defaults so the page is useful on first load */
+      /* example defaults are pre-filled so the page is useful on first load (labelled as examples above) */
       nightsEl.value = "5";
       fields.aRate.value = "180"; fields.bRate.value = "165";
       fields.aTax.value = "15"; fields.bTax.value = "15";

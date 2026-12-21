@@ -391,7 +391,7 @@
         });
       }
 
-      function render() {
+      function render(syncGoalInput) {
         var total = state.entries.reduce(function (sum, e) { return sum + e.amount; }, 0);
         var goal = state.goal;
         var pct = goal > 0 ? (total / goal) * 100 : 0;
@@ -400,7 +400,7 @@
         state.entries.forEach(function (e) { days[e.date] = true; });
         var dayCount = Object.keys(days).length;
 
-        goalInput.value = state.goal;
+        if (syncGoalInput) goalInput.value = state.goal;
         barFill.style.width = width + "%";
         progressbar.setAttribute("aria-valuenow", String(Math.round(width)));
         progressText.textContent = fmt(total);
@@ -468,21 +468,31 @@
         });
       }
 
+      function commitTypedGoal() {
+        var raw = String(goalInput.value == null ? "" : goalInput.value).trim();
+        if (raw === "") return;
+        var g = Math.round(Number(raw));
+        if (isFinite(g) && g > 0 && g !== state.goal) state.goal = Math.min(g, 100000000);
+      }
+
       function setGoal(value) {
         var g = Math.round(Number(value));
         if (!isFinite(g) || g <= 0) { formError.textContent = ""; return; }
         state.goal = Math.min(g, 100000000);
-        save(); render();
+        save(); render(true);
       }
 
       saveGoalBtn.addEventListener("click", function () {
-        var g = Math.round(Number(goalInput.value));
-        if (!isFinite(g) || g <= 0) {
+        var raw = String(goalInput.value == null ? "" : goalInput.value).trim();
+        var g = Math.round(Number(raw));
+        if (raw === "" || !isFinite(g) || g <= 0) {
+          formError.textContent = "Enter a whole-number goal greater than 0 sats.";
           goalInput.focus();
           return;
         }
+        formError.textContent = "";
         state.goal = Math.min(g, 100000000);
-        save(); render();
+        save(); render(true);
       });
       goalInput.addEventListener("keydown", function (e) { if (e.key === "Enter") { e.preventDefault(); saveGoalBtn.click(); } });
 
@@ -499,7 +509,13 @@
           amountInput.focus();
           return;
         }
-        var date = /^\d{4}-\d{2}-\d{2}$/.test(dateInput.value) ? dateInput.value : todayStr();
+        if (!/^\d{4}-\d{2}-\d{2}$/.test(dateInput.value)) {
+          formError.textContent = "Enter a valid date (YYYY-MM-DD).";
+          dateInput.focus();
+          return;
+        }
+        var date = dateInput.value;
+        commitTypedGoal();
         state.entries.push({
           id: String(Date.now()) + "-" + Math.random().toString(36).slice(2, 7),
           date: date,
@@ -507,7 +523,7 @@
           amount: amt,
           note: noteInput.value.trim().slice(0, 80)
         });
-        save(); render();
+        save(); render(false);
         amountInput.value = "";
         noteInput.value = "";
         amountInput.focus();
@@ -520,20 +536,20 @@
         if (!li) return;
         var id = li.dataset.id;
         state.entries = state.entries.filter(function (en) { return en.id !== id; });
-        save(); render();
+        save(); render(false);
       });
 
       exportCsv.addEventListener("click", function () {
         var list = sortedEntries();
         var rows = [["date", "source", "sats", "note"]];
         list.forEach(function (en) {
-          rows.push([en.date, en.cat, String(en.amount), en.note.replace(/"/g, '""')]);
+          rows.push([en.date, en.cat, String(en.amount), en.note]);
         });
         var csv = rows.map(function (r) {
           return r.map(function (c) { return '"' + String(c).replace(/"/g, '""') + '"'; }).join(",");
-        }).join("\n");
+        }).join("\r\n");
         try {
-          var blob = new Blob([csv], { type: "text/csv;charset=utf-8" });
+          var blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
           var url = URL.createObjectURL(blob);
           var a = document.createElement("a");
           a.href = url;
@@ -550,12 +566,12 @@
         var ok = window.confirm("Delete all " + state.entries.length + " entries? This cannot be undone.");
         if (!ok) return;
         state.entries = [];
-        save(); render();
+        save(); render(false);
       });
 
       load();
       dateInput.value = todayStr();
-      render();
+      render(true);
     })();
   </script>
 </body>

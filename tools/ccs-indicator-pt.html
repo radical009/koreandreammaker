@@ -64,7 +64,7 @@ ol.steps li,ul.list li{margin-top:6px}
 pre{margin-top:12px;padding:14px;border-radius:13px;background:var(--code);color:var(--codetext);overflow:auto;font-size:12px;line-height:1.5;max-height:520px;white-space:pre;border:1px solid var(--line)}
 code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
 .codebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
-#copyMsg{font-size:13px;font-weight:700;color:var(--ok)}
+#copyMsg,#copyMsgTop{font-size:13px;font-weight:700;color:var(--ok)}
 details{margin-top:8px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
 summary{cursor:pointer;font-weight:800}
 details p{margin-top:6px;font-size:14px;color:var(--soft)}
@@ -96,7 +96,8 @@ footer a{color:var(--gold)}
     <h1>Indicador CCS Trading Indicator gratuito para TradingView — disciplina de gráficos, bandas de risco ATR e reembolsos de taxas baseados em volume para traders globais</h1>
     <p class="lede">Um indicador completo em Pine Script v6: VWAP de sessão + bandas de risco ATR(14) 1x/2x, alinhamento de tendência EMA 20/50, marcadores de pico de volume + candle de corpo forte, painel de risco em tempo real e alertconditions de Long/Short para webhooks. Gratuito para copiar e adicionar ao seu gráfico.</p>
     <div class="ctas">
-      <a class="btn btn-p" href="#pine-code" data-cta="copy_code">Copiar o código Pine v6</a>
+      <button class="btn btn-p" type="button" id="copyBtnTop" data-cta="copy_code">Copiar o código Pine v6</button>
+      <span id="copyMsgTop" role="status" aria-live="polite"></span>
       <a class="btn btn-g" href="https://bit.ly/4Ay892U" target="_blank" rel="noopener" data-cta="ccs_form">Formulário de treinamento CCS (bit.ly/4Ay892U)</a>
       <a class="btn btn-g" href="https://bit.ly/4k5vH9b" target="_blank" rel="noopener" data-cta="crypfine">Convite global Crypfine (bit.ly/4k5vH9b)</a>
     </div>
@@ -137,14 +138,14 @@ footer a{color:var(--gold)}
       <button class="btn btn-p" type="button" id="copyBtn" data-cta="copy_code">Copiar código completo do Pine v6</button>
       <span id="copyMsg" role="status" aria-live="polite"></span>
     </div>
-    <pre><code id="pine-code">//@version=6
+    <pre><code id="pineCode">//@version=6
 // ════════════════════════════════════════════════════════════════════════
 // CCS Trading Indicator  ·  &quot;CCS Free Belt Indicator&quot;
 // Pine Script v6 · works on the TradingView Free plan (standard OHLCV only)
 //
 //   1) Session VWAP + ATR(14) 1x / 2x risk bands  (entry reference · TP1 · SL)
 //   2) EMA 20 / EMA 50 trend alignment + volume spike (&gt; 1.5x SMA20)
-//      + candle body ratio (&gt; 60%) → aggressive buy / sell candle markers
+//      + candle body ratio (&gt;= 60%, configurable) → aggressive buy / sell candle markers
 //   3) Top-right real-time risk dashboard (price, ATR, 1R stop distance,
 //      leverage/sizing hint, trend status)
 //   4) Two webhook-ready alertconditions: &quot;CCS Long Setup&quot; / &quot;CCS Short Setup&quot;
@@ -199,16 +200,19 @@ bool strongBody = bodyRatio &gt;= bodyMin
 bool trendUp   = emaFast &gt; emaSlow
 bool trendDown = emaFast &lt; emaSlow
 
-// Aggressive candle = trend alignment + strong body + volume spike
+// Aggressive candle = trend alignment + strong body (&gt;= bodyMin, default 60%) + volume spike
 bool aggressiveBuy  = trendUp and bullCandle and strongBody and volSpike
 bool aggressiveSell = trendDown and bearCandle and strongBody and volSpike
 
-// Setup = aggressive candle on the correct side of the session VWAP
-bool longSetup  = aggressiveBuy and close &gt; vwapLine
-bool shortSetup = aggressiveSell and close &lt; vwapLine
+// Setup = aggressive candle on the correct side of the session VWAP.
+// barstate.isconfirmed: evaluated on closed bars only → no intrabar repainting of labels or alerts.
+bool longSetup  = barstate.isconfirmed and aggressiveBuy and close &gt; vwapLine
+bool shortSetup = barstate.isconfirmed and aggressiveSell and close &lt; vwapLine
 
 // ─── Plots: Session VWAP, ATR 1x / 2x bands, EMAs ───────────────────────
-pVwap = plot(showBands ? vwapLine : na, title=&quot;Session VWAP&quot;, color=color.new(#4C8DFF, 0), linewidth=2)
+// Always keep the VWAP plot value alive (even when the bands are hidden) so the alert JSON
+// {{plot(&quot;Session VWAP&quot;)}} never resolves to na. When hidden it is simply drawn transparent.
+pVwap = plot(vwapLine, title=&quot;Session VWAP&quot;, color=showBands ? color.new(#4C8DFF, 0) : color.new(#4C8DFF, 100), linewidth=2)
 pUp1  = plot(showBands ? up1 : na, title=&quot;ATR 1x Upper (TP1 zone)&quot;, color=color.new(#22A06B, 25), linewidth=1)
 pUp2  = plot(showBands ? up2 : na, title=&quot;ATR 2x Upper&quot;, color=color.new(#22A06B, 60), linewidth=1)
 pDn1  = plot(showBands ? dn1 : na, title=&quot;ATR 1x Lower (SL zone)&quot;, color=color.new(#D64545, 25), linewidth=1)
@@ -220,8 +224,8 @@ plot(emaFast, title=&quot;EMA 20&quot;, color=color.new(#E8A33D, 0), linewidth=2
 plot(emaSlow, title=&quot;EMA 50&quot;, color=color.new(#9B6BFF, 0), linewidth=2)
 
 // ─── Candle markers ─────────────────────────────────────────────────────
-plotshape(aggressiveBuy and not longSetup, title=&quot;Aggressive Buy Candle&quot;, style=shape.triangleup, location=location.belowbar, color=color.new(#22A06B, 0), size=size.tiny)
-plotshape(aggressiveSell and not shortSetup, title=&quot;Aggressive Sell Candle&quot;, style=shape.triangledown, location=location.abovebar, color=color.new(#D64545, 0), size=size.tiny)
+plotshape(barstate.isconfirmed and aggressiveBuy and not longSetup, title=&quot;Aggressive Buy Candle&quot;, style=shape.triangleup, location=location.belowbar, color=color.new(#22A06B, 0), size=size.tiny)
+plotshape(barstate.isconfirmed and aggressiveSell and not shortSetup, title=&quot;Aggressive Sell Candle&quot;, style=shape.triangledown, location=location.abovebar, color=color.new(#D64545, 0), size=size.tiny)
 
 plotshape(longSetup, title=&quot;Long Setup&quot;, style=shape.labelup, location=location.belowbar, color=color.new(#1E7A46, 0), text=&quot;LONG&quot;, textcolor=color.white, size=size.small)
 plotshape(shortSetup, title=&quot;Short Setup&quot;, style=shape.labeldown, location=location.abovebar, color=color.new(#A12626, 0), text=&quot;SHORT&quot;, textcolor=color.white, size=size.small)
@@ -306,7 +310,7 @@ if barstate.islast and showDash
     table.cell(dash, 0, 3, &quot;Session VWAP&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
     table.cell(dash, 1, 3, str.tostring(vwapLine, format.mintick), text_color=txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
 
-    table.cell(dash, 0, 4, &quot;1R stop distance&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 0, 4, &quot;1R stop distance (from close)&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
     table.cell(dash, 1, 4, str.tostring(oneR, format.mintick) + &quot; (&quot; + str.tostring(oneRPct, &quot;#.##&quot;) + &quot;%)&quot;, text_color=txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
 
     table.cell(dash, 0, 5, &quot;Stop (1R)&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
@@ -315,7 +319,7 @@ if barstate.islast and showDash
     table.cell(dash, 0, 6, &quot;TP1 / TP2&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
     table.cell(dash, 1, 6, str.tostring(tp1Ref, format.mintick) + &quot; / &quot; + str.tostring(tp2Ref, format.mintick), text_color=bullC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
 
-    table.cell(dash, 0, 7, &quot;Leverage hint&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 0, 7, &quot;Leverage hint (max notional, capped)&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
     table.cell(dash, 1, 7, str.tostring(levHint, &quot;#.##&quot;) + &quot;x @ &quot; + str.tostring(acctRisk, &quot;#.#&quot;) + &quot;% risk&quot;, text_color=txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
 
     table.cell(dash, 0, 8, &quot;Trend&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
@@ -406,21 +410,34 @@ alertcondition(shortSetup, title=&quot;CCS Short Setup&quot;, message=&#x27;{&qu
 
 <script>
 (function(){
-  var btn=document.getElementById('copyBtn'), msg=document.getElementById('copyMsg'),
-      code=document.getElementById('pine-code');
-  function done(ok){ msg.textContent = ok ? "Copiado para a área de transferência ✓" : 'Copy failed — select the code and copy manually.'; }
-  btn.addEventListener('click', function(){
-    var text = code.textContent;
-    if (navigator.clipboard && navigator.clipboard.writeText) {
-      navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(function(){ legacy(text); });
-    } else { legacy(text); }
-    function legacy(t){
-      var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
-      document.body.appendChild(ta); ta.select();
-      var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
-      document.body.removeChild(ta); done(ok);
+  var codeEl=document.getElementById('pineCode');
+  var msg=document.getElementById('copyMsg'), msgTop=document.getElementById('copyMsgTop');
+  var btn=document.getElementById('copyBtn'), btnTop=document.getElementById('copyBtnTop');
+  var OK_MSG="Copiado! ✓", FAIL_MSG="Falha ao copiar — selecione o código e copie manualmente.";
+  var topLabel=btnTop?btnTop.textContent:'';
+  function done(ok, isTop){
+    var m=isTop?msgTop:msg, other=isTop?msg:msgTop;
+    if(other) other.textContent='';
+    if(m) m.textContent=ok?OK_MSG:FAIL_MSG;
+    if(ok && isTop && btnTop){
+      btnTop.textContent=OK_MSG;
+      setTimeout(function(){ btnTop.textContent=topLabel; }, 2000);
     }
-  });
+  }
+  function legacy(t, cb){
+    var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+    document.body.appendChild(ta); ta.select();
+    var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+    document.body.removeChild(ta); cb(ok);
+  }
+  function copy(isTop){
+    var text=codeEl?codeEl.textContent:'';
+    if(navigator.clipboard && navigator.clipboard.writeText){
+      navigator.clipboard.writeText(text).then(function(){ done(true,isTop); }).catch(function(){ legacy(text,function(ok){ done(ok,isTop); }); });
+    } else { legacy(text,function(ok){ done(ok,isTop); }); }
+  }
+  if(btn) btn.addEventListener('click', function(){ copy(false); });
+  if(btnTop) btnTop.addEventListener('click', function(){ copy(true); });
 })();
 </script>
 </body>

@@ -779,7 +779,134 @@
     ["Workday", ["workday"]],
     ["BambooHR", ["bamboohr"]],
     ["ServiceNow", ["servicenow"]],
-    ["Marketo", ["marketo"]]
+    ["Marketo", ["marketo"]],
+    // Cloud, DevOps & infrastructure
+    ["Terraform", ["terraform"]],
+    ["Ansible", ["ansible"]],
+    ["Puppet", ["puppet"]],
+    ["Chef", ["chef"]],
+    ["Packer", ["packer"]],
+    ["Vagrant", ["vagrant"]],
+    ["Jenkins", ["jenkins"]],
+    ["CircleCI", ["circleci", "circle ci"]],
+    ["GitHub Actions", ["github actions"]],
+    ["GitLab CI", ["gitlab ci", "gitlab-ci"]],
+    ["Azure DevOps", ["azure devops"]],
+    ["Travis CI", ["travis ci"]],
+    ["Argo CD", ["argo cd", "argocd"]],
+    ["Helm", ["helm"]],
+    ["Istio", ["istio"]],
+    ["Consul", ["consul"]],
+    ["Vault", ["hashicorp vault", "vault"]],
+    ["Pulumi", ["pulumi"]],
+    ["CloudFormation", ["cloudformation", "aws cloudformation"]],
+    ["Kafka", ["kafka", "apache kafka"]],
+    ["RabbitMQ", ["rabbitmq"]],
+    ["Celery", ["celery"]],
+    ["Elasticsearch", ["elasticsearch", "elastic search"]],
+    ["OpenSearch", ["opensearch"]],
+    ["Logstash", ["logstash"]],
+    ["Kibana", ["kibana"]],
+    ["Nginx", ["nginx"]],
+    ["Apache", ["apache http server", "httpd"]],
+    ["Prometheus", ["prometheus"]],
+    ["Grafana", ["grafana"]],
+    ["Datadog", ["datadog"]],
+    ["New Relic", ["new relic"]],
+    ["Sentry", ["sentry"]],
+    ["Splunk", ["splunk"]],
+    ["Vercel", ["vercel"]],
+    ["Netlify", ["netlify"]],
+    ["Cloudflare", ["cloudflare"]],
+    ["Firebase", ["firebase"]],
+    ["Supabase", ["supabase"]],
+    ["AWS Lambda", ["aws lambda", "lambda"]],
+    ["Oracle", ["oracle database", "oracle db"]],
+    ["SQL Server", ["sql server", "mssql"]],
+    ["MariaDB", ["mariadb"]],
+    ["SQLite", ["sqlite"]],
+    ["DynamoDB", ["dynamodb"]],
+    ["Cassandra", ["cassandra"]],
+    ["Neo4j", ["neo4j"]],
+    // Backend / app frameworks & languages
+    ["NestJS", ["nestjs", "nest.js", "nest js"]],
+    ["Express", ["express.js", "expressjs"]],
+    ["Fastify", ["fastify"]],
+    ["Laravel", ["laravel"]],
+    ["Symfony", ["symfony"]],
+    ["Flutter", ["flutter"]],
+    ["SwiftUI", ["swiftui"]],
+    ["Jetpack Compose", ["jetpack compose"]],
+    ["Elixir", ["elixir"]],
+    ["Erlang", ["erlang"]],
+    ["Haskell", ["haskell"]],
+    ["Perl", ["perl"]],
+    ["Lua", ["lua"]],
+    ["Bash", ["bash", "shell scripting", "shell script"]],
+    ["PowerShell", ["powershell"]],
+    ["gRPC", ["grpc"]],
+    ["Protocol Buffers", ["protocol buffers", "protobuf"]],
+    ["WebSocket", ["websocket", "websockets"]],
+    ["OAuth", ["oauth"]],
+    ["SAML", ["saml"]],
+    ["SSO", ["sso", "single sign-on"]],
+    ["OpenID Connect", ["openid connect", "oidc"]],
+    ["JWT", ["jwt", "json web token"]],
+    ["Okta", ["okta"]],
+    ["Auth0", ["auth0"]],
+    ["Keycloak", ["keycloak"]],
+    // Testing & QA tools
+    ["Selenium", ["selenium"]],
+    ["Cypress", ["cypress"]],
+    ["Playwright", ["playwright"]],
+    ["Jest", ["jest"]],
+    ["Pytest", ["pytest"]],
+    ["JUnit", ["junit"]],
+    ["Postman", ["postman"]],
+    ["OpenAPI", ["openapi", "swagger"]],
+    // Data, AI & analytics
+    ["Metabase", ["metabase"]],
+    ["Apache Superset", ["apache superset", "superset"]],
+    ["Looker Studio", ["looker studio", "google data studio", "data studio"]],
+    ["Qlik", ["qlik", "qlikview", "qliksense"]],
+    ["Alteryx", ["alteryx"]],
+    ["Talend", ["talend"]],
+    ["Informatica", ["informatica"]],
+    ["SSIS", ["ssis"]],
+    ["Flink", ["apache flink", "flink"]],
+    ["Apache Beam", ["apache beam"]],
+    ["Dagster", ["dagster"]],
+    ["Prefect", ["prefect"]],
+    ["MLflow", ["mlflow"]],
+    ["Kubeflow", ["kubeflow"]],
+    ["SageMaker", ["sagemaker", "amazon sagemaker"]],
+    ["Vertex AI", ["vertex ai"]],
+    ["Hugging Face", ["hugging face", "huggingface"]],
+    ["LangChain", ["langchain"]],
+    ["LlamaIndex", ["llamaindex"]],
+    ["Keras", ["keras"]],
+    ["JAX", ["jax"]],
+    ["MLOps", ["mlops"]],
+    ["LLM", ["llm", "llms", "large language model", "large language models"]],
+    ["RAG", ["rag", "retrieval augmented generation"]],
+    ["Prompt Engineering", ["prompt engineering"]],
+    ["Generative AI", ["generative ai", "genai"]],
+    ["MATLAB", ["matlab"]],
+    ["SAS", ["sas"]],
+    ["SPSS", ["spss"]],
+    ["Stata", ["stata"]],
+    ["Solidity", ["solidity"]],
+    ["Web3", ["web3"]],
+    ["Ethereum", ["ethereum"]],
+    // Design, media & other tools
+    ["Sketch", ["sketch"]],
+    ["After Effects", ["after effects", "adobe after effects"]],
+    ["Premiere Pro", ["premiere pro", "adobe premiere"]],
+    ["Blender", ["blender"]],
+    ["Unity", ["unity3d", "unity engine"]],
+    ["Unreal Engine", ["unreal engine"]],
+    ["Zoho", ["zoho"]],
+    ["Pipedrive", ["pipedrive"]]
   ];
 
   var KNOWN_DISPLAY = {};
@@ -813,9 +940,9 @@
     ["data visualization", "data visualisation"],
     ["problem solving", "problem-solving"],
     ["cross functional", "cross-functional"],
-    ["front end", "frontend"],
-    ["back end", "backend"],
-    ["full stack", "fullstack"],
+    ["front end", "frontend", "front end engineer", "frontend engineer", "front end developer", "frontend developer", "front end development", "frontend development"],
+    ["back end", "backend", "back end engineer", "backend engineer", "back end developer", "backend developer", "back end development", "backend development"],
+    ["full stack", "fullstack", "full stack engineer", "fullstack engineer", "full stack developer", "fullstack developer", "full stack development", "fullstack development"],
     ["node.js", "nodejs", "node js"],
     ["react", "reactjs", "react.js"],
     ["vue", "vuejs", "vue.js"],
@@ -970,6 +1097,35 @@
       }
     }
 
+    // Single-occurrence capitalized tech tokens used in a skills context
+    // (e.g. "Experience with Terraform and AWS", "Skills: Python, Terraform, Docker")
+    var techHintRaw = {};
+    (function findTechHintTokens() {
+      var techCueRe = /\b(experience|experienced|familiar(?:ity)?|proficien(?:t|cy)?|knowledge|skills?|tools?|technolog(?:y|ies)|stack|using|use|with|requirements?|preferred|plus|such as|including|e\.g\.|expertise|hands-on|working)\b/i;
+      var connectorRe = /(?:^|[\s(,;•\-])(with|using|use|via|like|including|such as|e\.g\.|and|or|skills?|tools?|stack|technolog(?:y|ies)|experience|familiar(?:ity)?|knowledge|proficien(?:t|cy)?|plus|preferred|,)\.?\s*$|(?:proficien\w*|experience\w*|skilled|expert|expertise|trained|speciali[sz]\w*)\s+in\s*$/i;
+      var lines = String(jdText || "").split(/\r?\n/);
+      var tre = new RegExp(TOKEN_RE.source, "g");
+      for (var li = 0; li < lines.length; li++) {
+        var line = lines[li];
+        if (!techCueRe.test(line)) continue;
+        tre.lastIndex = 0;
+        var lm;
+        while ((lm = tre.exec(line)) !== null) {
+          var tokRaw = lm[0];
+          if (tokRaw.length < 3) continue;
+          if (!/^[A-Z][A-Za-z0-9.+#-]*$/.test(tokRaw)) continue;
+          var before = line.slice(0, lm.index);
+          if (!connectorRe.test(before)) continue;
+          var after = line.slice(lm.index + tokRaw.length);
+          var nextWord = (after.match(/^\s+([A-Za-z][A-Za-z0-9.+#-]*)/) || [])[1] || "";
+          var prevWord = (before.match(/([A-Za-z][A-Za-z0-9.+#-]*)\s*$/) || [])[1] || "";
+          if (nextWord && ALIAS_TO_CANON[squash(tokRaw + " " + nextWord)]) continue;
+          if (prevWord && ALIAS_TO_CANON[squash(prevWord + " " + tokRaw)]) continue;
+          techHintRaw[tokRaw] = true;
+        }
+      }
+    })();
+
     // Special case-sensitive single-letter / short language tokens
     var rawTokens = tokenize(String(jdText || ""));
     var tokenInfos = [];
@@ -978,7 +1134,7 @@
       var normTok = cleanToken(raw);
       var isSpecialR = (raw === "R" && normTok === "r");
       var isSpecialGo = ((raw === "Go" || raw === "GO") && normTok === "go");
-      tokenInfos.push({ raw: raw, norm: normTok, special: isSpecialR || isSpecialGo });
+      tokenInfos.push({ raw: raw, norm: normTok, special: isSpecialR || isSpecialGo, hint: !!techHintRaw[raw] });
     }
     if (isSpecialRToken(tokenInfos)) {
       var rc = 0;
@@ -994,6 +1150,7 @@
     // 2) Unknown unigrams (must repeat, be an acronym, or be special)
     var uniCount = {};
     var uniDisplay = {};
+    var uniHint = {};
     var seq = [];
     for (var i = 0; i < tokenInfos.length; i++) {
       var info = tokenInfos[i];
@@ -1008,6 +1165,7 @@
       seq.push({ norm: t, raw: info.raw, usable: usable });
       if (!usable) continue;
       uniCount[t] = (uniCount[t] || 0) + 1;
+      if (info.hint) uniHint[t] = true;
       if (!uniDisplay[t]) {
         var disp = String(info.raw).trim();
         if (/^\.[A-Za-z]/.test(disp)) disp = disp.toLowerCase();
@@ -1024,7 +1182,8 @@
       var cnt = uniCount[uk];
       var disp2 = uniDisplay[uk] || uk;
       var isAcronym = /^[A-Z0-9]{2,6}$/.test(disp2);
-      if (cnt >= 2 || isAcronym) tryAddUnigram(uk, cnt, disp2, false);
+      var isTechHint = !!uniHint[uk] && cnt === 1 && /^[A-Z]/.test(disp2) && disp2.length >= 3;
+      if (cnt >= 2 || isAcronym || isTechHint) tryAddUnigram(uk, cnt, disp2, isTechHint);
     }
     if (entries["r"]) tryAddUnigram("r", entries["r"].count, "R", true);
     if (entries["go"]) tryAddUnigram("go", entries["go"].count, "Go", true);
