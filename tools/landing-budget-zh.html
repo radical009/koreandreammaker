@@ -535,7 +535,7 @@
 
     <!-- Paid digital product CTA slot -->
     <section class="cta-box" aria-labelledby="cta-title">
-      <p class="cta-kicker" data-i18n="ctaKicker">海外落地工具包 · 一次付费 · 即将开放（本页不收款）</p>
+      <p class="cta-kicker" data-i18n="ctaKicker">海外落地工具包 · 一次付费 · 现已开售（Bitcoin Lightning / USDT BEP20）</p>
       <h2 id="cta-title" data-i18n="ctaTitle">想要一套照着做就能落地的 90 天预算表？</h2>
       <p class="desc" data-i18n="ctaDesc">一份 13 页可打印的简体中文 + English 双语 PDF 工具包：4 城 8 场景示例基准、首月一次性 / 每月固定 / 应急备用金工作表、20 项落地清单详解，还有初始 30 天租房 · 银行 · 签证 · 通信安顿清单。</p>
       <div class="price-row">
@@ -552,11 +552,11 @@
         <li data-i18n="kit7">简体中文 + English 双语 PDF，共 13 页 · 可打印工作表</li>
       </ul>
       <div class="cta-row">
-        <!-- CHECKOUT SLOT: not on sale yet — no payment is taken on this page. When a Polar/Gumroad product page is live, replace this disabled status block with a link button. -->
-        <button type="button" class="btn btn-primary" id="buyKitBtn" disabled aria-disabled="true" data-i18n="ctaBtn">即将开放</button>
+        <!-- CHECKOUT SLOT: links to kit-checkout.html (Bitcoin Lightning / USDT BEP20 direct checkout) -->
+        <a class="btn btn-primary" id="buyKitBtn" href="kit-checkout.html?kit=landing" data-i18n="ctaBtn">前往结账页购买 $16</a>
       </div>
-      <p class="upgrade-status" id="upgradeStatus" data-i18n="upgradeStatus">正式结账按钮上线后会放在这里。在此之前没有购买入口，也不会向你收取任何费用。</p>
-      <p class="fine" data-i18n="ctaNote">交付方式（上线后）：付款后通过邮件发送 landing-budget-16-kit.pdf 下载链接。PDF 工具包仅供个人使用，不可转售或再分发。</p>
+      <p class="upgrade-status" id="upgradeStatus" data-i18n="upgradeStatus">付款方式：⚡ Bitcoin Lightning（Wallet of Satoshi）或 💵 USDT（BNB Smart Chain / BEP20）。付款后填写确认表，核对后 24 小时内把 landing-budget-16-kit.pdf 下载链接发到你的邮箱。不面向韩国居民及其他受限地区居民。</p>
+      <p class="fine" data-i18n="ctaNote">交付方式：付款并核对后，通过邮件发送 landing-budget-16-kit.pdf 下载链接。PDF 工具包仅供个人使用，不可转售或再分发。</p>
     </section>
 
     <footer>
@@ -724,7 +724,7 @@
           cardLineShortfall: "  缺口：{v}（约 {m} 个月固定支出）",
           cardChecklist: "▍落地准备清单：已勾选 {done} / {total} 项",
           cardFooter: "（由 落地预算 中文版 生成 · 仅供预算规划参考）",
-          ctaKicker: "海外落地工具包 · 一次付费 · 即将开放（本页不收款）",
+          ctaKicker: "海外落地工具包 · 一次付费 · 现已开售（Bitcoin Lightning / USDT BEP20）",
           ctaTitle: "想要一套照着做就能落地的 90 天预算表？",
           ctaDesc: "一份 13 页可打印的简体中文 + English 双语 PDF 工具包：4 城 8 场景示例基准、首月一次性 / 每月固定 / 应急备用金工作表、20 项落地清单详解，还有初始 30 天租房 · 银行 · 签证 · 通信安顿清单。",
           priceNote: "一次付费 · 个人授权 · 无订阅",
@@ -735,9 +735,9 @@
           kit5: "90 天月度复盘：首月对账表 + 3 个月复盘表 + 6 个月应急备用金追踪",
           kit6: "30 天进度表（可打印，逐项填写目标日期与完成日期）",
           kit7: "简体中文 + English 双语 PDF，共 13 页 · 可打印工作表",
-          ctaBtn: "即将开放",
-          upgradeStatus: "正式结账按钮上线后会放在这里。在此之前没有购买入口，也不会向你收取任何费用。",
-          ctaNote: "交付方式（上线后）：付款后通过邮件发送 landing-budget-16-kit.pdf 下载链接。PDF 工具包仅供个人使用，不可转售或再分发。",
+          ctaBtn: "前往结账页购买 $16",
+          upgradeStatus: "付款方式：⚡ Bitcoin Lightning（Wallet of Satoshi）或 💵 USDT（BNB Smart Chain / BEP20）。付款后填写确认表，核对后 24 小时内把 landing-budget-16-kit.pdf 下载链接发到你的邮箱。不面向韩国居民及其他受限地区居民。",
+          ctaNote: "交付方式：付款并核对后，通过邮件发送 landing-budget-16-kit.pdf 下载链接。PDF 工具包仅供个人使用，不可转售或再分发。",
           footer: "落地预算 中文版 · 免费浏览器本地计算 · 无需注册 · 不上传任何数据。",
           footerNote: "本页为独立预算规划工具，不代表任何国家移民局、学校、银行或房产中介；签证、费用与政策以官方发布为准。"
         },
@@ -893,7 +893,7 @@
           cardLineShortfall: "  缺口：{v}（約 {m} 個月固定支出）",
           cardChecklist: "▍落地準備清單：已勾選 {done} / {total} 項",
           cardFooter: "（由 落地預算 中文版 產生 · 僅供預算規劃參考）",
-          ctaKicker: "海外落地工具包 · 一次付費 · 即將開放（本頁不收款）",
+          ctaKicker: "海外落地工具包 · 一次付費 · 現已開賣（Bitcoin Lightning / USDT BEP20）",
           ctaTitle: "想要一套照著做就能落地的 90 天預算表？",
           ctaDesc: "一份 13 頁可列印的簡體中文 + English 雙語 PDF 工具包：4 城 8 場景範例基準、首月一次性 / 每月固定 / 應急備用金工作表、20 項落地清單詳解，還有初始 30 天租房 · 銀行 · 簽證 · 通信安頓清單。",
           priceNote: "一次付費 · 個人授權 · 無訂閱",
@@ -904,9 +904,9 @@
           kit5: "90 天月度復盤：首月對帳表 + 3 個月復盤表 + 6 個月應急備用金追蹤",
           kit6: "30 天進度表（可列印，逐項填寫目標日期與完成日期）",
           kit7: "簡體中文 + English 雙語 PDF，共 13 頁 · 可列印工作表",
-          ctaBtn: "即將開放",
-          upgradeStatus: "正式結帳按鈕上線後會放在這裡。在此之前沒有購買入口，也不會向你收取任何費用。",
-          ctaNote: "交付方式（上線後）：付款後透過電子郵件寄送 landing-budget-16-kit.pdf 下載連結。PDF 工具包僅供個人使用，不可轉售或再散布。",
+          ctaBtn: "前往結帳頁購買 $16",
+          upgradeStatus: "付款方式：⚡ Bitcoin Lightning（Wallet of Satoshi）或 💵 USDT（BNB Smart Chain / BEP20）。付款後填寫確認表，核對後 24 小時內把 landing-budget-16-kit.pdf 下載連結寄到你的信箱。不面向韓國居民及其他受限地區居民。",
+          ctaNote: "交付方式：付款並核對後，透過電子郵件寄送 landing-budget-16-kit.pdf 下載連結。PDF 工具包僅供個人使用，不可轉售或再散布。",
           footer: "落地預算 中文版 · 免費瀏覽器本機計算 · 無需註冊 · 不上傳任何資料。",
           footerNote: "本頁為獨立預算規劃工具，不代表任何國家移民局、學校、銀行或房產仲介；簽證、費用與政策以官方發布為準。"
         }
