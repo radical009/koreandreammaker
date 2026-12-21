@@ -268,18 +268,8 @@ if longSetup or shortSetup
     lbTp2   := label.new(x1, tp2Px,   &quot;TP2 2R &quot; + str.tostring(tp2Px, format.mintick), style=label.style_label_left, color=color.new(#22A06B, 40), textcolor=color.white, size=size.tiny)
 
 // ─── Risk dashboard (top-right) ─────────────────────────────────────────
-var table dash = table.new(
-     switch dashPos
-         &quot;Top Right&quot;    =&gt; position.top_right
-         &quot;Top Left&quot;     =&gt; position.top_left
-         &quot;Bottom Right&quot; =&gt; position.bottom_right
-         =&gt; position.bottom_left,
-     2, 11,
-     bgcolor=color.new(#0C1B2E, 8),
-     frame_color=color.new(#E7C57E, 40),
-     frame_width=1,
-     border_color=color.new(#E7C57E, 75),
-     border_width=1)
+dashPosition = dashPos == &quot;Top Right&quot; ? position.top_right : dashPos == &quot;Top Left&quot; ? position.top_left : dashPos == &quot;Bottom Right&quot; ? position.bottom_right : position.bottom_left
+var table dash = table.new(dashPosition, 2, 11, bgcolor=color.new(#0C1B2E, 8), frame_color=color.new(#E7C57E, 40), frame_width=1, border_color=color.new(#E7C57E, 75), border_width=1)
 
 if barstate.islast and showDash
     bool  biasLong = close &gt;= vwapLine
