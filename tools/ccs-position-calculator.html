@@ -306,7 +306,7 @@
         <strong data-i18n="riskBottom">투자 권유 아님 · 원금 손실 위험 · 수익 보장 없음.</strong>
         <span data-i18n="riskBottomSub"> Results are arithmetic references based on your inputs and do not guarantee any trade outcome. Crypto futures regulation, taxes and exchange policies differ by country; you are responsible for your own decisions.</span>
         <br /><strong data-i18n="residencyBottom">Not for residents of Korea — non-KR residents only.</strong>
-        <span class="ko" lang="ko"> · 한국 거주자 이용 불가.</span>
+        <span class="ko" id="residencyKoBottom" lang="ko"> · 한국 거주자 이용 불가.</span>
       </div>
     </div>
 
@@ -496,6 +496,8 @@
         /* Avoid showing the same Korean notice twice in KO mode: hide the fixed Korean line when the banner text itself is Korean. */
         var residencyKo = $("residencyKo");
         if (residencyKo) residencyKo.style.display = lang === "ko" ? "none" : "block";
+        var residencyKoBottom = $("residencyKoBottom");
+        if (residencyKoBottom) residencyKoBottom.style.display = lang === "ko" ? "none" : "inline";
         compute();
       }
 

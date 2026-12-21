@@ -558,9 +558,23 @@
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://radical009.github.io/koreandreammaker/tools/travel-budget-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://radical009.github.io/koreandreammaker/tools/travel-budget-zh.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://radical009.github.io/koreandreammaker/tools/travel-budget-zh.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/tools/travel-budget-calculator.html" />
   </url>
   <url>
     <loc>https://radical009.github.io/koreandreammaker/tools/travel-budget-zh.html</loc>
+    <lastmod>2026-12-21</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="en" href="https://radical009.github.io/koreandreammaker/tools/travel-budget-calculator.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://radical009.github.io/koreandreammaker/tools/travel-budget-zh.html" />
+    <xhtml:link rel="alternate" hreflang="zh-Hant" href="https://radical009.github.io/koreandreammaker/tools/travel-budget-zh.html" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/tools/travel-budget-calculator.html" />
+  </url>
+  <url>
+    <loc>https://radical009.github.io/koreandreammaker/tools/landing-budget-zh.html</loc>
     <lastmod>2026-12-21</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
