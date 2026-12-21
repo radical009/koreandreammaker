@@ -195,7 +195,7 @@
     </div>
     <div class="residency-banner" role="note">
       <strong data-i18n="residencyTop">Not for residents of Korea — non-KR residents only. Residents of Korea may not use this tool or its application form.</strong>
-      <span class="ko" lang="ko">한국 거주자 이용 불가 — 비거주자 전용. 한국 거주자는 이 계산기와 신청 폼을 이용할 수 없습니다.</span>
+      <span class="ko" id="residencyKo" lang="ko">한국 거주자 이용 불가 — 비거주자 전용. 한국 거주자는 이 계산기와 신청 폼을 이용할 수 없습니다.</span>
     </div>
 
     <div class="layout">
@@ -493,6 +493,9 @@
         });
         $("langKo").setAttribute("aria-pressed", lang === "ko" ? "true" : "false");
         $("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
+        /* Avoid showing the same Korean notice twice in KO mode: hide the fixed Korean line when the banner text itself is Korean. */
+        var residencyKo = $("residencyKo");
+        if (residencyKo) residencyKo.style.display = lang === "ko" ? "none" : "block";
         compute();
       }
 
