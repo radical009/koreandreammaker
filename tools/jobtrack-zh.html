@@ -1,0 +1,2223 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>JobTrack 海外求职 OS — 免费 ATS 简历关键词匹配 &amp; 求职申请追踪器（纯浏览器本地）</title>
+  <meta name="description" content="免费工具 JobTrack 海外求职 OS：粘贴岗位描述（JD）和简历，立即查看 ATS 关键词匹配率、最该补充的 15 个缺失关键词和可直接改写的简历要点；在浏览器本地追踪每一份求职申请，支持 CSV/JSON 备份。纯浏览器本地计算，不上传简历。无需注册。" />
+  <link rel="canonical" href="https://radical009.github.io/koreandreammaker/tools/jobtrack-zh.html" />
+  <link rel="alternate" hreflang="en" href="https://radical009.github.io/koreandreammaker/tools/jobtrack.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://radical009.github.io/koreandreammaker/tools/jobtrack-zh.html" />
+  <link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/tools/jobtrack.html" />
+  <meta name="robots" content="index, follow" />
+  <meta name="keywords" content="JobTrack 海外求职 OS, ATS 简历关键词匹配, 简历关键词匹配, 求职申请追踪, 留学生求职, 美国求职, 英国求职, 澳洲求职, 加拿大求职, 简历优化, JD 关键词, 海投, 求职追踪表, 海外求职" />
+  <meta property="og:type" content="website" />
+  <meta property="og:site_name" content="JobTrack 海外求职 OS" />
+  <meta property="og:title" content="JobTrack 海外求职 OS — 免费 ATS 简历关键词匹配 &amp; 求职申请追踪器" />
+  <meta property="og:description" content="粘贴岗位描述和简历，立即看到关键词匹配率、缺失关键词和简历要点提示——再把每一份申请私人地记在浏览器里。纯浏览器本地计算，不上传简历。" />
+  <meta property="og:url" content="https://radical009.github.io/koreandreammaker/tools/jobtrack-zh.html" />
+  <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
+  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:title" content="JobTrack 海外求职 OS — 免费 ATS 简历关键词匹配 &amp; 求职申请追踪器" />
+  <meta name="twitter:description" content="粘贴岗位描述和简历，立即看到关键词匹配率和缺失关键词；申请追踪只在你的浏览器里。" />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"JobTrack 海外求职 OS — 免费 ATS 简历关键词匹配 & 求职申请追踪器","url":"https://radical009.github.io/koreandreammaker/tools/jobtrack-zh.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"纯浏览器本地的免费工具：比较岗位描述（JD）与简历，计算加权关键词匹配率，列出最该补充的 15 个缺失关键词并给出可直接改写的英文简历要点模板；同时在本地追踪每一份求职申请并支持 CSV/JSON 备份。不上传简历。"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"JobTrack 真的免费吗？","acceptedAnswer":{"@type":"Answer","text":"是的。ATS 关键词匹配和申请追踪都免费、无需注册，全部在你的浏览器里运行。另有计划中的一次性付费资料包「JobTrack 海外求职 OS」（基础版 $12 / 进阶版 $24，尚未开售），不使用也不影响本页的免费功能。"}},{"@type":"Question","name":"匹配分数高就能保证通过 ATS 吗？","acceptedAnswer":{"@type":"Answer","text":"不能。每家招聘系统（ATS）打分和排序的方式都不同，很多岗位还会由人来审核。JobTrack 只是帮你自查岗位描述里的关键词有哪些出现在简历里，不保证获得面试或录用。"}},{"@type":"Question","name":"我的简历和申请数据存在哪里？","acceptedAnswer":{"@type":"Answer","text":"只存在这个浏览器的 localStorage 里，不会上传到任何服务器。清除浏览器数据会删掉它们，想保留或迁移申请列表时请先导出 JSON 备份。"}},{"@type":"Question","name":"关键词匹配率是怎么算的？","acceptedAnswer":{"@type":"Answer","text":"JobTrack 从岗位描述里提取已知技能、工具和重复出现的词，按出现次数加权，再检查每个词（或其常见别名）是否出现在你的简历里。结果是加权覆盖率，不是雇主的 ATS 分数。"}},{"@type":"Question","name":"中文简历 / 中文 JD 能用吗？","acceptedAnswer":{"@type":"Answer","text":"本页关键词库针对美、英、澳、加常见的英文岗位描述和英文简历优化，并内置了常用中文术语对照（如 数据分析、机器学习、项目管理、仪表盘）。英文 JD + 英文简历的匹配最全；中文岗位描述也可以粘贴，但只识别内置的常用中文术语，覆盖范围比英文少。中英文混排同样可以识别。"}}]}]}</script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ground: #F3EDE1;
+      --card: #FBF7EE;
+      --card-2: #F6EFE0;
+      --text: #0C1B2E;
+      --text-soft: #35475D;
+      --quiet: #586779;
+      --line: rgba(12, 27, 46, .14);
+      --dash: rgba(12, 27, 46, .30);
+      --gold: #8F621C;
+      --gold-soft: rgba(154, 107, 34, .13);
+      --btn: #E7C57E;
+      --btn-edge: rgba(96, 66, 14, .38);
+      --btn-text: #0B1A2C;
+      --btn-hover: #F1D491;
+      --bar-bg: rgba(243, 237, 225, .92);
+      --shadow: 0 22px 46px -28px rgba(12, 27, 46, .5);
+      --focus: #0C1B2E;
+      --track: rgba(12, 27, 46, .12);
+      --ok: #1E7A46;
+      --ok-soft: rgba(30, 122, 70, .12);
+      --warn: #8A4A12;
+      --warn-soft: rgba(154, 75, 20, .12);
+      --info: #1D568F;
+      --info-soft: rgba(29, 86, 143, .11);
+      --danger: #A12626;
+      --danger-soft: rgba(161, 38, 38, .10);
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #071221;
+        --card: #0C1D31;
+        --card-2: #0F2439;
+        --text: #F3ECDD;
+        --text-soft: #D2D9E4;
+        --quiet: #A3B0C1;
+        --line: rgba(243, 236, 221, .15);
+        --dash: rgba(243, 236, 221, .28);
+        --gold: #E0BE7C;
+        --gold-soft: rgba(224, 190, 124, .14);
+        --btn: #E7C57E;
+        --btn-edge: rgba(0, 0, 0, .45);
+        --btn-text: #08131F;
+        --btn-hover: #F2D492;
+        --bar-bg: rgba(7, 18, 33, .92);
+        --shadow: 0 24px 50px -26px rgba(0, 0, 0, .75);
+        --focus: #F3ECDD;
+        --track: rgba(243, 236, 221, .12);
+        --ok: #6FD69A;
+        --ok-soft: rgba(111, 214, 154, .13);
+        --warn: #F0B070;
+        --warn-soft: rgba(240, 176, 112, .13);
+        --info: #8DC1F2;
+        --info-soft: rgba(141, 193, 242, .12);
+        --danger: #F08A8A;
+        --danger-soft: rgba(240, 138, 138, .12);
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; overflow-x: clip; scroll-behavior: smooth; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial, "PingFang SC", "Microsoft YaHei", "Noto Sans SC", "Noto Sans", sans-serif;
+      font-size: 16px;
+      line-height: 1.6;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol { margin: 0; padding: 0; }
+    a { color: var(--gold); }
+    [hidden] { display: none !important; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+    .wrap { width: 100%; max-width: 1120px; margin: 0 auto; padding: 0 16px; }
+    .topbar { position: sticky; top: 0; z-index: 30; background: var(--bar-bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .topbar-inner { max-width: 1120px; margin: 0 auto; padding: 8px 16px; display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 8px; font-weight: 800; font-size: 14px; letter-spacing: .04em; text-transform: uppercase; line-height: 1.15; text-decoration: none; color: var(--text); }
+    .brand-mark { width: 22px; height: 22px; flex: none; color: var(--gold); }
+    .nav { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    .nav a.navlink { padding: 8px 8px; font-size: 13.5px; font-weight: 700; color: var(--text-soft); text-decoration: none; border-radius: 8px; }
+    .nav a.navlink:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 0 16px; border-radius: 14px; border: 1px solid transparent; font-weight: 800; font-size: 15px; line-height: 1.2; text-align: center; text-decoration: none; cursor: pointer; transition: background .18s ease, border-color .18s ease; font-family: inherit; }
+    .btn-primary { background: var(--btn); border-color: var(--btn-edge); color: var(--btn-text); box-shadow: 0 12px 24px -14px rgba(122, 86, 24, .8), inset 0 1px 0 rgba(255, 255, 255, .55); }
+    .btn-primary:hover { background: var(--btn-hover); }
+    .btn-ghost { background: transparent; border-color: var(--dash); color: var(--text); }
+    .btn-ghost:hover { background: var(--gold-soft); }
+    .btn-sm { min-height: 38px; padding: 0 12px; font-size: 13.5px; border-radius: 11px; }
+    .btn-danger { background: transparent; border-color: rgba(161, 38, 38, .45); color: var(--danger); }
+    .btn-danger:hover { background: var(--danger-soft); }
+    main { padding-bottom: 28px; }
+    .page-head { padding: 30px 0 6px; }
+    .kicker { font-size: 12.5px; font-weight: 800; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+    h1 { margin-top: 8px; font-size: clamp(29px, 5.4vw, 46px); line-height: 1.12; letter-spacing: -.015em; text-wrap: balance; max-width: 24ch; }
+    .lede { margin-top: 12px; max-width: 72ch; font-size: 16.5px; color: var(--text-soft); }
+    .hero-chips { margin-top: 14px; display: flex; flex-wrap: wrap; gap: 6px; }
+    .chip { display: inline-flex; align-items: center; gap: 6px; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 12.5px; font-weight: 700; color: var(--text-soft); }
+    .chip.gold { color: var(--gold); }
+    .notice { margin-top: 18px; padding: 14px 16px; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 12px; background: var(--card); font-size: 14px; line-height: 1.6; color: var(--text-soft); max-width: 92ch; }
+    .notice strong { color: var(--text); }
+    .sec { margin-top: 22px; padding: 20px 18px 22px; border: 1px solid var(--line); border-radius: 20px; background: var(--card); box-shadow: var(--shadow); scroll-margin-top: 70px; }
+    .sec-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .sec-head h2, .faq h2 { margin-top: 4px; font-size: clamp(22px, 3.4vw, 30px); line-height: 1.2; letter-spacing: -.01em; }
+    .sub { margin-top: 6px; max-width: 76ch; font-size: 14.5px; color: var(--text-soft); }
+    .ats-grid { display: grid; gap: 18px; margin-top: 18px; }
+    @media (min-width: 920px) { .ats-grid { grid-template-columns: minmax(0, 1.02fr) minmax(0, .98fr); align-items: start; } }
+    .input-col { display: grid; gap: 12px; }
+    .field { display: flex; flex-direction: column; gap: 5px; min-width: 0; }
+    .label-row { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+    label { font-size: 13px; font-weight: 800; color: var(--text-soft); letter-spacing: .01em; }
+    .count, .opt { font-size: 12px; font-weight: 600; color: var(--quiet); }
+    .req { color: var(--danger); }
+    input[type="text"], input[type="search"], input[type="date"], select, textarea {
+      width: 100%; min-width: 0; padding: 10px 12px; border-radius: 12px;
+      border: 1px solid var(--dash); background: var(--card-2); color: var(--text);
+      font: inherit; font-size: 16px; line-height: 1.45;
+    }
+    input[type="text"], input[type="search"], input[type="date"], select { min-height: 46px; }
+    textarea { resize: vertical; min-height: 96px; }
+    #jdInput { min-height: 196px; }
+    #resumeInput { min-height: 236px; }
+    input::placeholder, textarea::placeholder { color: var(--quiet); opacity: .85; }
+    .input-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; margin-top: 2px; }
+    .hint { font-size: 12.5px; color: var(--quiet); }
+    .result-col { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card-2); min-width: 0; }
+    .score-top { display: flex; align-items: center; gap: 16px; flex-wrap: wrap; }
+    .score-ring { --pct: 0; width: 116px; height: 116px; flex: none; border-radius: 50%; background: conic-gradient(var(--gold) calc(var(--pct) * 1%), var(--track) 0); display: grid; place-items: center; transition: background .3s ease; }
+    .score-inner { width: 88px; height: 88px; border-radius: 50%; background: var(--card); display: flex; flex-direction: column; align-items: center; justify-content: center; line-height: 1.1; }
+    .score-value { font-size: 27px; font-weight: 800; font-variant-numeric: tabular-nums; }
+    .score-unit { font-size: 10.5px; font-weight: 800; letter-spacing: .08em; text-transform: uppercase; color: var(--quiet); margin-top: 2px; }
+    .score-copy { flex: 1 1 200px; min-width: 0; }
+    .score-label { font-size: 19px; font-weight: 800; line-height: 1.25; }
+    .score-summary { margin-top: 3px; font-size: 13.5px; color: var(--text-soft); }
+    .bar { margin-top: 10px; height: 12px; border-radius: 999px; background: var(--track); overflow: hidden; }
+    .bar-fill { height: 100%; width: 0%; border-radius: 999px; background: linear-gradient(90deg, #E7C57E, #C9952F); transition: width .3s ease; }
+    .result-block { margin-top: 16px; }
+    .block-head { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; margin-bottom: 8px; }
+    .block-head h3 { font-size: 15px; font-weight: 800; }
+    .mini-hint { font-size: 11.5px; color: var(--quiet); }
+    .placeholder { padding: 12px 14px; border: 1px dashed var(--dash); border-radius: 12px; font-size: 13.5px; color: var(--quiet); }
+    .placeholder.good { border-color: var(--ok); color: var(--ok); background: var(--ok-soft); }
+    .kw-list { list-style: none; display: flex; flex-wrap: wrap; gap: 7px; }
+    .kw-chip { display: inline-flex; align-items: center; gap: 6px; min-height: 36px; padding: 5px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--text); font: inherit; font-size: 13px; font-weight: 700; cursor: pointer; text-align: left; }
+    .kw-chip:hover { border-color: var(--gold); background: var(--gold-soft); }
+    .kw-chip.matched { color: var(--ok); border-color: rgba(30, 122, 70, .35); background: var(--ok-soft); }
+    .kw-rank { display: inline-grid; place-items: center; width: 18px; height: 18px; border-radius: 50%; background: var(--gold-soft); color: var(--gold); font-size: 10.5px; font-weight: 800; }
+    .kw-count { font-size: 11.5px; font-weight: 700; color: var(--quiet); }
+    .kw-chip.copied { border-color: var(--gold); box-shadow: 0 0 0 2px var(--gold-soft); }
+    .tips { display: grid; gap: 8px; }
+    .tip-card { padding: 11px 12px; border: 1px solid var(--line); border-radius: 12px; background: var(--card); }
+    .tip-head { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .tip-badge { font-size: 10.5px; font-weight: 800; letter-spacing: .06em; text-transform: uppercase; padding: 2px 7px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); }
+    .tip-badge.matched { background: var(--ok-soft); color: var(--ok); }
+    .tip-kw { font-size: 13.5px; font-weight: 800; }
+    .tip-card .copy-bullet { margin-left: auto; }
+    .tip-text { margin-top: 6px; font-size: 14px; line-height: 1.5; color: var(--text-soft); }
+    .matched-details { margin-top: 16px; border-top: 1px solid var(--line); padding-top: 12px; }
+    .matched-details summary { cursor: pointer; font-size: 13.5px; font-weight: 800; color: var(--text-soft); }
+    .matched-list { margin-top: 10px; }
+    .copy-notice { min-height: 1.3em; margin-top: 8px; font-size: 12.5px; font-weight: 700; color: var(--ok); }
+    .fineprint { margin-top: 10px; padding-top: 12px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+    .storage-warning { margin-top: 12px; padding: 10px 12px; border: 1px solid var(--warn); border-radius: 12px; background: var(--warn-soft); color: var(--warn); font-size: 13px; font-weight: 700; }
+    .tracker-grid { display: grid; gap: 16px; margin-top: 18px; }
+    @media (min-width: 920px) { .tracker-grid { grid-template-columns: 330px minmax(0, 1fr); align-items: start; } }
+    .form-panel { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card-2); display: grid; gap: 11px; min-width: 0; }
+    .form-panel h3 { font-size: 16px; font-weight: 800; }
+    .row-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+    @media (max-width: 420px) { .row-2 { grid-template-columns: 1fr; } }
+    .form-actions { display: flex; gap: 8px; flex-wrap: wrap; align-items: center; }
+    .error { min-height: 1.2em; font-size: 13px; font-weight: 700; color: var(--danger); }
+    .list-panel { min-width: 0; }
+    .filters { display: flex; flex-wrap: wrap; gap: 6px; }
+    .filter-btn { display: inline-flex; align-items: center; gap: 6px; min-height: 38px; padding: 4px 12px; border-radius: 999px; border: 1px solid var(--line); background: var(--card-2); color: var(--text-soft); font: inherit; font-size: 13px; font-weight: 800; cursor: pointer; }
+    .filter-btn:hover { border-color: var(--gold); }
+    .filter-btn.active { background: var(--gold-soft); border-color: var(--gold); color: var(--text); }
+    .fcount { display: inline-grid; place-items: center; min-width: 21px; height: 21px; padding: 0 5px; border-radius: 999px; background: var(--track); color: var(--text-soft); font-size: 11.5px; font-variant-numeric: tabular-nums; }
+    .toolbar { display: grid; gap: 8px; margin-top: 12px; grid-template-columns: minmax(0, 1fr) auto; align-items: center; }
+    @media (max-width: 560px) { .toolbar { grid-template-columns: 1fr; } }
+    .toolbar select { width: auto; min-width: 170px; }
+    @media (max-width: 560px) { .toolbar select { width: 100%; } }
+    .list-meta { display: flex; align-items: center; justify-content: space-between; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
+    .list-summary { font-size: 13px; font-weight: 700; color: var(--quiet); }
+    .export-actions { display: flex; flex-wrap: wrap; gap: 6px; }
+    .tracker-status { min-height: 1.35em; margin-top: 6px; font-size: 13px; font-weight: 700; color: var(--ok); }
+    .app-list { display: grid; gap: 10px; margin-top: 4px; }
+    .app-item { padding: 13px 14px 13px 16px; border: 1px solid var(--line); border-left: 4px solid var(--dash); border-radius: 14px; background: var(--card-2); min-width: 0; }
+    .app-item.status-wishlist { border-left-color: var(--quiet); }
+    .app-item.status-applied { border-left-color: var(--info); }
+    .app-item.status-interview { border-left-color: var(--warn); }
+    .app-item.status-offer { border-left-color: var(--ok); }
+    .app-top { display: flex; align-items: flex-start; justify-content: space-between; gap: 10px; flex-wrap: wrap; }
+    .app-title { min-width: 0; flex: 1 1 200px; }
+    .app-company { font-size: 16px; font-weight: 800; line-height: 1.3; overflow-wrap: anywhere; }
+    .app-role { margin-top: 1px; font-size: 13.5px; font-weight: 700; color: var(--text-soft); overflow-wrap: anywhere; }
+    .app-controls { display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+    select.row-status { width: auto; min-height: 36px; padding: 5px 8px; border-radius: 10px; font-size: 13px; font-weight: 800; }
+    .app-meta { display: flex; flex-wrap: wrap; gap: 4px 12px; margin-top: 7px; font-size: 12.5px; color: var(--quiet); font-variant-numeric: tabular-nums; }
+    .app-notes { margin-top: 7px; padding-top: 7px; border-top: 1px dashed var(--line); font-size: 13.5px; line-height: 1.5; color: var(--text-soft); white-space: pre-wrap; overflow-wrap: anywhere; }
+    .empty { margin-top: 10px; padding: 20px 14px; border: 1px dashed var(--dash); border-radius: 12px; text-align: center; color: var(--quiet); font-size: 14px; }
+    .faq { display: grid; gap: 8px; }
+    .faq details { border: 1px solid var(--line); border-radius: 12px; background: var(--card-2); padding: 0 14px; }
+    .faq summary { cursor: pointer; padding: 12px 0; font-weight: 800; font-size: 14.5px; }
+    .faq details p { padding: 0 0 12px; font-size: 14px; color: var(--text-soft); max-width: 82ch; }
+    .banner { margin-top: 22px; padding: 20px 18px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(135deg, var(--gold-soft), var(--card) 62%); display: flex; align-items: center; justify-content: space-between; gap: 16px; flex-wrap: wrap; box-shadow: var(--shadow); }
+    .banner > div:first-child { flex: 1 1 420px; min-width: 0; }
+    .banner-kicker { font-size: 11.5px; font-weight: 800; letter-spacing: .12em; text-transform: uppercase; color: var(--gold); }
+    .banner h2 { margin-top: 4px; font-size: clamp(20px, 3vw, 26px); line-height: 1.22; }
+    .banner p { margin-top: 6px; max-width: 74ch; font-size: 14px; color: var(--text-soft); }
+    .banner-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    footer { margin-top: 28px; padding: 22px 0 30px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
+    footer .foot-links { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
+    footer .foot-links a { font-weight: 700; }
+    .sr-only { position: absolute; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+    @media (max-width: 640px) {
+      .nav a.navlink { display: none; }
+      .sec { padding: 18px 14px 20px; border-radius: 18px; }
+    }
+    @media (prefers-reduced-motion: reduce) {
+      html { scroll-behavior: auto; }
+      *, *::before, *::after { transition: none !important; }
+    }
+
+    /* --- zh-CN additions: upgrade kit section --- */
+    .upgrade { margin-top: 22px; padding: 22px 18px; border: 1px solid var(--line); border-radius: 20px; background: linear-gradient(135deg, var(--gold-soft), var(--card) 62%); box-shadow: var(--shadow); scroll-margin-top: 70px; }
+    .upgrade h2 { margin-top: 4px; font-size: clamp(22px, 3.4vw, 30px); line-height: 1.2; letter-spacing: -.01em; }
+    .upgrade .sub { margin-top: 6px; max-width: 82ch; font-size: 14.5px; color: var(--text-soft); }
+    .plans { display: grid; gap: 12px; margin-top: 16px; }
+    @media (min-width: 760px) { .plans { grid-template-columns: 1fr 1fr; } }
+    .plan { padding: 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); }
+    .plan h3 { font-size: 17px; font-weight: 800; display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; }
+    .plan .price { font-size: 23px; font-weight: 800; color: var(--gold); font-variant-numeric: tabular-nums; }
+    .plan .tag { font-size: 11.5px; font-weight: 800; letter-spacing: .06em; padding: 2px 8px; border-radius: 999px; background: var(--gold-soft); color: var(--gold); }
+    .plan ul { margin: 10px 0 0; padding-left: 1.15em; display: grid; gap: 5px; font-size: 14px; line-height: 1.55; color: var(--text-soft); }
+    .plan li::marker { color: var(--gold); }
+    .upgrade-status { margin-top: 14px; padding: 12px 14px; border: 1px dashed var(--dash); border-radius: 12px; font-size: 13.5px; color: var(--text-soft); }
+    .upgrade .fineprint { border-top-color: var(--line); }
+  </style>
+</head>
+<body id="top">
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="#top">
+        <svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><rect x="3" y="7" width="18" height="13" rx="2.5" fill="none" stroke="currentColor" stroke-width="1.7"/><path d="M8.5 7V5.5A1.5 1.5 0 0 1 10 4h4a1.5 1.5 0 0 1 1.5 1.5V7M3 12.5h18M10 12.5h4" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round"/></svg>
+        <span>JobTrack 海外求职 OS</span>
+      </a>
+      <nav class="nav" aria-label="页面导航">
+        <a class="navlink" href="#ats">关键词匹配</a>
+        <a class="navlink" href="#tracker">申请追踪</a>
+        <a class="navlink" href="#upgrade">进阶资料包</a>
+        <a class="navlink" href="#faq">常见问题</a>
+        <a class="btn btn-primary btn-sm" href="#ats">检查我的简历</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="wrap">
+    <section class="page-head">
+      <p class="kicker">免费 · 无需注册 · 纯浏览器本地计算</p>
+      <h1>你的简历和岗位 JD 差几个关键词？再把每一份申请管在一个地方。</h1>
+      <p class="lede">粘贴岗位描述和你的简历，立刻看到关键词匹配率、最该先补上的缺失关键词，以及可以直接改写的简历要点。然后把每一次投递、面试和 Offer 都记在只保存在你设备上的求职追踪表里。</p>
+      <div class="hero-chips" aria-label="功能亮点">
+        <span class="chip gold">ATS 关键词匹配</span>
+        <span class="chip">缺失关键词 · 前 15 个</span>
+        <span class="chip">简历要点改写提示</span>
+        <span class="chip">CSV · JSON 备份</span>
+        <span class="chip">不上传简历</span>
+      </div>
+      <div class="notice" role="note">
+        <strong>纯浏览器本地计算，不上传简历。仅供参考，不构成法律/移民/求职保证。</strong>
+        岗位描述、简历和申请记录只保存在这个浏览器（localStorage）里——没有账号、没有服务器、本页不加载任何第三方脚本。清除浏览器数据会删掉它们，重要时请导出 JSON 备份。
+      </div>
+    </section>
+
+    <!-- 1. ATS KEYWORD CHECK -->
+    <section id="ats" class="sec" aria-labelledby="ats-title">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">第 1 步 · 免费 ATS 关键词匹配</p>
+          <h2 id="ats-title">简历 ↔ 岗位描述 匹配度</h2>
+          <p class="sub">两段文字都贴进来。JobTrack 会找出岗位要求的技能、工具和反复出现的关键词，再检查哪些已经出现在你的简历里。</p>
+        </div>
+      </div>
+
+      <div class="ats-grid">
+        <div class="input-col">
+          <div class="field">
+            <div class="label-row">
+              <label for="jdInput">岗位描述（JD）</label>
+              <span class="count" id="jdCount">0 词</span>
+            </div>
+            <textarea id="jdInput" spellcheck="false" placeholder="把完整的招聘启事粘贴到这里——岗位职责、任职要求、加分项……"></textarea>
+          </div>
+          <div class="field">
+            <div class="label-row">
+              <label for="resumeInput">你的简历（文字）</label>
+              <span class="count" id="resumeCount">0 词</span>
+            </div>
+            <textarea id="resumeInput" spellcheck="false" placeholder="把你的简历文字粘贴到这里——个人概述、经历要点、技能、教育背景……"></textarea>
+          </div>
+          <div class="input-actions">
+            <button class="btn btn-primary" type="button" id="analyzeBtn">检查匹配</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="loadSample">载入示例</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="clearAts">清空文字</button>
+          </div>
+          <p class="hint">输入时会自动更新。文字只保存在这个浏览器里，方便你下次回来继续改。关键词库以美 / 英 / 澳 / 加常见的<strong>英文岗位描述与英文简历</strong>为主，另附常用中文术语对照（如 数据分析、机器学习、项目管理）——英文 JD + 英文简历的匹配最全。</p>
+        </div>
+
+        <div class="result-col" id="atsResults">
+          <div class="score-top">
+            <div class="score-ring" id="scoreRing" role="img" aria-label="关键词匹配分数：尚未计算">
+              <div class="score-inner">
+                <span class="score-value" id="scoreValue">–</span>
+                <span class="score-unit">匹配</span>
+              </div>
+            </div>
+            <div class="score-copy">
+              <p class="score-label" id="scoreLabel">等待输入文字</p>
+              <p class="score-summary" id="scoreSummary">粘贴岗位描述和你的简历，即可看到匹配度。</p>
+              <div class="bar" role="progressbar" aria-label="关键词匹配进度" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="scoreBar">
+                <div class="bar-fill" id="scoreFill"></div>
+              </div>
+            </div>
+          </div>
+
+          <div class="result-block">
+            <div class="block-head">
+              <h3>缺失关键词 · 前 15 个</h3>
+              <span class="mini-hint">点击关键词即可复制</span>
+            </div>
+            <p class="placeholder" id="missingPlaceholder">缺失关键词会显示在这里。</p>
+            <ol class="kw-list" id="missingList" hidden></ol>
+          </div>
+
+          <div class="result-block">
+            <div class="block-head">
+              <h3>可直接改写的简历要点（英文模板）</h3>
+            </div>
+            <p class="placeholder" id="tipsPlaceholder">拿到岗位描述后，这里会出现可以直接改写的要点句式。</p>
+            <div class="tips" id="tipsList" hidden></div>
+          </div>
+
+          <details class="matched-details" id="matchedDetails">
+            <summary>已匹配关键词（<span id="matchedCount">0</span>）</summary>
+            <div class="kw-list matched-list" id="matchedList"></div>
+          </details>
+
+          <p class="copy-notice" id="copyNotice" aria-live="polite"></p>
+          <p class="fineprint"><strong>分数怎么算：</strong>我们识别岗位描述里的技能、工具和反复出现的词（内置工具词典 + 重复出现的词和短语），按岗位提到它的次数加权，再检查它是否出现在你的简历里——包括常见别名，比如 JS/JavaScript、Power BI/PowerBI。这是自查参考，不是雇主的 ATS 系统，也不保证获得面试或录用。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 2. APPLICATION TRACKER -->
+    <section id="tracker" class="sec" aria-labelledby="tracker-title">
+      <div class="sec-head">
+        <div>
+          <p class="kicker">第 2 步 · 求职申请追踪</p>
+          <h2 id="tracker-title">我的申请看板</h2>
+          <p class="sub">每个岗位只录一次，从「待投递」一路移到「已获 Offer」，备注集中在一处。自动保存在本浏览器。</p>
+        </div>
+      </div>
+
+      <p class="storage-warning" id="storageWarning" hidden>这个浏览器禁止了本地存储，关闭标签页后更改不会被保存。你仍然可以使用工具，并在离开前导出备份。</p>
+
+      <div class="tracker-grid">
+        <form class="form-panel" id="appForm" novalidate>
+          <h3 id="formTitle">添加一条申请</h3>
+          <input type="hidden" id="editId" value="" />
+          <div class="field">
+            <label for="companyInput">公司 <span class="req">*</span></label>
+            <input id="companyInput" type="text" maxlength="80" placeholder="例如：Northwind Retail" autocomplete="organization" required />
+          </div>
+          <div class="field">
+            <label for="positionInput">职位 <span class="req">*</span></label>
+            <input id="positionInput" type="text" maxlength="100" placeholder="例如：数据分析师" autocomplete="off" required />
+          </div>
+          <div class="row-2">
+            <div class="field">
+              <label for="dateInput">投递日期</label>
+              <input id="dateInput" type="date" />
+            </div>
+            <div class="field">
+              <label for="statusInput">状态</label>
+              <select id="statusInput">
+                <option value="Wishlist">待投递</option>
+                <option value="Applied">已投递</option>
+                <option value="Interview">面试中</option>
+                <option value="Offer">已获 Offer</option>
+              </select>
+            </div>
+          </div>
+          <div class="field">
+            <label for="notesInput">备注 <span class="opt">（选填）</span></label>
+            <textarea id="notesInput" rows="3" maxlength="600" placeholder="联系人、跟进日期、薪资范围、面试笔记……"></textarea>
+          </div>
+          <p class="error" id="appFormError" role="alert"></p>
+          <div class="form-actions">
+            <button class="btn btn-primary" type="submit" id="saveAppBtn">添加申请</button>
+            <button class="btn btn-ghost btn-sm" type="button" id="cancelEditBtn" hidden>取消编辑</button>
+          </div>
+          <p class="hint">只保存在这台设备上。可以用导出按钮备份。</p>
+        </form>
+
+        <div class="list-panel">
+          <div class="filters" id="filters" role="group" aria-label="按状态筛选申请">
+            <button type="button" class="filter-btn active" data-filter="All" aria-pressed="true">全部 <span class="fcount" data-count="All">0</span></button>
+            <button type="button" class="filter-btn" data-filter="Wishlist" aria-pressed="false">待投递 <span class="fcount" data-count="Wishlist">0</span></button>
+            <button type="button" class="filter-btn" data-filter="Applied" aria-pressed="false">已投递 <span class="fcount" data-count="Applied">0</span></button>
+            <button type="button" class="filter-btn" data-filter="Interview" aria-pressed="false">面试中 <span class="fcount" data-count="Interview">0</span></button>
+            <button type="button" class="filter-btn" data-filter="Offer" aria-pressed="false">已获 Offer <span class="fcount" data-count="Offer">0</span></button>
+          </div>
+
+          <div class="toolbar">
+            <div class="field">
+              <label class="sr-only" for="searchInput">搜索申请</label>
+              <input id="searchInput" type="search" placeholder="搜索公司、职位或备注……" autocomplete="off" />
+            </div>
+            <div class="field">
+              <label class="sr-only" for="sortSelect">排序申请</label>
+              <select id="sortSelect">
+                <option value="newest">最新投递在前</option>
+                <option value="oldest">最早投递在前</option>
+                <option value="company">公司 A–Z</option>
+                <option value="status">按状态</option>
+              </select>
+            </div>
+          </div>
+
+          <div class="list-meta">
+            <p class="list-summary" id="listSummary">0 条申请</p>
+            <div class="export-actions">
+              <button class="btn btn-ghost btn-sm" type="button" id="exportCsvBtn">导出 CSV</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="exportJsonBtn">备份 JSON</button>
+              <button class="btn btn-ghost btn-sm" type="button" id="importJsonBtn">导入 JSON</button>
+              <button class="btn btn-danger btn-sm" type="button" id="clearTrackerBtn">全部清空</button>
+              <input type="file" id="importFile" accept="application/json,.json" class="sr-only" tabindex="-1" />
+            </div>
+          </div>
+          <p class="tracker-status" id="trackerStatus" aria-live="polite"></p>
+          <div class="app-list" id="appList"></div>
+          <p class="empty" id="appEmpty">还没有申请。在左侧添加第一个职位，开始你的看板。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section id="faq" class="sec faq" aria-labelledby="faq-title">
+      <h2 id="faq-title">JobTrack 常见问题</h2>
+      <details>
+        <summary>JobTrack 真的免费吗？</summary>
+        <p>是的。ATS 关键词匹配和申请追踪都免费、无需注册，全部在你的浏览器里运行。另有计划中的一次性付费资料包「JobTrack 海外求职 OS」（基础版 $12 / 进阶版 $24，尚未开售），不使用也不影响本页的免费功能。</p>
+      </details>
+      <details>
+        <summary>匹配分数高就能保证通过 ATS 吗？</summary>
+        <p>不能。每家招聘系统（ATS）打分和排序的方式都不同，很多岗位还会由人来审核。JobTrack 只是帮你自查岗位描述里的关键词有哪些出现在简历里，不保证获得面试或录用。</p>
+      </details>
+      <details>
+        <summary>我的简历和申请数据存在哪里？</summary>
+        <p>只存在这个浏览器的 localStorage 里，不会上传到任何服务器。清除浏览器数据会删掉它们，想保留或迁移申请列表时请先导出 JSON 备份。</p>
+      </details>
+      <details>
+        <summary>关键词匹配率是怎么算的？</summary>
+        <p>JobTrack 从岗位描述里提取已知技能、工具和重复出现的词，按出现次数加权，再检查每个词（或其常见别名）是否出现在你的简历里。结果是加权覆盖率，不是雇主的 ATS 分数。</p>
+      </details>
+      <details>
+        <summary>中文简历 / 中文 JD 能用吗？</summary>
+        <p>本页关键词库针对美、英、澳、加常见的英文岗位描述和英文简历优化，并内置了常用中文术语对照（如 数据分析、机器学习、项目管理、仪表盘）。英文 JD + 英文简历的匹配最全；中文岗位描述也可以粘贴，但只识别内置的常用中文术语，覆盖范围比英文少。中英文混排同样可以识别。</p>
+      </details>
+    </section>
+
+    <!-- UPGRADE / PAID KIT (coming soon — no payment is taken on this page) -->
+    <section class="upgrade" id="upgrade" aria-labelledby="upgrade-title">
+      <p class="kicker">进阶资料包 · 一次付费 · 即将开放（本页不收款）</p>
+      <h2 id="upgrade-title">JobTrack 海外求职 OS — 基础版 $12 / 进阶版 $24</h2>
+      <p class="sub">上面的关键词匹配和申请追踪一直免费。如果你想把整套海外求职流程一次配好，可以关注计划中的一次性付费资料包。计划以 <strong>Polar</strong> 作为主要结账方式（支持银行卡、Apple Pay / Google Pay，以及支付宝 / 微信支付的一次性付款），并以 <strong>Gumroad</strong> 作为备用结账方式。目前尚未开售，本页不收取任何付款。</p>
+      <div class="plans">
+        <div class="plan">
+          <h3><span class="tag">基础版</span> <span class="price">$12</span> <span class="opt">一次性</span></h3>
+          <ul>
+            <li>英文 / 中文简历检查清单（1 页）</li>
+            <li>ATS 关键词与要点改写提示词 10 套</li>
+            <li>求职信（Cover Letter）3 封模板 + 常见面试问题 30 个</li>
+            <li>Google Sheets / Notion 求职申请看板模板（状态 · 截止日期 · 跟进）</li>
+            <li>使用说明 PDF</li>
+          </ul>
+        </div>
+        <div class="plan">
+          <h3><span class="tag">进阶版</span> <span class="price">$24</span> <span class="opt">一次性</span></h3>
+          <ul>
+            <li>包含基础版全部内容</li>
+            <li>中英文简历模板 5 套（.docx）</li>
+            <li>分行业关键词表</li>
+            <li>（后续上线）30 分钟 1:1 简历反馈的优惠资格</li>
+          </ul>
+        </div>
+      </div>
+      <p class="upgrade-status" id="upgradeStatus">正式结账按钮上线后会放在这里。在此之前没有购买入口，也不会向你收取任何费用。</p>
+      <p class="fineprint">价格、包含内容和上线时间以正式商品页为准，可能调整；本资料包为自助资料，不保证面试或录用，也不构成法律、移民或求职保证。「进阶版」中的 1:1 反馈为后续计划，是否提供以正式页面说明为准。</p>
+    </section>
+
+    <footer>
+      <p><strong>纯浏览器本地计算，不上传简历。仅供参考，不构成法律/移民/求职保证。</strong> JobTrack 完全在你的浏览器里运行：岗位描述、简历和申请记录只保存在本浏览器的 localStorage 中，本页不会上传。匹配结果只是关键词估算，不是雇主的 ATS 分数，也不保证获得面试或录用。JobTrack 是独立工具，与任何 ATS 或招聘平台无关。</p>
+      <p class="foot-links">
+        <a href="#ats">ATS 关键词匹配</a>
+        <a href="#tracker">求职申请追踪</a>
+        <a href="#upgrade">进阶资料包（即将开放）</a>
+        <a href="#faq">常见问题</a>
+        <a href="#top">回到顶部</a>
+      </p>
+    </footer>
+  </main>
+
+  <script>
+(function (global) {
+  "use strict";
+
+  var STATUSES = ["Wishlist", "Applied", "Interview", "Offer"];
+  var STATUS_LABELS = { Wishlist: "待投递", Applied: "已投递", Interview: "面试中", Offer: "已获 Offer" };
+  function statusLabel(s) { return STATUS_LABELS[s] || s; }
+  // zh-CN page keeps its own storage keys so it never mixes with the English page.
+  var STORAGE_APPS = "jobtrack.zh.apps.v1";
+  var STORAGE_ATS = "jobtrack.zh.ats.v1";
+
+  function makeSet(list) {
+    var out = {};
+    for (var i = 0; i < list.length; i++) out[list[i]] = true;
+    return out;
+  }
+  function pushAll(target, source) {
+    for (var key in source) { if (Object.prototype.hasOwnProperty.call(source, key)) target[key] = source[key]; }
+    return target;
+  }
+
+  var STOP_WORDS = makeSet((
+    "a about above after again against all also am an and any are as at be because been before being below between both but by can could did do does doing down during each few for from further had has have having he her here hers herself him himself his how i if in into is it its itself just me more most my myself no nor not now of off on once only or other others our ours ourselves out over own same she should so some such than that the their theirs them themselves then there these they this those through to too under until up very was we were what when where which while who whom why will with within would you your yours yourself yourselves " +
+    "may might must shall need needs needed " +
+    "experience experienced experiences year years work working works worked team teams role roles position positions job jobs company companies candidate candidates ability abilities skill skills strong excellent including include includes included etc plus preferred required require requires requirement requirements responsibility responsibilities qualification qualifications benefits benefit opportunity opportunities looking seeking join joining help helps helping make makes making ensure ensures ensuring support supports supporting provide provides providing provided using use uses used knowledge understanding familiarity proficiency proficient demonstrated proven track record hands must " +
+    "responsible dynamic fast-paced fast paced passionate motivated self-starter self starter detail-oriented detail oriented solid great good best world class highly successful success results driven oriented focused able willing learn grow growth collaborative supportive inclusive diverse innovative creative strategic effective efficient proactive reliable positive attitude environment culture mission values impact " +
+    "new well high level levels day days week weeks month months time part full remote hybrid office location salary range base bonus equity health dental vision insurance pto paid leave parental 401k equal employer race color religion sex gender identity orientation disability status veteran protected reasonable accommodation apply application applications applicants hiring hire background check drug screen sponsorship visa authorized eligible employment duties assigned perform related similar " +
+    "you'll we're we'll you're don't who's it's that's there's they're i'm we've you've " +
+    "every any each other another such same own both either neither several many much lot lots " +
+    "one two three four five six seven eight nine ten first second third " +
+    "etc eg ie e g " +
+    "across around among along behind beyond despite except inside outside toward towards upon versus via per " +
+    "assigned additional various key closely ensure ensures ensuring day-to-day day to fast-paced " +
+    "about-us equal-opportunity opportunity employer eeo veteran disability ci cd ms " +
+    "build building built develop developing developed create creating created manage managing managed lead leading led collaborate collaborating collaborated partner partnering partnered turn turning clean cleaning pull pulling validate validating validate present presenting presented analyze analyzing analyse analysing support supporting supported track tracking tracked maintain maintaining maintained write writing wrote run running ensure drive driving deliver delivering delivered identify identifying implement implementing design designing optimize optimizing optimise improve improving conduct conducting coordinate coordinating prepare preparing review reviewing oversee overseeing handle handling monitor monitoring document documenting " +
+    "analyst analysts engineer engineers developer developers manager managers director directors specialist specialists coordinator coordinators consultant consultants associate associates designer designers scientist scientists architect architects administrator administrators representative representatives assistant assistants technician technicians officer officers head heads member members " +
+    "product products project projects data marketing sales business customer customers client clients user users design software system systems service services solution solutions platform platforms process processes report reports reporting entries entry field degree bachelor bachelor's master's preferred"
+  ).split(/\s+/));
+
+  var PHRASE_COMPONENT_GENERIC = makeSet((
+    "project management data customer business development design marketing sales service services analysis communication product software system systems process processes quality operations financial content social media digital user client market research strategy planning tools technology technical platform solutions solution reporting compliance security cloud mobile web front back full stack " +
+    "machine learning artificial intelligence deep natural language processing computer vision business intelligence " +
+    "a b testing ab statistics forecasting data warehouse modeling modelling engineering science visualization visualisation pipeline pipelines etl warehouse " +
+    "power bi tableau excel google analytics ads office microsoft crm seo sem " +
+    "brand paid lead generation automation conversion rate optimization copywriting campaign account success experience " +
+    "change risk time problem solving critical thinking attention detail stakeholder engagement team leadership collaboration negotiations negotiation " +
+    "supply chain procurement vendor contract logistics inventory control lean six sigma financial budget budgeting reporting modeling forecasting " +
+    "accounts payable receivable general ledger month end close gaap ifrs audit internal controls " +
+    "quality assurance control patient care health records clinical electronic medical teaching curriculum lesson classroom " +
+    "user ui ux research design wireframing prototyping usability testing system " +
+    "object oriented functional programming api integration code review version unit automated test automation microservices responsive " +
+    "agile scrum kanban devops git docker kubernetes linux aws azure gcp google cloud amazon web services " +
+    "html css javascript typescript python java ruby rust swift kotlin scala php sql mysql postgresql nosql mongodb redis react angular vue svelte node next django flask spring fastapi graphql json xml"
+  ).split(/\s+/));
+
+  function normalizeKey(s) {
+    return String(s || "").toLowerCase().replace(/\s+/g, " ").trim();
+  }
+
+  // Known skills, tools and common job phrases. Each entry: [display name, aliases...]
+  var KNOWN_GROUPS = [
+    // Software & data tools
+    ["JavaScript", ["javascript"]],
+    ["TypeScript", ["typescript"]],
+    ["Python", ["python"]],
+    ["Java", ["java"]],
+    ["C++", ["c++"]],
+    ["C#", ["c#"]],
+    [".NET", [".net", "dotnet"]],
+    ["PHP", ["php"]],
+    ["Ruby", ["ruby"]],
+    ["Ruby on Rails", ["ruby on rails", "rails"]],
+    ["Rust", ["rust"]],
+    ["Swift", ["swift"]],
+    ["Kotlin", ["kotlin"]],
+    ["Scala", ["scala"]],
+    ["Go", ["golang"]],
+    ["SQL", ["sql"]],
+    ["MySQL", ["mysql"]],
+    ["PostgreSQL", ["postgresql", "postgres"]],
+    ["NoSQL", ["nosql"]],
+    ["MongoDB", ["mongodb"]],
+    ["Redis", ["redis"]],
+    ["HTML", ["html", "html5"]],
+    ["CSS", ["css", "css3"]],
+    ["Sass", ["sass"]],
+    ["Tailwind CSS", ["tailwind css", "tailwind"]],
+    ["React", ["react", "reactjs"]],
+    ["React Native", ["react native"]],
+    ["Next.js", ["next.js", "nextjs", "next js"]],
+    ["Node.js", ["node.js", "nodejs", "node js"]],
+    ["Vue", ["vue", "vuejs"]],
+    ["Angular", ["angular", "angularjs"]],
+    ["Svelte", ["svelte"]],
+    ["Django", ["django"]],
+    ["Flask", ["flask"]],
+    ["Spring", ["spring boot", "spring framework"]],
+    ["FastAPI", ["fastapi"]],
+    ["GraphQL", ["graphql"]],
+    ["REST API", ["rest api", "rest apis", "restful"]],
+    ["API", ["api", "apis"]],
+    ["API Integration", ["api integration", "api integrations"]],
+    ["JSON", ["json"]],
+    ["XML", ["xml"]],
+    ["Git", ["git"]],
+    ["GitHub", ["github"]],
+    ["GitLab", ["gitlab"]],
+    ["Bitbucket", ["bitbucket"]],
+    ["Docker", ["docker"]],
+    ["Kubernetes", ["kubernetes", "k8s"]],
+    ["AWS", ["aws", "amazon web services"]],
+    ["Azure", ["azure"]],
+    ["GCP", ["gcp", "google cloud"]],
+    ["Linux", ["linux"]],
+    ["Jira", ["jira"]],
+    ["Confluence", ["confluence"]],
+    ["CI/CD", ["ci cd", "cicd"]],
+    ["Microservices", ["microservices"]],
+    ["Unit Testing", ["unit testing", "unit tests", "unit test"]],
+    ["Test Automation", ["test automation", "automated testing"]],
+    ["Agile", ["agile"]],
+    ["Scrum", ["scrum"]],
+    ["Kanban", ["kanban"]],
+    ["DevOps", ["devops"]],
+    ["Object-Oriented", ["object oriented", "object-oriented"]],
+    ["System Design", ["system design"]],
+    ["Code Review", ["code review", "code reviews"]],
+    ["Version Control", ["version control"]],
+    ["Responsive Design", ["responsive design"]],
+    ["Web Development", ["web development"]],
+    ["Software Development", ["software development"]],
+    ["Software Engineering", ["software engineering"]],
+    ["Mobile Development", ["mobile development"]],
+    ["Front-End", ["front end", "frontend"]],
+    ["Back-End", ["back end", "backend"]],
+    ["Full-Stack", ["full stack", "fullstack"]],
+    ["Cross-Functional", ["cross functional"]],
+    // Data & analytics
+    ["Data Analysis", ["data analysis", "data analytics"]],
+    ["Data Science", ["data science"]],
+    ["Data Engineering", ["data engineering"]],
+    ["Data Visualization", ["data visualization", "data visualisation"]],
+    ["Business Intelligence", ["business intelligence"]],
+    ["Machine Learning", ["machine learning", "ml"]],
+    ["Deep Learning", ["deep learning"]],
+    ["Artificial Intelligence", ["artificial intelligence", "ai"]],
+    ["Natural Language Processing", ["natural language processing", "nlp"]],
+    ["Computer Vision", ["computer vision"]],
+    ["A/B Testing", ["a b testing", "ab testing"]],
+    ["Statistics", ["statistics"]],
+    ["Statistical Analysis", ["statistical analysis"]],
+    ["Forecasting", ["forecasting", "forecast"]],
+    ["Data Warehouse", ["data warehouse", "data warehousing"]],
+    ["Data Modeling", ["data modeling", "data modelling"]],
+    ["Data Pipelines", ["data pipeline", "data pipelines"]],
+    ["ETL", ["etl"]],
+    ["Dashboard", ["dashboard", "dashboards"]],
+    ["KPIs", ["kpi", "kpis"]],
+    ["ROI", ["roi"]],
+    ["Power BI", ["power bi", "powerbi"]],
+    ["Tableau", ["tableau"]],
+    ["Looker", ["looker"]],
+    ["Excel", ["excel"]],
+    ["pandas", ["pandas"]],
+    ["NumPy", ["numpy"]],
+    ["scikit-learn", ["scikit learn", "scikit-learn"]],
+    ["TensorFlow", ["tensorflow"]],
+    ["PyTorch", ["pytorch"]],
+    ["Spark", ["apache spark", "pyspark", "spark"]],
+    ["Hadoop", ["hadoop"]],
+    ["dbt", ["dbt"]],
+    ["Snowflake", ["snowflake"]],
+    ["Databricks", ["databricks"]],
+    ["BigQuery", ["bigquery"]],
+    ["Redshift", ["redshift"]],
+    ["Airflow", ["airflow"]],
+    ["Google Analytics", ["google analytics", "ga4"]],
+    ["Google Sheets", ["google sheets"]],
+    ["Google Workspace", ["google workspace"]],
+    ["Microsoft Office", ["microsoft office", "ms office"]],
+    ["Microsoft Word", ["microsoft word", "ms word"]],
+    ["PowerPoint", ["powerpoint"]],
+    ["Salesforce", ["salesforce"]],
+    ["HubSpot", ["hubspot"]],
+    ["CRM", ["crm"]],
+    ["SEO", ["seo", "search engine optimization"]],
+    ["SEM", ["sem", "search engine marketing"]],
+    ["Content Marketing", ["content marketing"]],
+    ["Email Marketing", ["email marketing"]],
+    ["Social Media", ["social media"]],
+    ["Digital Marketing", ["digital marketing"]],
+    ["Google Ads", ["google ads", "adwords"]],
+    ["Paid Media", ["paid media"]],
+    ["Market Research", ["market research"]],
+    ["Competitive Analysis", ["competitive analysis"]],
+    ["Copywriting", ["copywriting"]],
+    ["Conversion Rate Optimization", ["conversion rate optimization"]],
+    ["Lead Generation", ["lead generation"]],
+    ["Marketing Automation", ["marketing automation"]],
+    ["Content Strategy", ["content strategy"]],
+    ["Product Marketing", ["product marketing"]],
+    ["Campaign Management", ["campaign management"]],
+    ["Brand Strategy", ["brand strategy"]],
+    // Business & soft skills
+    ["Project Management", ["project management"]],
+    ["Product Management", ["product management"]],
+    ["Program Management", ["program management"]],
+    ["Stakeholder Management", ["stakeholder management", "stakeholder engagement"]],
+    ["Change Management", ["change management"]],
+    ["Risk Management", ["risk management"]],
+    ["Time Management", ["time management"]],
+    ["Problem Solving", ["problem solving"]],
+    ["Critical Thinking", ["critical thinking"]],
+    ["Communication", ["communication", "communications"]],
+    ["Leadership", ["leadership"]],
+    ["Team Leadership", ["team leadership"]],
+    ["Collaboration", ["collaboration"]],
+    ["Attention to Detail", ["attention to detail"]],
+    ["Negotiation", ["negotiation"]],
+    ["Customer Service", ["customer service"]],
+    ["Customer Experience", ["customer experience"]],
+    ["Customer Success", ["customer success"]],
+    ["Account Management", ["account management"]],
+    ["Business Development", ["business development"]],
+    ["Sales", ["sales"]],
+    ["B2B", ["b2b"]],
+    ["Budgeting", ["budget management", "budgeting"]],
+    ["Financial Analysis", ["financial analysis"]],
+    ["Financial Modeling", ["financial modeling", "financial modelling"]],
+    ["Financial Reporting", ["financial reporting"]],
+    ["Accounts Payable", ["accounts payable"]],
+    ["Accounts Receivable", ["accounts receivable"]],
+    ["General Ledger", ["general ledger"]],
+    ["Month-End Close", ["month end close"]],
+    ["GAAP", ["gaap"]],
+    ["IFRS", ["ifrs"]],
+    ["QuickBooks", ["quickbooks"]],
+    ["Xero", ["xero"]],
+    ["NetSuite", ["netsuite"]],
+    ["SAP", ["sap"]],
+    ["ERP", ["erp"]],
+    ["Supply Chain", ["supply chain"]],
+    ["Procurement", ["procurement"]],
+    ["Vendor Management", ["vendor management"]],
+    ["Contract Negotiation", ["contract negotiation"]],
+    ["Logistics", ["logistics"]],
+    ["Inventory Management", ["inventory management"]],
+    ["Quality Assurance", ["quality assurance", "qa"]],
+    ["Quality Control", ["quality control"]],
+    ["Lean", ["lean manufacturing"]],
+    ["Six Sigma", ["six sigma"]],
+    ["HIPAA", ["hipaa"]],
+    ["Patient Care", ["patient care"]],
+    ["Electronic Health Records", ["electronic health records", "ehr"]],
+    ["Clinical Experience", ["clinical experience"]],
+    ["Registered Nurse", ["registered nurse", "rn"]],
+    ["Medical Records", ["medical records"]],
+    ["Teaching", ["teaching"]],
+    ["Curriculum Development", ["curriculum development"]],
+    ["Lesson Planning", ["lesson planning"]],
+    ["Classroom Management", ["classroom management"]],
+    ["Event Planning", ["event planning"]],
+    // Design & tools
+    ["Figma", ["figma"]],
+    ["Adobe XD", ["adobe xd"]],
+    ["Photoshop", ["photoshop"]],
+    ["Illustrator", ["illustrator"]],
+    ["InDesign", ["indesign"]],
+    ["Canva", ["canva"]],
+    ["User Research", ["user research", "ux research"]],
+    ["UI/UX", ["ui ux", "ux", "ui"]],
+    ["Design System", ["design system", "design systems"]],
+    ["Wireframing", ["wireframing", "wireframes"]],
+    ["Prototyping", ["prototyping"]],
+    ["User Testing", ["usability testing", "user testing"]],
+    ["WordPress", ["wordpress"]],
+    ["Shopify", ["shopify"]],
+    ["Zendesk", ["zendesk"]],
+    ["Slack", ["slack"]],
+    ["Asana", ["asana"]],
+    ["Trello", ["trello"]],
+    ["Hootsuite", ["hootsuite"]],
+    ["Mailchimp", ["mailchimp"]],
+    ["Klaviyo", ["klaviyo"]],
+    ["Semrush", ["semrush"]],
+    ["Ahrefs", ["ahrefs"]],
+    ["Workday", ["workday"]],
+    ["BambooHR", ["bamboohr"]],
+    ["ServiceNow", ["servicenow"]],
+    ["Marketo", ["marketo"]],
+    // Cloud, DevOps & infrastructure
+    ["Terraform", ["terraform"]],
+    ["Ansible", ["ansible"]],
+    ["Puppet", ["puppet"]],
+    ["Chef", ["chef"]],
+    ["Packer", ["packer"]],
+    ["Vagrant", ["vagrant"]],
+    ["Jenkins", ["jenkins"]],
+    ["CircleCI", ["circleci", "circle ci"]],
+    ["GitHub Actions", ["github actions"]],
+    ["GitLab CI", ["gitlab ci", "gitlab-ci"]],
+    ["Azure DevOps", ["azure devops"]],
+    ["Travis CI", ["travis ci"]],
+    ["Argo CD", ["argo cd", "argocd"]],
+    ["Helm", ["helm"]],
+    ["Istio", ["istio"]],
+    ["Consul", ["consul"]],
+    ["Vault", ["hashicorp vault", "vault"]],
+    ["Pulumi", ["pulumi"]],
+    ["CloudFormation", ["cloudformation", "aws cloudformation"]],
+    ["Kafka", ["kafka", "apache kafka"]],
+    ["RabbitMQ", ["rabbitmq"]],
+    ["Celery", ["celery"]],
+    ["Elasticsearch", ["elasticsearch", "elastic search"]],
+    ["OpenSearch", ["opensearch"]],
+    ["Logstash", ["logstash"]],
+    ["Kibana", ["kibana"]],
+    ["Nginx", ["nginx"]],
+    ["Apache", ["apache http server", "httpd"]],
+    ["Prometheus", ["prometheus"]],
+    ["Grafana", ["grafana"]],
+    ["Datadog", ["datadog"]],
+    ["New Relic", ["new relic"]],
+    ["Sentry", ["sentry"]],
+    ["Splunk", ["splunk"]],
+    ["Vercel", ["vercel"]],
+    ["Netlify", ["netlify"]],
+    ["Cloudflare", ["cloudflare"]],
+    ["Firebase", ["firebase"]],
+    ["Supabase", ["supabase"]],
+    ["AWS Lambda", ["aws lambda", "lambda"]],
+    ["Oracle", ["oracle database", "oracle db"]],
+    ["SQL Server", ["sql server", "mssql"]],
+    ["MariaDB", ["mariadb"]],
+    ["SQLite", ["sqlite"]],
+    ["DynamoDB", ["dynamodb"]],
+    ["Cassandra", ["cassandra"]],
+    ["Neo4j", ["neo4j"]],
+    // Backend / app frameworks & languages
+    ["NestJS", ["nestjs", "nest.js", "nest js"]],
+    ["Express", ["express.js", "expressjs"]],
+    ["Fastify", ["fastify"]],
+    ["Laravel", ["laravel"]],
+    ["Symfony", ["symfony"]],
+    ["Flutter", ["flutter"]],
+    ["SwiftUI", ["swiftui"]],
+    ["Jetpack Compose", ["jetpack compose"]],
+    ["Elixir", ["elixir"]],
+    ["Erlang", ["erlang"]],
+    ["Haskell", ["haskell"]],
+    ["Perl", ["perl"]],
+    ["Lua", ["lua"]],
+    ["Bash", ["bash", "shell scripting", "shell script"]],
+    ["PowerShell", ["powershell"]],
+    ["gRPC", ["grpc"]],
+    ["Protocol Buffers", ["protocol buffers", "protobuf"]],
+    ["WebSocket", ["websocket", "websockets"]],
+    ["OAuth", ["oauth"]],
+    ["SAML", ["saml"]],
+    ["SSO", ["sso", "single sign-on"]],
+    ["OpenID Connect", ["openid connect", "oidc"]],
+    ["JWT", ["jwt", "json web token"]],
+    ["Okta", ["okta"]],
+    ["Auth0", ["auth0"]],
+    ["Keycloak", ["keycloak"]],
+    // Testing & QA tools
+    ["Selenium", ["selenium"]],
+    ["Cypress", ["cypress"]],
+    ["Playwright", ["playwright"]],
+    ["Jest", ["jest"]],
+    ["Pytest", ["pytest"]],
+    ["JUnit", ["junit"]],
+    ["Postman", ["postman"]],
+    ["OpenAPI", ["openapi", "swagger"]],
+    // Data, AI & analytics
+    ["Metabase", ["metabase"]],
+    ["Apache Superset", ["apache superset", "superset"]],
+    ["Looker Studio", ["looker studio", "google data studio", "data studio"]],
+    ["Qlik", ["qlik", "qlikview", "qliksense"]],
+    ["Alteryx", ["alteryx"]],
+    ["Talend", ["talend"]],
+    ["Informatica", ["informatica"]],
+    ["SSIS", ["ssis"]],
+    ["Flink", ["apache flink", "flink"]],
+    ["Apache Beam", ["apache beam"]],
+    ["Dagster", ["dagster"]],
+    ["Prefect", ["prefect"]],
+    ["MLflow", ["mlflow"]],
+    ["Kubeflow", ["kubeflow"]],
+    ["SageMaker", ["sagemaker", "amazon sagemaker"]],
+    ["Vertex AI", ["vertex ai"]],
+    ["Hugging Face", ["hugging face", "huggingface"]],
+    ["LangChain", ["langchain"]],
+    ["LlamaIndex", ["llamaindex"]],
+    ["Keras", ["keras"]],
+    ["JAX", ["jax"]],
+    ["MLOps", ["mlops"]],
+    ["LLM", ["llm", "llms", "large language model", "large language models"]],
+    ["RAG", ["rag", "retrieval augmented generation"]],
+    ["Prompt Engineering", ["prompt engineering"]],
+    ["Generative AI", ["generative ai", "genai"]],
+    ["MATLAB", ["matlab"]],
+    ["SAS", ["sas"]],
+    ["SPSS", ["spss"]],
+    ["Stata", ["stata"]],
+    ["Solidity", ["solidity"]],
+    ["Web3", ["web3"]],
+    ["Ethereum", ["ethereum"]],
+    // Design, media & other tools
+    ["Sketch", ["sketch"]],
+    ["After Effects", ["after effects", "adobe after effects"]],
+    ["Premiere Pro", ["premiere pro", "adobe premiere"]],
+    ["Blender", ["blender"]],
+    ["Unity", ["unity3d", "unity engine"]],
+    ["Unreal Engine", ["unreal engine"]],
+    ["Zoho", ["zoho"]],
+    ["Pipedrive", ["pipedrive"]]
+  ];
+
+
+  // Simplified Chinese aliases for common JD terms (appended to the English KNOWN_GROUPS above).
+  var ZH_ALIASES = {"Data Analysis": ["数据分析"], "Data Science": ["数据科学"], "Data Engineering": ["数据工程"], "Data Visualization": ["数据可视化"], "Business Intelligence": ["商业智能"], "Machine Learning": ["机器学习"], "Deep Learning": ["深度学习"], "Artificial Intelligence": ["人工智能"], "Natural Language Processing": ["自然语言处理"], "Computer Vision": ["计算机视觉"], "A/B Testing": ["ab测试", "a/b测试"], "Statistics": ["统计学"], "Statistical Analysis": ["统计分析"], "Forecasting": ["预测"], "Data Warehouse": ["数据仓库"], "Data Modeling": ["数据建模"], "Data Pipelines": ["数据管道", "数据管线"], "Dashboard": ["仪表盘", "仪表板"], "KPIs": ["关键绩效指标", "关键指标"], "ROI": ["投资回报"], "CRM": ["客户关系管理"], "SEO": ["搜索引擎优化"], "SEM": ["搜索引擎营销"], "Content Marketing": ["内容营销"], "Email Marketing": ["邮件营销"], "Social Media": ["社交媒体", "新媒体"], "Digital Marketing": ["数字营销"], "Market Research": ["市场调研", "市场研究"], "Competitive Analysis": ["竞争分析"], "Copywriting": ["文案"], "Conversion Rate Optimization": ["转化率优化"], "Lead Generation": ["获客", "潜客开发"], "Marketing Automation": ["营销自动化"], "Content Strategy": ["内容策略"], "Product Marketing": ["产品营销"], "Campaign Management": ["活动管理"], "Brand Strategy": ["品牌策略", "品牌战略"], "Project Management": ["项目管理"], "Product Management": ["产品管理"], "Program Management": ["项目集管理"], "Stakeholder Management": ["利益相关者管理", "干系人管理"], "Change Management": ["变革管理"], "Risk Management": ["风险管理"], "Time Management": ["时间管理"], "Problem Solving": ["问题解决", "解决问题"], "Critical Thinking": ["批判性思维"], "Communication": ["沟通"], "Leadership": ["领导力"], "Team Leadership": ["团队管理", "团队领导"], "Collaboration": ["协作", "合作"], "Attention to Detail": ["注重细节", "细心"], "Negotiation": ["谈判"], "Customer Service": ["客户服务", "客服"], "Customer Experience": ["客户体验"], "Customer Success": ["客户成功"], "Account Management": ["客户管理"], "Business Development": ["商务拓展", "业务拓展"], "Sales": ["销售"], "Budgeting": ["预算"], "Financial Analysis": ["财务分析"], "Financial Modeling": ["财务建模"], "Financial Reporting": ["财务报表", "财务报告"], "Accounts Payable": ["应付账款"], "Accounts Receivable": ["应收账款"], "General Ledger": ["总账"], "Month-End Close": ["月末结账"], "Supply Chain": ["供应链"], "Procurement": ["采购"], "Vendor Management": ["供应商管理"], "Contract Negotiation": ["合同谈判"], "Logistics": ["物流"], "Inventory Management": ["库存管理"], "Quality Assurance": ["质量保证"], "Quality Control": ["质量控制"], "Six Sigma": ["六西格玛"], "Patient Care": ["患者护理", "病人护理"], "Electronic Health Records": ["电子病历"], "Medical Records": ["病历"], "Clinical Experience": ["临床经验"], "Registered Nurse": ["注册护士"], "Teaching": ["教学"], "Curriculum Development": ["课程开发", "课程设计"], "Lesson Planning": ["教案设计", "备课"], "Classroom Management": ["课堂管理"], "Event Planning": ["活动策划"], "User Research": ["用户研究"], "UI/UX": ["用户体验", "用户界面"], "Design System": ["设计系统"], "Wireframing": ["线框图"], "Prototyping": ["原型设计"], "User Testing": ["可用性测试", "用户测试"], "Agile": ["敏捷"], "Object-Oriented": ["面向对象"], "System Design": ["系统设计"], "Code Review": ["代码审查", "代码评审"], "Version Control": ["版本控制"], "Responsive Design": ["响应式设计"], "Web Development": ["网页开发", "网站开发"], "Software Development": ["软件开发"], "Software Engineering": ["软件工程"], "Mobile Development": ["移动端开发", "移动开发"], "Front-End": ["前端"], "Back-End": ["后端"], "Full-Stack": ["全栈"], "Cross-Functional": ["跨职能", "跨部门"], "Microservices": ["微服务"], "Unit Testing": ["单元测试"], "Test Automation": ["自动化测试"], "API Integration": ["接口集成"], "CI/CD": ["持续集成"], "LLM": ["大语言模型", "大模型"], "RAG": ["检索增强生成"], "Generative AI": ["生成式人工智能", "生成式ai"], "Prompt Engineering": ["提示词工程", "提示工程"]};
+  (function attachZhAliases() {
+    var byDisplay = {};
+    for (var i = 0; i < KNOWN_GROUPS.length; i++) byDisplay[KNOWN_GROUPS[i][0]] = KNOWN_GROUPS[i];
+    for (var name in ZH_ALIASES) {
+      if (!Object.prototype.hasOwnProperty.call(ZH_ALIASES, name)) continue;
+      var group = byDisplay[name];
+      if (!group) { group = [name, []]; KNOWN_GROUPS.push(group); byDisplay[name] = group; }
+      for (var j = 0; j < ZH_ALIASES[name].length; j++) {
+        var z = String(ZH_ALIASES[name][j] || "").toLowerCase().trim();
+        if (z && group[1].indexOf(z) === -1) group[1].push(z);
+      }
+    }
+  })();
+  var KNOWN_DISPLAY = {};
+  var KNOWN_ALIASES = {};
+  var ALIAS_TO_CANON = {};
+  (function buildKnown() {
+    for (var i = 0; i < KNOWN_GROUPS.length; i++) {
+      var display = KNOWN_GROUPS[i][0];
+      var aliases = KNOWN_GROUPS[i][1];
+      var ck = normalizeKey(aliases[0]);
+      KNOWN_DISPLAY[ck] = display;
+      KNOWN_ALIASES[ck] = [];
+      for (var j = 0; j < aliases.length; j++) {
+        var a = normalizeKey(aliases[j]).replace(/[\s\-\/]+/g, " ");
+        KNOWN_ALIASES[ck].push(a);
+        ALIAS_TO_CANON[a] = ck;
+      }
+    }
+  })();
+
+  var EXTRA_ALIAS_GROUPS = [
+    ["javascript", "js"],
+    ["typescript", "ts"],
+    ["google cloud", "gcp", "google cloud platform"],
+    ["rest api", "rest apis", "restful api", "restful apis", "restful"],
+    ["ui ux", "ux", "ui", "user experience", "user interface"],
+    ["crm", "customer relationship management"],
+    ["seo", "search engine optimization"],
+    ["sem", "search engine marketing"],
+    ["data analysis", "data analytics"],
+    ["data visualization", "data visualisation"],
+    ["problem solving", "problem-solving"],
+    ["cross functional", "cross-functional"],
+    ["front end", "frontend", "front end engineer", "frontend engineer", "front end developer", "frontend developer", "front end development", "frontend development"],
+    ["back end", "backend", "back end engineer", "backend engineer", "back end developer", "backend developer", "back end development", "backend development"],
+    ["full stack", "fullstack", "full stack engineer", "fullstack engineer", "full stack developer", "fullstack developer", "full stack development", "fullstack development"],
+    ["node.js", "nodejs", "node js"],
+    ["react", "reactjs", "react.js"],
+    ["vue", "vuejs", "vue.js"],
+    ["angular", "angularjs", "angular.js"],
+    ["next.js", "nextjs", "next js"],
+    ["power bi", "powerbi"],
+    ["kubernetes", "k8s"],
+    ["aws", "amazon web services"],
+    ["machine learning", "ml"],
+    ["artificial intelligence", "ai"],
+    [".net", "dotnet"],
+    ["excel", "microsoft excel", "ms excel"],
+    ["microsoft office", "ms office"],
+    ["google analytics", "ga4"],
+    ["ci cd", "ci/cd", "cicd"],
+    ["a b testing", "a/b testing", "ab testing"],
+    ["object oriented", "object-oriented"],
+    ["scikit learn", "scikit-learn"],
+    ["unit testing", "unit tests", "unit test"],
+    ["kpi", "kpis"],
+    ["financial modeling", "financial modelling"],
+    ["data modeling", "data modelling"],
+    ["forecasting", "forecast"],
+    ["supply chain", "supply chain management"],
+    ["electronic health records", "ehr"],
+    ["quality assurance", "qa"]
+  ];
+  var ALIAS_GROUP_BY_VARIANT = {};
+  (function buildExtraAliases() {
+    for (var i = 0; i < EXTRA_ALIAS_GROUPS.length; i++) {
+      var group = [];
+      for (var j = 0; j < EXTRA_ALIAS_GROUPS[i].length; j++) {
+        group.push(normalizeKey(EXTRA_ALIAS_GROUPS[i][j]).replace(/[\s\-\/]+/g, " "));
+      }
+      for (var k = 0; k < group.length; k++) {
+        if (!ALIAS_GROUP_BY_VARIANT[group[k]]) ALIAS_GROUP_BY_VARIANT[group[k]] = group;
+      }
+    }
+  })();
+
+  function normalizeText(text) {
+    return String(text || "")
+      .replace(/[\u2018\u2019\u201A\u201B\u2032]/g, "'")
+      .replace(/[\u201C\u201D\u201E\u201F\u2033]/g, '"')
+      .replace(/\u00A0/g, " ")
+      .replace(/\r/g, "\n")
+      .toLowerCase();
+  }
+  function squash(text) {
+    return String(text || "").toLowerCase().replace(/[\s\-\/]+/g, " ").trim();
+  }
+  function escapeRegex(s) {
+    return String(s).replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+  }
+  function aliasToRegex(alias) {
+    var parts = String(alias).split(/[\s\-\/]+/).filter(function (p) { return p.length > 0; });
+    var pattern = parts.map(escapeRegex).join("[\\s\\-\\/]+");
+    return new RegExp("(?:^|[^a-z0-9])" + pattern + "(?=$|[^a-z0-9])", "g");
+  }
+  function countOccurrences(text, alias) {
+    var re = aliasToRegex(alias);
+    var count = 0;
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      count++;
+      if (m[0].length === 0) re.lastIndex++;
+    }
+    return count;
+  }
+  function containsAlias(canonText, variant) {
+    var needle = squash(variant);
+    if (!needle) return false;
+    var idx = canonText.indexOf(needle);
+    var isAlnum = function (ch) { return ch !== "" && /[a-z0-9]/.test(ch); };
+    while (idx !== -1) {
+      var before = idx === 0 ? "" : canonText.charAt(idx - 1);
+      var after = canonText.charAt(idx + needle.length);
+      if (!isAlnum(before) && !isAlnum(after)) return true;
+      idx = canonText.indexOf(needle, idx + 1);
+    }
+    return false;
+  }
+  function variantsFor(key) {
+    var baseKey = normalizeKey(key);
+    var spacedKey = squash(baseKey);
+    var seen = {};
+    var out = [];
+    var add = function (v) {
+      var sv = squash(v);
+      if (sv && !seen[sv]) { seen[sv] = true; out.push(sv); }
+    };
+    add(baseKey);
+    if (KNOWN_ALIASES[baseKey]) {
+      for (var i = 0; i < KNOWN_ALIASES[baseKey].length; i++) add(KNOWN_ALIASES[baseKey][i]);
+    }
+    var extra = ALIAS_GROUP_BY_VARIANT[spacedKey];
+    if (extra) {
+      for (var j = 0; j < extra.length; j++) add(extra[j]);
+    }
+    // simple plural / singular for plain single words
+    var initial = out.slice();
+    for (var k = 0; k < initial.length; k++) {
+      var v = initial[k];
+      if (/^[a-z]{2,}$/.test(v)) {
+        if (v.length > 3 && /s$/.test(v) && !/ss$/.test(v)) add(v.slice(0, -1));
+        else if (!/s$/.test(v)) add(v + "s");
+      }
+    }
+    return out;
+  }
+  function resumeHasKeyword(resumeCanon, key) {
+    var variants = variantsFor(key);
+    for (var i = 0; i < variants.length; i++) {
+      if (containsAlias(resumeCanon, variants[i])) return true;
+    }
+    return false;
+  }
+
+  var TOKEN_RE = /\.?[A-Za-z0-9](?:[A-Za-z0-9+#._'-]*[A-Za-z0-9+#])?/g;
+  function cleanToken(raw) {
+    var t = String(raw || "").toLowerCase().replace(/'s$/, "");
+    if (/^\.[a-z][a-z0-9]*$/.test(t)) return t;
+    t = t.replace(/^[.'-]+|[.'-]+$/g, "");
+    t = t.replace(/\.+$/, "");
+    return t;
+  }
+  function tokenize(text) {
+    var out = [];
+    var re = new RegExp(TOKEN_RE.source, "g");
+    var m;
+    while ((m = re.exec(text)) !== null) {
+      out.push(m[0]);
+    }
+    return out;
+  }
+
+  function extractKeywords(jdText) {
+    var norm = normalizeText(jdText);
+    if (!norm.trim()) return [];
+    var entries = {};
+    var knownMulti = [];
+
+    // 1) Known skills, tools and phrases (alias-aware count)
+    for (var ck in KNOWN_DISPLAY) {
+      if (!Object.prototype.hasOwnProperty.call(KNOWN_DISPLAY, ck)) continue;
+      var aliases = KNOWN_ALIASES[ck];
+      var total = 0;
+      for (var a = 0; a < aliases.length; a++) total += countOccurrences(norm, aliases[a]);
+      if (total > 0) {
+        entries[ck] = { key: ck, display: KNOWN_DISPLAY[ck], count: total, known: true };
+        if (squash(ck).indexOf(" ") !== -1) knownMulti.push(ck);
+      }
+    }
+
+    // Single-occurrence capitalized tech tokens used in a skills context
+    // (e.g. "Experience with Terraform and AWS", "Skills: Python, Terraform, Docker")
+    var techHintRaw = {};
+    (function findTechHintTokens() {
+      var techCueRe = /\b(experience|experienced|familiar(?:ity)?|proficien(?:t|cy)?|knowledge|skills?|tools?|technolog(?:y|ies)|stack|using|use|with|requirements?|preferred|plus|such as|including|e\.g\.|expertise|hands-on|working)\b/i;
+      var connectorRe = /(?:^|[\s(,;•\-])(with|using|use|via|like|including|such as|e\.g\.|and|or|skills?|tools?|stack|technolog(?:y|ies)|experience|familiar(?:ity)?|knowledge|proficien(?:t|cy)?|plus|preferred|,)\.?\s*$|(?:proficien\w*|experience\w*|skilled|expert|expertise|trained|speciali[sz]\w*)\s+in\s*$/i;
+      var lines = String(jdText || "").split(/\r?\n/);
+      var tre = new RegExp(TOKEN_RE.source, "g");
+      for (var li = 0; li < lines.length; li++) {
+        var line = lines[li];
+        if (!techCueRe.test(line)) continue;
+        tre.lastIndex = 0;
+        var lm;
+        while ((lm = tre.exec(line)) !== null) {
+          var tokRaw = lm[0];
+          if (tokRaw.length < 3) continue;
+          if (!/^[A-Z][A-Za-z0-9.+#-]*$/.test(tokRaw)) continue;
+          var before = line.slice(0, lm.index);
+          if (!connectorRe.test(before)) continue;
+          var after = line.slice(lm.index + tokRaw.length);
+          var nextWord = (after.match(/^\s+([A-Za-z][A-Za-z0-9.+#-]*)/) || [])[1] || "";
+          var prevWord = (before.match(/([A-Za-z][A-Za-z0-9.+#-]*)\s*$/) || [])[1] || "";
+          if (nextWord && ALIAS_TO_CANON[squash(tokRaw + " " + nextWord)]) continue;
+          if (prevWord && ALIAS_TO_CANON[squash(prevWord + " " + tokRaw)]) continue;
+          techHintRaw[tokRaw] = true;
+        }
+      }
+    })();
+
+    // Special case-sensitive single-letter / short language tokens
+    var rawTokens = tokenize(String(jdText || ""));
+    var tokenInfos = [];
+    for (var r = 0; r < rawTokens.length; r++) {
+      var raw = rawTokens[r];
+      var normTok = cleanToken(raw);
+      var isSpecialR = (raw === "R" && normTok === "r");
+      var isSpecialGo = ((raw === "Go" || raw === "GO") && normTok === "go");
+      tokenInfos.push({ raw: raw, norm: normTok, special: isSpecialR || isSpecialGo, hint: !!techHintRaw[raw] });
+    }
+    if (isSpecialRToken(tokenInfos)) {
+      var rc = 0;
+      for (var rr = 0; rr < tokenInfos.length; rr++) if (tokenInfos[rr].special && tokenInfos[rr].norm === "r") rc++;
+      if (rc > 0) entries["r"] = { key: "r", display: "R", count: rc, known: true };
+    }
+    if (isSpecialToken(tokenInfos, "go")) {
+      var gc = 0;
+      for (var gg = 0; gg < tokenInfos.length; gg++) if (tokenInfos[gg].special && tokenInfos[gg].norm === "go") gc++;
+      if (gc > 0) entries["go"] = { key: "go", display: "Go", count: gc, known: true };
+    }
+
+    // 2) Unknown unigrams (must repeat, be an acronym, or be special)
+    var uniCount = {};
+    var uniDisplay = {};
+    var uniHint = {};
+    var seq = [];
+    for (var i = 0; i < tokenInfos.length; i++) {
+      var info = tokenInfos[i];
+      var t = info.norm;
+      var usable = t && !/^\d/.test(t) && !STOP_WORDS[t] && !ALIAS_TO_CANON[squash(t)];
+      if (usable && (t.length === 1 && !info.special)) usable = false;
+      if (usable && (KNOWN_DISPLAY[t] || t === "r" || t === "go")) usable = false;
+      if (usable && t.length === 2 && info.raw === info.raw.toLowerCase()) {
+        // allow two-letter terms only when they look like acronyms (uppercase) or known aliases
+        usable = false;
+      }
+      seq.push({ norm: t, raw: info.raw, usable: usable });
+      if (!usable) continue;
+      uniCount[t] = (uniCount[t] || 0) + 1;
+      if (info.hint) uniHint[t] = true;
+      if (!uniDisplay[t]) {
+        var disp = String(info.raw).trim();
+        if (/^\.[A-Za-z]/.test(disp)) disp = disp.toLowerCase();
+        uniDisplay[t] = disp;
+      }
+    }
+    var tryAddUnigram = function (key, count, display, known) {
+      if (key.length < 2) return;
+      if (key.length === 2 && !known && !/^[A-Z0-9]{2,3}$/.test(display)) return;
+      entries[key] = { key: key, display: display, count: count, known: !!known };
+    };
+    for (var uk in uniCount) {
+      if (!Object.prototype.hasOwnProperty.call(uniCount, uk)) continue;
+      var cnt = uniCount[uk];
+      var disp2 = uniDisplay[uk] || uk;
+      var isAcronym = /^[A-Z0-9]{2,6}$/.test(disp2);
+      var isTechHint = !!uniHint[uk] && cnt === 1 && /^[A-Z]/.test(disp2) && disp2.length >= 3;
+      if (cnt >= 2 || isAcronym || isTechHint) tryAddUnigram(uk, cnt, disp2, isTechHint);
+    }
+    if (entries["r"]) tryAddUnigram("r", entries["r"].count, "R", true);
+    if (entries["go"]) tryAddUnigram("go", entries["go"].count, "Go", true);
+
+    // 3) Repeated bigrams / trigrams (not already known)
+    var ngramCounts = {};
+    var stopSet = STOP_WORDS;
+    var softMiddle = makeSet(["of", "and", "for", "in", "to", "with"]);
+    var contentOk = function (tok) {
+      return tok && !/^\d/.test(tok) && !stopSet[tok] && !ALIAS_TO_CANON[tok] && !KNOWN_DISPLAY[tok] && tok.length >= 2;
+    };
+    for (var n = 2; n <= 3; n++) {
+      for (var p = 0; p + n <= seq.length; p++) {
+        var ok = true;
+        var parts = [];
+        for (var q = 0; q < n; q++) {
+          var cur = seq[p + q];
+          parts.push(cur.norm);
+          if (q === 0 || q === n - 1) {
+            if (!contentOk(cur.norm)) { ok = false; break; }
+          } else if (!contentOk(cur.norm) && !softMiddle[cur.norm]) {
+            ok = false; break;
+          }
+        }
+        if (!ok) continue;
+        var nkey = parts.join(" ");
+        if (ALIAS_TO_CANON[nkey]) continue;
+        var containsKnown = false;
+        for (var km = 0; km < knownMulti.length; km++) {
+          if (nkey.indexOf(knownMulti[km]) !== -1 || knownMulti[km].indexOf(nkey) !== -1) { containsKnown = true; break; }
+        }
+        if (containsKnown) continue;
+        ngramCounts[nkey] = (ngramCounts[nkey] || 0) + 1;
+      }
+    }
+    var ngramList = [];
+    for (var nk in ngramCounts) {
+      if (!Object.prototype.hasOwnProperty.call(ngramCounts, nk)) continue;
+      if (ngramCounts[nk] >= 2 && !entries[nk]) {
+        ngramList.push({ key: nk, count: ngramCounts[nk] });
+      }
+    }
+    ngramList.sort(function (x, y) { return y.count - x.count; });
+    for (var nl = 0; nl < Math.min(ngramList.length, 15); nl++) {
+      var ng = ngramList[nl];
+      entries[ng.key] = { key: ng.key, display: ng.key, count: ng.count, known: false };
+    }
+
+    // 4) Suppress generic single words that are already part of a multi-word keyword
+    var partOfPhrase = {};
+    for (var ek in entries) {
+      if (!Object.prototype.hasOwnProperty.call(entries, ek)) continue;
+      var entry = entries[ek];
+      if (entry.key.indexOf(" ") !== -1) {
+        var pcs = entry.key.split(" ");
+        for (var pc = 0; pc < pcs.length; pc++) partOfPhrase[pcs[pc]] = true;
+      }
+    }
+    for (var dk in entries) {
+      if (!Object.prototype.hasOwnProperty.call(entries, dk)) continue;
+      var de = entries[dk];
+      if (de.key.indexOf(" ") === -1 && !de.known && partOfPhrase[de.key] && PHRASE_COMPONENT_GENERIC[de.key]) {
+        delete entries[dk];
+      }
+    }
+
+    // 5) Score weights and sort
+    var list = [];
+    for (var fk in entries) {
+      if (!Object.prototype.hasOwnProperty.call(entries, fk)) continue;
+      var e = entries[fk];
+      var words = e.key.split(" ").length;
+      var weight = 1 + 0.55 * Math.min(Math.max(e.count - 1, 0), 5);
+      if (e.known) weight += 1.2;
+      if (words > 1) weight += 0.35;
+      e.weight = weight;
+      list.push(e);
+    }
+    list.sort(function (a2, b2) {
+      if (b2.weight !== a2.weight) return b2.weight - a2.weight;
+      if (b2.count !== a2.count) return b2.count - a2.count;
+      return a2.display < b2.display ? -1 : (a2.display > b2.display ? 1 : 0);
+    });
+    return list.slice(0, 80);
+  }
+
+  function isSpecialRToken(tokenInfos) {
+    for (var i = 0; i < tokenInfos.length; i++) if (tokenInfos[i].special && tokenInfos[i].norm === "r") return true;
+    return false;
+  }
+  function isSpecialToken(tokenInfos, norm) {
+    for (var i = 0; i < tokenInfos.length; i++) if (tokenInfos[i].special && tokenInfos[i].norm === norm) return true;
+    return false;
+  }
+
+  function countWords(text) {
+    var s = String(text || "").trim();
+    if (!s) return 0;
+    // Latin words + CJK characters (so Chinese text is measured in characters).
+    var latin = (s.match(/[A-Za-z0-9]+(?:['\u2019\-][A-Za-z0-9]+)*/g) || []).length;
+    var cjk = (s.match(/[\u3400-\u4DBF\u4E00-\u9FFF\uF900-\uFAFF]/g) || []).length;
+    return latin + cjk;
+  }
+
+  function buildBulletTips(missing, matched) {
+    var isGap = !!(missing && missing.length);
+    var focus = isGap ? missing.slice(0, 4) : (matched || []).slice(0, 4);
+    var templates = [
+      "Used {kw} to [what you did], which [improved / reduced / saved] [metric] by [X]%.",
+      "Built [project or process] with {kw} for [team or customers], delivering [measurable result].",
+      "Applied {kw} to [task or problem], cutting [time / cost / errors] from [before] to [after]."
+    ];
+    var tips = [];
+    if (!focus.length) return tips;
+    for (var i = 0; i < Math.min(3, focus.length); i++) {
+      var kw = focus[i].display;
+      var text = templates[i % templates.length].replace("{kw}", kw);
+      tips.push({ keyword: kw, text: text, missing: isGap });
+    }
+    if (focus.length === 1 && tips.length === 1) {
+      tips.push({ keyword: focus[0].display, text: templates[1].replace("{kw}", focus[0].display), missing: isGap });
+    }
+    return tips;
+  }
+
+  function analyzeMatch(jdText, resumeText) {
+    var jdWords = countWords(jdText);
+    if (jdWords < 15) {
+      return { ok: false, reason: "short-jd", score: 0, matchedCount: 0, totalCount: 0, missingTotal: 0, matched: [], missing: [], tips: [], resumeEmpty: true };
+    }
+    var keywords = extractKeywords(jdText);
+    if (!keywords.length) {
+      return { ok: false, reason: "no-keywords", score: 0, matchedCount: 0, totalCount: 0, missingTotal: 0, matched: [], missing: [], tips: [], resumeEmpty: true };
+    }
+    var resumeNorm = normalizeText(resumeText);
+    var resumeCanon = squash(resumeNorm);
+    var resumeEmpty = countWords(resumeText) === 0;
+    var matched = [];
+    var missing = [];
+    var totalWeight = 0;
+    var matchedWeight = 0;
+    for (var i = 0; i < keywords.length; i++) {
+      var kw = keywords[i];
+      totalWeight += kw.weight;
+      var hit = !resumeEmpty && resumeHasKeyword(resumeCanon, kw.key);
+      if (hit) {
+        matchedWeight += kw.weight;
+        matched.push({ key: kw.key, display: kw.display, count: kw.count, weight: kw.weight });
+      } else {
+        missing.push({ key: kw.key, display: kw.display, count: kw.count, weight: kw.weight });
+      }
+    }
+    var score = totalWeight > 0 ? Math.round((matchedWeight / totalWeight) * 100) : 0;
+    var tips = buildBulletTips(missing, matched);
+    return {
+      ok: true,
+      reason: resumeEmpty ? "empty-resume" : "ok",
+      score: score,
+      matchedCount: matched.length,
+      totalCount: keywords.length,
+      missingTotal: missing.length,
+      matched: matched,
+      missing: missing,
+      tips: tips,
+      resumeEmpty: resumeEmpty
+    };
+  }
+
+  function csvCell(value) {
+    var s = value === null || typeof value === "undefined" ? "" : String(value);
+    if (/[",\r\n]/.test(s)) return '"' + s.replace(/"/g, '""') + '"';
+    return s;
+  }
+  function toCsv(apps) {
+    var rows = [["公司", "职位", "投递日期", "状态", "备注", "最后更新"]];
+    for (var i = 0; i < apps.length; i++) {
+      var a = apps[i];
+      rows.push([a.company, a.position, a.date, statusLabel(a.status), a.notes, a.updatedAt || ""]);
+    }
+    var lines = rows.map(function (r) {
+      return r.map(csvCell).join(",");
+    });
+    return "\uFEFF" + lines.join("\r\n") + "\r\n";
+  }
+
+  function pad2(n) { return (n < 10 ? "0" : "") + n; }
+  function todayStr() {
+    var d = new Date();
+    return d.getFullYear() + "-" + pad2(d.getMonth() + 1) + "-" + pad2(d.getDate());
+  }
+  function makeId() {
+    return String(Date.now()) + "-" + Math.random().toString(36).slice(2, 8);
+  }
+  function sanitizeStatus(value) {
+    var s = String(value || "").trim();
+    for (var i = 0; i < STATUSES.length; i++) {
+      if (STATUSES[i].toLowerCase() === s.toLowerCase() || STATUS_LABELS[STATUSES[i]] === s) return STATUSES[i];
+    }
+    return "Wishlist";
+  }
+  function sanitizeApp(raw) {
+    if (!raw || typeof raw !== "object") return null;
+    var company = String(raw.company || "").trim().slice(0, 80);
+    var position = String(raw.position || "").trim().slice(0, 100);
+    if (!company || !position) return null;
+    var date = /^\d{4}-\d{2}-\d{2}$/.test(String(raw.date || "")) ? String(raw.date) : todayStr();
+    var notes = String(raw.notes || "").slice(0, 600);
+    var updated = typeof raw.updatedAt === "string" && !isNaN(new Date(raw.updatedAt).getTime()) ? raw.updatedAt : new Date().toISOString();
+    return {
+      id: String(raw.id || makeId()).slice(0, 80),
+      company: company,
+      position: position,
+      date: date,
+      status: sanitizeStatus(raw.status),
+      notes: notes,
+      createdAt: typeof raw.createdAt === "string" ? raw.createdAt : updated,
+      updatedAt: updated
+    };
+  }
+  function parseBackup(text) {
+    var data;
+    try { data = JSON.parse(String(text || "")); }
+    catch (err) { throw new Error("该文件不是有效的 JSON。"); }
+    var list = Array.isArray(data) ? data : (data && Array.isArray(data.applications) ? data.applications : null);
+    if (!list) throw new Error("备份文件中没有找到申请列表（applications）。");
+    var out = [];
+    for (var i = 0; i < list.length; i++) {
+      var item = sanitizeApp(list[i]);
+      if (item) out.push(item);
+    }
+    return out;
+  }
+  function sortApps(apps, mode) {
+    var copy = apps.slice();
+    var statusOrder = { Wishlist: 0, Applied: 1, Interview: 2, Offer: 3 };
+    copy.sort(function (a, b) {
+      if (mode === "oldest") {
+        if (a.date !== b.date) return a.date < b.date ? -1 : 1;
+        return String(a.createdAt || "").localeCompare(String(b.createdAt || ""));
+      }
+      if (mode === "company") {
+        var c = String(a.company).localeCompare(String(b.company), undefined, { sensitivity: "base" });
+        if (c !== 0) return c;
+        return String(a.position).localeCompare(String(b.position), undefined, { sensitivity: "base" });
+      }
+      if (mode === "status") {
+        var sa = statusOrder[a.status] || 0;
+        var sb = statusOrder[b.status] || 0;
+        if (sa !== sb) return sa - sb;
+        if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+        return 0;
+      }
+      // newest
+      if (a.date !== b.date) return a.date < b.date ? 1 : -1;
+      return String(b.updatedAt || "").localeCompare(String(a.updatedAt || ""));
+    });
+    return copy;
+  }
+
+  var core = {
+    extractKeywords: extractKeywords,
+    analyzeMatch: analyzeMatch,
+    buildBulletTips: buildBulletTips,
+    toCsv: toCsv,
+    parseBackup: parseBackup,
+    sortApps: sortApps,
+    sanitizeApp: sanitizeApp,
+    sanitizeStatus: sanitizeStatus,
+    countWords: countWords
+  };
+  global.JobTrackCore = core;
+  if (typeof document === "undefined") return;
+
+  // ===================== DOM / UI =====================
+  function el(id) { return document.getElementById(id); }
+  var jdInput = el("jdInput"), resumeInput = el("resumeInput");
+  var jdCount = el("jdCount"), resumeCount = el("resumeCount");
+  var analyzeBtn = el("analyzeBtn"), loadSampleBtn = el("loadSample"), clearAtsBtn = el("clearAts");
+  var scoreRing = el("scoreRing"), scoreValue = el("scoreValue"), scoreLabel = el("scoreLabel"), scoreSummary = el("scoreSummary");
+  var scoreBar = el("scoreBar"), scoreFill = el("scoreFill");
+  var missingPlaceholder = el("missingPlaceholder"), missingList = el("missingList");
+  var tipsPlaceholder = el("tipsPlaceholder"), tipsList = el("tipsList");
+  var matchedDetails = el("matchedDetails"), matchedCount = el("matchedCount"), matchedList = el("matchedList");
+  var copyNotice = el("copyNotice");
+  var storageWarning = el("storageWarning");
+
+  var appForm = el("appForm"), formTitle = el("formTitle"), editId = el("editId");
+  var companyInput = el("companyInput"), positionInput = el("positionInput"), dateInput = el("dateInput");
+  var statusInput = el("statusInput"), notesInput = el("notesInput");
+  var appFormError = el("appFormError"), saveAppBtn = el("saveAppBtn"), cancelEditBtn = el("cancelEditBtn");
+  var filters = el("filters"), searchInput = el("searchInput"), sortSelect = el("sortSelect");
+  var listSummary = el("listSummary"), trackerStatus = el("trackerStatus");
+  var exportCsvBtn = el("exportCsvBtn"), exportJsonBtn = el("exportJsonBtn"), importJsonBtn = el("importJsonBtn");
+  var clearTrackerBtn = el("clearTrackerBtn"), importFile = el("importFile");
+  var appList = el("appList"), appEmpty = el("appEmpty");
+
+  var SAMPLE_JD = "Job description — Data Analyst (sample)\n\n" +
+    "About the role\n" +
+    "We are looking for a Data Analyst to turn product and marketing data into clear decisions. You will build dashboards in Power BI and SQL, clean large datasets, and partner with marketing and product teams to track KPIs.\n\n" +
+    "Responsibilities\n" +
+    "- Write SQL queries to pull data from our data warehouse and validate results.\n" +
+    "- Build and maintain dashboards and automated reports in Power BI and Excel.\n" +
+    "- Analyze campaign performance, run A/B testing, and present findings to non-technical stakeholders.\n" +
+    "- Support forecasting, customer segmentation, and weekly business reviews.\n\n" +
+    "Requirements\n" +
+    "- 2+ years of experience in data analysis or business intelligence.\n" +
+    "- Advanced SQL and Excel skills; experience with Power BI or Tableau.\n" +
+    "- Python for data analysis (pandas) is a plus.\n" +
+    "- Strong communication, attention to detail, and stakeholder management.\n" +
+    "- Experience with Google Analytics and CRM data (Salesforce) preferred.\n" +
+    "- Bachelor's degree in statistics, economics, business, or a related field.";
+
+  var SAMPLE_RESUME = "ALEX MORGAN — Marketing & Data Specialist\n\n" +
+    "SUMMARY\n" +
+    "Detail-oriented analyst with 3 years of experience in data analysis, turning marketing and sales data into reports that guide decisions. Comfortable working with cross-functional teams and presenting findings to non-technical audiences.\n\n" +
+    "EXPERIENCE\n" +
+    "Marketing Data Specialist — Northwind Retail (2023–2026)\n" +
+    "- Built weekly Excel reports and SQL queries to track campaign KPIs, reducing manual reporting time by 4 hours per week.\n" +
+    "- Created customer segmentation models that lifted email click-through rate by 18%.\n" +
+    "- Presented findings to marketing and sales teams each month.\n" +
+    "- Used Python (pandas) to clean survey data and automate recurring reports.\n\n" +
+    "Junior Analyst — Bluebird Agency (2022–2023)\n" +
+    "- Supported campaign reporting in Google Analytics and prepared weekly dashboards for three clients.\n" +
+    "- Wrote SQL to pull order data and checked results for accuracy.\n\n" +
+    "SKILLS\n" +
+    "SQL, Excel (pivot tables, formulas), Python (pandas), Google Analytics, data cleaning, reporting, communication, attention to detail.";
+
+  var atsTimer = null;
+  var noticeTimer = null;
+  var storageOk = true;
+  var apps = [];
+  var filter = "All";
+  var sortMode = "newest";
+  var editingId = null;
+
+  function setStorageWarning() {
+    storageOk = false;
+    storageWarning.hidden = false;
+  }
+  function storageGet(key) {
+    try { return window.localStorage.getItem(key); }
+    catch (err) { setStorageWarning(); return null; }
+  }
+  function storageSet(key, value) {
+    try { window.localStorage.setItem(key, value); return true; }
+    catch (err) { setStorageWarning(); return false; }
+  }
+
+  function updateCounts() {
+    var jw = countWords(jdInput.value), rw = countWords(resumeInput.value);
+    jdCount.textContent = jw + " 词";
+    resumeCount.textContent = rw + " 词";
+  }
+  function saveAts() {
+    storageSet(STORAGE_ATS, JSON.stringify({ jd: jdInput.value, resume: resumeInput.value }));
+  }
+  function loadAts() {
+    var raw = storageGet(STORAGE_ATS);
+    if (!raw) return;
+    try {
+      var data = JSON.parse(raw);
+      if (data && typeof data === "object") {
+        jdInput.value = typeof data.jd === "string" ? data.jd : "";
+        resumeInput.value = typeof data.resume === "string" ? data.resume : "";
+      }
+    } catch (err) { /* ignore corrupt saved text */ }
+  }
+
+  function scoreLabelFor(res) {
+    if (res.resumeEmpty) return "请添加简历";
+    if (res.score >= 80) return "高度匹配";
+    if (res.score >= 60) return "匹配良好——补齐缺口";
+    if (res.score >= 40) return "还需要加强";
+    return "匹配度偏低";
+  }
+
+  function setScoreVisual(pct, label) {
+    scoreRing.style.setProperty("--pct", String(pct));
+    scoreRing.setAttribute("aria-label", "关键词匹配分数：" + pct + "%");
+    scoreBar.setAttribute("aria-valuenow", String(pct));
+    scoreFill.style.width = pct + "%";
+    if (label) scoreLabel.setAttribute("aria-label", label);
+  }
+
+  function appendChip(container, item, index, matched) {
+    var chip = document.createElement("button");
+    chip.type = "button";
+    chip.className = "kw-chip" + (matched ? " matched" : "");
+    chip.dataset.copy = item.display;
+    chip.title = "复制“" + item.display + "”";
+    if (!matched && typeof index === "number") {
+      var rank = document.createElement("span");
+      rank.className = "kw-rank";
+      rank.textContent = String(index + 1);
+      chip.appendChild(rank);
+    }
+    var text = document.createElement("span");
+    text.className = "kw-text";
+    text.textContent = item.display;
+    chip.appendChild(text);
+    if (typeof item.count === "number") {
+      var count = document.createElement("span");
+      count.className = "kw-count";
+      count.textContent = "×" + item.count;
+      chip.appendChild(count);
+    }
+    if (matched) {
+      container.appendChild(chip);
+    } else {
+      var li = document.createElement("li");
+      li.appendChild(chip);
+      container.appendChild(li);
+    }
+  }
+
+  function renderTips(tips) {
+    tipsList.innerHTML = "";
+    if (!tips || !tips.length) {
+      tipsList.hidden = true;
+      tipsPlaceholder.hidden = false;
+      return;
+    }
+    tipsList.hidden = false;
+    tipsPlaceholder.hidden = true;
+    for (var i = 0; i < tips.length; i++) {
+      var tip = tips[i];
+      var card = document.createElement("div");
+      card.className = "tip-card";
+      var head = document.createElement("div");
+      head.className = "tip-head";
+      var badge = document.createElement("span");
+      badge.className = "tip-badge" + (tip.missing ? "" : " matched");
+      badge.textContent = tip.missing ? "缺失关键词" : "已匹配 · 补上数字";
+      var kw = document.createElement("span");
+      kw.className = "tip-kw";
+      kw.textContent = tip.keyword;
+      var btn = document.createElement("button");
+      btn.type = "button";
+      btn.className = "btn btn-ghost btn-sm copy-bullet";
+      btn.dataset.copy = "• " + tip.text;
+      btn.textContent = "复制要点";
+      head.appendChild(badge);
+      head.appendChild(kw);
+      head.appendChild(btn);
+      var p = document.createElement("p");
+      p.className = "tip-text";
+      p.textContent = "• " + tip.text;
+      card.appendChild(head);
+      card.appendChild(p);
+      tipsList.appendChild(card);
+    }
+  }
+
+  function renderAts() {
+    var res = analyzeMatch(jdInput.value, resumeInput.value);
+    missingList.innerHTML = "";
+    matchedList.innerHTML = "";
+    copyNotice.textContent = "";
+
+    if (!res.ok) {
+      scoreValue.textContent = "–";
+      scoreSummary.textContent = res.reason === "no-keywords"
+        ? "试试粘贴更完整的岗位描述（包含岗位要求和职责）。关键词库以英文 JD 为主（美 / 英 / 澳 / 加）。"
+        : "请粘贴至少 15 个词（中文按字数计）的岗位描述开始检查。";
+      scoreLabel.textContent = res.reason === "no-keywords" ? "未找到关键词" : "等待输入岗位描述";
+      setScoreVisual(0, scoreLabel.textContent);
+      scoreValue.textContent = "–";
+      missingList.hidden = true;
+      missingPlaceholder.hidden = false;
+      missingPlaceholder.className = "placeholder";
+      missingPlaceholder.textContent = res.reason === "no-keywords"
+        ? "还没有识别到明确的关键词。请再补充一些岗位描述的细节（英文 JD 效果最好）。"
+        : "粘贴岗位描述后即可看到缺失关键词。";
+      tipsPlaceholder.hidden = false;
+      tipsPlaceholder.textContent = "拿到岗位描述后，这里会出现可以直接改写的要点句式。";
+      tipsList.hidden = true;
+      matchedCount.textContent = "0";
+      matchedDetails.open = false;
+      return;
+    }
+
+    scoreValue.textContent = res.score + "%";
+    scoreLabel.textContent = scoreLabelFor(res);
+    var summaryText = "已匹配 " + res.matchedCount + " / " + res.totalCount + " 个岗位关键词";
+    if (res.missingTotal > 0) summaryText += " · 还缺 " + res.missingTotal + " 个";
+    else summaryText += " · 没有发现缺口";
+    if (res.resumeEmpty) summaryText = "已匹配 0 / " + res.totalCount + " 个岗位关键词——粘贴简历后查看真实匹配度。";
+    scoreSummary.textContent = summaryText;
+    setScoreVisual(res.score, scoreLabel.textContent);
+
+    var topMissing = res.missing.slice(0, 15);
+    if (topMissing.length) {
+      missingList.hidden = false;
+      missingPlaceholder.hidden = true;
+      for (var i = 0; i < topMissing.length; i++) appendChip(missingList, topMissing[i], i, false);
+    } else {
+      missingList.hidden = true;
+      missingPlaceholder.hidden = false;
+      missingPlaceholder.className = "placeholder good";
+      missingPlaceholder.textContent = res.resumeEmpty
+        ? "粘贴简历后即可检查这些岗位关键词。"
+        : "岗位描述里的关键词都已覆盖——很不错。接下来让每条简历要点都有可量化的数字。";
+    }
+
+    renderTips(res.tips);
+
+    matchedCount.textContent = String(res.matched.length);
+    if (res.matched.length) {
+      for (var j = 0; j < res.matched.length; j++) appendChip(matchedList, res.matched[j], j, true);
+    } else {
+      var none = document.createElement("span");
+      none.className = "mini-hint";
+      none.textContent = res.resumeEmpty ? "粘贴简历后即可看到已匹配关键词。" : "还没有匹配到关键词。";
+      matchedList.appendChild(none);
+    }
+  }
+
+  function scheduleAts(immediate) {
+    updateCounts();
+    if (atsTimer) { clearTimeout(atsTimer); atsTimer = null; }
+    if (immediate) {
+      saveAts();
+      renderAts();
+      return;
+    }
+    atsTimer = setTimeout(function () {
+      atsTimer = null;
+      saveAts();
+      renderAts();
+    }, 180);
+  }
+
+  function fallbackCopy(text) {
+    try {
+      var ta = document.createElement("textarea");
+      ta.value = text;
+      ta.setAttribute("readonly", "");
+      ta.style.position = "fixed";
+      ta.style.top = "-1000px";
+      ta.style.opacity = "0";
+      document.body.appendChild(ta);
+      ta.select();
+      var ok = document.execCommand("copy");
+      document.body.removeChild(ta);
+      return ok;
+    } catch (err) { return false; }
+  }
+  function copyToClipboard(text, done) {
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function () { done(true); }, function () { done(fallbackCopy(text)); });
+    } else {
+      done(fallbackCopy(text));
+    }
+  }
+  function showCopyNotice(text) {
+    copyNotice.textContent = text;
+    if (noticeTimer) clearTimeout(noticeTimer);
+    noticeTimer = setTimeout(function () { copyNotice.textContent = ""; }, 2600);
+  }
+
+  // ===== Tracker =====
+  function loadApps() {
+    var raw = storageGet(STORAGE_APPS);
+    if (!raw) return [];
+    try {
+      var data = JSON.parse(raw);
+      var list = Array.isArray(data) ? data : (data && Array.isArray(data.applications) ? data.applications : []);
+      var out = [];
+      for (var i = 0; i < list.length; i++) {
+        var item = sanitizeApp(list[i]);
+        if (item) out.push(item);
+      }
+      return out;
+    } catch (err) { return []; }
+  }
+  function saveApps() {
+    return storageSet(STORAGE_APPS, JSON.stringify(apps));
+  }
+  function appById(id) {
+    for (var i = 0; i < apps.length; i++) if (apps[i].id === id) return apps[i];
+    return null;
+  }
+  function plural(n, one, many) { return n + " 条申请"; }
+  function formatDate(dateStr) {
+    if (!/^\d{4}-\d{2}-\d{2}$/.test(dateStr)) return dateStr || "";
+    var d = new Date(dateStr + "T00:00:00");
+    if (isNaN(d.getTime())) return dateStr;
+    try { return d.toLocaleDateString("zh-CN", { year: "numeric", month: "short", day: "numeric" }); }
+    catch (err) { return dateStr; }
+  }
+  function formatUpdated(iso) {
+    if (!iso) return "";
+    var d = new Date(iso);
+    if (isNaN(d.getTime())) return "";
+    try { return d.toLocaleDateString("zh-CN", { month: "short", day: "numeric" }); }
+    catch (err) { return ""; }
+  }
+  function setTrackerStatus(text) { trackerStatus.textContent = text || ""; }
+
+  function resetForm() {
+    editingId = null;
+    editId.value = "";
+    formTitle.textContent = "添加一条申请";
+    saveAppBtn.textContent = "添加申请";
+    cancelEditBtn.hidden = true;
+    companyInput.value = "";
+    positionInput.value = "";
+    notesInput.value = "";
+    dateInput.value = todayStr();
+    statusInput.value = "Wishlist";
+    appFormError.textContent = "";
+  }
+
+  function startEdit(app) {
+    editingId = app.id;
+    editId.value = app.id;
+    formTitle.textContent = "编辑申请";
+    saveAppBtn.textContent = "保存更改";
+    cancelEditBtn.hidden = false;
+    companyInput.value = app.company;
+    positionInput.value = app.position;
+    dateInput.value = app.date;
+    statusInput.value = app.status;
+    notesInput.value = app.notes;
+    appFormError.textContent = "";
+    if (appForm.scrollIntoView) {
+      try { appForm.scrollIntoView({ behavior: "smooth", block: "nearest" }); } catch (err) { appForm.scrollIntoView(); }
+    }
+    companyInput.focus();
+  }
+
+  function renderTracker() {
+    var counts = { All: apps.length, Wishlist: 0, Applied: 0, Interview: 0, Offer: 0 };
+    for (var i = 0; i < apps.length; i++) {
+      if (counts[apps[i].status] !== undefined) counts[apps[i].status]++;
+    }
+    var filterBtns = filters.querySelectorAll(".filter-btn");
+    for (var f = 0; f < filterBtns.length; f++) {
+      var fb = filterBtns[f];
+      var fname = fb.dataset.filter;
+      var active = fname === filter;
+      fb.classList.toggle("active", active);
+      fb.setAttribute("aria-pressed", active ? "true" : "false");
+      var fc = fb.querySelector(".fcount");
+      if (fc) fc.textContent = String(counts[fname] || 0);
+    }
+
+    var q = String(searchInput.value || "").trim().toLowerCase();
+    var visible = [];
+    for (var a = 0; a < apps.length; a++) {
+      var app = apps[a];
+      if (filter !== "All" && app.status !== filter) continue;
+      if (q) {
+        var hay = (app.company + " " + app.position + " " + app.notes + " " + app.status + " " + statusLabel(app.status)).toLowerCase();
+        if (hay.indexOf(q) === -1) continue;
+      }
+      visible.push(app);
+    }
+    visible = sortApps(visible, sortMode);
+
+    if (!apps.length) listSummary.textContent = "0 条申请";
+    else if (visible.length === apps.length) listSummary.textContent = plural(apps.length);
+    else listSummary.textContent = "显示 " + visible.length + " / " + apps.length + " 条申请";
+
+    appList.innerHTML = "";
+    if (!visible.length) {
+      appEmpty.hidden = false;
+      appEmpty.textContent = apps.length
+        ? "没有符合当前筛选或搜索条件的申请。"
+        : "还没有申请。在左侧添加第一个职位，开始你的看板。";
+      return;
+    }
+    appEmpty.hidden = true;
+
+    for (var v = 0; v < visible.length; v++) {
+      var it = visible[v];
+      var item = document.createElement("article");
+      item.className = "app-item status-" + it.status.toLowerCase();
+      item.dataset.id = it.id;
+
+      var top = document.createElement("div");
+      top.className = "app-top";
+
+      var titleWrap = document.createElement("div");
+      titleWrap.className = "app-title";
+      var company = document.createElement("div");
+      company.className = "app-company";
+      company.textContent = it.company;
+      var role = document.createElement("div");
+      role.className = "app-role";
+      role.textContent = it.position;
+      titleWrap.appendChild(company);
+      titleWrap.appendChild(role);
+
+      var controls = document.createElement("div");
+      controls.className = "app-controls";
+
+      var sel = document.createElement("select");
+      sel.className = "row-status";
+      sel.dataset.id = it.id;
+      sel.setAttribute("aria-label", "状态：" + it.company + " — " + it.position);
+      for (var s = 0; s < STATUSES.length; s++) {
+        var opt = document.createElement("option");
+        opt.value = STATUSES[s];
+        opt.textContent = statusLabel(STATUSES[s]);
+        sel.appendChild(opt);
+      }
+      sel.value = it.status;
+
+      var editBtn = document.createElement("button");
+      editBtn.type = "button";
+      editBtn.className = "btn btn-ghost btn-sm";
+      editBtn.dataset.action = "edit";
+      editBtn.dataset.id = it.id;
+      editBtn.textContent = "编辑";
+
+      var delBtn = document.createElement("button");
+      delBtn.type = "button";
+      delBtn.className = "btn btn-danger btn-sm";
+      delBtn.dataset.action = "delete";
+      delBtn.dataset.id = it.id;
+      delBtn.textContent = "删除";
+
+      controls.appendChild(sel);
+      controls.appendChild(editBtn);
+      controls.appendChild(delBtn);
+      top.appendChild(titleWrap);
+      top.appendChild(controls);
+
+      var meta = document.createElement("div");
+      meta.className = "app-meta";
+      var dateSpan = document.createElement("span");
+      dateSpan.textContent = "投递于 " + formatDate(it.date);
+      meta.appendChild(dateSpan);
+      var upd = formatUpdated(it.updatedAt);
+      if (upd) {
+        var updSpan = document.createElement("span");
+        updSpan.textContent = "更新于 " + upd;
+        meta.appendChild(updSpan);
+      }
+
+      item.appendChild(top);
+      item.appendChild(meta);
+      if (it.notes) {
+        var notes = document.createElement("div");
+        notes.className = "app-notes";
+        notes.textContent = it.notes;
+        item.appendChild(notes);
+      }
+      appList.appendChild(item);
+    }
+  }
+
+  function downloadFile(content, filename, mime) {
+    try {
+      var blob = new Blob([content], { type: mime });
+      var url = URL.createObjectURL(blob);
+      var a = document.createElement("a");
+      a.href = url;
+      a.download = filename;
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+      setTimeout(function () { URL.revokeObjectURL(url); }, 1500);
+      return true;
+    } catch (err) { return false; }
+  }
+
+  // ===== Event wiring =====
+  jdInput.addEventListener("input", function () { scheduleAts(false); });
+  resumeInput.addEventListener("input", function () { scheduleAts(false); });
+  analyzeBtn.addEventListener("click", function () { scheduleAts(true); });
+  loadSampleBtn.addEventListener("click", function () {
+    jdInput.value = SAMPLE_JD;
+    resumeInput.value = SAMPLE_RESUME;
+    scheduleAts(true);
+    showCopyNotice("示例已载入（英文数据分析师岗位）——右侧显示了最该补充的关键词和要点提示。");
+  });
+  clearAtsBtn.addEventListener("click", function () {
+    jdInput.value = "";
+    resumeInput.value = "";
+    scheduleAts(true);
+    jdInput.focus();
+  });
+
+  var atsResults = el("atsResults");
+  atsResults.addEventListener("click", function (e) {
+    var node = e.target && e.target.closest ? e.target.closest("[data-copy]") : null;
+    if (!node) return;
+    var text = node.dataset.copy || "";
+    copyToClipboard(text, function (ok) {
+      if (ok) {
+        node.classList.add("copied");
+        setTimeout(function () { node.classList.remove("copied"); }, 1200);
+        showCopyNotice("已复制“" + text.replace(/^•\s*/, "") + "”到剪贴板。");
+      } else {
+        showCopyNotice("浏览器阻止了复制——请手动选择文字并复制。");
+      }
+    });
+  });
+
+  appForm.addEventListener("submit", function (e) {
+    e.preventDefault();
+    appFormError.textContent = "";
+    var company = companyInput.value.trim();
+    var position = positionInput.value.trim();
+    if (!company) { appFormError.textContent = "请输入公司名称。"; companyInput.focus(); return; }
+    if (!position) { appFormError.textContent = "请输入职位名称。"; positionInput.focus(); return; }
+    var date = /^\d{4}-\d{2}-\d{2}$/.test(dateInput.value) ? dateInput.value : todayStr();
+    var status = STATUSES.indexOf(statusInput.value) >= 0 ? statusInput.value : "Wishlist";
+    var notes = notesInput.value.trim().slice(0, 600);
+    var now = new Date().toISOString();
+    if (editingId) {
+      var existing = appById(editingId);
+      if (existing) {
+        existing.company = company.slice(0, 80);
+        existing.position = position.slice(0, 100);
+        existing.date = date;
+        existing.status = status;
+        existing.notes = notes;
+        existing.updatedAt = now;
+        saveApps();
+        renderTracker();
+        setTrackerStatus("已更新：" + existing.company + " — " + existing.position + "。");
+      }
+      resetForm();
+      return;
+    }
+    var app = {
+      id: makeId(),
+      company: company.slice(0, 80),
+      position: position.slice(0, 100),
+      date: date,
+      status: status,
+      notes: notes,
+      createdAt: now,
+      updatedAt: now
+    };
+    apps.push(app);
+    saveApps();
+    renderTracker();
+    setTrackerStatus("已添加：" + app.company + " — " + app.position + "。");
+    resetForm();
+    companyInput.focus();
+  });
+
+  cancelEditBtn.addEventListener("click", function () {
+    resetForm();
+    setTrackerStatus("已取消编辑。");
+  });
+
+  appList.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest("[data-action]") : null;
+    if (!btn) return;
+    var app = appById(btn.dataset.id);
+    if (!app) return;
+    if (btn.dataset.action === "edit") {
+      startEdit(app);
+      return;
+    }
+    if (btn.dataset.action === "delete") {
+      var ok = window.confirm("删除「" + app.company + " — " + app.position + "」？");
+      if (!ok) return;
+      apps = apps.filter(function (x) { return x.id !== app.id; });
+      if (editingId === app.id) resetForm();
+      saveApps();
+      renderTracker();
+      setTrackerStatus("已删除：" + app.company + " — " + app.position + "。");
+    }
+  });
+
+  appList.addEventListener("change", function (e) {
+    var sel = e.target && e.target.closest ? e.target.closest("select.row-status") : null;
+    if (!sel) return;
+    var app = appById(sel.dataset.id);
+    if (!app || STATUSES.indexOf(sel.value) === -1 || app.status === sel.value) return;
+    app.status = sel.value;
+    app.updatedAt = new Date().toISOString();
+    saveApps();
+    renderTracker();
+    setTrackerStatus("已将「" + app.company + " — " + app.position + "」移到「" + statusLabel(app.status) + "」。");
+  });
+
+  filters.addEventListener("click", function (e) {
+    var btn = e.target && e.target.closest ? e.target.closest(".filter-btn") : null;
+    if (!btn) return;
+    var next = btn.dataset.filter || "All";
+    if (next !== "All" && STATUSES.indexOf(next) === -1) return;
+    filter = next;
+    renderTracker();
+  });
+
+  searchInput.addEventListener("input", function () { renderTracker(); });
+  sortSelect.addEventListener("change", function () {
+    sortMode = sortSelect.value || "newest";
+    renderTracker();
+  });
+
+  exportCsvBtn.addEventListener("click", function () {
+    if (!apps.length) { setTrackerStatus("请先添加一条申请——还没有可导出的内容。"); return; }
+    var csv = toCsv(sortApps(apps, "newest"));
+    var ok = downloadFile(csv, "jobtrack-applications-" + todayStr() + ".csv", "text/csv;charset=utf-8");
+    setTrackerStatus(ok ? "已将 " + plural(apps.length) + "导出为 CSV。" : "浏览器阻止了下载。");
+  });
+
+  exportJsonBtn.addEventListener("click", function () {
+    if (!apps.length) { setTrackerStatus("请先添加一条申请——还没有可备份的内容。"); return; }
+    var payload = {
+      app: "JobTrack",
+      version: 1,
+      exportedAt: new Date().toISOString(),
+      applications: sortApps(apps, "newest")
+    };
+    var ok = downloadFile(JSON.stringify(payload, null, 2), "jobtrack-backup-" + todayStr() + ".json", "application/json");
+    setTrackerStatus(ok ? "已将 " + plural(apps.length) + "备份为 JSON。" : "浏览器阻止了下载。");
+  });
+
+  importJsonBtn.addEventListener("click", function () { importFile.click(); });
+
+  importFile.addEventListener("change", function () {
+    var file = importFile.files && importFile.files[0];
+    if (!file) return;
+    var reader = new FileReader();
+    reader.onload = function () {
+      try {
+        var imported = parseBackup(String(reader.result || ""));
+        if (!imported.length) {
+          setTrackerStatus("该 JSON 文件中没有有效的申请。");
+          importFile.value = "";
+          return;
+        }
+        if (apps.length) {
+          var ok = window.confirm("用备份里的 " + imported.length + " 条申请替换当前的 " + apps.length + " 条申请？");
+          if (!ok) { importFile.value = ""; return; }
+        }
+        apps = imported;
+        if (editingId) resetForm();
+        saveApps();
+        renderTracker();
+        setTrackerStatus("已从备份导入 " + imported.length + " 条申请。");
+      } catch (err) {
+        setTrackerStatus("无法导入：" + (err && err.message ? err.message : "文件无效") + "。");
+      }
+      importFile.value = "";
+    };
+    reader.onerror = function () {
+      setTrackerStatus("无法读取该文件。");
+      importFile.value = "";
+    };
+    reader.readAsText(file);
+  });
+
+  clearTrackerBtn.addEventListener("click", function () {
+    if (!apps.length) return;
+    var ok = window.confirm("从本浏览器删除全部 " + apps.length + " 条申请？如果以后可能还要用，请先导出 JSON 备份。");
+    if (!ok) return;
+    apps = [];
+    resetForm();
+    saveApps();
+    renderTracker();
+    setTrackerStatus("已清空本浏览器里的全部申请。");
+  });
+
+  // ===== Init =====
+  loadAts();
+  apps = loadApps();
+  resetForm();
+  updateCounts();
+  renderAts();
+  renderTracker();
+})(typeof window !== "undefined" ? window : globalThis);
+  </script>
+</body>
+</html>
