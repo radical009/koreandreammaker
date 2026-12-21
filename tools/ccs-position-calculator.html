@@ -169,7 +169,7 @@
       </a>
       <nav class="nav" aria-label="Site navigation">
         <a class="navlink" href="../hub/" data-i18n="navHub">전체 링크 허브</a>
-        <a class="btn btn-primary btn-sm" href="https://bit.ly/4jPnHud" target="_blank" rel="noopener" data-i18n="navCta">CCS 신청 폼</a>
+        <a class="btn btn-primary btn-sm" id="ctaNav" href="https://bit.ly/4jPnHud" target="_blank" rel="noopener" data-i18n="navCta">CCS 신청 폼</a>
       </nav>
     </div>
   </header>
@@ -290,7 +290,7 @@
         <h2 id="cta-title" data-i18n="ctaTitle">CCS 트레이딩 훈련이 궁금하다면</h2>
         <p data-i18n="ctaBody">CCS(Cookie Cutter System)는 ETHUSDT 무기한 선물의 오더플로우·풋프린트 확인 도구(CCS X-Ray), 체계적 실행·부분익절(CCS Bot v2), 규칙과 기록 중심의 훈련을 제공하는 트레이딩 훈련 시스템입니다. 이 계산기는 그 훈련의 리스크 관리 부분을 돕기 위한 무료 도구입니다.</p>
         <div class="cta-row">
-          <a class="btn btn-primary" href="https://bit.ly/4jPnHud" target="_blank" rel="noopener" data-i18n="ctaBtn">CCS 신청 폼 (bit.ly/4jPnHud)</a>
+          <a class="btn btn-primary" id="ctaMain" href="https://bit.ly/4jPnHud" target="_blank" rel="noopener" data-i18n="ctaBtn">CCS 신청 폼 (bit.ly/4jPnHud)</a>
           <a class="btn btn-ghost" href="../hub/" data-i18n="ctaHub">전체 링크 허브</a>
         </div>
       </section>
@@ -418,7 +418,7 @@
           f6: "Risk : Reward = |take-profit − entry| ÷ |entry − stop|",
           ctaTitle: "Curious about CCS trading training?",
           ctaBody: "CCS (Cookie Cutter System) is a trading training system for ETHUSDT perpetual futures: an order-flow / footprint reading tool (CCS X-Ray), systematic execution with partial take-profit (CCS Bot v2), and rules-and-journal practice. This calculator is a free tool to support the risk-management part of that practice.",
-          ctaBtn: "CCS application form (bit.ly/4jPnHud)",
+          ctaBtn: "CCS application form (bit.ly/4Ay892U)",
           ctaHub: "All links hub",
           riskBottom: "Not investment advice · Risk of loss · No profit guaranteed.",
           riskBottomSub: " Results are arithmetic references based on your inputs and do not guarantee any trade outcome. Crypto futures regulation, taxes and exchange policies differ by country; you are responsible for your own decisions.",
@@ -461,6 +461,10 @@
       var chipStopPct = $("chipStopPct"), chipRiskAmt = $("chipRiskAmt"), chipReward = $("chipReward");
       var dirLong = $("dirLong"), dirShort = $("dirShort");
 
+      /* CTA links: Korean form for KO, English CCS form for EN */
+      var FORM_KO = "https://bit.ly/4jPnHud";
+      var FORM_EN = "https://bit.ly/4Ay892U";
+
       function applyLang(next) {
         lang = next; t = I18N[lang];
         document.documentElement.lang = lang;
@@ -468,6 +472,11 @@
         Array.prototype.forEach.call(document.querySelectorAll("[data-i18n]"), function (node) {
           var key = node.getAttribute("data-i18n");
           if (Object.prototype.hasOwnProperty.call(t, key) && typeof t[key] === "string") node.innerHTML = t[key];
+        });
+        var formUrl = lang === "en" ? FORM_EN : FORM_KO;
+        ["ctaNav", "ctaMain"].forEach(function (id) {
+          var el = document.getElementById(id);
+          if (el) el.href = formUrl;
         });
         $("langKo").setAttribute("aria-pressed", lang === "ko" ? "true" : "false");
         $("langEn").setAttribute("aria-pressed", lang === "en" ? "true" : "false");
