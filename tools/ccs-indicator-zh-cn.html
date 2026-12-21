@@ -4,13 +4,13 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
-  <title>CCS 交易指标 — 免费TradingView Pine Script v6 指标 | CCS 免费腰带</title>
-  <meta name="description" content="TradingView (Pine Script v6) 免费CCS 交易指标：会话 VWAP + ATR(14) 1x/2x 风险带，EMA 20/50 趋势对齐，成交量激增和K线实体标记，风险仪表盘及做多/做空预警条件。针对非韩国全球合格交易者的 Crypfine 基于成交量的 65%+ 费用返还信息。仅作教育用途 — 不构成投资建议。交易涉及重大亏损风险。" />
+  <title>CCS Session VWAP + ATR Risk Bands - Trend Runner — 免费 TradingView Pine Script v6 指标 | CCS</title>
+  <meta name="description" content="适用于 TradingView 的免费 CCS Session VWAP + ATR Risk Bands - Trend Runner 指标（Pine Script v6）：会话 VWAP + ATR(14) 1x/2x 风险带、EMA 20/50 趋势对齐、成交量激增与强实体 K线标记、不重绘的 4H EMA50 + ADX(14) ≥ 20 趋势过滤、1R 止损（VWAP ∓ 1x ATR(14)，可选 % 上限）、+1R TP1（50% 部分止盈并将止损移至保本）、剩余部分在 4H EMA200 趋势翻转时退出、实时风险仪表盘及 7 个预警条件。Crypfine 为非韩国全球合格交易者提供基于成交量的 65%+ 费用返还信息。仅作教育用途 — 不构成投资建议。交易涉及重大亏损风险。" />
   <link rel="canonical" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator-zh-cn.html" />
   <meta name="robots" content="index, follow" />
   <meta property="og:type" content="website" />
-  <meta property="og:title" content="CCS 交易指标 — 免费TradingView Pine Script v6 指标 | CCS 免费腰带" />
-  <meta property="og:description" content="TradingView (Pine Script v6) 免费CCS 交易指标：会话 VWAP + ATR(14) 1x/2x 风险带，EMA 20/50 趋势对齐，成交量激增和K线实体标记，风险仪表盘及做多/做空预警条件。针对非韩国全球合格交易者的 Crypfine 基于成交量的 65%+ 费用返还信息。仅作教育用途 — 不构成投资建议。交易涉及重大亏损风险。" />
+  <meta property="og:title" content="CCS Session VWAP + ATR Risk Bands - Trend Runner — 免费 TradingView Pine Script v6 指标 | CCS" />
+  <meta property="og:description" content="适用于 TradingView 的免费 CCS Session VWAP + ATR Risk Bands - Trend Runner 指标（Pine Script v6）：会话 VWAP + ATR(14) 1x/2x 风险带、EMA 20/50 趋势对齐、成交量激增与强实体 K线标记、不重绘的 4H EMA50 + ADX(14) ≥ 20 趋势过滤、1R 止损（VWAP ∓ 1x ATR(14)，可选 % 上限）、+1R TP1（50% 部分止盈并将止损移至保本）、剩余部分在 4H EMA200 趋势翻转时退出、实时风险仪表盘及 7 个预警条件。Crypfine 为非韩国全球合格交易者提供基于成交量的 65%+ 费用返还信息。仅作教育用途 — 不构成投资建议。交易涉及重大亏损风险。" />
   <meta property="og:url" content="https://radical009.github.io/koreandreammaker/tools/ccs-indicator-zh-cn.html" />
   <meta name="twitter:card" content="summary" />
   <link rel="alternate" hreflang="en" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator.html" />
@@ -20,8 +20,8 @@
   <link rel="alternate" hreflang="zh-TW" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator-zh-tw.html" />
   <link rel="alternate" hreflang="zh-CN" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator-zh-cn.html" />
   <link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator.html" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CCS Trading Indicator (CCS Free Belt Indicator) — Pine Script v6", "url": "https://radical009.github.io/koreandreammaker/tools/ccs-indicator-zh-cn.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (TradingView)", "inLanguage": "zh-CN", "isAccessibleForFree": true, "description": "TradingView (Pine Script v6) 免费CCS 交易指标：会话 VWAP + ATR(14) 1x/2x 风险带，EMA 20/50 趋势对齐，成交量激增和K线实体标记，风险仪表盘及做多/做空预警条件。针对非韩国全球合格交易者的 Crypfine 基于成交量的 65%+ 费用返还信息。仅作教育用途 — 不构成投资建议。交易涉及重大亏损风险。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "CCS 交易指标免费吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的。Pine Script v6 代码可免费复制并添加到 TradingView。仅使用标准 OHLCV 数据，因此适用于 TradingView 免费计划。"}}, {"@type": "Question", "name": "这是投资建议或利润保证吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。指标、计算器和仪表盘仅是教育工具。它们不构成投资建议，也不保证利润。交易涉及重大亏损风险。"}}, {"@type": "Question", "name": "谁有资格获得 65%+ 基于成交量的费用返还？", "acceptedAnswer": {"@type": "Answer", "text": "仅限非韩国居民 / 全球合格交易者，并受交易所计划条款约束。本页面不针对韩国居民。"}}, {"@type": "Question", "name": "如何获取适合我交易风格的定制机器人？", "acceptedAnswer": {"@type": "Answer", "text": "提交英文 CCS 表单 (bit.ly/4Ay892U)。我们仅提供技术设置支持（定制指标 + Webhook 预警自动化） — 不保证利润，无投资建议。"}}]}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CCS Session VWAP + ATR Risk Bands - Trend Runner — Pine Script v6", "url": "https://radical009.github.io/koreandreammaker/tools/ccs-indicator-zh-cn.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (TradingView)", "inLanguage": "zh-CN", "isAccessibleForFree": true, "installUrl": "https://www.tradingview.com/script/K1wM4vOA-CCS-Session-VWAP-ATR-Risk-Bands-Trend-Runner/", "description": "适用于 TradingView 的免费 CCS Session VWAP + ATR Risk Bands - Trend Runner 指标（Pine Script v6）：会话 VWAP + ATR(14) 1x/2x 风险带、EMA 20/50 趋势对齐、成交量激增与强实体 K线标记、不重绘的 4H EMA50 + ADX(14) ≥ 20 趋势过滤、1R 止损（VWAP ∓ 1x ATR(14)，可选 % 上限）、+1R TP1（50% 部分止盈并将止损移至保本）、剩余部分在 4H EMA200 趋势翻转时退出、实时风险仪表盘及 7 个预警条件。Crypfine 为非韩国全球合格交易者提供基于成交量的 65%+ 费用返还信息。仅作教育用途 — 不构成投资建议。交易涉及重大亏损风险。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "CCS Session VWAP + ATR Risk Bands - Trend Runner 指标免费吗？", "acceptedAnswer": {"@type": "Answer", "text": "是的。它是发布于 TradingView 的免费开源 Pine Script v6 脚本，完整代码也可在本页复制。仅使用标准 OHLCV 数据，因此适用于 TradingView 免费计划。"}}, {"@type": "Question", "name": "这是投资建议或利润保证吗？", "acceptedAnswer": {"@type": "Answer", "text": "不是。指标、计算器和仪表盘仅是教育工具。它们不构成投资建议，也不保证利润。交易涉及重大亏损风险。"}}, {"@type": "Question", "name": "谁有资格获得 65%+ 基于成交量的费用返还？", "acceptedAnswer": {"@type": "Answer", "text": "仅限非韩国居民 / 全球合格交易者，并受交易所计划条款约束。本页面不针对韩国居民。"}}, {"@type": "Question", "name": "如何获取适合我交易风格的定制机器人？", "acceptedAnswer": {"@type": "Answer", "text": "提交英文 CCS 表单 (bit.ly/4Ay892U)。我们仅提供技术设置支持（定制指标 + Webhook 预警自动化） — 不保证利润，无投资建议。"}}, {"@type": "Question", "name": "在哪里可以找到已发布的 TradingView 脚本？", "acceptedAnswer": {"@type": "Answer", "text": "它以公共开源脚本形式发布：CCS Session VWAP + ATR Risk Bands - Trend Runner — https://www.tradingview.com/script/K1wM4vOA-CCS-Session-VWAP-ATR-Risk-Bands-Trend-Runner/（在 TradingView 中打开并点击添加到图表）。"}}]}</script>
   <style>
 :root{color-scheme:light dark;--ground:#F3EDE1;--card:#FBF7EE;--card2:#F6EFE0;--text:#0C1B2E;--soft:#35475D;--quiet:#586779;--line:rgba(12,27,46,.14);--dash:rgba(12,27,46,.30);--gold:#9A6B22;--goldsoft:rgba(154,107,34,.13);--btn:#E7C57E;--btntext:#0B1A2C;--ok:#1E7A46;--danger:#A12626;--dangersoft:rgba(161,38,38,.10);--code:#0C1B2E;--codetext:#F3ECDD;--shadow:0 22px 46px -28px rgba(12,27,46,.5)}
 @media (prefers-color-scheme:dark){:root{--ground:#071221;--card:#0C1D31;--card2:#0F2439;--text:#F3ECDD;--soft:#D2D9E4;--quiet:#A3B0C1;--line:rgba(243,236,221,.15);--dash:rgba(243,236,221,.28);--gold:#E0BE7C;--goldsoft:rgba(224,190,124,.14);--btn:#E7C57E;--btntext:#08131F;--ok:#6FD69A;--danger:#F08A8A;--dangersoft:rgba(240,138,138,.12);--code:#06101C;--codetext:#E7EEF8;--shadow:0 24px 50px -26px rgba(0,0,0,.75)}}
@@ -92,12 +92,13 @@ footer a{color:var(--gold)}
   <div class="banner">注意：不针对韩国居民 — 仅限非韩国居民。合格全球交易者的教育工具及费用返还信息。不构成投资建议。<span class="en">Not for residents of Korea — non-KR residents only.</span></div>
 
   <section class="hero">
-    <div class="kicker">CCS · 免费腰带指标 · PINE SCRIPT v6</div>
-    <h1>TradingView 免费CCS 交易指标 — 图表纪律、ATR 风险带及针对全球交易者的基于成交量的费用返还</h1>
-    <p class="lede">完整的 Pine Script v6 指标：会话 VWAP + ATR(14) 1x/2x 风险带，EMA 20/50 趋势对齐，成交量激增 + 强实体 K线标记，实时风险仪表盘，以及用于 Webhook 的做多/做空预警条件。免费复制并添加到您的图表。</p>
+    <div class="kicker">CCS · TREND RUNNER 指标 · PINE SCRIPT v6</div>
+    <h1>CCS Session VWAP + ATR Risk Bands - Trend Runner — 用于图表纪律与 ATR 风险管理的免费 TradingView 指标</h1>
+    <p class="lede">已在 TradingView 免费发布的完整 Pine Script v6 指标：会话 VWAP + ATR(14) 1x/2x 风险带、EMA 20/50 趋势对齐、成交量激增（&gt;1.5x SMA20）与强实体（≥60%）K线标记、不重绘的高时间框架趋势过滤（默认 4H EMA50）及 ADX(14) ≥ 20 过滤、VWAP ∓ 1x ATR(14) 的 1R 止损（可选 % 上限）、+1R TP1（50% 部分止盈，止损移至保本）、剩余 50% 在 4H EMA200 趋势翻转时退出、实时风险仪表盘及 7 个 Webhook 预警条件。可免费复制或从 TradingView 直接添加。</p>
     <div class="ctas">
       <button class="btn btn-p" type="button" id="copyBtnTop" data-cta="copy_code">复制 Pine v6 代码</button>
       <span id="copyMsgTop" role="status" aria-live="polite"></span>
+      <a class="btn btn-g" href="https://www.tradingview.com/script/K1wM4vOA-CCS-Session-VWAP-ATR-Risk-Bands-Trend-Runner/" target="_blank" rel="noopener" data-cta="tradingview">在 TradingView 打开已发布脚本</a>
       <a class="btn btn-g" href="https://bit.ly/4Ay892U" target="_blank" rel="noopener" data-cta="ccs_form">CCS 培训表单 (bit.ly/4Ay892U)</a>
       <a class="btn btn-g" href="https://bit.ly/4k5vH9b" target="_blank" rel="noopener" data-cta="crypfine">Crypfine 全球邀请 (bit.ly/4k5vH9b)</a>
     </div>
@@ -119,42 +120,58 @@ footer a{color:var(--gold)}
 
   <section class="sec">
     <div class="kicker">指标包含内容</div>
-    <h2>4 个核心模块 — 专为纪律严明的期货交易打造</h2>
-    <div class="grid"><div class="tile"><h3>会话 VWAP + ATR(14) 1x/2x 风险带</h3><p>会话 VWAP 是入场参考。±1x ATR 标记 1R 止损区域和 TP1；±2x ATR 标记延伸目标区域（TP2）。最新设置的入场 / 止损 1R / TP1 1R / TP2 2R 水平会自动绘制。</p></div><div class="tile"><h3>趋势对齐 + 成交量激增 + K线实体比例</h3><p>EMA 20 / EMA 50 对齐，成交量高于 1.5x SMA20 且 K线实体比例达到 60% 及以上（可调）时，会生成激进的多/空 K线标记。当 K线收盘于会话 VWAP 右侧时，会打印做多/做空设置标签。</p></div><div class="tile"><h3>实时风险仪表盘（右上角）</h3><p>显示当前价格、ATR、1R 止损距离、止损 / TP1 / TP2 参考水平、基于风险的杠杆/仓位提示、趋势状态及最新信号。</p></div><div class="tile"><h3>就绪 Webhook 的预警（2 个预警条件）</h3><p>CCS 做多设置和 CCS 做空设置预警条件会发送包含交易对、周期、收盘价、时间和 VWAP 的 JSON 负载，供 Webhook 后端使用（例如 CCS Bot v2）。</p></div></div>
-    <p class="warn">杠杆建议仅供教育演示，不构成推荐。用户必须自行评估风险并遵守其交易所的保证金规则。</p>
+    <h2>6 个核心模块 — 专为纪律严明的期货交易打造</h2>
+    <div class="grid"><div class="tile"><h3>会话 VWAP + ATR(14) 1x/2x 风险带</h3><p>会话 VWAP (hlc3) 是入场参考。±1x ATR(14) 标记 1R 止损区与 TP1；±2x ATR 标记延伸目标区（TP2）。最新设置会自动绘制 入场 / SL 1R / TP1 1R / TP2 2R 水平线，SL 标签会在 % 上限启用时注明。</p></div><div class="tile"><h3>趋势对齐 + 成交量激增 + 强实体</h3><p>EMA 20 / EMA 50 对齐、成交量高于 1.5x SMA20，且 K线实体比例达到 60% 及以上（可调）时，生成激进的多/空 K线标记。当已确认的 K线收于会话 VWAP 正确一侧并通过过滤时，打印 LONG/SHORT 设置标签。</p></div><div class="tile"><h3>不重绘的 HTF + ADX(14) 过滤</h3><p>可选的高时间框架趋势过滤（默认 4H EMA50；1h 图表预设：1D EMA200）与 ADX(14) ≥ 20 趋势强度过滤。HTF 数值使用 lookahead off 的上一根已收盘 HTF K线，标记、TP1 与出场事件仅在已确认 K线上评估 — 不重绘。</p></div><div class="tile"><h3>带 % 上限的 1R 止损 + 部分 TP1 / 趋势出场</h3><p>止损 = VWAP ∓ 1x ATR(14)，默认按入场价 1.0% 封顶（1h 预设 1.2%）。TP1 为 +1R：部分止盈 50% 并将止损移至保本。剩余 50% 持有至 4H 收盘穿越 4H EMA200（趋势翻转出场），或在趋势跟踪关闭时于 TP2 +2R 出场。</p></div><div class="tile"><h3>风险仪表盘（TP1 / SL / 仓位规模）</h3><p>显示价格、ATR(14)、会话 VWAP、1R 止损距离（自收盘价）、Stop (1R) 及上限状态、TP1/TP2、HTF 入场趋势、HTF 跟踪 EMA200、ADX(14) ≥ 20 状态、仓位规模提示（最大名义价值 x，封顶）、图表周期趋势及当前状态 / 信号。</p></div><div class="tile"><h3>就绪 Webhook 的预警（7 个 alertconditions）</h3><p>CCS Long Setup、CCS Short Setup、TP1 Hit（+1R · 50% 部分止盈）、Breakeven Exit、Trend-Flip Exit (HTF)、TP2 Exit (+2R) 与 Stop-Loss Exit (-1R) 预警条件会发送包含 symbol、interval、close、time 与 VWAP 的 JSON 负载 — 供 Webhook 后端使用。</p></div></div>
+    <p class="warn">杠杆 / 仓位规模提示仅供教育演示，不构成推荐。用户必须自行评估风险并遵守其交易所的保证金规则。</p>
   </section>
 
   <section class="sec">
     <div class="kicker">3 步安装</div>
     <h2>从零到图表，不到 2 分钟</h2>
-    <ol class="steps"><li><strong>打开 TradingView，然后 Pine 编辑器</strong> — 在 TradingView 上打开任意图表（免费计划可用），点击底部的 Pine 编辑器，选择打开，然后新建空白指标。</li><li><strong>粘贴完整代码，保存，添加到图表</strong> — 复制下方完整的 Pine Script v6 代码，粘贴到编辑器，点击保存，然后添加到图表。在指标面板中调整 ATR、EMA、成交量和仪表盘设置。</li><li><strong>设置预警并探索 CCS 工作流</strong> — 右键点击图表，选择添加预警，将条件设置为 CCS 做多设置或 CCS 做空设置，并将 Webhook URL 指向您的机器人后端。对于 CCS 白腰带到黄腰带培训路径，请使用英文 CCS 表单。对于全球费用返还，请使用 Crypfine 邀请链接。</li></ol>
+    <ol class="steps"><li><strong>在 TradingView 打开已发布脚本，或使用 Pine 编辑器</strong> — 在 TradingView 打开已发布的开源脚本并点击添加到图表（免费计划可用），或打开任意图表，点击底部的 Pine 编辑器，选择打开，然后新建空白指标。</li><li><strong>粘贴完整代码，保存，添加到图表</strong> — 复制下方完整的 Pine Script v6 代码，粘贴到编辑器，点击保存，然后添加到图表。预设：15m 图表 = HTF 4H EMA50、ADX(14) ≥ 20、SL 上限 1.0%；1h 图表 = 将 HTF 设为 1D、HTF EMA 设为 200、SL 上限设为 1.2%。所有参数均可在指标面板中调整。</li><li><strong>设置预警并探索 CCS 工作流</strong> — 右键点击图表，选择添加预警，从 7 个 alertconditions（CCS Long Setup、CCS Short Setup、TP1 Hit、Breakeven Exit、Trend-Flip Exit、TP2 Exit、Stop-Loss Exit）中选择条件，并将 Webhook URL 指向您的机器人后端。CCS 白腰带到黄腰带培训路径请使用英文 CCS 表单；全球费用返还请使用 Crypfine 邀请链接。</li></ol>
   </section>
 
   <section class="sec" id="pine-code">
     <div class="kicker">PINE SCRIPT v6 · 完整代码</div>
-    <h2>CCS 交易指标（CCS 免费腰带） — 完整源码</h2>
-    <p class="note" style="margin-top:6px">将整个代码块粘贴到 TradingView Pine 编辑器中。适用于 TradingView 免费计划 — 仅标准 OHLCV 数据，无 request.footprint() 或付费功能。</p>
+    <h2>CCS Session VWAP + ATR Risk Bands - Trend Runner — 完整 Pine Script v6 源码</h2>
+    <p class="note" style="margin-top:6px">将整个代码块粘贴到 TradingView Pine 编辑器中。适用于 TradingView 免费计划 — 仅标准 OHLCV 数据，无 request.footprint() 或付费功能。该脚本也已作为开源脚本发布于 TradingView：<a href="https://www.tradingview.com/script/K1wM4vOA-CCS-Session-VWAP-ATR-Risk-Bands-Trend-Runner/" target="_blank" rel="noopener">CCS Session VWAP + ATR Risk Bands - Trend Runner</a>。</p>
     <div class="codebar">
       <button class="btn btn-p" type="button" id="copyBtn" data-cta="copy_code">复制完整 Pine v6 代码</button>
       <span id="copyMsg" role="status" aria-live="polite"></span>
+      <a class="btn btn-g" href="https://www.tradingview.com/script/K1wM4vOA-CCS-Session-VWAP-ATR-Risk-Bands-Trend-Runner/" target="_blank" rel="noopener" data-cta="tradingview">在 TradingView 打开已发布脚本</a>
     </div>
     <pre><code id="pineCode">//@version=6
 // ════════════════════════════════════════════════════════════════════════
-// CCS Trading Indicator  ·  &quot;CCS Free Belt Indicator&quot;
-// Pine Script v6 · works on the TradingView Free plan (standard OHLCV only)
+// CCS Session VWAP + ATR Risk Bands — Trend Runner Edition (optimized)
+// Pine Script v6 · educational risk-measurement indicator
+//
+//   EDUCATIONAL PRESETS:
+//     · 15m chart: HTF entry trend = 4H EMA50, ADX(14) &gt;= 20,
+//       SL = Session VWAP ∓ 1×ATR(14) capped at 1.0% of entry (optional % cap),
+//       TP1 = +1R → take 50% and move stop to breakeven, remaining 50%
+//       follows until the 4H close crosses the 4H EMA200 (trend exit).
+//     · 1h chart: same rules with HTF entry trend = 1D EMA200
+//       (set HTF timeframe = &quot;1D&quot;, HTF EMA length = 200) and SL cap 1.2%.
+//     · Trend-exit trail timeframe stays 240 (4H) / EMA200 on both presets.
+//
+//   The higher-timeframe (HTF) values are fetched with lookahead_off and the
+//   previous closed HTF bar ([1]) → the filters never repaint. Signals, TP1 and
+//   exit markers are evaluated on confirmed bars only (barstate.isconfirmed).
 //
 //   1) Session VWAP + ATR(14) 1x / 2x risk bands  (entry reference · TP1 · SL)
 //   2) EMA 20 / EMA 50 trend alignment + volume spike (&gt; 1.5x SMA20)
-//      + candle body ratio (&gt;= 60%, configurable) → aggressive buy / sell candle markers
-//   3) Top-right real-time risk dashboard (price, ATR, 1R stop distance,
-//      leverage/sizing hint, trend status)
-//   4) Two webhook-ready alertconditions: &quot;CCS Long Setup&quot; / &quot;CCS Short Setup&quot;
+//      + candle body ratio (&gt;= 60%) → aggressive buy / sell candle markers
+//   3) HTF trend direction filter + ADX trend-strength filter
+//   4) 1R stop with an optional % cap, partial TP1 at +1R, breakeven stop,
+//      and a trend-flip exit for the remaining runner
+//   5) Risk dashboard (price, ATR, VWAP, 1R distance, stop, TP1/TP2, HTF trend,
+//      ADX, position state) + webhook-ready alertconditions
 //
-// EDUCATIONAL TOOL ONLY — NOT INVESTMENT ADVICE.
+// EDUCATIONAL TOOL ONLY — NOT INVESTMENT ADVISORY.
 // Trading involves substantial risk of loss. No profit is guaranteed.
-// Leverage / sizing figures are educational illustrations, not recommendations.
+// Position-sizing figures are educational illustrations, not recommendations.
 // ════════════════════════════════════════════════════════════════════════
-indicator(&quot;CCS Trading Indicator (CCS Free Belt)&quot;, shorttitle=&quot;CCS Free Belt&quot;, overlay=true, max_lines_count=50, max_labels_count=100)
+indicator(&quot;CCS Session VWAP + ATR Risk Bands — Trend Runner&quot;, shorttitle=&quot;CCS VWAP+ATR TR&quot;, overlay=true, max_lines_count=60, max_labels_count=120)
 
 // ─── Inputs ─────────────────────────────────────────────────────────────
 g1 = &quot;1 · Session VWAP &amp; ATR Risk Bands&quot;
@@ -170,11 +187,30 @@ volLen     = input.int(20, &quot;Volume SMA length&quot;, minval=1, group=g2)
 volMult    = input.float(1.5, &quot;Volume spike multiplier&quot;, minval=1.0, step=0.1, group=g2)
 bodyMin    = input.float(0.60, &quot;Minimum candle body ratio&quot;, minval=0.05, maxval=1.0, step=0.05, group=g2)
 
-g3 = &quot;3 · Risk Dashboard&quot;
-showDash = input.bool(true, &quot;Show risk dashboard table&quot;, group=g3)
-dashPos  = input.string(&quot;Top Right&quot;, &quot;Dashboard position&quot;, options=[&quot;Top Right&quot;, &quot;Top Left&quot;, &quot;Bottom Right&quot;, &quot;Bottom Left&quot;], group=g3)
-acctRisk = input.float(1.0, &quot;Account risk per trade (%) — educational hint&quot;, minval=0.1, step=0.1, group=g3)
-levCap   = input.float(10.0, &quot;Leverage hint cap (x)&quot;, minval=1.0, step=1.0, group=g3)
+g3 = &quot;3 · Trend Regime Filters (HTF + ADX · non-repainting)&quot;
+useHtfTrend = input.bool(true, &quot;Use HTF trend direction filter&quot;, group=g3)
+htfTF       = input.timeframe(&quot;240&quot;, &quot;HTF timeframe (entry trend)&quot;, group=g3)
+htfEmaLen   = input.int(50, &quot;HTF EMA length (entry trend · 15m preset 50 on 4H, 1h preset 200 on 1D)&quot;, minval=1, group=g3)
+useAdx      = input.bool(true, &quot;Use ADX trend-strength filter&quot;, group=g3)
+adxLen      = input.int(14, &quot;ADX DI length&quot;, minval=1, group=g3)
+adxSmooth   = input.int(14, &quot;ADX smoothing&quot;, minval=1, group=g3)
+adxMin      = input.float(20.0, &quot;Minimum ADX&quot;, minval=0.0, step=1.0, group=g3)
+
+g4 = &quot;4 · Stop Cap &amp; Exit Management (1R · partial · trend trail)&quot;
+useSlCap    = input.bool(true, &quot;Cap stop distance at SL cap % of entry&quot;, group=g4)
+slCapPct    = input.float(1.0, &quot;SL cap (% of entry · 15m preset 1.0, 1h preset 1.2)&quot;, minval=0.1, maxval=5.0, step=0.1, group=g4)
+tp1R        = input.float(1.0, &quot;TP1 in R (partial exit)&quot;, minval=0.1, step=0.1, group=g4)
+partialPct  = input.float(50.0, &quot;Partial exit at TP1 (%) — informational&quot;, minval=1.0, maxval=100.0, step=5.0, group=g4)
+useTrendTrail = input.bool(true, &quot;After TP1: ride remainder to HTF trend flip (else exit at TP2)&quot;, group=g4)
+trailTF     = input.timeframe(&quot;240&quot;, &quot;HTF timeframe (trend-exit trail)&quot;, group=g4)
+trailEmaLen = input.int(200, &quot;HTF EMA length (trend-exit trail)&quot;, minval=1, group=g4)
+tp2R        = input.float(2.0, &quot;TP2 in R (used when trend trail is off)&quot;, minval=0.1, step=0.1, group=g4)
+
+g5 = &quot;5 · Risk Dashboard&quot;
+showDash = input.bool(true, &quot;Show risk dashboard table&quot;, group=g5)
+dashPos  = input.string(&quot;Top Right&quot;, &quot;Dashboard position&quot;, options=[&quot;Top Right&quot;, &quot;Top Left&quot;, &quot;Bottom Right&quot;, &quot;Bottom Left&quot;], group=g5)
+acctRisk = input.float(1.0, &quot;Account risk per trade (%) — educational hint&quot;, minval=0.1, step=0.1, group=g5)
+levCap   = input.float(10.0, &quot;Position size hint cap (max notional x)&quot;, minval=1.0, step=1.0, group=g5)
 
 // ─── Core calculations ──────────────────────────────────────────────────
 float vwapLine = ta.vwap(hlc3)
@@ -182,6 +218,20 @@ float atrVal   = ta.atr(atrLen)
 float emaFast  = ta.ema(close, emaFastLen)
 float emaSlow  = ta.ema(close, emaSlowLen)
 float volAvg   = ta.sma(volume, volLen)
+
+[dmiPlus, dmiMinus, adxVal] = ta.dmi(adxLen, adxSmooth)
+
+// Higher-timeframe trend direction (entry filter): previous CLOSED HTF bar only → no repaint.
+float htfClose  = request.security(syminfo.tickerid, htfTF, close[1], lookahead=barmerge.lookahead_off)
+float htfEma    = request.security(syminfo.tickerid, htfTF, ta.ema(close, htfEmaLen)[1], lookahead=barmerge.lookahead_off)
+bool  htfBull   = not na(htfClose) and not na(htfEma) and htfClose &gt; htfEma
+bool  htfBear   = not na(htfClose) and not na(htfEma) and htfClose &lt; htfEma
+
+// Higher-timeframe trend-exit trail: previous CLOSED HTF bar only → no repaint.
+float trailClose  = request.security(syminfo.tickerid, trailTF, close[1], lookahead=barmerge.lookahead_off)
+float trailEma    = request.security(syminfo.tickerid, trailTF, ta.ema(close, trailEmaLen)[1], lookahead=barmerge.lookahead_off)
+bool  trailBull   = not na(trailClose) and not na(trailEma) and trailClose &gt; trailEma
+bool  trailBear   = not na(trailClose) and not na(trailEma) and trailClose &lt; trailEma
 
 float trRange   = high - low
 float bodyAbs   = math.abs(close - open)
@@ -200,18 +250,33 @@ bool strongBody = bodyRatio &gt;= bodyMin
 bool trendUp   = emaFast &gt; emaSlow
 bool trendDown = emaFast &lt; emaSlow
 
+bool adxOk   = not useAdx or (not na(adxVal) and adxVal &gt;= adxMin)
+bool htfOkL  = not useHtfTrend or htfBull
+bool htfOkS  = not useHtfTrend or htfBear
+
 // Aggressive candle = trend alignment + strong body (&gt;= bodyMin, default 60%) + volume spike
 bool aggressiveBuy  = trendUp and bullCandle and strongBody and volSpike
 bool aggressiveSell = trendDown and bearCandle and strongBody and volSpike
 
-// Setup = aggressive candle on the correct side of the session VWAP.
+// Setup = aggressive candle on the correct side of the session VWAP + regime filters.
 // barstate.isconfirmed: evaluated on closed bars only → no intrabar repainting of labels or alerts.
-bool longSetup  = barstate.isconfirmed and aggressiveBuy and close &gt; vwapLine
-bool shortSetup = barstate.isconfirmed and aggressiveSell and close &lt; vwapLine
+bool longSetup  = barstate.isconfirmed and aggressiveBuy and close &gt; vwapLine and htfOkL and adxOk
+bool shortSetup = barstate.isconfirmed and aggressiveSell and close &lt; vwapLine and htfOkS and adxOk
+
+// ─── Stop / R calculation with an optional % cap (stop cap) ────────
+float rawStopLong  = vwapLine - mult1 * atrVal
+float rawStopShort = vwapLine + mult1 * atrVal
+float capStopLong  = close * (1.0 - slCapPct / 100.0)
+float capStopShort = close * (1.0 + slCapPct / 100.0)
+float stopLong     = useSlCap ? math.max(rawStopLong, capStopLong) : rawStopLong   // tighter of the two
+float stopShort    = useSlCap ? math.min(rawStopShort, capStopShort) : rawStopShort
+
+float riskLong  = close - stopLong
+float riskShort = stopShort - close
+bool  longValid  = riskLong &gt; 0
+bool  shortValid = riskShort &gt; 0
 
 // ─── Plots: Session VWAP, ATR 1x / 2x bands, EMAs ───────────────────────
-// Always keep the VWAP plot value alive (even when the bands are hidden) so the alert JSON
-// {{plot(&quot;Session VWAP&quot;)}} never resolves to na. When hidden it is simply drawn transparent.
 pVwap = plot(vwapLine, title=&quot;Session VWAP&quot;, color=showBands ? color.new(#4C8DFF, 0) : color.new(#4C8DFF, 100), linewidth=2)
 pUp1  = plot(showBands ? up1 : na, title=&quot;ATR 1x Upper (TP1 zone)&quot;, color=color.new(#22A06B, 25), linewidth=1)
 pUp2  = plot(showBands ? up2 : na, title=&quot;ATR 2x Upper&quot;, color=color.new(#22A06B, 60), linewidth=1)
@@ -223,12 +288,89 @@ fill(pDn1, pDn2, color=color.new(#D64545, 92), title=&quot;Lower Risk Band&quot;
 plot(emaFast, title=&quot;EMA 20&quot;, color=color.new(#E8A33D, 0), linewidth=2)
 plot(emaSlow, title=&quot;EMA 50&quot;, color=color.new(#9B6BFF, 0), linewidth=2)
 
+// ─── Signal state machine (indicator-level tracking, one position at a time) ──
+// dir: 0 = flat, 1 = long, -1 = short.  tp1Done: TP1 partial filled → remainder at breakeven / trend trail.
+var int   posDir      = 0
+var float posEntry    = na
+var float posStop     = na
+var float posTp1      = na
+var float posTp2      = na
+var float posR        = na
+var float posSlPct    = na
+var bool  tp1Done     = false
+var bool  posCapped   = false
+
+bool evLongOpen  = false
+bool evShortOpen = false
+bool evTp1Hit    = false
+bool evBeExit    = false
+bool evTp2Exit   = false
+bool evTrailExit = false
+bool evSlExit    = false
+
+if barstate.isconfirmed
+    if posDir == 0
+        if longSetup and longValid
+            posDir := 1
+            posEntry := close
+            posStop := stopLong
+            posR := riskLong
+            posTp1 := close + tp1R * riskLong
+            posTp2 := close + tp2R * riskLong
+            posSlPct := riskLong / close * 100.0
+            tp1Done := false
+            posCapped := useSlCap and capStopLong &gt; rawStopLong
+            evLongOpen := true
+        else if shortSetup and shortValid
+            posDir := -1
+            posEntry := close
+            posStop := stopShort
+            posR := riskShort
+            posTp1 := close - tp1R * riskShort
+            posTp2 := close - tp2R * riskShort
+            posSlPct := riskShort / close * 100.0
+            tp1Done := false
+            posCapped := useSlCap and capStopShort &lt; rawStopShort
+            evShortOpen := true
+    else
+        bool isLong = posDir == 1
+        if not tp1Done
+            // Before TP1: stop = 1R stop; TP1 = +1R. (Conservative: if both touched, stop is assumed first.)
+            bool hitSl  = isLong ? low &lt;= posStop : high &gt;= posStop
+            bool hitTp1 = isLong ? high &gt;= posTp1 : low &lt;= posTp1
+            if hitSl
+                evSlExit := true
+                posDir := 0
+            else if hitTp1
+                evTp1Hit := true
+                tp1Done := true
+                posStop := posEntry          // remainder stop → breakeven
+        else
+            // After TP1: remainder stop at breakeven; exits on HTF trend flip (or TP2 if trail off)
+            bool hitBe = isLong ? low &lt;= posEntry : high &gt;= posEntry
+            bool flip  = isLong ? not trailBull : not trailBear
+            bool hitTp2 = isLong ? high &gt;= posTp2 : low &lt;= posTp2
+            if hitBe
+                evBeExit := true
+                posDir := 0
+            else if useTrendTrail and flip
+                evTrailExit := true
+                posDir := 0
+            else if not useTrendTrail and hitTp2
+                evTp2Exit := true
+                posDir := 0
+
 // ─── Candle markers ─────────────────────────────────────────────────────
 plotshape(barstate.isconfirmed and aggressiveBuy and not longSetup, title=&quot;Aggressive Buy Candle&quot;, style=shape.triangleup, location=location.belowbar, color=color.new(#22A06B, 0), size=size.tiny)
 plotshape(barstate.isconfirmed and aggressiveSell and not shortSetup, title=&quot;Aggressive Sell Candle&quot;, style=shape.triangledown, location=location.abovebar, color=color.new(#D64545, 0), size=size.tiny)
 
 plotshape(longSetup, title=&quot;Long Setup&quot;, style=shape.labelup, location=location.belowbar, color=color.new(#1E7A46, 0), text=&quot;LONG&quot;, textcolor=color.white, size=size.small)
 plotshape(shortSetup, title=&quot;Short Setup&quot;, style=shape.labeldown, location=location.abovebar, color=color.new(#A12626, 0), text=&quot;SHORT&quot;, textcolor=color.white, size=size.small)
+
+plotshape(evTp1Hit, title=&quot;TP1 +1R (50% partial)&quot;, style=shape.diamond, location=location.abovebar, color=color.new(#22A06B, 0), size=size.tiny)
+plotshape(evBeExit, title=&quot;Breakeven exit&quot;, style=shape.xcross, location=location.abovebar, color=color.new(#E8A33D, 0), size=size.tiny)
+plotshape(evTrailExit, title=&quot;HTF trend-flip exit&quot;, style=shape.flag, location=location.abovebar, color=color.new(#4C8DFF, 0), size=size.tiny)
+plotshape(evTp2Exit, title=&quot;TP2 +2R exit&quot;, style=shape.circle, location=location.abovebar, color=color.new(#22A06B, 0), size=size.tiny)
 
 // ─── Latest-signal trade levels (entry · SL 1R · TP1 1R · TP2 2R) ───────
 var line  lnEntry = na
@@ -240,13 +382,12 @@ var label lbStop  = na
 var label lbTp1   = na
 var label lbTp2   = na
 
-if longSetup or shortSetup
-    bool isLong   = longSetup
-    float entryPx = close
-    float stopPx  = isLong ? vwapLine - mult1 * atrVal : vwapLine + mult1 * atrVal
-    float riskPx  = math.abs(entryPx - stopPx)
-    float tp1Px   = isLong ? entryPx + riskPx : entryPx - riskPx
-    float tp2Px   = isLong ? entryPx + 2 * riskPx : entryPx - 2 * riskPx
+if evLongOpen or evShortOpen
+    float entryPx = posEntry
+    float stopPx  = posStop
+    float riskPx  = posR
+    float tp1Px   = posTp1
+    float tp2Px   = posTp2
 
     if not na(lnEntry)
         line.delete(lnEntry)
@@ -266,27 +407,42 @@ if longSetup or shortSetup
     lnTp1   := line.new(x1, tp1Px,   x2, tp1Px,   extend=extend.right, color=color.new(#22A06B, 0), style=line.style_dashed, width=1)
     lnTp2   := line.new(x1, tp2Px,   x2, tp2Px,   extend=extend.right, color=color.new(#22A06B, 45), style=line.style_dotted, width=1)
 
-    lbEntry := label.new(x1, entryPx, &quot;ENTRY &quot; + str.tostring(entryPx, format.mintick), style=label.style_label_left, color=color.new(#4C8DFF, 15), textcolor=color.white, size=size.tiny)
-    lbStop  := label.new(x1, stopPx,  &quot;SL 1R &quot; + str.tostring(stopPx, format.mintick), style=label.style_label_left, color=color.new(#D64545, 15), textcolor=color.white, size=size.tiny)
-    lbTp1   := label.new(x1, tp1Px,   &quot;TP1 1R &quot; + str.tostring(tp1Px, format.mintick), style=label.style_label_left, color=color.new(#22A06B, 15), textcolor=color.white, size=size.tiny)
+    string slTag = posCapped ? &quot; (capped &quot; + str.tostring(slCapPct, &quot;#.#&quot;) + &quot;%)&quot; : &quot;&quot;
+    lbEntry := label.new(x1, entryPx, &quot;ENTRY &quot; + str.tostring(entryPx, format.mintick) + &quot; · &quot; + str.tostring(posSlPct, &quot;#.##&quot;) + &quot;%&quot;, style=label.style_label_left, color=color.new(#4C8DFF, 15), textcolor=color.white, size=size.tiny)
+    lbStop  := label.new(x1, stopPx,  &quot;SL 1R &quot; + str.tostring(stopPx, format.mintick) + slTag, style=label.style_label_left, color=color.new(#D64545, 15), textcolor=color.white, size=size.tiny)
+    lbTp1   := label.new(x1, tp1Px,   &quot;TP1 1R (50%) &quot; + str.tostring(tp1Px, format.mintick), style=label.style_label_left, color=color.new(#22A06B, 15), textcolor=color.white, size=size.tiny)
     lbTp2   := label.new(x1, tp2Px,   &quot;TP2 2R &quot; + str.tostring(tp2Px, format.mintick), style=label.style_label_left, color=color.new(#22A06B, 40), textcolor=color.white, size=size.tiny)
 
-// ─── Risk dashboard (top-right) ─────────────────────────────────────────
-dashPosition = dashPos == &quot;Top Right&quot; ? position.top_right : dashPos == &quot;Top Left&quot; ? position.top_left : dashPos == &quot;Bottom Right&quot; ? position.bottom_right : position.bottom_left
-var table dash = table.new(dashPosition, 2, 11, bgcolor=color.new(#0C1B2E, 8), frame_color=color.new(#E7C57E, 40), frame_width=1, border_color=color.new(#E7C57E, 75), border_width=1)
+// Exit / TP1 annotation labels (latest only)
+var label lbEvent = na
+if evTp1Hit or evBeExit or evTrailExit or evTp2Exit or evSlExit
+    if not na(lbEvent)
+        label.delete(lbEvent)
+    string evTxt = evTp1Hit ? &quot;TP1 +1R · 50% taken · SL→BE&quot; : evBeExit ? &quot;BE EXIT (breakeven)&quot; : evTrailExit ? &quot;TREND EXIT (HTF flip)&quot; : evTp2Exit ? &quot;TP2 +2R EXIT&quot; : &quot;SL −1R&quot;
+    color  evCol = evTp1Hit ? color.new(#22A06B, 10) : (evBeExit ? color.new(#E8A33D, 10) : (evTrailExit ? color.new(#4C8DFF, 10) : color.new(#D64545, 10)))
+    lbEvent := label.new(bar_index, close, evTxt, style=label.style_label_left, color=evCol, textcolor=color.white, size=size.tiny)
 
-if barstate.islast and showDash
+// ─── Risk dashboard ─────────────────────────────────────────────────────
+dashPosition = dashPos == &quot;Top Right&quot; ? position.top_right : dashPos == &quot;Top Left&quot; ? position.top_left : dashPos == &quot;Bottom Right&quot; ? position.bottom_right : position.bottom_left
+var table dash = table.new(dashPosition, 2, 14, bgcolor=color.new(#0C1B2E, 8), frame_color=color.new(#E7C57E, 40), frame_width=1, border_color=color.new(#E7C57E, 75), border_width=1)
+
+if barstate.islast and showDash and not na(vwapLine) and not na(atrVal)
     bool  biasLong = close &gt;= vwapLine
-    float stopRef  = biasLong ? dn1 : up1
+    float stopRef  = biasLong ? stopLong : stopShort
     float oneR     = biasLong ? close - stopRef : stopRef - close
     float oneRPct  = close &gt; 0 ? oneR / close * 100 : 0.0
-    float tp1Ref   = biasLong ? close + oneR : close - oneR
-    float tp2Ref   = biasLong ? close + 2 * oneR : close - 2 * oneR
+    float tp1Ref   = biasLong ? close + tp1R * oneR : close - tp1R * oneR
+    float tp2Ref   = biasLong ? close + tp2R * oneR : close - tp2R * oneR
     float levHint  = oneRPct &gt; 0 ? math.min(levCap, acctRisk / oneRPct) : 0.0
 
     string trendTxt = trendUp ? &quot;BULLISH ▲ (EMA20 &gt; EMA50)&quot; : trendDown ? &quot;BEARISH ▼ (EMA20 &lt; EMA50)&quot; : &quot;FLAT&quot;
     string vwapTxt  = close &gt; vwapLine ? &quot;Above VWAP&quot; : close &lt; vwapLine ? &quot;Below VWAP&quot; : &quot;At VWAP&quot;
-    string sigTxt   = longSetup ? &quot;LONG SETUP&quot; : shortSetup ? &quot;SHORT SETUP&quot; : &quot;—&quot;
+    string htfTxt   = na(htfClose) or na(htfEma) ? &quot;n/a&quot; : (htfBull ? &quot;BULLISH ▲&quot; : htfBear ? &quot;BEARISH ▼&quot; : &quot;FLAT&quot;) + &quot; (close &quot; + str.tostring(htfClose, format.mintick) + &quot; vs EMA&quot; + str.tostring(htfEmaLen) + &quot; &quot; + str.tostring(htfEma, format.mintick) + &quot;)&quot;
+    string trailTxt = na(trailClose) or na(trailEma) ? &quot;n/a&quot; : (trailBull ? &quot;BULLISH ▲&quot; : trailBear ? &quot;BEARISH ▼&quot; : &quot;FLAT&quot;)
+    string adxTxt   = na(adxVal) ? &quot;n/a&quot; : str.tostring(adxVal, &quot;#.#&quot;) + (adxOk ? &quot; ✓&quot; : &quot; ✗&quot;)
+    string stateTxt = posDir == 0 ? &quot;FLAT — waiting&quot; : (posDir == 1 ? &quot;LONG&quot; : &quot;SHORT&quot;) + (tp1Done ? &quot; · TP1 done · BE / trend trail&quot; : &quot; · waiting TP1&quot;) + &quot; · SL &quot; + str.tostring(posSlPct, &quot;#.##&quot;) + &quot;%&quot;
+    string sigTxt   = longSetup ? &quot;LONG SETUP&quot; : shortSetup ? &quot;SHORT SETUP&quot; : (htfOkL or htfOkS ? &quot;—&quot; : &quot;filter blocked&quot;)
+    string capTxt   = useSlCap ? &quot;SL cap &quot; + str.tostring(slCapPct, &quot;#.#&quot;) + &quot;% of entry&quot; : &quot;SL cap off&quot;
 
     color hdrBg = color.new(#E7C57E, 0)
     color lblBg = color.new(#0C1B2E, 0)
@@ -296,9 +452,9 @@ if barstate.islast and showDash
     color bullC = #6FD69A
     color bearC = #F08A8A
 
-    table.clear(dash, 0, 0, 1, 10)
+    table.clear(dash, 0, 0, 1, 13)
 
-    table.cell(dash, 0, 0, &quot;CCS · RISK DASHBOARD&quot;, text_color=color.new(#0B1A2C, 0), text_size=size.small, bgcolor=hdrBg, text_halign=text.align_left)
+    table.cell(dash, 0, 0, &quot;CCS · RISK DASHBOARD (Trend Runner)&quot;, text_color=color.new(#0B1A2C, 0), text_size=size.small, bgcolor=hdrBg, text_halign=text.align_left)
     table.cell(dash, 1, 0, &quot;Pine v6&quot;, text_color=color.new(#0B1A2C, 0), text_size=size.small, bgcolor=hdrBg, text_halign=text.align_right)
 
     table.cell(dash, 0, 1, &quot;Price&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
@@ -311,29 +467,43 @@ if barstate.islast and showDash
     table.cell(dash, 1, 3, str.tostring(vwapLine, format.mintick), text_color=txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
 
     table.cell(dash, 0, 4, &quot;1R stop distance (from close)&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
-    table.cell(dash, 1, 4, str.tostring(oneR, format.mintick) + &quot; (&quot; + str.tostring(oneRPct, &quot;#.##&quot;) + &quot;%)&quot;, text_color=txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+    table.cell(dash, 1, 4, str.tostring(oneR, format.mintick) + &quot; (&quot; + str.tostring(oneRPct, &quot;#.##&quot;) + &quot;%)&quot; + (useSlCap ? &quot; ≤ cap&quot; : &quot;&quot;), text_color=txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
 
     table.cell(dash, 0, 5, &quot;Stop (1R)&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
-    table.cell(dash, 1, 5, str.tostring(stopRef, format.mintick), text_color=bearC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+    table.cell(dash, 1, 5, str.tostring(stopRef, format.mintick) + &quot; · &quot; + capTxt, text_color=bearC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
 
     table.cell(dash, 0, 6, &quot;TP1 / TP2&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
     table.cell(dash, 1, 6, str.tostring(tp1Ref, format.mintick) + &quot; / &quot; + str.tostring(tp2Ref, format.mintick), text_color=bullC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
 
-    table.cell(dash, 0, 7, &quot;Leverage hint (max notional, capped)&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
-    table.cell(dash, 1, 7, str.tostring(levHint, &quot;#.##&quot;) + &quot;x @ &quot; + str.tostring(acctRisk, &quot;#.#&quot;) + &quot;% risk&quot;, text_color=txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+    table.cell(dash, 0, 7, &quot;HTF trend (entry filter)&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 7, htfTxt, text_color=htfBull ? bullC : htfBear ? bearC : txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
 
-    table.cell(dash, 0, 8, &quot;Trend&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
-    table.cell(dash, 1, 8, trendTxt + &quot; · &quot; + vwapTxt, text_color=trendUp ? bullC : trendDown ? bearC : txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+    table.cell(dash, 0, 8, &quot;HTF trend (exit trail · EMA&quot; + str.tostring(trailEmaLen) + &quot;)&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 8, trailTxt, text_color=trailBull ? bullC : trailBear ? bearC : txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
 
-    table.cell(dash, 0, 9, &quot;Signal&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
-    table.cell(dash, 1, 9, sigTxt, text_color=longSetup ? bullC : shortSetup ? bearC : dimC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+    table.cell(dash, 0, 9, &quot;ADX(&quot; + str.tostring(adxLen) + &quot;) ≥ &quot; + str.tostring(adxMin, &quot;#.#&quot;), text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 9, adxTxt, text_color=adxOk ? bullC : bearC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
 
-    table.cell(dash, 0, 10, &quot;Educational only · not investment advice&quot;, text_color=dimC, text_size=size.tiny, bgcolor=hdrBg, text_halign=text.align_left)
-    table.cell(dash, 1, 10, &quot;Risk of loss&quot;, text_color=dimC, text_size=size.tiny, bgcolor=hdrBg, text_halign=text.align_right)
+    table.cell(dash, 0, 10, &quot;Position size hint (max notional ×, capped)&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 10, str.tostring(levHint, &quot;#.##&quot;) + &quot;x @ &quot; + str.tostring(acctRisk, &quot;#.#&quot;) + &quot;% risk&quot;, text_color=txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 11, &quot;Trend (chart TF)&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 11, trendTxt + &quot; · &quot; + vwapTxt, text_color=trendUp ? bullC : trendDown ? bearC : txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 12, &quot;State · Signal&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 12, stateTxt + &quot; · &quot; + sigTxt, text_color=posDir == 1 ? bullC : posDir == -1 ? bearC : dimC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 13, &quot;Educational only · not investment advice&quot;, text_color=dimC, text_size=size.tiny, bgcolor=hdrBg, text_halign=text.align_left)
+    table.cell(dash, 1, 13, &quot;Risk of loss&quot;, text_color=dimC, text_size=size.tiny, bgcolor=hdrBg, text_halign=text.align_right)
 
 // ─── Alerts (webhook-ready JSON) ────────────────────────────────────────
 alertcondition(longSetup, title=&quot;CCS Long Setup&quot;, message=&#x27;{&quot;strategy&quot;:&quot;CCS&quot;,&quot;event&quot;:&quot;LONG_SETUP&quot;,&quot;symbol&quot;:&quot;{{ticker}}&quot;,&quot;interval&quot;:&quot;{{interval}}&quot;,&quot;close&quot;:{{close}},&quot;time&quot;:&quot;{{time}}&quot;,&quot;vwap&quot;:{{plot(&quot;Session VWAP&quot;)}}}&#x27;)
 alertcondition(shortSetup, title=&quot;CCS Short Setup&quot;, message=&#x27;{&quot;strategy&quot;:&quot;CCS&quot;,&quot;event&quot;:&quot;SHORT_SETUP&quot;,&quot;symbol&quot;:&quot;{{ticker}}&quot;,&quot;interval&quot;:&quot;{{interval}}&quot;,&quot;close&quot;:{{close}},&quot;time&quot;:&quot;{{time}}&quot;,&quot;vwap&quot;:{{plot(&quot;Session VWAP&quot;)}}}&#x27;)
+alertcondition(evTp1Hit, title=&quot;CCS TP1 Hit (+1R · 50% partial)&quot;, message=&#x27;{&quot;strategy&quot;:&quot;CCS&quot;,&quot;event&quot;:&quot;TP1_HIT&quot;,&quot;symbol&quot;:&quot;{{ticker}}&quot;,&quot;interval&quot;:&quot;{{interval}}&quot;,&quot;close&quot;:{{close}},&quot;time&quot;:&quot;{{time}}&quot;}&#x27;)
+alertcondition(evBeExit, title=&quot;CCS Breakeven Exit&quot;, message=&#x27;{&quot;strategy&quot;:&quot;CCS&quot;,&quot;event&quot;:&quot;BE_EXIT&quot;,&quot;symbol&quot;:&quot;{{ticker}}&quot;,&quot;interval&quot;:&quot;{{interval}}&quot;,&quot;close&quot;:{{close}},&quot;time&quot;:&quot;{{time}}&quot;}&#x27;)
+alertcondition(evTrailExit, title=&quot;CCS Trend-Flip Exit (HTF)&quot;, message=&#x27;{&quot;strategy&quot;:&quot;CCS&quot;,&quot;event&quot;:&quot;TREND_EXIT&quot;,&quot;symbol&quot;:&quot;{{ticker}}&quot;,&quot;interval&quot;:&quot;{{interval}}&quot;,&quot;close&quot;:{{close}},&quot;time&quot;:&quot;{{time}}&quot;}&#x27;)
+alertcondition(evTp2Exit, title=&quot;CCS TP2 Exit (+2R)&quot;, message=&#x27;{&quot;strategy&quot;:&quot;CCS&quot;,&quot;event&quot;:&quot;TP2_EXIT&quot;,&quot;symbol&quot;:&quot;{{ticker}}&quot;,&quot;interval&quot;:&quot;{{interval}}&quot;,&quot;close&quot;:{{close}},&quot;time&quot;:&quot;{{time}}&quot;}&#x27;)
+alertcondition(evSlExit, title=&quot;CCS Stop-Loss Exit (-1R)&quot;, message=&#x27;{&quot;strategy&quot;:&quot;CCS&quot;,&quot;event&quot;:&quot;SL_EXIT&quot;,&quot;symbol&quot;:&quot;{{ticker}}&quot;,&quot;interval&quot;:&quot;{{interval}}&quot;,&quot;close&quot;:{{close}},&quot;time&quot;:&quot;{{time}}&quot;}&#x27;)
 </code></pre>
   </section>
 
@@ -341,7 +511,7 @@ alertcondition(shortSetup, title=&quot;CCS Short Setup&quot;, message=&#x27;{&qu
     <div class="kicker">针对零售交易者</div>
     <h2>免费开始：一个指标，一个计算器，一个清晰的工作流</h2>
     <p style="margin-top:8px">期货交易或小账户交易新手？从免费指标和仓位规模计算器开始，保持每笔交易风险较小，并记录每一笔交易。准备好考虑成本时，1:1 入职培训中会解释基于成交量的 65%+ 费用返还。</p>
-    <ul class="list"><li>步骤 1 — 将免费 CCS 交易指标添加到您的 TradingView 图表。</li><li>步骤 2 — 使用 CCS 仓位与风险计算器为每笔交易进行规模设定。</li><li>步骤 3 — 通过 bit.ly/4Ay892U 申请 1:1 CCS 图表培训（英文）。</li></ul>
+    <ul class="list"><li>步骤 1 — 将免费的 CCS Session VWAP + ATR Risk Bands - Trend Runner 指标添加到您的 TradingView 图表（或在 TradingView 打开已发布脚本）。</li><li>步骤 2 — 使用 CCS 仓位与风险计算器为每笔交易进行规模设定。</li><li>步骤 3 — 通过 bit.ly/4Ay892U 申请 1:1 CCS 图表培训（英文）。</li></ul>
     <div class="ctas">
       <a class="btn btn-g" href="ccs-position-calculator.html">打开 CCS 仓位与风险计算器</a>
       <a class="btn btn-p" href="https://bit.ly/4Ay892U" target="_blank" rel="noopener" data-cta="ccs_form">CCS 培训表单 (bit.ly/4Ay892U)</a>
@@ -391,20 +561,20 @@ alertcondition(shortSetup, title=&quot;CCS Short Setup&quot;, message=&#x27;{&qu
   </section>
 
   <section class="sec" id="faq">
-    <h2>常见问题</h2>
-    <details><summary>CCS 交易指标免费吗？</summary><p>是的。Pine Script v6 代码可免费复制并添加到 TradingView。仅使用标准 OHLCV 数据，因此适用于 TradingView 免费计划。</p></details><details><summary>这是投资建议或利润保证吗？</summary><p>不是。指标、计算器和仪表盘仅是教育工具。它们不构成投资建议，也不保证利润。交易涉及重大亏损风险。</p></details><details><summary>谁有资格获得 65%+ 基于成交量的费用返还？</summary><p>仅限非韩国居民 / 全球合格交易者，并受交易所计划条款约束。本页面不针对韩国居民。</p></details><details><summary>如何获取适合我交易风格的定制机器人？</summary><p>提交英文 CCS 表单 (bit.ly/4Ay892U)。我们仅提供技术设置支持（定制指标 + Webhook 预警自动化） — 不保证利润，无投资建议。</p></details>
+    <h2></h2>
+    <details><summary>CCS Session VWAP + ATR Risk Bands - Trend Runner 指标免费吗？</summary><p>是的。它是发布于 TradingView 的免费开源 Pine Script v6 脚本，完整代码也可在本页复制。仅使用标准 OHLCV 数据，因此适用于 TradingView 免费计划。</p></details><details><summary>这是投资建议或利润保证吗？</summary><p>不是。指标、计算器和仪表盘仅是教育工具。它们不构成投资建议，也不保证利润。交易涉及重大亏损风险。</p></details><details><summary>谁有资格获得 65%+ 基于成交量的费用返还？</summary><p>仅限非韩国居民 / 全球合格交易者，并受交易所计划条款约束。本页面不针对韩国居民。</p></details><details><summary>如何获取适合我交易风格的定制机器人？</summary><p>提交英文 CCS 表单 (bit.ly/4Ay892U)。我们仅提供技术设置支持（定制指标 + Webhook 预警自动化） — 不保证利润，无投资建议。</p></details><details><summary>在哪里可以找到已发布的 TradingView 脚本？</summary><p>它以公共开源脚本形式发布：CCS Session VWAP + ATR Risk Bands - Trend Runner — https://www.tradingview.com/script/K1wM4vOA-CCS-Session-VWAP-ATR-Risk-Bands-Trend-Runner/（在 TradingView 中打开并点击添加到图表）。</p></details>
   </section>
 
   <section class="sec" id="notices">
     <h2>重要通知</h2>
-    <ul class="discl"><li>仅作教育工具 — 不构成投资建议。CCS 交易指标、仪表盘和计算器仅是教育演示工具；它们不构成投资建议、推荐或对交易结果的保证。</li><li>风险披露 — 交易数字资产和期货涉及重大亏损风险，可能不适合所有投资者。交易前应仔细考虑您的财务状况和风险承受能力。</li><li>费用返还 — 65%+ 基于成交量的费用返还 / 回报 — 仅限非韩国全球合格交易者，受交易所条款约束。费用返还费率和合格条件受交易所计划条款约束，可能变更。返还来自已支付的费用，不保证任何利润或抵御亏损。</li><li>居住地 — 不针对韩国居民。本页面及其链接仅针对非韩国居民 / 全球用户，不针对大韩民国居民。</li><li>推荐披露 — 当您通过我们的链接注册和交易时，我们可能会收到佣金或费用返还（Crypfine 邀请码：radical009）。</li><li>日本 — 对于日本居民，本内容仅提供信息。请检查当地法规并在采取行动前咨询合格专业人士。</li><li>跟单交易 — 期货和跟单交易涉及本金重大亏损的风险。利润、结算和复利结果取决于交易所条款和市场结果，且不保证。</li></ul>
+    <ul class="discl"><li>仅作教育工具 — 不构成投资建议。CCS Session VWAP + ATR Risk Bands - Trend Runner 指标、仪表盘和计算器仅是教育演示工具；它们不构成投资建议、推荐或对交易结果的保证。</li><li>风险披露 — 交易数字资产和期货涉及重大亏损风险，可能不适合所有投资者。交易前应仔细考虑您的财务状况和风险承受能力。</li><li>费用返还 — 65%+ 基于成交量的费用返还 / 回报 — 仅限非韩国全球合格交易者，受交易所条款约束。费用返还费率和合格条件受交易所计划条款约束，可能变更。返还来自已支付的费用，不保证任何利润或抵御亏损。</li><li>居住地 — 不针对韩国居民。本页面及其链接仅针对非韩国居民 / 全球用户，不针对大韩民国居民。</li><li>推荐披露 — 当您通过我们的链接注册和交易时，我们可能会收到佣金或费用返还（Crypfine 邀请码：radical009）。</li><li>日本 — 对于日本居民，本内容仅提供信息。请检查当地法规并在采取行动前咨询合格专业人士。</li><li>跟单交易 — 期货和跟单交易涉及本金重大亏损的风险。利润、结算和复利结果取决于交易所条款和市场结果，且不保证。</li></ul>
   </section>
 
   <footer>
     <p>CCS · Cookie Cutter System — 教育图表培训和工具。仅限非韩国全球居民。</p>
     <p>Not for residents of Korea — non-KR residents only. · 65%+ Volume-Based Fee Rebate / Payback — non-KR global eligible traders only, subject to exchange terms.</p>
     <p>Educational only — not investment advice. Trading involves substantial risk of loss.</p>
-    <p><a href="ccs-position-calculator.html">仓位计算器</a> · <a href="https://bit.ly/4Ay892U" target="_blank" rel="noopener">bit.ly/4Ay892U</a> · <a href="https://bit.ly/4k5vH9b" target="_blank" rel="noopener">bit.ly/4k5vH9b</a> · <a href="../hub/">分享中心</a></p>
+    <p><a href="https://www.tradingview.com/script/K1wM4vOA-CCS-Session-VWAP-ATR-Risk-Bands-Trend-Runner/" target="_blank" rel="noopener">TradingView：CCS Session VWAP + ATR Risk Bands - Trend Runner</a> · <a href="ccs-position-calculator.html">仓位计算器</a> · <a href="https://bit.ly/4Ay892U" target="_blank" rel="noopener">bit.ly/4Ay892U</a> · <a href="https://bit.ly/4k5vH9b" target="_blank" rel="noopener">bit.ly/4k5vH9b</a> · <a href="../hub/">分享中心</a></p>
   </footer>
 </main>
 
