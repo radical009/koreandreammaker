@@ -1,0 +1,285 @@
+<!DOCTYPE html>
+<html lang="pl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>Zarabianie satoshi Bitcoina w aplikacji ZBD: uczciwy przewodnik (2026)</title>
+  <meta name="description" content="Jak ZBD wypłaca drobne satoshi za gry mobilne i codzienne ankiety: prawdziwy dowód wypłaty 270 satoshi (grudzień 2026), oficjalnie obsługiwane kraje (47, m.in. Polska, Czechy i Kanada) oraz kraje nieobsługiwane, a także konfiguracja Wallet of Satoshi." />
+  <link rel="canonical" href="https://radical009.github.io/koreandreammaker/blog/zbd-pl.html" />
+  <meta name="keywords" content="zarabianie satoshi Bitcoin, aplikacja ZBD, gry mobilne, portfel Lightning, Wallet of Satoshi, obsługiwane kraje ZBD" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="Zarabianie satoshi Bitcoina w aplikacji ZBD: uczciwy przewodnik (2026)" />
+  <meta property="og:description" content="Jak ZBD wypłaca drobne satoshi za gry mobilne i codzienne ankiety: prawdziwy dowód wypłaty 270 satoshi (grudzień 2026), oficjalnie obsługiwane kraje (47, m.in. Polska, Czechy i Kanada) oraz kraje nieobsługiwane, a także konfiguracja Wallet of Satoshi." />
+  <meta property="og:url" content="https://radical009.github.io/koreandreammaker/blog/zbd-pl.html" />
+  <meta property="og:locale" content="pl_PL" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="alternate" hreflang="en" href="https://radical009.github.io/koreandreammaker/blog/zbd-en.html" />
+  <link rel="alternate" hreflang="es" href="https://radical009.github.io/koreandreammaker/blog/zbd-es.html" />
+  <link rel="alternate" hreflang="pt" href="https://radical009.github.io/koreandreammaker/blog/zbd-pt.html" />
+  <link rel="alternate" hreflang="ja" href="https://radical009.github.io/koreandreammaker/blog/zbd-ja.html" />
+  <link rel="alternate" hreflang="zh-TW" href="https://radical009.github.io/koreandreammaker/blog/zbd-zh-tw.html" />
+  <link rel="alternate" hreflang="zh-SG" href="https://radical009.github.io/koreandreammaker/blog/zbd-zh-sg.html" />
+  <link rel="alternate" hreflang="ko" href="https://radical009.github.io/koreandreammaker/blog/zbd-ko.html" />
+  <link rel="alternate" hreflang="fr" href="https://radical009.github.io/koreandreammaker/blog/zbd-fr.html" />
+  <link rel="alternate" hreflang="de" href="https://radical009.github.io/koreandreammaker/blog/zbd-de.html" />
+  <link rel="alternate" hreflang="it" href="https://radical009.github.io/koreandreammaker/blog/zbd-it.html" />
+  <link rel="alternate" hreflang="nl" href="https://radical009.github.io/koreandreammaker/blog/zbd-nl.html" />
+  <link rel="alternate" hreflang="pl" href="https://radical009.github.io/koreandreammaker/blog/zbd-pl.html" />
+  <link rel="alternate" hreflang="tr" href="https://radical009.github.io/koreandreammaker/blog/zbd-tr.html" />
+  <link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/blog/zbd.html" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "Zarabianie satoshi Bitcoina w aplikacji ZBD: uczciwy przewodnik (2026)", "description": "Jak ZBD wypłaca drobne satoshi za gry mobilne i codzienne ankiety: prawdziwy dowód wypłaty 270 satoshi (grudzień 2026), oficjalnie obsługiwane kraje (47, m.in. Polska, Czechy i Kanada) oraz kraje nieobsługiwane, a także konfiguracja Wallet of Satoshi.", "inLanguage": "pl", "datePublished": "2026-12-21", "dateModified": "2026-12-21", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://radical009.github.io/koreandreammaker/blog/zbd-pl.html"}, "url": "https://radical009.github.io/koreandreammaker/blog/zbd-pl.html", "keywords": "zarabianie satoshi Bitcoin, aplikacja ZBD, gry mobilne, portfel Lightning, Wallet of Satoshi, obsługiwane kraje ZBD", "author": {"@type": "Organization", "name": "Play & Earn Sats · ZBD Guide"}, "publisher": {"@type": "Organization", "name": "Play & Earn Sats · ZBD Guide"}}</script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ground: #F3EDE1;
+      --card: #FBF7EE;
+      --text: #0C1B2E;
+      --text-soft: #35475D;
+      --quiet: #586779;
+      --line: rgba(12, 27, 46, .14);
+      --dash: rgba(12, 27, 46, .30);
+      --gold: #9A6B22;
+      --gold-soft: rgba(154, 107, 34, .13);
+      --btn: #E7C57E;
+      --btn-edge: rgba(96, 66, 14, .38);
+      --btn-text: #0B1A2C;
+      --btn-hover: #F1D491;
+      --bar-bg: rgba(243, 237, 225, .9);
+      --shadow: 0 22px 46px -28px rgba(12, 27, 46, .5);
+      --focus: #0C1B2E;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #071221;
+        --card: #0C1D31;
+        --text: #F3ECDD;
+        --text-soft: #D2D9E4;
+        --quiet: #A3B0C1;
+        --line: rgba(243, 236, 221, .15);
+        --dash: rgba(243, 236, 221, .28);
+        --gold: #E0BE7C;
+        --gold-soft: rgba(224, 190, 124, .14);
+        --btn: #E7C57E;
+        --btn-edge: rgba(0, 0, 0, .45);
+        --btn-text: #08131F;
+        --btn-hover: #F2D492;
+        --bar-bg: rgba(7, 18, 33, .9);
+        --shadow: 0 24px 50px -26px rgba(0, 0, 0, .75);
+        --focus: #F3ECDD;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol, li { margin: 0; padding: 0; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .display { font-family: "Bodoni Moda", Hahmlet, Georgia, "Times New Roman", serif; font-weight: 800; letter-spacing: -.015em; text-wrap: balance; }
+    .cond { font-family: "Barlow Condensed", Pretendard, "Arial Narrow", sans-serif; }
+
+    .topbar { position: sticky; top: 0; z-index: 30; background: var(--bar-bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .topbar-inner { max-width: 1080px; margin: 0 auto; padding: 9px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-family: "Barlow Condensed", Pretendard, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; line-height: 1.15; text-decoration: none; color: var(--text); }
+    .brand-mark { width: 22px; height: 22px; flex: none; color: var(--gold); }
+    .nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav a.navlink { padding: 8px 10px; font-size: 14px; font-weight: 700; color: var(--text-soft); text-decoration: none; border-radius: 8px; }
+    .nav a.navlink:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 14px; border: 1px solid transparent; font-weight: 800; font-size: 15px; line-height: 1.2; text-align: center; text-decoration: none; transition: background .18s ease; }
+    .btn-primary { background: var(--btn); border-color: var(--btn-edge); color: var(--btn-text); box-shadow: 0 12px 24px -14px rgba(122, 86, 24, .8), inset 0 1px 0 rgba(255, 255, 255, .55); }
+    .btn-primary:hover { background: var(--btn-hover); }
+    .btn-ghost { background: transparent; border-color: var(--dash); color: var(--text); }
+
+    .page-head { padding: 46px 0 8px; }
+    .kicker { font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+    .page-head h1 { margin-top: 10px; font-size: clamp(30px, 5vw, 46px); line-height: 1.16; max-width: 22ch; }
+    .lede { margin-top: 14px; max-width: 68ch; font-size: 17px; color: var(--text-soft); }
+    .head-actions { margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .post-wrap { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+    .post { padding: 34px 0 10px; }
+    .post-head { margin-bottom: 26px; }
+    .lang-badge { display: inline-block; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--gold); font-family: "Barlow Condensed", Pretendard, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+    .post-head h1 { margin-top: 14px; font-size: clamp(28px, 4.6vw, 42px); line-height: 1.2; }
+    .post-meta { margin-top: 12px; font-size: 13.5px; color: var(--quiet); }
+
+    .post-body { font-size: 17px; line-height: 1.8; }
+    .post-body h2 { margin: 34px 0 10px; font-size: clamp(21px, 2.8vw, 26px); line-height: 1.3; font-weight: 800; }
+    .post-body h3 { margin: 26px 0 8px; font-size: 19px; line-height: 1.35; font-weight: 800; }
+    .post-body p { margin: 0 0 16px; }
+    .post-body ul, .post-body ol { margin: 0 0 18px; padding-left: 24px; }
+    .post-body ul { list-style: disc; }
+    .post-body ol { list-style: decimal; }
+    .post-body li { margin: 0 0 8px; padding-left: 4px; }
+    .post-body strong { font-weight: 800; }
+    .post-body a { color: var(--gold); font-weight: 700; text-underline-offset: 3px; }
+    .post-body a:hover { text-decoration-thickness: 2px; }
+    .post-body .rule { margin: 30px 0 24px; border: 0; border-top: 1px dashed var(--dash); }
+    .post-body .cta-callout { padding: 16px 18px; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 12px; background: var(--card); }
+    .post-body .post-note { font-size: 13.5px; line-height: 1.65; color: var(--quiet); }
+    .tags { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .tags span.label { font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--quiet); }
+    .tags a, .tags span.tag { display: inline-block; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 12.5px; color: var(--text-soft); text-decoration: none; }
+
+    .post-nav { margin-top: 30px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; }
+    .post-nav a { color: var(--gold); font-weight: 700; text-decoration: none; }
+    .post-nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .other-langs { margin-top: 18px; font-size: 13.5px; color: var(--quiet); }
+    .other-langs a { color: var(--gold); font-weight: 700; text-decoration: none; margin-right: 10px; white-space: nowrap; }
+    .other-langs a:hover { text-decoration: underline; }
+
+    /* hub */
+    .lang-section { padding: 26px 0 6px; }
+    .lang-section > h2 { display: flex; align-items: baseline; gap: 10px; font-size: 22px; font-weight: 800; margin-bottom: 14px; }
+    .lang-section > h2 small { font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--quiet); }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+    .card h3 { font-size: 19px; line-height: 1.35; font-weight: 800; }
+    .card h3 a { text-decoration: none; }
+    .card h3 a:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+    .card p { font-size: 14.5px; line-height: 1.6; color: var(--text-soft); }
+    .card .more { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 800; color: var(--gold); text-decoration: none; }
+    .card .more:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    footer { margin-top: 46px; padding: 30px 0 34px; border-top: 1px solid var(--line); }
+    .foot-brand { font-family: "Bodoni Moda", Hahmlet, Georgia, serif; font-weight: 700; font-size: 19px; }
+    .foot-id { margin-top: 8px; font-size: 12.5px; line-height: 1.55; color: var(--text-soft); font-weight: 700; }
+    .foot-note { margin-top: 6px; max-width: 74ch; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+    .foot-links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; }
+    .foot-links a { color: var(--gold); font-weight: 700; text-underline-offset: 3px; }
+    @media (max-width: 560px) {
+      .nav a.navlink { display: none; }
+      .page-head { padding-top: 32px; }
+    }
+
+  </style>
+</head>
+<body>
+    <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="zbd.html"><svg class="brand-mark" viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="1.7"/><ellipse cx="12" cy="12" rx="4.2" ry="9" fill="none" stroke="currentColor" stroke-width="1.3"/><path d="M3.4 12h17.2M5 7.2h14M5 16.8h14" fill="none" stroke="currentColor" stroke-width="1.2"/></svg><span>Play &amp; Earn Sats · ZBD Guide</span></a>
+      <nav class="nav" aria-label="Site navigation">
+        <a class="navlink" href="zbd.html">Track 3 Guides</a>
+        <a class="navlink" href="index.html">All Guides</a>
+        <a class="btn btn-primary" href="https://bit.ly/4jYuvG1" target="_blank" rel="noopener">Otwórz link zaproszenia ZBD (PWXL24)</a>
+      </nav>
+    </div>
+  </header>
+<main class="post-wrap">
+    <article class="post" lang="pl">
+      <header class="post-head">
+        <span class="lang-badge">Polski · Track 3</span>
+        <h1 class="display">Zarabianie satoshi Bitcoina w aplikacji ZBD</h1>
+        <p class="post-meta">Play &amp; Earn Sats · ZBD Guide · Polski · Polish</p>
+      </header>
+      <div class="post-body">
+<div class="cta-callout" id="country-banner" role="note" style="border-left-color:#B45309;background:var(--gold-soft);margin-bottom:18px;">
+  <p><strong>⚠️ Tylko oficjalnie obsługiwane kraje ZBD (sprawdzone 21 grudnia 2026).</strong> ZBD App &amp; Earn jest dostępne w <strong>47 krajach</strong> według oficjalnej listy zasięgu ZBD — w tym <strong>Korea Południowa, Japonia, Tajwan, Singapur, USA (oprócz NY), Kanada*, Wielka Brytania, Australia, Nowa Zelandia, Brazylia, Argentyna, Chile, Turcja, Katar, Izrael, RPA, Szwajcaria, ZEA oraz większość UE/EOG</strong> (Polska, Czechy, Niemcy, Francja, Włochy, Hiszpania, Holandia, Portugalia…). <strong>Nieobsługiwane:</strong> Chiny kontynentalne, Indie, Tajlandia, Indonezja, Wietnam, Malezja, Filipiny, Meksyk, Rosja, Ukraina i inne. *Aplikacja ZBD na Androida nie jest dostępna w Google Play w Kanadzie, Izraelu, RPA, Szwajcarii i ZEA. Potwierdź swój kraj na oficjalnej liście przed rejestracją: <a href="https://docs.zbdpay.com/embedded-rewards/coverage" target="_blank" rel="noopener">docs.zbdpay.com/embedded-rewards/coverage</a></p>
+</div>
+<p style="font-size:1.24em;line-height:1.4;font-weight:800;margin:0 0 14px;">270 satoshi wypłacone. Jedna próba nie powiodła się: 60 satoshi. Tak wygląda realna skala ZBD.</p>
+<figure style="margin:22px auto 26px;padding:0;max-width:400px;">
+  <img src="assets/zbd-withdrawal-proof.jpg" alt="Zrzut ekranu Aktywności ZBD z prawdziwymi wypłatami: Payment Sent −210 sats, −50 sats i −10 sats oraz nieudana próba Payment Failed na 60 sats (grudzień 2026)." loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);" />
+  <figcaption style="margin-top:8px;font-size:13.5px;line-height:1.6;color:var(--quiet);">Prawdziwy dziennik wypłat ZBD (18–19 grudnia 2026): Payment Sent −210 / −50 / −10 sats (łącznie 270 sats) i próba Payment Failed na 60 sats na tym samym ekranie. Nagrody są zmienne i niegwarantowane.</figcaption>
+</figure>
+<div class="cta-callout" id="quick-facts" role="note">
+<p><strong>Prawdziwy dowód wypłaty (18–19 grudnia 2026): 270 sats wypłacone. Payment Sent −210 / −50 / −10 sats oraz nieudana próba Payment Failed na 60 sats na tym samym ekranie. Nagrody są zmienne i niegwarantowane. Kod zaproszenia: <strong>PWXL24</strong>.</strong></p>
+<p style="margin-top:8px;"><strong><strong>Oficjalnie obsługiwane kraje ZBD (47 według dokumentacji oficjalnej, 21 grudnia 2026):</strong> Korea Południowa · Japonia · Tajwan · Singapur · USA (oprócz Nowego Jorku) · Kanada* · Wielka Brytania · Australia · Nowa Zelandia · Brazylia · Argentyna · Chile · Turcja · Katar · Izrael · Republika Południowej Afryki · Szwajcaria · ZEA · większość UE/EOG (Polska, Czechy, Niemcy, Francja, Włochy, Hiszpania, Holandia, Portugalia…). <strong>Nieobsługiwane:</strong> Chiny kontynentalne · Indie · Tajlandia · Indonezja · Wietnam · Malezja · Filipiny · Meksyk · Rosja · Ukraina itd. *Aplikacja ZBD na Androida nie jest dostępna w Google Play w Kanadzie, Izraelu, RPA, Szwajcarii i ZEA. Sprawdź swój kraj na oficjalnej liście przed rejestracją: <a href="https://docs.zbdpay.com/embedded-rewards/coverage" target="_blank" rel="noopener">docs.zbdpay.com/embedded-rewards/coverage</a></strong></p>
+<p style="margin-top:8px;"><strong>Darmowe narzędzie:</strong> <a href="../tools/sats-tracker.html">Tracker celów sats i Lightning →</a></p>
+<p style="margin-top:12px;"><a class="btn btn-primary" href="https://bit.ly/4jYuvG1" target="_blank" rel="noopener">Otwórz oficjalny link zaproszenia ZBD (PWXL24)</a> <a class="btn btn-ghost" href="https://bit.ly/4kqg79t" target="_blank" rel="noopener">Hub poradników ZBD (13 języków)</a></p>
+<p class="post-note" style="margin-top:10px;">Nagrody różnią się w zależności od regionu, urządzenia i ofert w aplikacji; to nie jest porada finansowa. Za rejestrację przez nasze linki możemy otrzymać prowizję.</p>
+</div>
+<h2>Co to jest ZBD i jak działa?</h2>
+<p>ZBD to darmowa aplikacja mobilna na Androida i iOS, która wprowadza w Bitcoin przez mikronagrody. Zamiast operować ułamkami całego Bitcoina, aplikacja mierzy nagrody w satoshi („sats”). Jeden satoshi to jednomilionowa część Bitcoina (0,00000001 BTC).</p>
+<p>Platforma działa na Lightning Network Bitcoina — rozwiązaniu drugiej warstwy do szybkich transakcji z niemal zerowymi opłatami. W ZBD możesz zarabiać niewielkie ilości sats:</p>
+<ul>
+  <li>grając w sponsorowane gry mobilne</li>
+  <li>odpowiadając na codzienne ankiety (jedno pytanie)</li>
+  <li>wykonując misje lub cele wydarzeń w aplikacji</li>
+  <li>oglądając krótkie reklamy wideo</li>
+</ul>
+<p>Wypłaty są celowo niewielkie: od kilku do kilkudziesięciu sats za aktywność, w zależności od oferty partnera i bieżącej promocji. ZBD nie jest pracą, zamiennikiem pensji ani sposobem na szybkie wzbogacenie się, lecz lekką piaskownicą do poznawania, jak Bitcoin naprawdę porusza się w Lightning Network — bez ryzykowania własnego kapitału.</p>
+<h2>Jak zacząć i zdobywać nagrody</h2>
+<p>Instalacja zajmuje kilka minut przez Google Play lub App Store. Każdy może zainstalować aplikację bezpośrednio; link zaproszenia łączy konto ze specjalnymi pulami promocyjnymi, gdy są dostępne.</p>
+<p>Możesz zacząć przez <strong><a href="https://bit.ly/4jYuvG1" target="_blank" rel="noopener">ten link zaproszenia</a></strong> (kod PWXL24). Sam link nie daje automatycznej nagrody: zarabianie jest w aplikacji, ale bonus polecającego wymaga rejestracji przez link i spełnienia warunków w aplikacji (np. ukończenie pierwszego zadania lub osiągnięcie kamienia milowego w wybranej grze).</p>
+<p>ZBD od czasu do czasu uruchamia ograniczone w czasie oficjalne promocje zaproszeń — na przykład ofertę, w której zapraszający i nowy użytkownik mogą otrzymać nagrodę o wartości około 2 USD w sats. Takie kampanie są czasowe, mogą się zmieniać lub kończyć bez zapowiedzi i nigdy nie są automatyczne przy samej rejestracji.</p>
+<p>Cztery główne obszary zarabiania w aplikacji:</p>
+<ul>
+  <li><strong>Wyróżnione gry mobilne</strong> — rotacyjny wybór tytułów, od prostych łamigłówek po gry strategiczne. Nagrody zależą od celów lub czasu gry śledzonych przez platformę.</li>
+  <li><strong>Codzienna ankieta (Daily Poll)</strong> — pytanie resetowane co 24 godziny; kilka sekund daje drobny przypis sats.</li>
+  <li><strong>Zadania i wyzwania</strong> — np. kolejne logowania, przetestowanie nowej funkcji partnera lub osiągnięcie odpowiedniego poziomu w grze.</li>
+  <li><strong>Krótkie reklamy wideo</strong> — gdy dostępny jest zapas reklam, krótki film daje kilka sats.</li>
+</ul>
+<p>Zawsze przeczytaj warunki każdej karty oferty przed rozpoczęciem. Nagrody są przyznawane tylko po spełnieniu wszystkich warunków partnera.</p>
+<h2>Realistyczne oczekiwania i praktyczne wskazówki</h2>
+<ul>
+  <li><strong>Wybieraj gry, które naprawdę lubisz</strong> — jeśli już grasz w proste gry mobilne, ZBD po prostu dorzuci kilka sats. Przemęczenie się w nielubianej grze dla kilkudziesięciu sats rzadko się opłaca.</li>
+  <li><strong>Uważaj na warunki</strong> — niektóre oferty gier wymagają uprawnień śledzenia na urządzeniu. Gdy są wyłączone lub gra była już wcześniej instalowana, system może nie zweryfikować postępów i nagroda nie przyjdzie.</li>
+  <li><strong>Nie licz na stałe zyski</strong> — wypłaty mocno zależą od regionu, systemu, budżetu partnerów i kampanii sezonowych. Nic nie jest gwarantowane.</li>
+  <li><strong>Sprawdź ustawienia wypłat z góry</strong> — zasady, minimalne kwoty i obsługiwane kierunki mogą się zmieniać. Zaglądaj od czasu do czasu do ekranu wypłat w aplikacji.</li>
+  <li><strong>Cierpliwość przy przelewach Lightning</strong> — zwykle są szybkie, ale konserwacja lub problemy sieciowe mogą chwilowo uniemożliwić wypłatę. Zwykle wystarczy odczekać i spróbować ponownie.</li>
+</ul>
+<h2>Oficjalnie obsługiwane kraje ZBD (47 na 21 grudnia 2026)</h2>
+<p>ZBD publikuje oficjalną listę zasięgu (<a href="https://docs.zbdpay.com/embedded-rewards/coverage" target="_blank" rel="noopener">docs.zbdpay.com/embedded-rewards/coverage</a>), aktualizowaną przy zmianach regionów. Na 21 grudnia 2026 roku jest na niej 47 krajów, m.in. Polska, Czechy, Niemcy, Francja, Włochy, Hiszpania, Portugalia, Holandia, Belgia, Luksemburg, Irlandia, Austria, Wielka Brytania, Szwajcaria, Kanada, USA (oprócz stanu Nowy Jork), Japonia, Korea Południowa, Tajwan, Singapur, Australia, Nowa Zelandia, Brazylia, Argentyna, Chile, Turcja, Katar, Izrael, RPA i ZEA.</p>
+<p><strong>Nieobsługiwane:</strong> Chiny kontynentalne, Indie, Tajlandia, Indonezja, Wietnam, Malezja, Filipiny, Meksyk, Rosja, Ukraina, Seszele itd. Dodatkowo aplikacja ZBD na Androida nie jest dostępna w Google Play w Kanadzie, Izraelu, RPA, Szwajcarii i ZEA. Wypłaty mogą być też wyłączone w krajach objętych sankcjami lub wysokim ryzykiem regulacyjnym (zob. strona „Payments unsupported regions” ZBD). Potwierdź swój kraj na oficjalnej liście przed rejestracją.</p>
+<h2>Konfiguracja Wallet of Satoshi na pierwszy sat</h2>
+<p>Możesz zostawić sats w aplikacji ZBD, ale wypłata na zewnętrzny portfel Lightning pozwala doświadczyć samodzielnego przechowywania. Dla początkujących dobrym wyborem jest Wallet of Satoshi: darmowy na Google Play i App Store, od razu po otwarciu generuje adres Lightning (podobny do adresu e-mail) bez skomplikowanego konta.</p>
+<h3>Prezent powitalny 1 sat (z własnych środków)</h3>
+<p>Dla osób, które po raz pierwszy próbują Lightning, oferuję osobiście 1 sat z własnych środków. To nie jest oficjalna akcja ZBD ani Wallet of Satoshi, lecz osobisty gest — limitowany, według kolejności zgłoszeń i może zakończyć się bez zapowiedzi po wyczerpaniu budżetu. Zostaw swój adres Lightning (lub fakturę na 1 sat) w komentarzu lub w DM. Nie zgłaszaj tego do pomocy technicznej ZBD ani Wallet of Satoshi.</p>
+<h2>Częste pytania o ZBD</h2>
+<h3>Ile realnie można zarobić w ZBD?</h3>
+<p>To mikronagrody: od kilku do kilkudziesięciu sats za zadanie lub kamień milowy. Zarobki zależą od kraju, urządzenia, kampanii partnerów i aktywności. Nic nie jest gwarantowane — traktuj to jako edukacyjne hobby, nie dochód.</p>
+<h3>Czy mogę od razu wypłacić sats?</h3>
+<p>Wypłaty Lightning zwykle docierają w kilka sekund. Zasady, limity i minimalne kwoty mogą się jednak zmieniać — sprawdź zakładkę portfela w aplikacji. Przeciążenie sieci lub konserwacja mogą chwilowo zablokować przelew; spróbuj ponownie później.</p>
+<h3>Jak działa prezent powitalny 1 sat?</h3>
+<p>To osobisty gest z własnych sats, pokazujący, jak płynne są transakcje Lightning. Nie jest to oficjalna funkcja ZBD ani Wallet of Satoshi; oferta jest ograniczona i może się w każdej chwili skończyć. Wyślij adres Lightning lub fakturę na 1 sat w komentarzu albo w DM.</p>
+<h2>Podsumowanie i następne kroki</h2>
+<p>ZBD to prosty, praktyczny sposób poznania technologii cyfrowej: codzienne ankiety, proste gry mobilne i przelewy Lightning bez ryzykowania własnych pieniędzy. Podchodź do platformy dla zabawy i nauki, a nie dla zysku. Gdy będziesz gotowy, zacznij od oficjalnego linku zaproszenia (kod PWXL24).</p>
+<hr class="rule" />
+<p>Za rejestrację przez nasze linki możemy otrzymać prowizję. Nagrody zależą od rejestracji nowego użytkownika i warunków w aplikacji oraz nie są gwarantowane. To nie jest porada finansowa. ZBD i Wallet of Satoshi to usługi stron trzecich; funkcje, stawki i dostępność mogą się zmieniać.</p>
+      </div>
+      <div class="tags"><span class="label">Tags</span><span class="tag">zarabianie satoshi Bitcoin</span><span class="tag">aplikacja ZBD</span><span class="tag">gry mobilne</span><span class="tag">portfel Lightning</span><span class="tag">Wallet of Satoshi</span></div>
+      <nav class="post-nav" aria-label="Guide navigation">
+        <a href="zbd.html">← Wszystkie poradniki Track 3</a>
+        <a href="https://bit.ly/4jYuvG1" target="_blank" rel="noopener">Otwórz link zaproszenia ZBD (PWXL24)</a>
+        <a href="index.html">Wszystkie poradniki</a>
+      </nav>
+      <div class="other-langs">Inne poradniki Track 3: 
+          <a href="zbd-en.html" hreflang="en" lang="en">English</a>
+          <a href="zbd-es.html" hreflang="es" lang="es">Español</a>
+          <a href="zbd-pt.html" hreflang="pt" lang="pt">Português</a>
+          <a href="zbd-ja.html" hreflang="ja" lang="ja">日本語</a>
+          <a href="zbd-zh-tw.html" hreflang="zh-TW" lang="zh-TW">繁體中文</a>
+          <a href="zbd-zh-sg.html" hreflang="zh-SG" lang="zh-SG">简体中文</a>
+          <a href="zbd-ko.html" hreflang="ko" lang="ko">한국어</a>
+          <a href="zbd-fr.html" hreflang="fr" lang="fr">Français</a>
+          <a href="zbd-de.html" hreflang="de" lang="de">Deutsch</a>
+          <a href="zbd-it.html" hreflang="it" lang="it">Italiano</a>
+          <a href="zbd-nl.html" hreflang="nl" lang="nl">Nederlands</a>
+          <a href="zbd-tr.html" hreflang="tr" lang="tr">Türkçe</a></div>
+    </article>
+  </main>
+
+  <footer>
+    <div class="wrap">
+      <p class="foot-brand">Play &amp; Earn Sats · ZBD Guide</p>
+      <p class="foot-note">Za rejestrację przez nasze linki możemy otrzymać prowizję. Nagrody zależą od rejestracji nowego użytkownika i warunków w aplikacji oraz nie są gwarantowane. To nie jest porada finansowa. ZBD i Wallet of Satoshi to usługi stron trzecich; funkcje, stawki i dostępność mogą się zmieniać.</p>
+      <p class="foot-links">
+        <a href="https://bit.ly/4jYuvG1" target="_blank" rel="noopener">Link zaproszenia ZBD (PWXL24)</a>
+        <a href="zbd.html">Poradniki Track 3</a>
+        <a href="index.html">Wszystkie poradniki</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>

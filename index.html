@@ -430,6 +430,19 @@
     .gp-action .btn { width: 100%; }
     .gp-fine { font-size: 12.5px; line-height: 1.5; color: var(--quiet); font-weight: 600; }
 
+    /* ---------- measured proof cards (right before Guest Pass CTA) ---------- */
+    .proof-cards { margin-top: 18px; display: grid; gap: 10px; }
+    .proof-head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 4px 12px; }
+    .proof-head h3 { font-size: 16px; font-weight: 800; line-height: 1.3; }
+    .proof-head p { font-size: 12.5px; color: var(--quiet); font-weight: 600; }
+    .proof-grid { display: grid; gap: 10px; grid-template-columns: 1fr; }
+    @media (min-width: 640px) { .proof-grid { grid-template-columns: repeat(3, minmax(0, 1fr)); } }
+    .proof-card { padding: 14px 16px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); display: grid; gap: 3px; align-content: start; }
+    .proof-card .pc-city { font-size: 13px; font-weight: 800; letter-spacing: .02em; color: var(--text-soft); }
+    .proof-card .pc-val { font-family: "Bodoni Moda", Hahmlet, Georgia, serif; font-size: 24px; font-weight: 800; line-height: 1.15; color: var(--gold); }
+    .proof-card.pc-lose .pc-val { color: var(--text); }
+    .proof-card .pc-note { font-size: 12.5px; line-height: 1.45; color: var(--quiet); font-weight: 600; }
+
     /* ---------- tracks ---------- */
     .track-grid { display: grid; gap: 16px; }
     .track { --pad: 22px; display: flex; flex-direction: column; gap: 14px; }
@@ -614,7 +627,7 @@
             </h1>
             <p class="hero-sub" data-i18n="heroSub">Request a free Guest Pass by 1-minute form and compare member travel rates on your own trip — before you decide. Delivered 1:1 on WhatsApp or Telegram.</p>
             <div class="hero-actions">
-              <a class="btn btn-primary" data-cta="guestpass_cta" data-position="hero" data-form-link data-link="guestpass" target="_blank" rel="noopener" href="https://bit.ly/4Aw01jD">
+              <a class="btn btn-primary" data-cta="guestpass_cta" data-position="hero" data-form-link data-link="guestpass" target="_blank" rel="noopener" href="https://bit.ly/3YhX6xl">
                 <span data-i18n="heroCta">Get a Free Guest Pass</span>
                 <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
               </a>
@@ -624,7 +637,7 @@
               </a>
             </div>
             <p class="hero-trust" data-i18n="heroTrust">1-minute form · Free Guest Pass · No payment, no obligation</p>
-            <p class="gp-fine" data-i18n="gpPartnerNote">Continue to the partner Guest Pass page — free to claim, no credit card required. Terms apply.</p>
+            <p class="gp-fine" data-i18n="gpPartnerNote">Opens a 1-minute Google Form — free to submit, no credit card required. We reply 1:1 within 24h with your Guest Pass and a rate breakdown for your trip.</p>
           </div>
 
           <aside class="pass ticket" data-i18n-aria="passAria" aria-label="Guest Pass: retail vs ELITE member rates">
@@ -711,11 +724,11 @@
             </table>
           </div>
           <p class="cmp-note" data-i18n="cmpNote">Structure comparison only. Company and brand names are not shown on this page; the partner's brand appears on the official Guest Pass page. Savings vary by trip and are not guaranteed.</p>
-          <a class="btn btn-primary cmp-cta" data-cta="guestpass_cta" data-position="compare" data-form-link data-link="guestpass" target="_blank" rel="noopener" href="https://bit.ly/4Aw01jD">
+          <a class="btn btn-primary cmp-cta" data-cta="guestpass_cta" data-position="compare" data-form-link data-link="guestpass" target="_blank" rel="noopener" href="https://bit.ly/3YhX6xl">
             <span data-i18n="cmpCta">Get a Free Guest Pass</span>
             <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <p class="gp-fine" data-i18n="gpPartnerNote" style="margin-top:8px">Continue to the partner Guest Pass page — free to claim, no credit card required. Terms apply.</p>
+          <p class="gp-fine" data-i18n="gpPartnerNote" style="margin-top:8px">Opens a 1-minute Google Form — free to submit, no credit card required. We reply 1:1 within 24h with your Guest Pass and a rate breakdown for your trip.</p>
         </div>
       </div>
     </section>
@@ -746,12 +759,36 @@
           </li>
         </ol>
 
+        <div class="proof-cards" aria-labelledby="proofTitle">
+          <div class="proof-head">
+            <h3 id="proofTitle" data-i18n="proofTitle">Measured 21 Dec 2026 — same room, same dates.</h3>
+            <p data-i18n="proofSub">3 nights · 15–18 Jan 2027 · 2 adults · taxes included · examples, not promises.</p>
+          </div>
+          <div class="proof-grid">
+            <div class="proof-card">
+              <span class="pc-city" data-i18n="pc1City">🇸🇬 Singapore</span>
+              <strong class="pc-val" data-i18n="pc1Val">−$282 (−31%)</strong>
+              <span class="pc-note" data-i18n="pc1Note">Member $639 vs Agoda $921 · Classic Room, 3 nights</span>
+            </div>
+            <div class="proof-card">
+              <span class="pc-city" data-i18n="pc2City">🇯🇵 Tokyo</span>
+              <strong class="pc-val" data-i18n="pc2Val">−$76+</strong>
+              <span class="pc-note" data-i18n="pc2Note">Member $719 vs Booking.com $795 + tax · Twin Room, 3 nights</span>
+            </div>
+            <div class="proof-card pc-lose">
+              <span class="pc-city" data-i18n="pc3City">🇹🇭 Bangkok</span>
+              <strong class="pc-val" data-i18n="pc3Val">+$15</strong>
+              <span class="pc-note" data-i18n="pc3Note">Agoda was $15 cheaper — honest comparison, shown on purpose</span>
+            </div>
+          </div>
+        </div>
+
         <div class="gp-action">
-          <a class="btn btn-primary" data-cta="guestpass_cta" data-event="submit_guestpass_form" data-position="guestpass" data-form-link data-link="guestpass" target="_blank" rel="noopener" href="https://bit.ly/4Aw01jD">
+          <a class="btn btn-primary" data-cta="guestpass_cta" data-event="submit_guestpass_form" data-position="guestpass" data-form-link data-link="guestpass" target="_blank" rel="noopener" href="https://bit.ly/3YhX6xl">
             <span data-i18n="gpCta">Get a Free Guest Pass</span>
             <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
           </a>
-          <p class="gp-fine" data-i18n="gpPartnerNote">Continue to the partner Guest Pass page — free to claim, no credit card required. Terms apply.</p>
+          <p class="gp-fine" data-i18n="gpPartnerNote">Opens a 1-minute Google Form — free to submit, no credit card required. We reply 1:1 within 24h with your Guest Pass and a rate breakdown for your trip.</p>
           <p class="gp-fine" data-i18n="gpFine">Guest Pass availability is limited and issued at our discretion. No payment is requested on this page.</p>
         </div>
       </div>
@@ -870,7 +907,7 @@
   <div class="cta-bar">
     <div class="cta-inner">
       <p class="cta-note" data-i18n="stickyLabel">Free Guest Pass · 1-minute form</p>
-      <a class="btn btn-primary" data-cta="guestpass_cta" data-position="sticky" data-form-link data-link="guestpass" target="_blank" rel="noopener" href="https://bit.ly/4Aw01jD">
+      <a class="btn btn-primary" data-cta="guestpass_cta" data-position="sticky" data-form-link data-link="guestpass" target="_blank" rel="noopener" href="https://bit.ly/3YhX6xl">
         <span data-i18n="stickyCta">Get a Free Guest Pass</span>
         <svg class="btn-ico" viewBox="0 0 20 20" aria-hidden="true"><path d="M4 10h11M10.5 5.5L15 10l-4.5 4.5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>
       </a>
@@ -967,7 +1004,7 @@
 
       /* 2-step funnel links: step 1 = free Guest Pass, step 2 = ELITE inquiry. */
       var LINKS = {
-        guestpass: "https://bit.ly/4Aw01jD",
+        guestpass: "https://bit.ly/3YhX6xl",
         elite: "https://bit.ly/4AxXQMc"
       };
 
@@ -1024,7 +1061,18 @@
           gp3Body: "Your Guest Pass is delivered to you 1:1 on WhatsApp, Telegram or email — never exposed publicly. Compare rates on your own trip; ELITE onboarding only if it fits.",
           gpCta: "Get a Free Guest Pass",
           gpFine: "Guest Pass availability is limited and issued at our discretion. No payment is requested on this page.",
-          gpPartnerNote: "Continue to the partner Guest Pass page — free to claim, no credit card required. Terms apply.",
+          proofTitle: "Measured 21 Dec 2026 — same room, same dates.",
+          proofSub: "3 nights · 15–18 Jan 2027 · 2 adults · taxes included · examples, not promises.",
+          pc1City: "🇸🇬 Singapore",
+          pc1Val: "−$282 (−31%)",
+          pc1Note: "Member $639 vs Agoda $921 · Classic Room, 3 nights",
+          pc2City: "🇯🇵 Tokyo",
+          pc2Val: "−$76+",
+          pc2Note: "Member $719 vs Booking.com $795 + tax · Twin Room, 3 nights",
+          pc3City: "🇹🇭 Bangkok",
+          pc3Val: "+$15",
+          pc3Note: "Agoda was $15 cheaper — honest comparison, shown on purpose",
+          gpPartnerNote: "Opens a 1-minute Google Form — free to submit, no credit card required. We reply 1:1 within 24h with your Guest Pass and a rate breakdown for your trip.",
           tracksTitle: "Next: ELITE Membership Inquiry",
           tracksSub: "Already compared rates with your free Guest Pass? Send a 1-minute ELITE Membership Inquiry if a membership fits your travel plans — Travel Membership or the Global ELITE Partner track.",
           track1No: "TRACK 01",
@@ -1115,7 +1163,18 @@
           gp3Body: "게스트 패스는 WhatsApp·텔레그램·이메일로 1:1 전달되며 공개되지 않습니다. 내 여행으로 직접 비교해 보고, 맞을 때만 ELITE 온보딩을 진행하세요.",
           gpCta: "무료 게스트 패스 받기",
           gpFine: "게스트 패스는 수량이 한정되어 있으며 심사 후 발급됩니다. 이 페이지에서는 어떤 결제도 요청하지 않습니다.",
-          gpPartnerNote: "파트너 게스트 패스 페이지로 이동합니다 — 무료로 받을 수 있고, 신용카드 정보는 필요하지 않습니다. 약관이 적용됩니다.",
+          proofTitle: "2026년 12월 21일 실측 — 같은 호텔, 같은 날짜.",
+          proofSub: "3박 · 2027-01-15~18 · 성인 2명 · 세금 포함 · 예시이며 약속이 아닙니다.",
+          pc1City: "🇸🇬 싱가포르",
+          pc1Val: "−$282 (−31%)",
+          pc1Note: "멤버 $639 vs Agoda $921 · 클래식룸, 3박",
+          pc2City: "🇯🇵 도쿄",
+          pc2Val: "−$76+",
+          pc2Note: "멤버 $719 vs Booking.com $795 + 세금 · 트윈룸, 3박",
+          pc3City: "🇹🇭 방콕",
+          pc3Val: "+$15",
+          pc3Note: "Agoda가 $15 더 저렴 — 솔직 비교, 일부러 표시",
+          gpPartnerNote: "1분 구글 폼으로 연결됩니다 — 무료이며 신용카드 정보는 필요하지 않습니다. 24시간 이내에 게스트 패스와 내 여행 기준 요금 비교를 1:1로 보내 드립니다.",
           tracksTitle: "다음 단계: ELITE 멤버십 문의",
           tracksSub: "무료 게스트 패스로 요금을 비교해 보셨나요? 멤버십이 여행 계획에 맞는다면 1분 ELITE 멤버십 문의를 보내세요. 여행 멤버십 또는 글로벌 ELITE 파트너 트랙 중에서 안내해 드립니다.",
           track1No: "트랙 01",
