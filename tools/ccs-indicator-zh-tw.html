@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>CCS 交易指標 — 免費 TradingView Pine Script v6 指標 | CCS 免費腰帶</title>
+  <meta name="description" content="TradingView 免費 CCS 交易指標 (Pine Script v6)：交易時段 VWAP + ATR(14) 1x/2x 風險帶、EMA 20/50 趨勢對齊、成交量激增與 K線實體標記、風險儀表板與多空警報條件。針對非韓國全球合格交易者的 Crypfine 65%+ 基於成交量的手續費回饋資訊。僅供教育用途 — 不構成投資建議。交易涉及重大虧損風險。" />
+  <link rel="canonical" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator-zh-tw.html" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CCS 交易指標 — 免費 TradingView Pine Script v6 指標 | CCS 免費腰帶" />
+  <meta property="og:description" content="TradingView 免費 CCS 交易指標 (Pine Script v6)：交易時段 VWAP + ATR(14) 1x/2x 風險帶、EMA 20/50 趨勢對齊、成交量激增與 K線實體標記、風險儀表板與多空警報條件。針對非韓國全球合格交易者的 Crypfine 65%+ 基於成交量的手續費回饋資訊。僅供教育用途 — 不構成投資建議。交易涉及重大虧損風險。" />
+  <meta property="og:url" content="https://radical009.github.io/koreandreammaker/tools/ccs-indicator-zh-tw.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="alternate" hreflang="en" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator.html" />
+  <link rel="alternate" hreflang="ja" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator-ja.html" />
+  <link rel="alternate" hreflang="es" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator-es.html" />
+  <link rel="alternate" hreflang="pt" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator-pt.html" />
+  <link rel="alternate" hreflang="zh-TW" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator-zh-tw.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator-zh-cn.html" />
+  <link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator.html" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CCS Trading Indicator (CCS Free Belt Indicator) — Pine Script v6", "url": "https://radical009.github.io/koreandreammaker/tools/ccs-indicator-zh-tw.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (TradingView)", "inLanguage": "zh-TW", "isAccessibleForFree": true, "description": "TradingView 免費 CCS 交易指標 (Pine Script v6)：交易時段 VWAP + ATR(14) 1x/2x 風險帶、EMA 20/50 趨勢對齊、成交量激增與 K線實體標記、風險儀表板與多空警報條件。針對非韓國全球合格交易者的 Crypfine 65%+ 基於成交量的手續費回饋資訊。僅供教育用途 — 不構成投資建議。交易涉及重大虧損風險。", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "CCS 交易指標是免費的嗎？", "acceptedAnswer": {"@type": "Answer", "text": "是。Pine Script v6 代碼可免費複製並加入 TradingView。僅使用標準 OHLCV 資料，因此適用於 TradingView 免費方案。"}}, {"@type": "Question", "name": "這是投資建議或利潤保證嗎？", "acceptedAnswer": {"@type": "Answer", "text": "否。指標、計算機與儀表板僅為教育工具。它們不構成投資建議，也不保證任何利潤。交易涉及重大虧損風險。"}}, {"@type": "Question", "name": "誰有資格獲得 65%+ 基於成交量的手續費回饋？", "acceptedAnswer": {"@type": "Answer", "text": "僅限非韓國居民 / 合格全球交易者，且須符合交易所計畫條款。本頁面不針對韓國居民。"}}, {"@type": "Question", "name": "如何獲得符合我交易風格的自訂機器人？", "acceptedAnswer": {"@type": "Answer", "text": "提交英文 CCS 表單 (bit.ly/4Ay892U)。我們僅提供技術設置支援 (自訂指標 + Webhook 警報自動化) — 不保證利潤，也不構成投資建議。"}}]}</script>
+  <style>
+:root{color-scheme:light dark;--ground:#F3EDE1;--card:#FBF7EE;--card2:#F6EFE0;--text:#0C1B2E;--soft:#35475D;--quiet:#586779;--line:rgba(12,27,46,.14);--dash:rgba(12,27,46,.30);--gold:#9A6B22;--goldsoft:rgba(154,107,34,.13);--btn:#E7C57E;--btntext:#0B1A2C;--ok:#1E7A46;--danger:#A12626;--dangersoft:rgba(161,38,38,.10);--code:#0C1B2E;--codetext:#F3ECDD;--shadow:0 22px 46px -28px rgba(12,27,46,.5)}
+@media (prefers-color-scheme:dark){:root{--ground:#071221;--card:#0C1D31;--card2:#0F2439;--text:#F3ECDD;--soft:#D2D9E4;--quiet:#A3B0C1;--line:rgba(243,236,221,.15);--dash:rgba(243,236,221,.28);--gold:#E0BE7C;--goldsoft:rgba(224,190,124,.14);--btn:#E7C57E;--btntext:#08131F;--ok:#6FD69A;--danger:#F08A8A;--dangersoft:rgba(240,138,138,.12);--code:#06101C;--codetext:#E7EEF8;--shadow:0 24px 50px -26px rgba(0,0,0,.75)}}
+*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--ground);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans JP","Noto Sans SC","Noto Sans TC","Malgun Gothic",Arial,sans-serif;font-size:16px;line-height:1.6;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}a{color:var(--gold)}
+.wrap{width:100%;max-width:1060px;margin:0 auto;padding:0 16px}
+.topbar{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1060px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--text)}
+.nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav a{padding:6px 8px;font-size:13px;font-weight:700;color:var(--soft);text-decoration:none;border-radius:8px}
+.nav a:hover{color:var(--text);text-decoration:underline}
+.lang{display:flex;gap:4px;flex-wrap:wrap;font-size:12.5px}
+.lang a{padding:4px 8px;border:1px solid var(--dash);border-radius:999px;text-decoration:none;color:var(--soft);font-weight:700}
+.lang a[aria-current="true"]{background:var(--btn);border-color:var(--btn);color:var(--btntext)}
+.banner{margin-top:12px;padding:11px 14px;border-radius:12px;background:var(--dangersoft);border:1px solid var(--danger);border-left-width:5px;font-weight:700;font-size:14px}
+.banner .en{display:block;font-weight:600;font-size:12.5px;color:var(--soft);margin-top:3px}
+.hero{padding:26px 0 6px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+h1{margin-top:8px;font-size:clamp(26px,4.6vw,40px);line-height:1.14;letter-spacing:-.015em}
+.lede{margin-top:10px;max-width:76ch;font-size:16.5px;color:var(--soft)}
+.ctas{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 15px;border-radius:13px;border:1px solid transparent;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn-p{background:var(--btn);border-color:rgba(96,66,14,.38);color:var(--btntext)}
+.btn-g{background:transparent;border-color:var(--dash);color:var(--text)}
+.note{font-size:13px;color:var(--quiet)}
+.hero .note{margin-top:10px}
+.sec{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.sec h2{font-size:clamp(19px,2.6vw,25px);line-height:1.25}
+.sec .sub{margin-top:5px;color:var(--soft)}
+.grid{display:grid;gap:10px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.tile{padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--card2)}
+.tile h3{font-size:15px}
+.tile p{margin-top:5px;font-size:13.5px;color:var(--soft)}
+ol.steps,ul.list{margin-top:10px;padding-left:22px}
+ol.steps li,ul.list li{margin-top:6px}
+.rebate{border-left:5px solid var(--gold)}
+.canon{margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--goldsoft);font-weight:700;font-size:13.5px}
+pre{margin-top:12px;padding:14px;border-radius:13px;background:var(--code);color:var(--codetext);overflow:auto;font-size:12px;line-height:1.5;max-height:520px;white-space:pre;border:1px solid var(--line)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.codebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#copyMsg{font-size:13px;font-weight:700;color:var(--ok)}
+details{margin-top:8px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+summary{cursor:pointer;font-weight:800}
+details p{margin-top:6px;font-size:14px;color:var(--soft)}
+.discl li{margin-top:7px;font-size:13.5px;color:var(--soft)}
+.warn{margin-top:12px;padding:11px 13px;border-radius:12px;background:var(--dangersoft);border:1px solid var(--danger);font-size:13.5px;font-weight:700}
+footer{margin:22px 0 40px;color:var(--quiet);font-size:12.5px;line-height:1.6}
+footer a{color:var(--gold)}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--goldsoft);color:var(--gold);font-weight:800;font-size:12px;margin-right:6px}
+@media (max-width:600px){.sec{padding:14px}.nav a{font-size:12px;padding:5px 6px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../">CCS · COOKIE CUTTER SYSTEM</a>
+  <nav class="nav" aria-label="Site">
+    <a href="ccs-position-calculator.html">部位計算機</a>
+    <a href="https://bit.ly/4Ay892U" target="_blank" rel="noopener" data-cta="ccs_form">CCS 表單</a>
+    <a href="https://bit.ly/4k5vH9b" target="_blank" rel="noopener" data-cta="crypfine">Crypfine (全球)</a>
+    <a href="../hub/">分享中心</a>
+  </nav>
+  <div class="lang" aria-label="Language"><a href="ccs-indicator.html" hreflang="en">English</a><a href="ccs-indicator-ja.html" hreflang="ja">日本語</a><a href="ccs-indicator-es.html" hreflang="es">Español</a><a href="ccs-indicator-pt.html" hreflang="pt">Português</a><a href="ccs-indicator-zh-tw.html" hreflang="zh-TW" aria-current="true">繁體中文</a><a href="ccs-indicator-zh-cn.html" hreflang="zh-CN">简体中文</a></div>
+</div></div>
+
+<main class="wrap">
+  <div class="banner">注意：不適用於韓國居民 — 僅限非韓國居民。合格全球交易者的教育工具與手續費回饋資訊。非投資建議。<span class="en">Not for residents of Korea — non-KR residents only.</span></div>
+
+  <section class="hero">
+    <div class="kicker">CCS · 免費腰帶指標 · PINE SCRIPT v6</div>
+    <h1>TradingView 免費 CCS 交易指標 — 圖表自律、ATR 風險帶與基於成交量的手續費回饋，服務全球交易者</h1>
+    <p class="lede">完整的 Pine Script v6 指標：交易時段 VWAP + ATR(14) 1x/2x 風險帶、EMA 20/50 趨勢對齊、成交量激增 + 強實體 K線標記、即時風險儀表板，以及多空警報條件供 Webhook 使用。免費複製並加入您的圖表。</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="#pine-code" data-cta="copy_code">複製 Pine v6 代碼</a>
+      <a class="btn btn-g" href="https://bit.ly/4Ay892U" target="_blank" rel="noopener" data-cta="ccs_form">CCS 培訓表單 (bit.ly/4Ay892U)</a>
+      <a class="btn btn-g" href="https://bit.ly/4k5vH9b" target="_blank" rel="noopener" data-cta="crypfine">Crypfine 全球邀請 (bit.ly/4k5vH9b)</a>
+    </div>
+    <p class="note">僅供教育工具。非投資建議。交易涉及重大虧損風險。僅限非韓國全球居民 — 不適用於韓國居民。</p>
+  </section>
+
+  <section class="sec rebate" id="fee-rebate">
+    <div class="kicker">手續費回饋 · 僅限非韓國全球</div>
+    <h2>65%+ 基於成交量的手續費回饋 / 償還</h2>
+    <p class="sub">65%+ 基於成交量的手續費回饋 / 償還 — 僅限合格的非韓國全球交易者，且須符合交易所條款。</p>
+    <div class="canon">65%+ Volume-Based Fee Rebate / Payback — non-KR global eligible traders only, subject to exchange terms.</div>
+    <p style="margin-top:10px">在 Crypfine 降低您的交易成本。合格的非韓國全球交易者可透過我們的全球推薦連結 (邀請碼：radical009) 存取基於成交量的手續費回饋。回饋金來自您支付的交易手續費 — 它不是額外利潤，也不對抗交易虧損。</p>
+    <ol class="steps"><li>透過全球邀請連結 (bit.ly/4k5vH9b，碼 radical009) 在 Crypfine 註冊。</li><li>符合交易所回饋計畫的成交量與合格條件。</li><li>依照交易所計畫條款領取您的手續費回饋。</li></ol>
+    <div class="ctas">
+      <a class="btn btn-p" href="https://bit.ly/4k5vH9b" target="_blank" rel="noopener" data-cta="crypfine">Crypfine 全球邀請 (bit.ly/4k5vH9b)</a>
+    </div>
+    <p class="note" style="margin-top:10px">手續費回饋費率與合格資格須視交易所計畫條款而定，且可能變更。回饋金來自已付手續費，並不保證任何利潤或對抗虧損。推薦 / 關聯披露：當您透過我們的連結註冊時，我們可能會收到佣金或手續費回饋。</p>
+  </section>
+
+  <section class="sec">
+    <div class="kicker">指標內容</div>
+    <h2>4 個核心模組 — 為紀律性期貨交易而建</h2>
+    <div class="grid"><div class="tile"><h3>交易時段 VWAP + ATR(14) 1x/2x 風險帶</h3><p>交易時段 VWAP 為進場參考。±1x ATR 標示 1R 停損區與 TP1；±2x ATR 標示擴展目標區 (TP2)。最新設定的進場 / 停損 1R / TP1 1R / TP2 2R 水平會自動繪製。</p></div><div class="tile"><h3>趨勢對齊 + 成交量激增 + K線實體比例</h3><p>EMA 20 / EMA 50 對齊、成交量高於 1.5x SMA20 且 K線實體比例高於 60% 會產生激進買 / 賣 K線標記。當 K線收在交易時段 VWAP 右側時，會印出多空設定標籤。</p></div><div class="tile"><h3>即時風險儀表板 (右上角)</h3><p>顯示當前價格、ATR、1R 停損距離、停損 / TP1 / TP2 參考水平、基於風險的槓桿 / 規模提示、趨勢狀態與最新訊號。</p></div><div class="tile"><h3>Webhook 準備就緒的警報 (2 個 alertconditions)</h3><p>CCS 多空設定 alertconditions 會傳送包含 symbol、interval、close、time 與 VWAP 的 JSON 載荷 — 供 Webhook 後端使用 (例如 CCS Bot v2)。</p></div></div>
+    <p class="warn">槓桿建議僅供教育說明，不構成建議。使用者必須自行評估風險並遵守其交易所的保證金規則。</p>
+  </section>
+
+  <section class="sec">
+    <div class="kicker">3 步驟安裝</div>
+    <h2>2 分鐘內從零到圖表</h2>
+    <ol class="steps"><li><strong>開啟 TradingView，然後 Pine Editor</strong> — 在 TradingView 上開啟任意圖表 (免費方案即可)，點擊底部的 Pine Editor，選擇 Open，然後 New blank indicator。</li><li><strong>貼上完整代碼，儲存，加入圖表</strong> — 複製下方完整的 Pine Script v6 代碼，貼上到編輯器中，點擊 Save，然後 Add to chart。在指標面板中調整 ATR、EMA、成交量與儀表板設定。</li><li><strong>設定警報並探索 CCS 工作流程</strong> — 在圖表上按右鍵，選擇 Add alert，將條件設為 CCS Long Setup 或 CCS Short Setup，並將 Webhook URL 指向您的機器人後端。若要使用 CCS 白腰帶到黃腰帶培訓路徑，請使用英文 CCS 表單。若要使用全球手續費回饋，請使用 Crypfine 邀請連結。</li></ol>
+  </section>
+
+  <section class="sec" id="pine-code">
+    <div class="kicker">PINE SCRIPT v6 · 完整代碼</div>
+    <h2>CCS 交易指標 (CCS 免費腰帶) — 完整原始碼</h2>
+    <p class="note" style="margin-top:6px">將此整個區塊貼上到 TradingView Pine Editor。適用於 TradingView 免費方案 — 僅標準 OHLCV，不使用 request.footprint() 或付費功能。</p>
+    <div class="codebar">
+      <button class="btn btn-p" type="button" id="copyBtn" data-cta="copy_code">複製完整 Pine v6 代碼</button>
+      <span id="copyMsg" role="status" aria-live="polite"></span>
+    </div>
+    <pre><code id="pine-code">//@version=6
+// ════════════════════════════════════════════════════════════════════════
+// CCS Trading Indicator  ·  &quot;CCS Free Belt Indicator&quot;
+// Pine Script v6 · works on the TradingView Free plan (standard OHLCV only)
+//
+//   1) Session VWAP + ATR(14) 1x / 2x risk bands  (entry reference · TP1 · SL)
+//   2) EMA 20 / EMA 50 trend alignment + volume spike (&gt; 1.5x SMA20)
+//      + candle body ratio (&gt; 60%) → aggressive buy / sell candle markers
+//   3) Top-right real-time risk dashboard (price, ATR, 1R stop distance,
+//      leverage/sizing hint, trend status)
+//   4) Two webhook-ready alertconditions: &quot;CCS Long Setup&quot; / &quot;CCS Short Setup&quot;
+//
+// EDUCATIONAL TOOL ONLY — NOT INVESTMENT ADVICE.
+// Trading involves substantial risk of loss. No profit is guaranteed.
+// Leverage / sizing figures are educational illustrations, not recommendations.
+// ════════════════════════════════════════════════════════════════════════
+indicator(&quot;CCS Trading Indicator (CCS Free Belt)&quot;, shorttitle=&quot;CCS Free Belt&quot;, overlay=true, max_lines_count=50, max_labels_count=100)
+
+// ─── Inputs ─────────────────────────────────────────────────────────────
+g1 = &quot;1 · Session VWAP &amp; ATR Risk Bands&quot;
+atrLen    = input.int(14, &quot;ATR Length&quot;, minval=1, group=g1)
+mult1     = input.float(1.0, &quot;ATR band 1 (1R · stop / TP1)&quot;, minval=0.1, step=0.1, group=g1)
+mult2     = input.float(2.0, &quot;ATR band 2 (2R · TP2 / extension)&quot;, minval=0.1, step=0.1, group=g1)
+showBands = input.bool(true, &quot;Show VWAP + ATR bands&quot;, group=g1)
+
+g2 = &quot;2 · Trend / Volume / Candle Filters&quot;
+emaFastLen = input.int(20, &quot;Fast EMA&quot;, minval=1, group=g2)
+emaSlowLen = input.int(50, &quot;Slow EMA&quot;, minval=1, group=g2)
+volLen     = input.int(20, &quot;Volume SMA length&quot;, minval=1, group=g2)
+volMult    = input.float(1.5, &quot;Volume spike multiplier&quot;, minval=1.0, step=0.1, group=g2)
+bodyMin    = input.float(0.60, &quot;Minimum candle body ratio&quot;, minval=0.05, maxval=1.0, step=0.05, group=g2)
+
+g3 = &quot;3 · Risk Dashboard&quot;
+showDash = input.bool(true, &quot;Show risk dashboard table&quot;, group=g3)
+dashPos  = input.string(&quot;Top Right&quot;, &quot;Dashboard position&quot;, options=[&quot;Top Right&quot;, &quot;Top Left&quot;, &quot;Bottom Right&quot;, &quot;Bottom Left&quot;], group=g3)
+acctRisk = input.float(1.0, &quot;Account risk per trade (%) — educational hint&quot;, minval=0.1, step=0.1, group=g3)
+levCap   = input.float(10.0, &quot;Leverage hint cap (x)&quot;, minval=1.0, step=1.0, group=g3)
+
+// ─── Core calculations ──────────────────────────────────────────────────
+float vwapLine = ta.vwap(hlc3)
+float atrVal   = ta.atr(atrLen)
+float emaFast  = ta.ema(close, emaFastLen)
+float emaSlow  = ta.ema(close, emaSlowLen)
+float volAvg   = ta.sma(volume, volLen)
+
+float trRange   = high - low
+float bodyAbs   = math.abs(close - open)
+float bodyRatio = trRange &gt; 0 ? bodyAbs / trRange : 0.0
+
+float up1 = vwapLine + mult1 * atrVal
+float up2 = vwapLine + mult2 * atrVal
+float dn1 = vwapLine - mult1 * atrVal
+float dn2 = vwapLine - mult2 * atrVal
+
+bool bullCandle = close &gt; open
+bool bearCandle = close &lt; open
+bool volSpike   = volAvg &gt; 0 and volume &gt; volMult * volAvg
+bool strongBody = bodyRatio &gt;= bodyMin
+
+bool trendUp   = emaFast &gt; emaSlow
+bool trendDown = emaFast &lt; emaSlow
+
+// Aggressive candle = trend alignment + strong body + volume spike
+bool aggressiveBuy  = trendUp and bullCandle and strongBody and volSpike
+bool aggressiveSell = trendDown and bearCandle and strongBody and volSpike
+
+// Setup = aggressive candle on the correct side of the session VWAP
+bool longSetup  = aggressiveBuy and close &gt; vwapLine
+bool shortSetup = aggressiveSell and close &lt; vwapLine
+
+// ─── Plots: Session VWAP, ATR 1x / 2x bands, EMAs ───────────────────────
+pVwap = plot(showBands ? vwapLine : na, title=&quot;Session VWAP&quot;, color=color.new(#4C8DFF, 0), linewidth=2)
+pUp1  = plot(showBands ? up1 : na, title=&quot;ATR 1x Upper (TP1 zone)&quot;, color=color.new(#22A06B, 25), linewidth=1)
+pUp2  = plot(showBands ? up2 : na, title=&quot;ATR 2x Upper&quot;, color=color.new(#22A06B, 60), linewidth=1)
+pDn1  = plot(showBands ? dn1 : na, title=&quot;ATR 1x Lower (SL zone)&quot;, color=color.new(#D64545, 25), linewidth=1)
+pDn2  = plot(showBands ? dn2 : na, title=&quot;ATR 2x Lower&quot;, color=color.new(#D64545, 60), linewidth=1)
+fill(pUp1, pUp2, color=color.new(#22A06B, 92), title=&quot;Upper Risk Band&quot;)
+fill(pDn1, pDn2, color=color.new(#D64545, 92), title=&quot;Lower Risk Band&quot;)
+
+plot(emaFast, title=&quot;EMA 20&quot;, color=color.new(#E8A33D, 0), linewidth=2)
+plot(emaSlow, title=&quot;EMA 50&quot;, color=color.new(#9B6BFF, 0), linewidth=2)
+
+// ─── Candle markers ─────────────────────────────────────────────────────
+plotshape(aggressiveBuy and not longSetup, title=&quot;Aggressive Buy Candle&quot;, style=shape.triangleup, location=location.belowbar, color=color.new(#22A06B, 0), size=size.tiny)
+plotshape(aggressiveSell and not shortSetup, title=&quot;Aggressive Sell Candle&quot;, style=shape.triangledown, location=location.abovebar, color=color.new(#D64545, 0), size=size.tiny)
+
+plotshape(longSetup, title=&quot;Long Setup&quot;, style=shape.labelup, location=location.belowbar, color=color.new(#1E7A46, 0), text=&quot;LONG&quot;, textcolor=color.white, size=size.small)
+plotshape(shortSetup, title=&quot;Short Setup&quot;, style=shape.labeldown, location=location.abovebar, color=color.new(#A12626, 0), text=&quot;SHORT&quot;, textcolor=color.white, size=size.small)
+
+// ─── Latest-signal trade levels (entry · SL 1R · TP1 1R · TP2 2R) ───────
+var line  lnEntry = na
+var line  lnStop  = na
+var line  lnTp1   = na
+var line  lnTp2   = na
+var label lbEntry = na
+var label lbStop  = na
+var label lbTp1   = na
+var label lbTp2   = na
+
+if longSetup or shortSetup
+    bool isLong   = longSetup
+    float entryPx = close
+    float stopPx  = isLong ? vwapLine - mult1 * atrVal : vwapLine + mult1 * atrVal
+    float riskPx  = math.abs(entryPx - stopPx)
+    float tp1Px   = isLong ? entryPx + riskPx : entryPx - riskPx
+    float tp2Px   = isLong ? entryPx + 2 * riskPx : entryPx - 2 * riskPx
+
+    if not na(lnEntry)
+        line.delete(lnEntry)
+        line.delete(lnStop)
+        line.delete(lnTp1)
+        line.delete(lnTp2)
+        label.delete(lbEntry)
+        label.delete(lbStop)
+        label.delete(lbTp1)
+        label.delete(lbTp2)
+
+    int x1 = bar_index
+    int x2 = bar_index + 1
+
+    lnEntry := line.new(x1, entryPx, x2, entryPx, extend=extend.right, color=color.new(#4C8DFF, 0), style=line.style_solid, width=1)
+    lnStop  := line.new(x1, stopPx,  x2, stopPx,  extend=extend.right, color=color.new(#D64545, 0), style=line.style_dashed, width=1)
+    lnTp1   := line.new(x1, tp1Px,   x2, tp1Px,   extend=extend.right, color=color.new(#22A06B, 0), style=line.style_dashed, width=1)
+    lnTp2   := line.new(x1, tp2Px,   x2, tp2Px,   extend=extend.right, color=color.new(#22A06B, 45), style=line.style_dotted, width=1)
+
+    lbEntry := label.new(x1, entryPx, &quot;ENTRY &quot; + str.tostring(entryPx, format.mintick), style=label.style_label_left, color=color.new(#4C8DFF, 15), textcolor=color.white, size=size.tiny)
+    lbStop  := label.new(x1, stopPx,  &quot;SL 1R &quot; + str.tostring(stopPx, format.mintick), style=label.style_label_left, color=color.new(#D64545, 15), textcolor=color.white, size=size.tiny)
+    lbTp1   := label.new(x1, tp1Px,   &quot;TP1 1R &quot; + str.tostring(tp1Px, format.mintick), style=label.style_label_left, color=color.new(#22A06B, 15), textcolor=color.white, size=size.tiny)
+    lbTp2   := label.new(x1, tp2Px,   &quot;TP2 2R &quot; + str.tostring(tp2Px, format.mintick), style=label.style_label_left, color=color.new(#22A06B, 40), textcolor=color.white, size=size.tiny)
+
+// ─── Risk dashboard (top-right) ─────────────────────────────────────────
+var table dash = table.new(
+     switch dashPos
+         &quot;Top Right&quot;    =&gt; position.top_right
+         &quot;Top Left&quot;     =&gt; position.top_left
+         &quot;Bottom Right&quot; =&gt; position.bottom_right
+         =&gt; position.bottom_left,
+     2, 11,
+     bgcolor=color.new(#0C1B2E, 8),
+     frame_color=color.new(#E7C57E, 40),
+     frame_width=1,
+     border_color=color.new(#E7C57E, 75),
+     border_width=1)
+
+if barstate.islast and showDash
+    bool  biasLong = close &gt;= vwapLine
+    float stopRef  = biasLong ? dn1 : up1
+    float oneR     = biasLong ? close - stopRef : stopRef - close
+    float oneRPct  = close &gt; 0 ? oneR / close * 100 : 0.0
+    float tp1Ref   = biasLong ? close + oneR : close - oneR
+    float tp2Ref   = biasLong ? close + 2 * oneR : close - 2 * oneR
+    float levHint  = oneRPct &gt; 0 ? math.min(levCap, acctRisk / oneRPct) : 0.0
+
+    string trendTxt = trendUp ? &quot;BULLISH ▲ (EMA20 &gt; EMA50)&quot; : trendDown ? &quot;BEARISH ▼ (EMA20 &lt; EMA50)&quot; : &quot;FLAT&quot;
+    string vwapTxt  = close &gt; vwapLine ? &quot;Above VWAP&quot; : close &lt; vwapLine ? &quot;Below VWAP&quot; : &quot;At VWAP&quot;
+    string sigTxt   = longSetup ? &quot;LONG SETUP&quot; : shortSetup ? &quot;SHORT SETUP&quot; : &quot;—&quot;
+
+    color hdrBg = color.new(#E7C57E, 0)
+    color lblBg = color.new(#0C1B2E, 0)
+    color valBg = color.new(#132A45, 0)
+    color txtC  = #F3ECDD
+    color dimC  = #A3B0C1
+    color bullC = #6FD69A
+    color bearC = #F08A8A
+
+    table.clear(dash, 0, 0, 1, 10)
+
+    table.cell(dash, 0, 0, &quot;CCS · RISK DASHBOARD&quot;, text_color=color.new(#0B1A2C, 0), text_size=size.small, bgcolor=hdrBg, text_halign=text.align_left)
+    table.cell(dash, 1, 0, &quot;Pine v6&quot;, text_color=color.new(#0B1A2C, 0), text_size=size.small, bgcolor=hdrBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 1, &quot;Price&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 1, str.tostring(close, format.mintick), text_color=txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 2, &quot;ATR(&quot; + str.tostring(atrLen) + &quot;)&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 2, str.tostring(atrVal, format.mintick) + &quot; (&quot; + str.tostring(atrVal / close * 100, &quot;#.##&quot;) + &quot;%)&quot;, text_color=txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 3, &quot;Session VWAP&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 3, str.tostring(vwapLine, format.mintick), text_color=txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 4, &quot;1R stop distance&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 4, str.tostring(oneR, format.mintick) + &quot; (&quot; + str.tostring(oneRPct, &quot;#.##&quot;) + &quot;%)&quot;, text_color=txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 5, &quot;Stop (1R)&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 5, str.tostring(stopRef, format.mintick), text_color=bearC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 6, &quot;TP1 / TP2&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 6, str.tostring(tp1Ref, format.mintick) + &quot; / &quot; + str.tostring(tp2Ref, format.mintick), text_color=bullC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 7, &quot;Leverage hint&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 7, str.tostring(levHint, &quot;#.##&quot;) + &quot;x @ &quot; + str.tostring(acctRisk, &quot;#.#&quot;) + &quot;% risk&quot;, text_color=txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 8, &quot;Trend&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 8, trendTxt + &quot; · &quot; + vwapTxt, text_color=trendUp ? bullC : trendDown ? bearC : txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 9, &quot;Signal&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 9, sigTxt, text_color=longSetup ? bullC : shortSetup ? bearC : dimC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 10, &quot;Educational only · not investment advice&quot;, text_color=dimC, text_size=size.tiny, bgcolor=hdrBg, text_halign=text.align_left)
+    table.cell(dash, 1, 10, &quot;Risk of loss&quot;, text_color=dimC, text_size=size.tiny, bgcolor=hdrBg, text_halign=text.align_right)
+
+// ─── Alerts (webhook-ready JSON) ────────────────────────────────────────
+alertcondition(longSetup, title=&quot;CCS Long Setup&quot;, message=&#x27;{&quot;strategy&quot;:&quot;CCS&quot;,&quot;event&quot;:&quot;LONG_SETUP&quot;,&quot;symbol&quot;:&quot;{{ticker}}&quot;,&quot;interval&quot;:&quot;{{interval}}&quot;,&quot;close&quot;:{{close}},&quot;time&quot;:&quot;{{time}}&quot;,&quot;vwap&quot;:{{plot(&quot;Session VWAP&quot;)}}}&#x27;)
+alertcondition(shortSetup, title=&quot;CCS Short Setup&quot;, message=&#x27;{&quot;strategy&quot;:&quot;CCS&quot;,&quot;event&quot;:&quot;SHORT_SETUP&quot;,&quot;symbol&quot;:&quot;{{ticker}}&quot;,&quot;interval&quot;:&quot;{{interval}}&quot;,&quot;close&quot;:{{close}},&quot;time&quot;:&quot;{{time}}&quot;,&quot;vwap&quot;:{{plot(&quot;Session VWAP&quot;)}}}&#x27;)
+</code></pre>
+  </section>
+
+  <section class="sec" id="retail">
+    <div class="kicker">給零售交易者</div>
+    <h2>免費開始：一個指標、一個計算機、一個清晰的工作流程</h2>
+    <p style="margin-top:8px">初次接觸期貨或在小帳戶上交易？從免費指標和部位規模計算機開始，保持每筆交易風險較小，並記錄每一筆交易。當您準備考慮成本時，1:1 入職會中會解釋基於成交量的 65%+ 手續費回饋。</p>
+    <ul class="list"><li>步驟 1 — 將免費 CCS 交易指標加入您的 TradingView 圖表。</li><li>步驟 2 — 使用 CCS 部位與風險計算機計算每筆交易規模。</li><li>步驟 3 — 透過 bit.ly/4Ay892U 提交 1:1 CCS 圖表培訓 (英文)。</li></ul>
+    <div class="ctas">
+      <a class="btn btn-g" href="ccs-position-calculator.html">開啟 CCS 部位與風險計算機</a>
+      <a class="btn btn-p" href="https://bit.ly/4Ay892U" target="_blank" rel="noopener" data-cta="ccs_form">CCS 培訓表單 (bit.ly/4Ay892U)</a>
+    </div>
+  </section>
+
+  <section class="sec" id="partners">
+    <div class="kicker">給交易領袖、教育者與社群擁有者</div>
+    <h2>給交易領袖的 3 個快速問題</h2>
+    <ol class="steps">
+      <li>您是強勢的加密期貨交易者 — 而且您獲得自己的手續費現金回饋了嗎？</li>
+      <li>您是否與一群人、社群或許多人一起交易？</li>
+      <li>您教導交易嗎？</li>
+    </ol>
+    <p style="margin-top:10px;font-weight:700">如果您對這些問題中的任何一個回答「是」 — 您可以與我們合作手續費回饋合作夥伴關係。如果您想經營手續費回饋業務，請與我們聯繫。</p>
+    <div class="tile" style="margin-top:12px">
+      <h3>符合您交易風格的自訂機器人</h3>
+      <p>我們協助設置符合您個人交易風格的自訂 TradingView 指標與 Webhook 警報自動化。</p>
+      <p style="margin-top:6px"><strong>僅提供技術設置支援。不保證利潤，不提供自動交易訊號，也不構成投資建議。</strong></p>
+    </div>
+    <div class="ctas">
+      <a class="btn btn-p" href="https://bit.ly/4Ay892U" target="_blank" rel="noopener" data-cta="ccs_form">合作夥伴詢問 — 英文 CCS 表單 (bit.ly/4Ay892U)</a>
+      <a class="btn btn-g" href="https://bit.ly/4k5vH9b" target="_blank" rel="noopener" data-cta="crypfine">Crypfine 全球邀請 (bit.ly/4k5vH9b)</a>
+    </div>
+  </section>
+
+  <section class="sec" id="lead-trader">
+    <div class="kicker">跟單交易 · 領袖交易者合作夥伴軌道 (僅限非韓國全球)</div>
+    <h2>領袖交易者跟單交易合作夥伴軌道</h2>
+    <ul class="list"><li>領袖交易者利潤分成：當您在交易所擔任跟單交易領袖交易時，依照交易所政策適用領袖交易者對追隨者利潤的分成 (例如 10% 利潤結算結構)。</li><li>65%+ 基於成交量的手續費回饋：您帶入的追隨者 / 社群的交易量所產生的 65%+ 手續費回饋，可再投資到您自己的交易資本。</li><li>自訂工具：建置符合您交易風格的自訂 TradingView 指標與 Webhook 機器人設置。</li></ul>
+    <p class="warn">期貨與跟單交易涉及本金重大虧損的風險。利潤、結算與複利結果取決於交易所條款與市場結果，並不保證。</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="https://bit.ly/4Ay892U" target="_blank" rel="noopener" data-cta="ccs_form">CCS 培訓表單 (bit.ly/4Ay892U)</a>
+      <a class="btn btn-g" href="https://bit.ly/4k5vH9b" target="_blank" rel="noopener" data-cta="crypfine">Crypfine 全球邀請 (bit.ly/4k5vH9b)</a>
+    </div>
+  </section>
+
+  <section class="sec" id="whale">
+    <div class="kicker">鯨魚 / VIP · 大成交量交易者</div>
+    <h2>鯨魚與 VIP 軌道 — 高頻 / API · Webhook 機器人設置</h2>
+    <p style="margin-top:8px">針對大成交量交易者：高頻 / API · Webhook 機器人設置、符合您交易風格的自訂機器人、頂級基於成交量的 65%+ 手續費回饋，以及跟單交易領袖交易者利潤分成結構 (例如每交易所政策 10%)。</p>
+    <ul class="list"><li>為您的交易組態設置高頻 / API · Webhook 自動化。</li><li>建置符合您個人交易風格的自訂指標與機器人 (僅技術設置支援)。</li><li>頂級基於成交量的 65%+ 手續費回饋 (僅限合格的非韓國全球交易者，且須符合交易所條款)。</li><li>依照交易所政策 (例如 10% 結算結構) 的跟單交易領袖交易者利潤分成 — 加上 65%+ 手續費回饋再投資。</li></ul>
+    <div class="ctas">
+      <a class="btn btn-p" href="https://bit.ly/4Ay892U" target="_blank" rel="noopener" data-cta="ccs_form">CCS 培訓表單 (bit.ly/4Ay892U)</a>
+      <a class="btn btn-g" href="https://bit.ly/4k5vH9b" target="_blank" rel="noopener" data-cta="crypfine">Crypfine 全球邀請 (bit.ly/4k5vH9b)</a>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <h2>常見問題</h2>
+    <details><summary>CCS 交易指標是免費的嗎？</summary><p>是。Pine Script v6 代碼可免費複製並加入 TradingView。僅使用標準 OHLCV 資料，因此適用於 TradingView 免費方案。</p></details><details><summary>這是投資建議或利潤保證嗎？</summary><p>否。指標、計算機與儀表板僅為教育工具。它們不構成投資建議，也不保證任何利潤。交易涉及重大虧損風險。</p></details><details><summary>誰有資格獲得 65%+ 基於成交量的手續費回饋？</summary><p>僅限非韓國居民 / 合格全球交易者，且須符合交易所計畫條款。本頁面不針對韓國居民。</p></details><details><summary>如何獲得符合我交易風格的自訂機器人？</summary><p>提交英文 CCS 表單 (bit.ly/4Ay892U)。我們僅提供技術設置支援 (自訂指標 + Webhook 警報自動化) — 不保證利潤，也不構成投資建議。</p></details>
+  </section>
+
+  <section class="sec" id="notices">
+    <h2>重要公告</h2>
+    <ul class="discl"><li>僅供教育工具 — 不構成投資建議。CCS 交易指標、儀表板與計算機僅為教育說明工具；它們不構成投資建議、推薦或交易結果的保證。</li><li>風險披露 — 交易數位資產與期貨涉及重大虧損風險，可能不適合所有投資者。在交易前您應仔細考慮您的財務狀況與風險承受能力。</li><li>手續費回饋 — 65%+ 基於成交量的手續費回饋 / 償還 — 僅限合格的非韓國全球交易者，且須符合交易所條款。手續費回饋費率與合格資格須視交易所計畫條款而定，且可能變更。回饋金來自已付手續費，並不保證任何利潤或對抗虧損。</li><li>居住地 — 不適用於韓國居民。本頁面及其連結僅供非韓國居民 / 全球使用者使用，不針對大韓民國居民。</li><li>推薦披露 — 當您透過我們的連結註冊並交易時，我們可能會收到佣金或手續費回饋 (Crypfine 邀請碼：radical009)。</li><li>日本 — 對日本居民而言，本內容僅供資訊參考。請在採取行動前查閱當地法規並諮詢合格專業人士。</li><li>跟單交易 — 期貨與跟單交易涉及本金重大虧損的風險。利潤、結算與複利結果取決於交易所條款與市場結果，並不保證。</li></ul>
+  </section>
+
+  <footer>
+    <p>CCS · Cookie Cutter System — 教育圖表培訓與工具。僅限非韓國全球居民。</p>
+    <p>Not for residents of Korea — non-KR residents only. · 65%+ Volume-Based Fee Rebate / Payback — non-KR global eligible traders only, subject to exchange terms.</p>
+    <p>Educational only — not investment advice. Trading involves substantial risk of loss.</p>
+    <p><a href="ccs-position-calculator.html">部位計算機</a> · <a href="https://bit.ly/4Ay892U" target="_blank" rel="noopener">bit.ly/4Ay892U</a> · <a href="https://bit.ly/4k5vH9b" target="_blank" rel="noopener">bit.ly/4k5vH9b</a> · <a href="../hub/">分享中心</a></p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn'), msg=document.getElementById('copyMsg'),
+      code=document.getElementById('pine-code');
+  function done(ok){ msg.textContent = ok ? "已複製到剪貼簿 ✓" : 'Copy failed — select the code and copy manually.'; }
+  btn.addEventListener('click', function(){
+    var text = code.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(function(){ legacy(text); });
+    } else { legacy(text); }
+    function legacy(t){
+      var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta); done(ok);
+    }
+  });
+})();
+</script>
+</body>
+</html>

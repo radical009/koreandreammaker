@@ -1,0 +1,437 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>CCS Trading Indicator — Indicador gratuito de TradingView Pine Script v6 | CCS Free Belt</title>
+  <meta name="description" content="Indicador gratuito CCS Trading Indicator para TradingView (Pine Script v6): VWAP de sesión + bandas de riesgo ATR(14) 1x/2x, alineación de tendencia EMA 20/50, marcadores de volumen y cuerpo de vela, panel de riesgo y alertconditions de Long/Short. Info de reembolso de comisiones del 65%+ basado en volumen para traders globales aptos no residentes de Corea en Crypfine. Solo educativo, no es asesoramiento de inversión. El trading conlleva un riesgo sustancial de pérdida." />
+  <link rel="canonical" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator-es.html" />
+  <meta name="robots" content="index, follow" />
+  <meta property="og:type" content="website" />
+  <meta property="og:title" content="CCS Trading Indicator — Indicador gratuito de TradingView Pine Script v6 | CCS Free Belt" />
+  <meta property="og:description" content="Indicador gratuito CCS Trading Indicator para TradingView (Pine Script v6): VWAP de sesión + bandas de riesgo ATR(14) 1x/2x, alineación de tendencia EMA 20/50, marcadores de volumen y cuerpo de vela, panel de riesgo y alertconditions de Long/Short. Info de reembolso de comisiones del 65%+ basado en volumen para traders globales aptos no residentes de Corea en Crypfine. Solo educativo, no es asesoramiento de inversión. El trading conlleva un riesgo sustancial de pérdida." />
+  <meta property="og:url" content="https://radical009.github.io/koreandreammaker/tools/ccs-indicator-es.html" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="alternate" hreflang="en" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator.html" />
+  <link rel="alternate" hreflang="ja" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator-ja.html" />
+  <link rel="alternate" hreflang="es" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator-es.html" />
+  <link rel="alternate" hreflang="pt" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator-pt.html" />
+  <link rel="alternate" hreflang="zh-TW" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator-zh-tw.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator-zh-cn.html" />
+  <link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator.html" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "WebApplication", "name": "CCS Trading Indicator (CCS Free Belt Indicator) — Pine Script v6", "url": "https://radical009.github.io/koreandreammaker/tools/ccs-indicator-es.html", "applicationCategory": "FinanceApplication", "operatingSystem": "Any (TradingView)", "inLanguage": "es", "isAccessibleForFree": true, "description": "Indicador gratuito CCS Trading Indicator para TradingView (Pine Script v6): VWAP de sesión + bandas de riesgo ATR(14) 1x/2x, alineación de tendencia EMA 20/50, marcadores de volumen y cuerpo de vela, panel de riesgo y alertconditions de Long/Short. Info de reembolso de comisiones del 65%+ basado en volumen para traders globales aptos no residentes de Corea en Crypfine. Solo educativo, no es asesoramiento de inversión. El trading conlleva un riesgo sustancial de pérdida.", "offers": {"@type": "Offer", "price": "0", "priceCurrency": "USD"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "mainEntity": [{"@type": "Question", "name": "¿Es gratuito el indicador CCS Trading Indicator?", "acceptedAnswer": {"@type": "Answer", "text": "Sí. El código de Pine Script v6 se puede copiar y añadir gratis a TradingView. Solo se utilizan datos OHLCV estándar, por lo que funciona en el plan Free de TradingView."}}, {"@type": "Question", "name": "¿Es esto asesoramiento de inversión o una garantía de ganancias?", "acceptedAnswer": {"@type": "Answer", "text": "No. El indicador, la calculadora y los paneles son herramientas exclusivamente educativas. No constituyen asesoramiento de inversión y no se garantiza ninguna ganancia. El trading conlleva un riesgo sustancial de pérdida."}}, {"@type": "Question", "name": "¿Quién es elegible para el reembolso de comisiones del 65%+ basado en volumen?", "acceptedAnswer": {"@type": "Answer", "text": "Solo residentes no coreanos / traders globales aptos, y sujeto a los términos del programa del exchange. Esta página no está dirigida a residentes de Corea."}}, {"@type": "Question", "name": "¿Cómo obtengo el bot personalizado para mi estilo de trading?", "acceptedAnswer": {"@type": "Answer", "text": "Envía el formulario CCS en inglés (bit.ly/4Ay892U). Ofrecemos soporte de configuración técnica (indicador personalizado + automatización de alertas por webhook) únicamente; sin garantía de ganancias ni asesoramiento de inversión."}}]}</script>
+  <style>
+:root{color-scheme:light dark;--ground:#F3EDE1;--card:#FBF7EE;--card2:#F6EFE0;--text:#0C1B2E;--soft:#35475D;--quiet:#586779;--line:rgba(12,27,46,.14);--dash:rgba(12,27,46,.30);--gold:#9A6B22;--goldsoft:rgba(154,107,34,.13);--btn:#E7C57E;--btntext:#0B1A2C;--ok:#1E7A46;--danger:#A12626;--dangersoft:rgba(161,38,38,.10);--code:#0C1B2E;--codetext:#F3ECDD;--shadow:0 22px 46px -28px rgba(12,27,46,.5)}
+@media (prefers-color-scheme:dark){:root{--ground:#071221;--card:#0C1D31;--card2:#0F2439;--text:#F3ECDD;--soft:#D2D9E4;--quiet:#A3B0C1;--line:rgba(243,236,221,.15);--dash:rgba(243,236,221,.28);--gold:#E0BE7C;--goldsoft:rgba(224,190,124,.14);--btn:#E7C57E;--btntext:#08131F;--ok:#6FD69A;--danger:#F08A8A;--dangersoft:rgba(240,138,138,.12);--code:#06101C;--codetext:#E7EEF8;--shadow:0 24px 50px -26px rgba(0,0,0,.75)}}
+*,*::before,*::after{box-sizing:border-box}html{-webkit-text-size-adjust:100%;overflow-x:clip}
+body{margin:0;background:var(--ground);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,"Noto Sans JP","Noto Sans SC","Noto Sans TC","Malgun Gothic",Arial,sans-serif;font-size:16px;line-height:1.6;overflow-wrap:break-word;-webkit-font-smoothing:antialiased}
+h1,h2,h3,p,ul,ol{margin:0;padding:0}a{color:var(--gold)}
+.wrap{width:100%;max-width:1060px;margin:0 auto;padding:0 16px}
+.topbar{position:sticky;top:0;z-index:30;background:var(--ground);border-bottom:1px solid var(--line)}
+.topbar-inner{max-width:1060px;margin:0 auto;padding:8px 16px;display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap}
+.brand{display:inline-flex;align-items:center;gap:8px;font-weight:800;font-size:13px;letter-spacing:.06em;text-transform:uppercase;text-decoration:none;color:var(--text)}
+.nav{display:flex;align-items:center;gap:4px;flex-wrap:wrap}
+.nav a{padding:6px 8px;font-size:13px;font-weight:700;color:var(--soft);text-decoration:none;border-radius:8px}
+.nav a:hover{color:var(--text);text-decoration:underline}
+.lang{display:flex;gap:4px;flex-wrap:wrap;font-size:12.5px}
+.lang a{padding:4px 8px;border:1px solid var(--dash);border-radius:999px;text-decoration:none;color:var(--soft);font-weight:700}
+.lang a[aria-current="true"]{background:var(--btn);border-color:var(--btn);color:var(--btntext)}
+.banner{margin-top:12px;padding:11px 14px;border-radius:12px;background:var(--dangersoft);border:1px solid var(--danger);border-left-width:5px;font-weight:700;font-size:14px}
+.banner .en{display:block;font-weight:600;font-size:12.5px;color:var(--soft);margin-top:3px}
+.hero{padding:26px 0 6px}
+.kicker{font-size:12px;font-weight:800;letter-spacing:.13em;text-transform:uppercase;color:var(--gold)}
+h1{margin-top:8px;font-size:clamp(26px,4.6vw,40px);line-height:1.14;letter-spacing:-.015em}
+.lede{margin-top:10px;max-width:76ch;font-size:16.5px;color:var(--soft)}
+.ctas{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}
+.btn{display:inline-flex;align-items:center;justify-content:center;min-height:44px;padding:0 15px;border-radius:13px;border:1px solid transparent;font-weight:800;font-size:14px;text-decoration:none;cursor:pointer;font-family:inherit}
+.btn-p{background:var(--btn);border-color:rgba(96,66,14,.38);color:var(--btntext)}
+.btn-g{background:transparent;border-color:var(--dash);color:var(--text)}
+.note{font-size:13px;color:var(--quiet)}
+.hero .note{margin-top:10px}
+.sec{margin-top:18px;padding:18px;border:1px solid var(--line);border-radius:16px;background:var(--card);box-shadow:var(--shadow)}
+.sec h2{font-size:clamp(19px,2.6vw,25px);line-height:1.25}
+.sec .sub{margin-top:5px;color:var(--soft)}
+.grid{display:grid;gap:10px;margin-top:12px;grid-template-columns:repeat(auto-fit,minmax(230px,1fr))}
+.tile{padding:13px;border:1px solid var(--line);border-radius:13px;background:var(--card2)}
+.tile h3{font-size:15px}
+.tile p{margin-top:5px;font-size:13.5px;color:var(--soft)}
+ol.steps,ul.list{margin-top:10px;padding-left:22px}
+ol.steps li,ul.list li{margin-top:6px}
+.rebate{border-left:5px solid var(--gold)}
+.canon{margin-top:10px;padding:9px 12px;border-radius:10px;background:var(--goldsoft);font-weight:700;font-size:13.5px}
+pre{margin-top:12px;padding:14px;border-radius:13px;background:var(--code);color:var(--codetext);overflow:auto;font-size:12px;line-height:1.5;max-height:520px;white-space:pre;border:1px solid var(--line)}
+code{font-family:ui-monospace,SFMono-Regular,Menlo,Consolas,"Liberation Mono",monospace}
+.codebar{display:flex;gap:8px;align-items:center;flex-wrap:wrap;margin-top:10px}
+#copyMsg{font-size:13px;font-weight:700;color:var(--ok)}
+details{margin-top:8px;padding:11px 13px;border:1px solid var(--line);border-radius:12px;background:var(--card2)}
+summary{cursor:pointer;font-weight:800}
+details p{margin-top:6px;font-size:14px;color:var(--soft)}
+.discl li{margin-top:7px;font-size:13.5px;color:var(--soft)}
+.warn{margin-top:12px;padding:11px 13px;border-radius:12px;background:var(--dangersoft);border:1px solid var(--danger);font-size:13.5px;font-weight:700}
+footer{margin:22px 0 40px;color:var(--quiet);font-size:12.5px;line-height:1.6}
+footer a{color:var(--gold)}
+.pill{display:inline-block;padding:2px 9px;border-radius:999px;background:var(--goldsoft);color:var(--gold);font-weight:800;font-size:12px;margin-right:6px}
+@media (max-width:600px){.sec{padding:14px}.nav a{font-size:12px;padding:5px 6px}}
+</style>
+</head>
+<body>
+<div class="topbar"><div class="topbar-inner">
+  <a class="brand" href="../">CCS · COOKIE CUTTER SYSTEM</a>
+  <nav class="nav" aria-label="Site">
+    <a href="ccs-position-calculator.html">Calculadora de posición</a>
+    <a href="https://bit.ly/4Ay892U" target="_blank" rel="noopener" data-cta="ccs_form">Formulario CCS</a>
+    <a href="https://bit.ly/4k5vH9b" target="_blank" rel="noopener" data-cta="crypfine">Crypfine (Global)</a>
+    <a href="../hub/">Centro de recursos</a>
+  </nav>
+  <div class="lang" aria-label="Language"><a href="ccs-indicator.html" hreflang="en">English</a><a href="ccs-indicator-ja.html" hreflang="ja">日本語</a><a href="ccs-indicator-es.html" hreflang="es" aria-current="true">Español</a><a href="ccs-indicator-pt.html" hreflang="pt">Português</a><a href="ccs-indicator-zh-tw.html" hreflang="zh-TW">繁體中文</a><a href="ccs-indicator-zh-cn.html" hreflang="zh-CN">简体中文</a></div>
+</div></div>
+
+<main class="wrap">
+  <div class="banner">Aviso: No apto para residentes de Corea; solo para residentes globales no coreanos. Herramienta educativa e información de reembolso de comisiones para traders globales aptos. No es asesoramiento de inversión.<span class="en">Not for residents of Korea — non-KR residents only.</span></div>
+
+  <section class="hero">
+    <div class="kicker">CCS · INDICADOR FREE BELT · PINE SCRIPT v6</div>
+    <h1>Indicador gratuito CCS Trading Indicator para TradingView: disciplina de gráficos, bandas de riesgo ATR y reembolsos de comisiones por volumen para traders globales</h1>
+    <p class="lede">Un indicador completo de Pine Script v6: VWAP de sesión + bandas de riesgo ATR(14) 1x/2x, alineación de tendencia EMA 20/50, marcadores de volumen alto + velas de cuerpo fuerte, panel de riesgo en vivo y alertconditions de Long/Short para webhooks. Gratis para copiar y añadir a tu gráfico.</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="#pine-code" data-cta="copy_code">Copiar el código Pine v6</a>
+      <a class="btn btn-g" href="https://bit.ly/4Ay892U" target="_blank" rel="noopener" data-cta="ccs_form">Formulario de formación CCS (bit.ly/4Ay892U)</a>
+      <a class="btn btn-g" href="https://bit.ly/4k5vH9b" target="_blank" rel="noopener" data-cta="crypfine">Invitación global de Crypfine (bit.ly/4k5vH9b)</a>
+    </div>
+    <p class="note">Herramienta exclusivamente educativa. No es asesoramiento de inversión. El trading conlleva un riesgo sustancial de pérdida. Solo para residentes globales no coreanos; no apto para residentes de Corea.</p>
+  </section>
+
+  <section class="sec rebate" id="fee-rebate">
+    <div class="kicker">REEMBOLSO DE COMISIONES · SOLO GLOBAL NO COREANO</div>
+    <h2>Reembolso / devolución de comisiones del 65%+ basado en volumen</h2>
+    <p class="sub">Reembolso / devolución de comisiones del 65%+ basado en volumen — solo para traders globales aptos no residentes de Corea, sujeto a los términos del exchange.</p>
+    <div class="canon">65%+ Volume-Based Fee Rebate / Payback — non-KR global eligible traders only, subject to exchange terms.</div>
+    <p style="margin-top:10px">Reduce tus costos de trading en Crypfine. Los traders globales aptos no residentes de Corea pueden acceder a un reembolso de comisiones basado en volumen a través de nuestro enlace de referido global (código de invitación: radical009). El reembolso se devuelve de las comisiones de trading pagadas; no es una ganancia adicional ni protege contra pérdidas de trading.</p>
+    <ol class="steps"><li>Regístrate en Crypfine a través del enlace de invitación global (bit.ly/4k5vH9b, código radical009).</li><li>Cumple con los criterios de volumen y elegibilidad del programa de reembolso del exchange.</li><li>Recibe tu reembolso de comisiones de acuerdo con los términos del programa del exchange.</li></ol>
+    <div class="ctas">
+      <a class="btn btn-p" href="https://bit.ly/4k5vH9b" target="_blank" rel="noopener" data-cta="crypfine">Invitación global de Crypfine (bit.ly/4k5vH9b)</a>
+    </div>
+    <p class="note" style="margin-top:10px">Las tasas de reembolso de comisiones y la elegibilidad están sujetas a los términos del programa del exchange y pueden cambiar. El reembolso se devuelve de las comisiones pagadas y no garantiza ninguna ganancia ni protege contra pérdidas. Divulgación de referidos/afiliados: podemos recibir una comisión o reembolso de comisiones cuando te registras a través de nuestro enlace.</p>
+  </section>
+
+  <section class="sec">
+    <div class="kicker">QUÉ CONTIENE EL INDICADOR</div>
+    <h2>4 módulos principales — diseñados para el trading disciplinado de futuros</h2>
+    <div class="grid"><div class="tile"><h3>VWAP de sesión + bandas de riesgo ATR(14) 1x/2x</h3><p>El VWAP de sesión es la referencia de entrada. Más/menos 1x ATR marca la zona de stop de 1R y TP1; más/menos 2x ATR marca la zona de objetivo extendida (TP2). Los niveles de Entrada / SL 1R / TP1 1R / TP2 2R de la última configuración se dibujan automáticamente.</p></div><div class="tile"><h3>Alineación de tendencia + pico de volumen + ratio de cuerpo de vela</h3><p>La alineación de EMA 20 / EMA 50, el volumen superior a 1.5x SMA20 y un ratio de cuerpo de vela superior al 60% producen marcadores agresivos de compra/venta en las velas. Cuando la vela cierra en el lado correcto del VWAP de sesión, se imprime una etiqueta de configuración LONG/SHORT.</p></div><div class="tile"><h3>Panel de riesgo en tiempo real (arriba a la derecha)</h3><p>Muestra el precio actual, ATR, distancia de stop de 1R, niveles de referencia de stop y TP1/TP2, una pista de apalancamiento/dimensionamiento basada en riesgo, estado de tendencia y la última señal.</p></div><div class="tile"><h3>Alertas listas para webhook (2 alertconditions)</h3><p>Las condiciones de alerta CCS Long Setup y CCS Short Setup envían cargas útiles JSON con símbolo, intervalo, cierre, hora y VWAP, listas para un backend de webhook (ej. CCS Bot v2).</p></div></div>
+    <p class="warn">Las sugerencias de apalancamiento son solo para fines educativos ilustrativos y no constituyen una recomendación. Los usuarios deben evaluar el riesgo y cumplir con las reglas de margen de su propio exchange.</p>
+  </section>
+
+  <section class="sec">
+    <div class="kicker">INSTALA EN 3 PASOS</div>
+    <h2>De cero al gráfico en menos de 2 minutos</h2>
+    <ol class="steps"><li><strong>Abre TradingView y luego el Editor Pine</strong> — Abre cualquier gráfico en TradingView (el plan Free funciona), haz clic en Editor Pine en la parte inferior y elige Abrir, luego Nuevo indicador en blanco.</li><li><strong>Pega el código completo, guarda y añade al gráfico</strong> — Copia el código completo de Pine Script v6 a continuación, pégalo en el editor, haz clic en Guardar y luego en Añadir al gráfico. Ajusta la configuración de ATR, EMA, volumen y panel en el panel del indicador.</li><li><strong>Configura alertas y explora el flujo de trabajo de CCS</strong> — Haz clic derecho en el gráfico, elige Añadir alerta, configura la condición como CCS Long Setup o CCS Short Setup y apunta la URL del webhook al backend de tu bot. Para la ruta de formación de White Belt a Yellow Belt de CCS, utiliza el formulario CCS en inglés. Para el reembolso de comisiones global, usa el enlace de invitación de Crypfine.</li></ol>
+  </section>
+
+  <section class="sec" id="pine-code">
+    <div class="kicker">PINE SCRIPT v6 · CÓDIGO COMPLETO</div>
+    <h2>CCS Trading Indicator (CCS Free Belt) — código fuente completo</h2>
+    <p class="note" style="margin-top:6px">Pega este bloque entero en el Editor Pine de TradingView. Funciona en el plan Free de TradingView — solo OHLCV estándar, sin request.footprint() ni funciones de pago.</p>
+    <div class="codebar">
+      <button class="btn btn-p" type="button" id="copyBtn" data-cta="copy_code">Copiar código Pine v6 completo</button>
+      <span id="copyMsg" role="status" aria-live="polite"></span>
+    </div>
+    <pre><code id="pine-code">//@version=6
+// ════════════════════════════════════════════════════════════════════════
+// CCS Trading Indicator  ·  &quot;CCS Free Belt Indicator&quot;
+// Pine Script v6 · works on the TradingView Free plan (standard OHLCV only)
+//
+//   1) Session VWAP + ATR(14) 1x / 2x risk bands  (entry reference · TP1 · SL)
+//   2) EMA 20 / EMA 50 trend alignment + volume spike (&gt; 1.5x SMA20)
+//      + candle body ratio (&gt; 60%) → aggressive buy / sell candle markers
+//   3) Top-right real-time risk dashboard (price, ATR, 1R stop distance,
+//      leverage/sizing hint, trend status)
+//   4) Two webhook-ready alertconditions: &quot;CCS Long Setup&quot; / &quot;CCS Short Setup&quot;
+//
+// EDUCATIONAL TOOL ONLY — NOT INVESTMENT ADVICE.
+// Trading involves substantial risk of loss. No profit is guaranteed.
+// Leverage / sizing figures are educational illustrations, not recommendations.
+// ════════════════════════════════════════════════════════════════════════
+indicator(&quot;CCS Trading Indicator (CCS Free Belt)&quot;, shorttitle=&quot;CCS Free Belt&quot;, overlay=true, max_lines_count=50, max_labels_count=100)
+
+// ─── Inputs ─────────────────────────────────────────────────────────────
+g1 = &quot;1 · Session VWAP &amp; ATR Risk Bands&quot;
+atrLen    = input.int(14, &quot;ATR Length&quot;, minval=1, group=g1)
+mult1     = input.float(1.0, &quot;ATR band 1 (1R · stop / TP1)&quot;, minval=0.1, step=0.1, group=g1)
+mult2     = input.float(2.0, &quot;ATR band 2 (2R · TP2 / extension)&quot;, minval=0.1, step=0.1, group=g1)
+showBands = input.bool(true, &quot;Show VWAP + ATR bands&quot;, group=g1)
+
+g2 = &quot;2 · Trend / Volume / Candle Filters&quot;
+emaFastLen = input.int(20, &quot;Fast EMA&quot;, minval=1, group=g2)
+emaSlowLen = input.int(50, &quot;Slow EMA&quot;, minval=1, group=g2)
+volLen     = input.int(20, &quot;Volume SMA length&quot;, minval=1, group=g2)
+volMult    = input.float(1.5, &quot;Volume spike multiplier&quot;, minval=1.0, step=0.1, group=g2)
+bodyMin    = input.float(0.60, &quot;Minimum candle body ratio&quot;, minval=0.05, maxval=1.0, step=0.05, group=g2)
+
+g3 = &quot;3 · Risk Dashboard&quot;
+showDash = input.bool(true, &quot;Show risk dashboard table&quot;, group=g3)
+dashPos  = input.string(&quot;Top Right&quot;, &quot;Dashboard position&quot;, options=[&quot;Top Right&quot;, &quot;Top Left&quot;, &quot;Bottom Right&quot;, &quot;Bottom Left&quot;], group=g3)
+acctRisk = input.float(1.0, &quot;Account risk per trade (%) — educational hint&quot;, minval=0.1, step=0.1, group=g3)
+levCap   = input.float(10.0, &quot;Leverage hint cap (x)&quot;, minval=1.0, step=1.0, group=g3)
+
+// ─── Core calculations ──────────────────────────────────────────────────
+float vwapLine = ta.vwap(hlc3)
+float atrVal   = ta.atr(atrLen)
+float emaFast  = ta.ema(close, emaFastLen)
+float emaSlow  = ta.ema(close, emaSlowLen)
+float volAvg   = ta.sma(volume, volLen)
+
+float trRange   = high - low
+float bodyAbs   = math.abs(close - open)
+float bodyRatio = trRange &gt; 0 ? bodyAbs / trRange : 0.0
+
+float up1 = vwapLine + mult1 * atrVal
+float up2 = vwapLine + mult2 * atrVal
+float dn1 = vwapLine - mult1 * atrVal
+float dn2 = vwapLine - mult2 * atrVal
+
+bool bullCandle = close &gt; open
+bool bearCandle = close &lt; open
+bool volSpike   = volAvg &gt; 0 and volume &gt; volMult * volAvg
+bool strongBody = bodyRatio &gt;= bodyMin
+
+bool trendUp   = emaFast &gt; emaSlow
+bool trendDown = emaFast &lt; emaSlow
+
+// Aggressive candle = trend alignment + strong body + volume spike
+bool aggressiveBuy  = trendUp and bullCandle and strongBody and volSpike
+bool aggressiveSell = trendDown and bearCandle and strongBody and volSpike
+
+// Setup = aggressive candle on the correct side of the session VWAP
+bool longSetup  = aggressiveBuy and close &gt; vwapLine
+bool shortSetup = aggressiveSell and close &lt; vwapLine
+
+// ─── Plots: Session VWAP, ATR 1x / 2x bands, EMAs ───────────────────────
+pVwap = plot(showBands ? vwapLine : na, title=&quot;Session VWAP&quot;, color=color.new(#4C8DFF, 0), linewidth=2)
+pUp1  = plot(showBands ? up1 : na, title=&quot;ATR 1x Upper (TP1 zone)&quot;, color=color.new(#22A06B, 25), linewidth=1)
+pUp2  = plot(showBands ? up2 : na, title=&quot;ATR 2x Upper&quot;, color=color.new(#22A06B, 60), linewidth=1)
+pDn1  = plot(showBands ? dn1 : na, title=&quot;ATR 1x Lower (SL zone)&quot;, color=color.new(#D64545, 25), linewidth=1)
+pDn2  = plot(showBands ? dn2 : na, title=&quot;ATR 2x Lower&quot;, color=color.new(#D64545, 60), linewidth=1)
+fill(pUp1, pUp2, color=color.new(#22A06B, 92), title=&quot;Upper Risk Band&quot;)
+fill(pDn1, pDn2, color=color.new(#D64545, 92), title=&quot;Lower Risk Band&quot;)
+
+plot(emaFast, title=&quot;EMA 20&quot;, color=color.new(#E8A33D, 0), linewidth=2)
+plot(emaSlow, title=&quot;EMA 50&quot;, color=color.new(#9B6BFF, 0), linewidth=2)
+
+// ─── Candle markers ─────────────────────────────────────────────────────
+plotshape(aggressiveBuy and not longSetup, title=&quot;Aggressive Buy Candle&quot;, style=shape.triangleup, location=location.belowbar, color=color.new(#22A06B, 0), size=size.tiny)
+plotshape(aggressiveSell and not shortSetup, title=&quot;Aggressive Sell Candle&quot;, style=shape.triangledown, location=location.abovebar, color=color.new(#D64545, 0), size=size.tiny)
+
+plotshape(longSetup, title=&quot;Long Setup&quot;, style=shape.labelup, location=location.belowbar, color=color.new(#1E7A46, 0), text=&quot;LONG&quot;, textcolor=color.white, size=size.small)
+plotshape(shortSetup, title=&quot;Short Setup&quot;, style=shape.labeldown, location=location.abovebar, color=color.new(#A12626, 0), text=&quot;SHORT&quot;, textcolor=color.white, size=size.small)
+
+// ─── Latest-signal trade levels (entry · SL 1R · TP1 1R · TP2 2R) ───────
+var line  lnEntry = na
+var line  lnStop  = na
+var line  lnTp1   = na
+var line  lnTp2   = na
+var label lbEntry = na
+var label lbStop  = na
+var label lbTp1   = na
+var label lbTp2   = na
+
+if longSetup or shortSetup
+    bool isLong   = longSetup
+    float entryPx = close
+    float stopPx  = isLong ? vwapLine - mult1 * atrVal : vwapLine + mult1 * atrVal
+    float riskPx  = math.abs(entryPx - stopPx)
+    float tp1Px   = isLong ? entryPx + riskPx : entryPx - riskPx
+    float tp2Px   = isLong ? entryPx + 2 * riskPx : entryPx - 2 * riskPx
+
+    if not na(lnEntry)
+        line.delete(lnEntry)
+        line.delete(lnStop)
+        line.delete(lnTp1)
+        line.delete(lnTp2)
+        label.delete(lbEntry)
+        label.delete(lbStop)
+        label.delete(lbTp1)
+        label.delete(lbTp2)
+
+    int x1 = bar_index
+    int x2 = bar_index + 1
+
+    lnEntry := line.new(x1, entryPx, x2, entryPx, extend=extend.right, color=color.new(#4C8DFF, 0), style=line.style_solid, width=1)
+    lnStop  := line.new(x1, stopPx,  x2, stopPx,  extend=extend.right, color=color.new(#D64545, 0), style=line.style_dashed, width=1)
+    lnTp1   := line.new(x1, tp1Px,   x2, tp1Px,   extend=extend.right, color=color.new(#22A06B, 0), style=line.style_dashed, width=1)
+    lnTp2   := line.new(x1, tp2Px,   x2, tp2Px,   extend=extend.right, color=color.new(#22A06B, 45), style=line.style_dotted, width=1)
+
+    lbEntry := label.new(x1, entryPx, &quot;ENTRY &quot; + str.tostring(entryPx, format.mintick), style=label.style_label_left, color=color.new(#4C8DFF, 15), textcolor=color.white, size=size.tiny)
+    lbStop  := label.new(x1, stopPx,  &quot;SL 1R &quot; + str.tostring(stopPx, format.mintick), style=label.style_label_left, color=color.new(#D64545, 15), textcolor=color.white, size=size.tiny)
+    lbTp1   := label.new(x1, tp1Px,   &quot;TP1 1R &quot; + str.tostring(tp1Px, format.mintick), style=label.style_label_left, color=color.new(#22A06B, 15), textcolor=color.white, size=size.tiny)
+    lbTp2   := label.new(x1, tp2Px,   &quot;TP2 2R &quot; + str.tostring(tp2Px, format.mintick), style=label.style_label_left, color=color.new(#22A06B, 40), textcolor=color.white, size=size.tiny)
+
+// ─── Risk dashboard (top-right) ─────────────────────────────────────────
+var table dash = table.new(
+     switch dashPos
+         &quot;Top Right&quot;    =&gt; position.top_right
+         &quot;Top Left&quot;     =&gt; position.top_left
+         &quot;Bottom Right&quot; =&gt; position.bottom_right
+         =&gt; position.bottom_left,
+     2, 11,
+     bgcolor=color.new(#0C1B2E, 8),
+     frame_color=color.new(#E7C57E, 40),
+     frame_width=1,
+     border_color=color.new(#E7C57E, 75),
+     border_width=1)
+
+if barstate.islast and showDash
+    bool  biasLong = close &gt;= vwapLine
+    float stopRef  = biasLong ? dn1 : up1
+    float oneR     = biasLong ? close - stopRef : stopRef - close
+    float oneRPct  = close &gt; 0 ? oneR / close * 100 : 0.0
+    float tp1Ref   = biasLong ? close + oneR : close - oneR
+    float tp2Ref   = biasLong ? close + 2 * oneR : close - 2 * oneR
+    float levHint  = oneRPct &gt; 0 ? math.min(levCap, acctRisk / oneRPct) : 0.0
+
+    string trendTxt = trendUp ? &quot;BULLISH ▲ (EMA20 &gt; EMA50)&quot; : trendDown ? &quot;BEARISH ▼ (EMA20 &lt; EMA50)&quot; : &quot;FLAT&quot;
+    string vwapTxt  = close &gt; vwapLine ? &quot;Above VWAP&quot; : close &lt; vwapLine ? &quot;Below VWAP&quot; : &quot;At VWAP&quot;
+    string sigTxt   = longSetup ? &quot;LONG SETUP&quot; : shortSetup ? &quot;SHORT SETUP&quot; : &quot;—&quot;
+
+    color hdrBg = color.new(#E7C57E, 0)
+    color lblBg = color.new(#0C1B2E, 0)
+    color valBg = color.new(#132A45, 0)
+    color txtC  = #F3ECDD
+    color dimC  = #A3B0C1
+    color bullC = #6FD69A
+    color bearC = #F08A8A
+
+    table.clear(dash, 0, 0, 1, 10)
+
+    table.cell(dash, 0, 0, &quot;CCS · RISK DASHBOARD&quot;, text_color=color.new(#0B1A2C, 0), text_size=size.small, bgcolor=hdrBg, text_halign=text.align_left)
+    table.cell(dash, 1, 0, &quot;Pine v6&quot;, text_color=color.new(#0B1A2C, 0), text_size=size.small, bgcolor=hdrBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 1, &quot;Price&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 1, str.tostring(close, format.mintick), text_color=txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 2, &quot;ATR(&quot; + str.tostring(atrLen) + &quot;)&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 2, str.tostring(atrVal, format.mintick) + &quot; (&quot; + str.tostring(atrVal / close * 100, &quot;#.##&quot;) + &quot;%)&quot;, text_color=txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 3, &quot;Session VWAP&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 3, str.tostring(vwapLine, format.mintick), text_color=txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 4, &quot;1R stop distance&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 4, str.tostring(oneR, format.mintick) + &quot; (&quot; + str.tostring(oneRPct, &quot;#.##&quot;) + &quot;%)&quot;, text_color=txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 5, &quot;Stop (1R)&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 5, str.tostring(stopRef, format.mintick), text_color=bearC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 6, &quot;TP1 / TP2&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 6, str.tostring(tp1Ref, format.mintick) + &quot; / &quot; + str.tostring(tp2Ref, format.mintick), text_color=bullC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 7, &quot;Leverage hint&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 7, str.tostring(levHint, &quot;#.##&quot;) + &quot;x @ &quot; + str.tostring(acctRisk, &quot;#.#&quot;) + &quot;% risk&quot;, text_color=txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 8, &quot;Trend&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 8, trendTxt + &quot; · &quot; + vwapTxt, text_color=trendUp ? bullC : trendDown ? bearC : txtC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 9, &quot;Signal&quot;, text_color=dimC, text_size=size.small, bgcolor=lblBg, text_halign=text.align_left)
+    table.cell(dash, 1, 9, sigTxt, text_color=longSetup ? bullC : shortSetup ? bearC : dimC, text_size=size.small, bgcolor=valBg, text_halign=text.align_right)
+
+    table.cell(dash, 0, 10, &quot;Educational only · not investment advice&quot;, text_color=dimC, text_size=size.tiny, bgcolor=hdrBg, text_halign=text.align_left)
+    table.cell(dash, 1, 10, &quot;Risk of loss&quot;, text_color=dimC, text_size=size.tiny, bgcolor=hdrBg, text_halign=text.align_right)
+
+// ─── Alerts (webhook-ready JSON) ────────────────────────────────────────
+alertcondition(longSetup, title=&quot;CCS Long Setup&quot;, message=&#x27;{&quot;strategy&quot;:&quot;CCS&quot;,&quot;event&quot;:&quot;LONG_SETUP&quot;,&quot;symbol&quot;:&quot;{{ticker}}&quot;,&quot;interval&quot;:&quot;{{interval}}&quot;,&quot;close&quot;:{{close}},&quot;time&quot;:&quot;{{time}}&quot;,&quot;vwap&quot;:{{plot(&quot;Session VWAP&quot;)}}}&#x27;)
+alertcondition(shortSetup, title=&quot;CCS Short Setup&quot;, message=&#x27;{&quot;strategy&quot;:&quot;CCS&quot;,&quot;event&quot;:&quot;SHORT_SETUP&quot;,&quot;symbol&quot;:&quot;{{ticker}}&quot;,&quot;interval&quot;:&quot;{{interval}}&quot;,&quot;close&quot;:{{close}},&quot;time&quot;:&quot;{{time}}&quot;,&quot;vwap&quot;:{{plot(&quot;Session VWAP&quot;)}}}&#x27;)
+</code></pre>
+  </section>
+
+  <section class="sec" id="retail">
+    <div class="kicker">PARA TRADERS MINORISTAS</div>
+    <h2>Empieza gratis: un indicador, una calculadora, un flujo de trabajo claro</h2>
+    <p style="margin-top:8px">¿Eres nuevo en los futuros o haces trading con una cuenta pequeña? Empieza con el indicador gratuito y la calculadora de tamaño de posición, mantén el riesgo por operación bajo y registra cada operación. Cuando estés listo para revisar los costos, el reembolso de comisiones del 65%+ basado en volumen se explica en una sesión de incorporación 1 a 1.</p>
+    <ul class="list"><li>Paso 1 — Añade el indicador gratuito CCS Trading Indicator a tu gráfico de TradingView.</li><li>Paso 2 — Dimensiona cada operación con la calculadora de posición y riesgo de CCS.</li><li>Paso 3 — Solicita formación de gráficos CCS 1 a 1 (en inglés) a través de bit.ly/4Ay892U.</li></ul>
+    <div class="ctas">
+      <a class="btn btn-g" href="ccs-position-calculator.html">Abrir la calculadora de posición y riesgo de CCS</a>
+      <a class="btn btn-p" href="https://bit.ly/4Ay892U" target="_blank" rel="noopener" data-cta="ccs_form">Formulario de formación CCS (bit.ly/4Ay892U)</a>
+    </div>
+  </section>
+
+  <section class="sec" id="partners">
+    <div class="kicker">PARA LÍDERES DE TRADING, EDUCADORES Y PROPIETARIOS DE COMUNIDADES</div>
+    <h2>3 preguntas rápidas para líderes de trading</h2>
+    <ol class="steps">
+      <li>¿Eres un trader sólido de futuros de criptomonedas y estás recibiendo tu propio reembolso de comisiones?</li>
+      <li>¿Haces trading con un grupo, comunidad o muchas personas?</li>
+      <li>¿Enseñas sobre trading?</li>
+    </ol>
+    <p style="margin-top:10px;font-weight:700">Si respondiste SÍ a cualquiera de estas preguntas, puedes asociarte con nosotros para el reembolso de comisiones. Si deseas gestionar un negocio de reembolso de comisiones, contáctanos.</p>
+    <div class="tile" style="margin-top:12px">
+      <h3>Bot personalizado para tu estilo de trading</h3>
+      <p>Te ayudamos a configurar un indicador personalizado de TradingView y automatización de alertas por webhook adaptadas a tu propio estilo de trading.</p>
+      <p style="margin-top:6px"><strong>Solo soporte de configuración técnica. Sin garantía de ganancias, sin señales de trading automatizadas y sin asesoramiento de inversión.</strong></p>
+    </div>
+    <div class="ctas">
+      <a class="btn btn-p" href="https://bit.ly/4Ay892U" target="_blank" rel="noopener" data-cta="ccs_form">Consulta para socios — Formulario CCS en inglés (bit.ly/4Ay892U)</a>
+      <a class="btn btn-g" href="https://bit.ly/4k5vH9b" target="_blank" rel="noopener" data-cta="crypfine">Invitación global de Crypfine (bit.ly/4k5vH9b)</a>
+    </div>
+  </section>
+
+  <section class="sec" id="lead-trader">
+    <div class="kicker">COPY-TRADING · RUTA DE SOCIO LÍDER DE TRADING (SOLO GLOBAL NO COREANO)</div>
+    <h2>Ruta de socio de copy-trading para trader líder</h2>
+    <ul class="list"><li>Participación en las ganancias del trader líder: cuando operes como trader líder de copy-trading en el exchange, se aplicará una participación en las ganancias del trader líder por parte de los seguidores según la política del exchange (por ejemplo, una estructura de liquidación de ganancias del 10%).</li><li>Reembolso de comisiones del 65%+ basado en volumen: el reembolso del 65%+ de las comisiones generado por el volumen de trading de los seguidores o la comunidad que aportes se puede reinvertir en tu propio capital de trading.</li><li>Herramientas personalizadas: un indicador personalizado de TradingView y configuración de bot por webhook adaptados a tu estilo de trading.</li></ul>
+    <p class="warn">Los futuros y el copy-trading implican el riesgo de una pérdida significativa del capital principal. Los resultados de ganancias, liquidación y capitalización dependen de los términos del exchange y de los resultados del mercado, y no están garantizados.</p>
+    <div class="ctas">
+      <a class="btn btn-p" href="https://bit.ly/4Ay892U" target="_blank" rel="noopener" data-cta="ccs_form">Formulario de formación CCS (bit.ly/4Ay892U)</a>
+      <a class="btn btn-g" href="https://bit.ly/4k5vH9b" target="_blank" rel="noopener" data-cta="crypfine">Invitación global de Crypfine (bit.ly/4k5vH9b)</a>
+    </div>
+  </section>
+
+  <section class="sec" id="whale">
+    <div class="kicker">BALLENA / VIP · TRADERS DE GRAN VOLUMEN</div>
+    <h2>Ruta Ballena y VIP — alta frecuencia / API · configuración de bot por webhook</h2>
+    <p style="margin-top:8px">Para traders de gran volumen: alta frecuencia / API · configuración de bot por webhook, un bot personalizado diseñado para tu estilo de trading, el reembolso de comisiones del 65%+ basado en volumen de primer nivel y la estructura de participación en las ganancias del trader líder de copy-trading (ej. 10% según la política del exchange).</p>
+    <ul class="list"><li>Configuración de automatización por alta frecuencia / API · webhook para tu stack de trading.</li><li>Indicador personalizado y bot adaptados a tu propio estilo de trading (solo soporte de configuración técnica).</li><li>Reembolso de comisiones del 65%+ basado en volumen de primer nivel (solo para traders globales aptos no residentes de Corea, sujeto a los términos del exchange).</li><li>Participación en las ganancias del trader líder de copy-trading según la política del exchange (ej. estructura de liquidación del 10%), además de reinversión del reembolso de comisiones del 65%+</li></ul>
+    <div class="ctas">
+      <a class="btn btn-p" href="https://bit.ly/4Ay892U" target="_blank" rel="noopener" data-cta="ccs_form">Formulario de formación CCS (bit.ly/4Ay892U)</a>
+      <a class="btn btn-g" href="https://bit.ly/4k5vH9b" target="_blank" rel="noopener" data-cta="crypfine">Invitación global de Crypfine (bit.ly/4k5vH9b)</a>
+    </div>
+  </section>
+
+  <section class="sec" id="faq">
+    <h2>Preguntas frecuentes</h2>
+    <details><summary>¿Es gratuito el indicador CCS Trading Indicator?</summary><p>Sí. El código de Pine Script v6 se puede copiar y añadir gratis a TradingView. Solo se utilizan datos OHLCV estándar, por lo que funciona en el plan Free de TradingView.</p></details><details><summary>¿Es esto asesoramiento de inversión o una garantía de ganancias?</summary><p>No. El indicador, la calculadora y los paneles son herramientas exclusivamente educativas. No constituyen asesoramiento de inversión y no se garantiza ninguna ganancia. El trading conlleva un riesgo sustancial de pérdida.</p></details><details><summary>¿Quién es elegible para el reembolso de comisiones del 65%+ basado en volumen?</summary><p>Solo residentes no coreanos / traders globales aptos, y sujeto a los términos del programa del exchange. Esta página no está dirigida a residentes de Corea.</p></details><details><summary>¿Cómo obtengo el bot personalizado para mi estilo de trading?</summary><p>Envía el formulario CCS en inglés (bit.ly/4Ay892U). Ofrecemos soporte de configuración técnica (indicador personalizado + automatización de alertas por webhook) únicamente; sin garantía de ganancias ni asesoramiento de inversión.</p></details>
+  </section>
+
+  <section class="sec" id="notices">
+    <h2>Avisos importantes</h2>
+    <ul class="discl"><li>Herramienta exclusivamente educativa — no es asesoramiento de inversión. El indicador CCS Trading Indicator, el panel y la calculadora son herramientas de ilustración educativa; no constituyen asesoramiento de inversión, una recomendación ni una garantía de resultados de trading.</li><li>Divulgación de riesgos — El trading de activos digitales y futuros implica un riesgo sustancial de pérdida y puede no ser adecuado para todos los inversores. Debes considerar cuidadosamente tu situación financiera y tu tolerancia al riesgo antes de operar.</li><li>Reembolso de comisiones — Reembolso / devolución de comisiones del 65%+ basado en volumen — solo para traders globales aptos no residentes de Corea, sujeto a los términos del exchange. Las tasas de reembolso y la elegibilidad están sujetas a los términos del programa del exchange y pueden cambiar. El reembolso se devuelve de las comisiones pagadas y no garantiza ninguna ganancia ni protege contra pérdidas.</li><li>Residencia — No apto para residentes de Corea. Esta página y sus enlaces están destinados únicamente a residentes no coreanos / usuarios globales y no están dirigidos a residentes de la República de Corea.</li><li>Divulgación de referidos — Podemos recibir una comisión o reembolso de comisiones cuando te registras y operas a través de nuestros enlaces (código de invitación de Crypfine: radical009).</li><li>Japón — Para los residentes de Japón, este contenido se proporciona únicamente con fines informativos. Consulta las normativas locales y busca el consejo de un profesional calificado antes de actuar.</li><li>Copy-trading — Los futuros y el copy-trading implican el riesgo de una pérdida significativa del capital principal. Los resultados de ganancias, liquidación y capitalización dependen de los términos del exchange y de los resultados del mercado, y no están garantizados.</li></ul>
+  </section>
+
+  <footer>
+    <p>CCS · Cookie Cutter System — formación y herramientas educativas de gráficos. Solo para residentes globales no coreanos.</p>
+    <p>Not for residents of Korea — non-KR residents only. · 65%+ Volume-Based Fee Rebate / Payback — non-KR global eligible traders only, subject to exchange terms.</p>
+    <p>Educational only — not investment advice. Trading involves substantial risk of loss.</p>
+    <p><a href="ccs-position-calculator.html">Calculadora de posición</a> · <a href="https://bit.ly/4Ay892U" target="_blank" rel="noopener">bit.ly/4Ay892U</a> · <a href="https://bit.ly/4k5vH9b" target="_blank" rel="noopener">bit.ly/4k5vH9b</a> · <a href="../hub/">Centro de recursos</a></p>
+  </footer>
+</main>
+
+<script>
+(function(){
+  var btn=document.getElementById('copyBtn'), msg=document.getElementById('copyMsg'),
+      code=document.getElementById('pine-code');
+  function done(ok){ msg.textContent = ok ? "Copiado al portapapeles ✓" : 'Copy failed — select the code and copy manually.'; }
+  btn.addEventListener('click', function(){
+    var text = code.textContent;
+    if (navigator.clipboard && navigator.clipboard.writeText) {
+      navigator.clipboard.writeText(text).then(function(){ done(true); }).catch(function(){ legacy(text); });
+    } else { legacy(text); }
+    function legacy(t){
+      var ta=document.createElement('textarea'); ta.value=t; ta.style.position='fixed'; ta.style.opacity='0';
+      document.body.appendChild(ta); ta.select();
+      var ok=false; try{ ok=document.execCommand('copy'); }catch(e){}
+      document.body.removeChild(ta); done(ok);
+    }
+  });
+})();
+</script>
+</body>
+</html>
