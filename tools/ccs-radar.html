@@ -1,0 +1,905 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="color-scheme" content="dark">
+<meta name="description" content="CCS (Cookie Cutter System) is a semi-automated market radar and discipline companion: US/JP/EU economic calendar alerts, liquidation spike detection, a multi-timeframe regime matrix and a BYO 10-second pre-trade checklist card. Educational alert tool only — not financial advice, no auto-trading.">
+<meta name="robots" content="index, follow">
+<link rel="canonical" href="https://radical009.github.io/koreandreammaker/tools/ccs-radar.html">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="CCS — Cookie Cutter System">
+<meta property="og:title" content="CCS — Cookie Cutter System · Semi-Automated Market Radar &amp; Discipline Companion">
+<meta property="og:description" content="Your rules. Live market context. You decide. Macro calendar alerts (US/JP/EU), liquidation-spike detection, a multi-timeframe regime matrix and a BYO 10-second checklist card. Educational alert tool only — not financial advice, no auto-trading.">
+<meta property="og:url" content="https://radical009.github.io/koreandreammaker/tools/ccs-radar.html">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CCS — Cookie Cutter System · Semi-Automated Market Radar &amp; Discipline Companion">
+<meta name="twitter:description" content="Your rules. Live market context. You decide. Educational alert tool only — not financial advice, no auto-trading.">
+<title>CCS — Cookie Cutter System · Semi-Automated Market Radar &amp; Discipline Companion</title>
+<style>
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; -webkit-text-size-adjust: 100%; }
+  :root {
+    --bg: #05070a;
+    --panel: #0d141d;
+    --panel-2: #0a1018;
+    --line: #1a2837;
+    --line-strong: #2a3d52;
+    --text: #e7eef5;
+    --muted: #93a4b8;
+    --faint: #64748b;
+    --green: #3ee6a8;
+    --cyan: #56c8ff;
+    --amber: #f6b94c;
+    --red: #ff6f6f;
+    --mono: ui-monospace, SFMono-Regular, "SF Mono", Menlo, Consolas, "Liberation Mono", monospace;
+    --sans: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "Helvetica Neue", Arial, sans-serif;
+    --radius: 14px;
+  }
+  body {
+    margin: 0;
+    background:
+      radial-gradient(1100px 520px at 82% -8%, rgba(62, 230, 168, .10), transparent 60%),
+      radial-gradient(900px 520px at -12% 8%, rgba(86, 200, 255, .08), transparent 60%),
+      var(--bg);
+    color: var(--text);
+    font-family: var(--sans);
+    font-size: 16px;
+    line-height: 1.6;
+    overflow-x: hidden;
+    -webkit-font-smoothing: antialiased;
+  }
+  svg { max-width: 100%; }
+  h1, h2, h3, h4 { line-height: 1.15; letter-spacing: -0.02em; margin: 0 0 .5em; font-weight: 700; }
+  h1 { font-size: clamp(2.15rem, 5.6vw, 4.05rem); letter-spacing: -0.035em; line-height: 1.04; margin: 14px 0 18px; }
+  h2 { font-size: clamp(1.6rem, 3.2vw, 2.4rem); margin-bottom: 10px; }
+  h3 { font-size: 1.08rem; }
+  p { margin: 0 0 1em; }
+  a { color: var(--cyan); }
+  :focus-visible { outline: 2px solid var(--cyan); outline-offset: 2px; border-radius: 4px; }
+  .skip-link { position: absolute; left: -9999px; top: 0; background: var(--green); color: #04110b; padding: 10px 14px; z-index: 100; font-weight: 700; }
+  .skip-link:focus { left: 12px; top: 12px; }
+  .wrap { width: 100%; max-width: 1180px; margin: 0 auto; padding: 0 24px; }
+  .visually-hidden { position: absolute !important; width: 1px; height: 1px; overflow: hidden; clip: rect(0 0 0 0); white-space: nowrap; }
+
+  /* Header */
+  .site-header { position: sticky; top: 0; z-index: 50; background: rgba(5, 7, 10, .84); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border-bottom: 1px solid var(--line); }
+  .header-inner { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 64px; }
+  .brand { display: inline-flex; align-items: center; gap: 10px; text-decoration: none; color: var(--text); font-family: var(--mono); font-weight: 700; letter-spacing: .06em; font-size: 1.02rem; }
+  .brand svg { flex: 0 0 auto; }
+  .brand small { display: block; font-weight: 500; font-size: .62rem; color: var(--muted); letter-spacing: .14em; text-transform: uppercase; }
+  .nav { display: flex; gap: 22px; align-items: center; }
+  .nav .nav-link { color: var(--muted); text-decoration: none; font-size: .88rem; }
+  .nav .nav-link:hover { color: var(--text); }
+  .header-cta { min-height: 40px; padding: 8px 15px; font-size: .88rem; }
+
+  /* Buttons & pills */
+  .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: .95rem; line-height: 1.2; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: var(--sans); text-align: center; transition: transform .15s ease, background .15s ease, border-color .15s ease, color .15s ease; }
+  .btn-primary { background: var(--green); color: #03130c; box-shadow: 0 0 0 1px rgba(62, 230, 168, .4), 0 10px 30px -12px rgba(62, 230, 168, .5); }
+  .btn-primary:hover { transform: translateY(-1px); background: #63f0bf; }
+  .btn-ghost { background: transparent; border-color: var(--line-strong); color: var(--text); }
+  .btn-ghost:hover { border-color: var(--cyan); color: var(--cyan); }
+  .btn-block { width: 100%; }
+  .btn[disabled], .btn[aria-disabled="true"] { opacity: .68; cursor: not-allowed; transform: none; box-shadow: none; }
+  .pill { display: inline-flex; align-items: center; gap: 6px; border: 1px solid var(--line-strong); background: rgba(16, 26, 38, .75); color: var(--muted); font-size: .78rem; font-family: var(--mono); padding: 6px 11px; border-radius: 999px; }
+  .pill-green { border-color: rgba(62, 230, 168, .45); color: var(--green); background: rgba(62, 230, 168, .08); font-weight: 700; }
+  .tag-example { display: inline-block; font-family: var(--mono); font-size: .64rem; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); border: 1px solid rgba(246, 185, 76, .45); background: rgba(246, 185, 76, .08); padding: 3px 7px; border-radius: 5px; white-space: nowrap; }
+  .verdict { display: inline-flex; align-items: center; justify-content: center; min-width: 74px; font-family: var(--mono); font-size: .68rem; font-weight: 700; letter-spacing: .08em; padding: 3px 8px; border-radius: 6px; border: 1px solid var(--line-strong); color: var(--muted); background: rgba(255, 255, 255, .02); flex: 0 0 auto; }
+  .verdict.pass { color: #04130c; background: var(--green); border-color: var(--green); }
+  .verdict.caution { color: #1b1302; background: var(--amber); border-color: var(--amber); }
+  .verdict.hold { color: #200606; background: var(--red); border-color: var(--red); }
+
+  /* Hero */
+  .hero { position: relative; padding: 76px 0 64px; overflow: hidden; }
+  .hero::before { content: ""; position: absolute; inset: 0; pointer-events: none; opacity: .55; background-image: linear-gradient(rgba(86, 200, 255, .05) 1px, transparent 1px), linear-gradient(90deg, rgba(86, 200, 255, .05) 1px, transparent 1px); background-size: 44px 44px; }
+  .hero-grid { position: relative; display: grid; grid-template-columns: minmax(0, 1.08fr) minmax(0, .92fr); gap: 44px; align-items: center; }
+  .eyebrow { font-family: var(--mono); font-size: .78rem; letter-spacing: .16em; text-transform: uppercase; color: var(--green); display: inline-flex; align-items: center; gap: 8px; margin: 0; }
+  .eyebrow-dot { width: 8px; height: 8px; border-radius: 50%; background: var(--green); box-shadow: 0 0 12px var(--green); flex: 0 0 auto; }
+  .grad { background: linear-gradient(100deg, var(--green), var(--cyan)); -webkit-background-clip: text; background-clip: text; color: transparent; }
+  .hero-sub { font-size: clamp(1rem, 1.5vw, 1.14rem); color: #c5d3e2; max-width: 58ch; margin: 0 0 22px; }
+  .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
+  .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
+  .hero-fine { font-size: .8rem; color: var(--faint); margin: 0; }
+  .term { background: linear-gradient(180deg, #0c141e, #080d13); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .03); overflow: hidden; font-family: var(--mono); min-width: 0; }
+  .term-bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: rgba(255, 255, 255, .02); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
+  .dots { display: inline-flex; gap: 5px; }
+  .dots i { width: 9px; height: 9px; border-radius: 50%; background: #26384c; display: block; }
+  .dots i:nth-child(1) { background: #ff6f6f; opacity: .8; }
+  .dots i:nth-child(2) { background: #f6b94c; opacity: .8; }
+  .dots i:nth-child(3) { background: #3ee6a8; opacity: .8; }
+  .term-title { font-size: .74rem; color: var(--muted); }
+  .term-body { padding: 18px 16px; font-size: .8rem; line-height: 1.7; color: #c8d6e5; }
+  .term-body p { margin: 0 0 8px; overflow-wrap: anywhere; }
+  .prompt { color: var(--green); }
+  .dim { color: var(--faint); }
+  .amber { color: var(--amber); }
+  .kv { display: flex; gap: 10px; justify-content: space-between; border-bottom: 1px dashed rgba(42, 61, 82, .6); padding: 6px 0; flex-wrap: wrap; }
+  .kv > span:first-child { color: var(--faint); letter-spacing: .08em; font-size: .7rem; flex: 0 0 auto; }
+  .kv > span:last-child { text-align: right; min-width: 0; overflow-wrap: anywhere; }
+  .term-body hr { border: 0; border-top: 1px solid var(--line); margin: 12px 0; }
+  .card-row { display: flex; gap: 8px; align-items: flex-start; padding: 5px 0; flex-wrap: wrap; }
+  .term-foot { color: var(--faint); margin-top: 10px !important; font-size: .72rem; }
+
+  /* Sections */
+  .section { padding: 84px 0; }
+  .section-alt { background: linear-gradient(180deg, rgba(14, 20, 28, 0), rgba(14, 20, 28, .65) 10%, rgba(14, 20, 28, .65) 90%, rgba(14, 20, 28, 0)); border-top: 1px solid var(--line); border-bottom: 1px solid var(--line); }
+  .section-head { max-width: 760px; margin-bottom: 40px; }
+  .kicker { font-family: var(--mono); font-size: .76rem; letter-spacing: .14em; text-transform: uppercase; color: var(--cyan); margin: 0 0 10px; }
+  .lead { color: var(--muted); font-size: 1.05rem; margin: 12px 0 0; }
+
+  /* Problem -> Solution */
+  .problem-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .problem-card { background: var(--panel); border: 1px solid var(--line); border-radius: var(--radius); padding: 22px; min-width: 0; }
+  .problem-card h3 { margin-bottom: 6px; }
+  .problem-card p { color: var(--muted); font-size: .9rem; margin: 0; }
+  .icon { width: 38px; height: 38px; border-radius: 10px; background: rgba(86, 200, 255, .08); border: 1px solid rgba(86, 200, 255, .25); display: flex; align-items: center; justify-content: center; margin-bottom: 14px; color: var(--cyan); }
+  .solution-arrow { text-align: center; color: var(--green); font-size: .9rem; margin: 16px 0 18px; letter-spacing: .4em; }
+  .solution-banner { display: flex; gap: 20px 32px; align-items: center; justify-content: space-between; flex-wrap: wrap; background: linear-gradient(120deg, rgba(62, 230, 168, .08), rgba(86, 200, 255, .05)); border: 1px solid rgba(62, 230, 168, .3); border-radius: 16px; padding: 24px 26px; margin-bottom: 26px; }
+  .solution-banner > div:first-child { flex: 1 1 340px; min-width: 0; }
+  .solution-banner h3 { font-size: clamp(1.15rem, 2vw, 1.4rem); margin: 0 0 6px; }
+  .solution-banner p { color: var(--muted); font-size: .92rem; margin: 0; }
+  .axis-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
+  .axis-chips li { font-family: var(--mono); font-size: .7rem; color: var(--cyan); border: 1px solid rgba(86, 200, 255, .3); background: rgba(86, 200, 255, .06); padding: 5px 9px; border-radius: 999px; white-space: nowrap; }
+
+  /* Demo */
+  .demo { background: var(--panel); border: 1px solid var(--line-strong); border-radius: 18px; padding: 26px; box-shadow: 0 30px 60px -40px #000; scroll-margin-top: 84px; }
+  .demo-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 14px; flex-wrap: wrap; margin-bottom: 18px; }
+  .demo-head h3 { font-size: clamp(1.2rem, 2.2vw, 1.5rem); margin: 0; }
+  .demo-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 20px; }
+  .demo-panel { background: var(--panel-2); border: 1px solid var(--line); border-radius: 12px; padding: 18px; min-width: 0; }
+  .field-label { display: block; font-size: .82rem; font-weight: 600; color: #cbd8e6; margin-bottom: 8px; }
+  .rules-input { width: 100%; min-height: 132px; resize: vertical; background: #070b10; color: var(--text); border: 1px solid var(--line-strong); border-radius: 10px; padding: 12px 13px; font-family: var(--mono); font-size: .82rem; line-height: 1.65; }
+  .rules-input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(86, 200, 255, .15); }
+  .demo-actions { display: flex; align-items: center; gap: 12px; flex-wrap: wrap; margin-top: 14px; }
+  .demo-note { font-size: .74rem; color: var(--faint); font-family: var(--mono); }
+  .card-top { display: flex; align-items: center; justify-content: space-between; gap: 10px; margin-bottom: 12px; font-size: .72rem; color: var(--faint); letter-spacing: .1em; flex-wrap: wrap; }
+  .check-list { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .check-row { display: flex; gap: 10px; align-items: flex-start; background: rgba(255, 255, 255, .02); border: 1px solid var(--line); border-left: 3px solid var(--line-strong); border-radius: 8px; padding: 10px 12px; min-width: 0; }
+  .check-row.pass { border-left-color: var(--green); }
+  .check-row.caution { border-left-color: var(--amber); }
+  .check-row.hold { border-left-color: var(--red); }
+  .check-row[hidden] { display: none; }
+  .check-text { display: flex; flex-direction: column; gap: 2px; min-width: 0; }
+  .check-text strong { font-size: .82rem; font-weight: 600; color: var(--text); overflow-wrap: anywhere; }
+  .check-reason { font-style: normal; font-size: .76rem; color: var(--muted); overflow-wrap: anywhere; }
+  .demo-disclaimer { font-size: .72rem; color: var(--faint); margin: 14px 0 0; line-height: 1.55; }
+
+  /* Modules */
+  .module-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 20px; }
+  .module-card { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; min-width: 0; }
+  .module-card header { display: flex; align-items: center; gap: 10px; flex-wrap: wrap; margin-bottom: 12px; }
+  .module-no { font-family: var(--mono); font-size: .72rem; color: var(--green); border: 1px solid rgba(62, 230, 168, .35); border-radius: 6px; padding: 3px 7px; letter-spacing: .08em; }
+  .module-card h3 { margin: 0; font-size: 1.16rem; flex: 1 1 auto; }
+  .chip { font-family: var(--mono); font-size: .66rem; letter-spacing: .06em; color: var(--cyan); border: 1px solid rgba(86, 200, 255, .3); background: rgba(86, 200, 255, .06); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .module-card > p { color: var(--muted); font-size: .92rem; margin: 0 0 14px; }
+  .mod-fine { font-size: .72rem !important; color: var(--faint) !important; margin: 10px 0 0 !important; }
+  .cal-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 10px; }
+  .region { background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; padding: 10px 11px; min-width: 0; }
+  .region h4 { margin: 0 0 6px; font-size: .78rem; font-family: var(--mono); color: var(--green); display: flex; justify-content: space-between; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .region .tag-example { font-size: .55rem; padding: 2px 5px; }
+  .region ul { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 4px; }
+  .region li { font-size: .74rem; color: #c2d0de; line-height: 1.4; padding-left: 10px; position: relative; }
+  .region li::before { content: ""; position: absolute; left: 0; top: .55em; width: 4px; height: 4px; border-radius: 50%; background: var(--cyan); }
+  .chart { display: flex; align-items: flex-end; gap: 6px; height: 92px; padding: 10px 12px; background: var(--panel-2); border: 1px solid var(--line); border-radius: 10px; margin-bottom: 4px; }
+  .chart i { flex: 1 1 0; background: linear-gradient(180deg, rgba(86, 200, 255, .55), rgba(86, 200, 255, .15)); border-radius: 3px 3px 0 0; min-width: 0; display: block; }
+  .chart i.spike { background: linear-gradient(180deg, var(--amber), rgba(246, 185, 76, .25)); box-shadow: 0 0 18px rgba(246, 185, 76, .35); }
+  .fig-cap { font-size: .68rem; color: var(--faint); margin: 6px 0 12px; font-family: var(--mono); }
+  .alert-mock { background: var(--panel-2); border: 1px solid var(--line); border-left: 3px solid var(--amber); border-radius: 8px; padding: 10px 12px; display: flex; gap: 8px; align-items: flex-start; flex-wrap: wrap; }
+  .alert-mock code { font-family: var(--mono); font-size: .72rem; color: #d5c39a; overflow-wrap: anywhere; white-space: normal; }
+  .alert-tag { font-family: var(--mono); font-size: .6rem; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); border: 1px solid rgba(246, 185, 76, .45); padding: 2px 6px; border-radius: 4px; flex: 0 0 auto; }
+  .matrix-wrap { overflow-x: auto; -webkit-overflow-scrolling: touch; border: 1px solid var(--line); border-radius: 10px; background: var(--panel-2); }
+  .matrix { width: 100%; border-collapse: collapse; font-size: .78rem; }
+  .matrix caption { caption-side: top; text-align: left; font-family: var(--mono); font-size: .66rem; letter-spacing: .06em; color: var(--amber); padding: 9px 12px; border-bottom: 1px solid var(--line); }
+  .matrix th, .matrix td { text-align: left; padding: 8px 12px; border-bottom: 1px solid rgba(26, 40, 55, .7); vertical-align: top; }
+  .matrix thead th { font-family: var(--mono); font-size: .64rem; letter-spacing: .08em; text-transform: uppercase; color: var(--faint); font-weight: 600; }
+  .matrix tbody th { font-family: var(--mono); color: var(--green); font-weight: 700; white-space: nowrap; }
+  .matrix tbody tr:last-child th, .matrix tbody tr:last-child td { border-bottom: 0; }
+  .matrix td { color: #c2d0de; }
+  .regime { display: inline-block; font-family: var(--mono); font-size: .66rem; font-weight: 700; letter-spacing: .05em; padding: 2px 7px; border-radius: 5px; white-space: nowrap; }
+  .regime.trend { background: rgba(62, 230, 168, .15); color: var(--green); border: 1px solid rgba(62, 230, 168, .4); }
+  .regime.range { background: rgba(86, 200, 255, .12); color: var(--cyan); border: 1px solid rgba(86, 200, 255, .35); }
+  .regime.transition { background: rgba(246, 185, 76, .13); color: var(--amber); border: 1px solid rgba(246, 185, 76, .4); }
+  .check-bullets { list-style: none; margin: 0; padding: 0; display: flex; flex-direction: column; gap: 8px; }
+  .check-bullets li { position: relative; padding-left: 22px; font-size: .86rem; color: #c2d0de; }
+  .check-bullets li::before { content: "\2713"; position: absolute; left: 0; top: 0; color: var(--green); font-weight: 700; }
+
+  /* Funnel */
+  .steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 18px; }
+  .step { background: var(--panel); border: 1px solid var(--line); border-radius: 16px; padding: 24px; display: flex; flex-direction: column; min-width: 0; }
+  .step-pro { border-color: rgba(62, 230, 168, .4); background: linear-gradient(180deg, rgba(62, 230, 168, .06), var(--panel) 45%); }
+  .step-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; margin-bottom: 14px; flex-wrap: wrap; }
+  .step-no { font-family: var(--mono); font-weight: 700; font-size: 1.4rem; color: var(--green); letter-spacing: .02em; }
+  .step-tag { font-family: var(--mono); font-size: .63rem; letter-spacing: .07em; text-transform: uppercase; color: var(--cyan); border: 1px solid rgba(86, 200, 255, .3); padding: 3px 8px; border-radius: 999px; white-space: nowrap; }
+  .step h3 { font-size: 1.12rem; margin: 0 0 8px; }
+  .step p { color: var(--muted); font-size: .9rem; margin: 0 0 12px; }
+  .step .btn { margin-top: auto; }
+  .step-warn { font-size: .78rem !important; color: var(--amber) !important; background: rgba(246, 185, 76, .07); border: 1px solid rgba(246, 185, 76, .25); border-radius: 8px; padding: 8px 10px; }
+  .placeholder-note { font-family: var(--mono); font-size: .66rem; color: var(--faint); margin: 8px 0 0 !important; }
+  .funnel-fine { font-size: .76rem; color: var(--faint); margin: 20px 0 0; max-width: 85ch; }
+
+  /* Waitlist */
+  .waitlist-wrap { max-width: 720px; }
+  .waitlist-wrap .section-head { margin-bottom: 26px; }
+  .waitlist-form { background: var(--panel); border: 1px solid var(--line-strong); border-radius: 18px; padding: 26px; display: flex; flex-direction: column; gap: 18px; }
+  .field { display: flex; flex-direction: column; min-width: 0; }
+  .field-input { width: 100%; min-height: 46px; background: #070b10; border: 1px solid var(--line-strong); border-radius: 10px; color: var(--text); padding: 11px 13px; font-size: .95rem; font-family: var(--sans); }
+  .field-input::placeholder { color: #4c5d70; }
+  .field-input:focus { outline: none; border-color: var(--cyan); box-shadow: 0 0 0 3px rgba(86, 200, 255, .15); }
+  .field-input.is-invalid { border-color: var(--red); box-shadow: 0 0 0 3px rgba(255, 111, 111, .15); }
+  .opt { color: var(--faint); font-weight: 400; }
+  .req { color: var(--red); }
+  .field-hint { font-size: .74rem; color: var(--faint); margin: 6px 0 0; }
+  .field-error { font-size: .78rem; color: var(--red); margin: 6px 0 0; font-weight: 600; }
+  .field-error[hidden] { display: none; }
+  .field-check { gap: 6px; }
+  .check-label { display: flex; gap: 10px; align-items: flex-start; font-size: .86rem; color: #cbd8e6; line-height: 1.5; cursor: pointer; }
+  .check-label input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--green); flex: 0 0 auto; }
+  .check-label input.is-invalid { outline: 2px solid var(--red); outline-offset: 2px; }
+  .form-status { margin: 0; font-size: .86rem; min-height: 1.2em; }
+  .form-status.is-error { color: var(--red); font-weight: 600; }
+  .form-fine { font-size: .72rem; color: var(--faint); margin: 0; }
+  .noscript { background: rgba(246, 185, 76, .08); border: 1px solid rgba(246, 185, 76, .3); color: var(--amber); border-radius: 10px; padding: 10px 14px; font-size: .82rem; margin: 0 0 16px; }
+  .field-set { border: 0; padding: 0; margin: 0; min-width: 0; }
+  .field-set legend { padding: 0; }
+  .radio-group { display: flex; flex-direction: column; gap: 8px; margin-top: 2px; }
+  .radio-label { display: flex; gap: 10px; align-items: flex-start; font-size: .86rem; color: #cbd8e6; line-height: 1.5; cursor: pointer; }
+  .radio-label input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--green); flex: 0 0 auto; }
+  .radio-label input.is-invalid { outline: 2px solid var(--red); outline-offset: 2px; }
+  .form-status.is-success { color: var(--green); font-weight: 600; background: rgba(62, 230, 168, .07); border: 1px solid rgba(62, 230, 168, .3); border-radius: 8px; padding: 10px 12px; }
+
+  /* Compliance & footer */
+  .compliance { border-top: 1px solid var(--line); }
+  .compliance-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; }
+  .compliance-grid article { background: rgba(13, 20, 29, .7); border: 1px solid var(--line); border-radius: 12px; padding: 18px; min-width: 0; }
+  .compliance-grid h3 { font-size: .92rem; margin: 0 0 6px; color: var(--text); }
+  .compliance-grid p { font-size: .78rem; color: var(--muted); margin: 0; line-height: 1.6; }
+  .site-footer { border-top: 1px solid var(--line); padding: 26px 0 40px; background: #040608; }
+  .footer-inner { display: flex; flex-direction: column; gap: 8px; }
+  .footer-brand { font-family: var(--mono); font-size: .76rem; color: var(--muted); margin: 0; }
+  .footer-legal { font-size: .7rem; color: var(--faint); margin: 0; line-height: 1.7; }
+
+  @media (max-width: 980px) {
+    .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
+    .problem-grid { grid-template-columns: minmax(0, 1fr); }
+    .module-grid { grid-template-columns: minmax(0, 1fr); }
+    .steps { grid-template-columns: minmax(0, 1fr); }
+    .compliance-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+    .demo-grid { grid-template-columns: minmax(0, 1fr); }
+  }
+  @media (max-width: 760px) {
+    .wrap { padding: 0 16px; }
+    .nav .nav-link { display: none; }
+    .section { padding: 56px 0; }
+    .hero { padding: 50px 0 46px; }
+    .header-cta { padding: 8px 12px; font-size: .82rem; min-height: 38px; }
+    .brand small { display: none; }
+    .demo { padding: 18px; }
+    .module-card, .step, .problem-card { padding: 18px; }
+    .waitlist-form { padding: 18px; }
+    .solution-banner { padding: 18px; }
+    .compliance-grid { grid-template-columns: minmax(0, 1fr); }
+    .cal-grid { grid-template-columns: minmax(0, 1fr); }
+    .section-head { margin-bottom: 28px; }
+    .term-body { font-size: .76rem; padding: 14px 12px; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    *, *::before, *::after { animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+
+<a class="skip-link" href="#main">Skip to content</a>
+
+<header class="site-header">
+  <div class="wrap header-inner">
+    <a class="brand" href="#top" aria-label="CCS — Cookie Cutter System, back to top">
+      <svg width="30" height="30" viewBox="0 0 32 32" fill="none" aria-hidden="true">
+        <circle cx="16" cy="16" r="14" stroke="#3ee6a8" stroke-opacity=".35" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="9" stroke="#3ee6a8" stroke-opacity=".55" stroke-width="1.5"/>
+        <circle cx="16" cy="16" r="4" stroke="#56c8ff" stroke-width="1.5"/>
+        <path d="M16 16 L26 8" stroke="#3ee6a8" stroke-width="1.5" stroke-linecap="round"/>
+        <circle cx="21" cy="11" r="2" fill="#3ee6a8"/>
+      </svg>
+      <span class="brand-text">CCS<small>Cookie Cutter System</small></span>
+    </a>
+    <nav class="nav" aria-label="Primary">
+      <a class="nav-link" href="#solution">Why CCS</a>
+      <a class="nav-link" href="#modules">Modules</a>
+      <a class="nav-link" href="#how-it-works">How it works</a>
+      <a class="nav-link" href="#waitlist">Waitlist</a>
+      <a class="btn btn-primary header-cta" href="#waitlist">Join waitlist</a>
+    </nav>
+  </div>
+</header>
+
+<main id="main">
+
+  <!-- 1. HERO -->
+  <section class="hero" id="top" aria-labelledby="hero-title">
+    <div class="wrap hero-grid">
+      <div class="hero-copy">
+        <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> CCS — Cookie Cutter System</p>
+        <h1 id="hero-title" aria-label="Your rules. Live market context. You decide.">Your rules. Live market context. <span class="grad">You decide.</span></h1>
+        <p class="hero-sub">CCS is a <strong>semi-automated market radar &amp; discipline companion</strong> — macro calendar alerts, liquidation-spike detection, a multi-timeframe regime matrix and a BYO 10-second checklist bot that runs <em>your</em> playbook. It never runs your orders.</p>
+        <div class="hero-badges">
+          <span class="pill pill-green">Not financial advice · No auto-trading</span>
+          <span class="pill">Educational &amp; analytical alert tool</span>
+        </div>
+        <div class="hero-cta">
+          <a class="btn btn-primary" href="#waitlist">Join the Pro waitlist</a>
+          <a class="btn btn-ghost" href="#solution">Try the 10-second example card</a>
+        </div>
+        <p class="hero-fine">Pre-launch · Pro waitlist is open below · For eligible adults in non-restricted jurisdictions only.</p>
+      </div>
+      <div class="hero-visual" role="img" aria-label="Illustrative CCS pre-trade radar snapshot showing regime, macro event, liquidation flag and a three-line checklist card.">
+        <div class="term">
+          <div class="term-bar">
+            <span class="dots" aria-hidden="true"><i></i><i></i><i></i></span>
+            <span class="term-title">ccs@radar — pre-trade snapshot</span>
+            <span class="tag-example">Example / Illustrative</span>
+          </div>
+          <div class="term-body">
+            <p><span class="prompt">$</span> ccs check --playbook my-rules <span class="dim">--illustrative</span></p>
+            <p class="dim">loading illustrative snapshot... not live data</p>
+            <div class="kv"><span>REGIME</span><span>15m Range · 1H Trend · 4H Trend · 1D Transition</span></div>
+            <div class="kv"><span>MACRO</span><span>US CPI in 00:12 (illustrative)</span></div>
+            <div class="kv"><span>LIQUIDATION</span><span class="amber">Spike flag active (illustrative)</span></div>
+            <hr>
+            <div class="card-row"><span class="verdict pass">PASS</span><span>Trend alignment — 1H &amp; 4H read Trend</span></div>
+            <div class="card-row"><span class="verdict caution">CAUTION</span><span>Forced-liquidation spike in the last 15m</span></div>
+            <div class="card-row"><span class="verdict hold">HOLD</span><span>High-impact event inside the 15m blackout</span></div>
+            <p class="term-foot"><span class="prompt">$</span> checklist card ready · 10s target · final click = yours</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 2. PROBLEM -> SOLUTION + INTERACTIVE EXAMPLE -->
+  <section class="section" id="solution" aria-labelledby="solution-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">01 // Problem → Solution</p>
+        <h2 id="solution-title">The chart is not the hard part. Context and discipline are.</h2>
+        <p class="lead">Three gaps show up in almost every trading journal. CCS Radar turns them into four fast context checks — and one 10-second card that quotes your own rules back to you before you click.</p>
+      </div>
+
+      <div class="problem-grid">
+        <article class="problem-card">
+          <div class="icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M3 17l5-5 4 4 8-8"/><path d="M14 8h6v6"/></svg>
+          </div>
+          <h3>Emotional trading</h3>
+          <p>Revenge entries after a red candle, FOMO chases and stops moved because “this time is different”.</p>
+        </article>
+        <article class="problem-card">
+          <div class="icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="4" width="18" height="14" rx="2"/><path d="M7 20h10M8 12l2-3 3 4 3-5"/></svg>
+          </div>
+          <h3>Indicator overload</h3>
+          <p>Twelve overlays, six timeframes, and no single answer to “should I even take this setup right now?”</p>
+        </article>
+        <article class="problem-card">
+          <div class="icon" aria-hidden="true">
+            <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3l9 16H3z"/><path d="M12 9v5M12 17h.01"/></svg>
+          </div>
+          <h3>Macro event blind spots</h3>
+          <p>Rate decisions, CPI prints and liquidation cascades land without warning while your eyes are glued to a 5-minute chart.</p>
+        </article>
+      </div>
+
+      <div class="solution-arrow" aria-hidden="true">▼</div>
+
+      <div class="solution-banner">
+        <div>
+          <h3>The CCS answer: a 4-axis radar + a 10-second BYO checklist.</h3>
+          <p>Alerts bring the context. Your own rules decide the verdict. CCS never places an order and never tells you to buy or sell anything.</p>
+        </div>
+        <ul class="axis-chips" aria-label="Four radar axes">
+          <li>Calendar alerts</li>
+          <li>Liquidation spikes</li>
+          <li>Regime matrix</li>
+          <li>BYO checklist bot</li>
+        </ul>
+      </div>
+
+      <div class="demo" id="byo-demo" aria-labelledby="demo-title">
+        <div class="demo-head">
+          <div>
+            <p class="kicker">Interactive example — BYO 10-second checklist</p>
+            <h3 id="demo-title">Edit the example playbook. Get a 3-line card.</h3>
+          </div>
+          <span class="tag-example">Example / Illustrative</span>
+        </div>
+        <div class="demo-grid">
+          <div class="demo-panel">
+            <label class="field-label" for="demo-rules">Your playbook — example rules (editable, stays in your browser)</label>
+            <textarea id="demo-rules" class="rules-input" rows="4" spellcheck="false" maxlength="600">Only trade with the higher-timeframe trend.
+Skip entries after a liquidation spike.
+No new entries within 15 minutes of a high-impact US, JP or EU event.</textarea>
+            <div class="demo-actions">
+              <button id="demo-run" class="btn btn-primary" type="button">Run 10-second check (demo)</button>
+              <span class="demo-note">Runs instantly in your browser. No network request.</span>
+            </div>
+          </div>
+          <div class="demo-panel demo-output" aria-live="polite">
+            <div class="card-top">
+              <span>CHECKLIST CARD</span>
+              <span class="tag-example">Example / Illustrative</span>
+            </div>
+            <ul class="check-list" id="demo-lines">
+              <li class="check-row" id="demo-row-1">
+                <span class="verdict" id="demo-verdict-1">—</span>
+                <span class="check-text"><strong id="demo-rule-1">—</strong><em class="check-reason" id="demo-reason-1">Run the demo to generate an illustrative card.</em></span>
+              </li>
+              <li class="check-row" id="demo-row-2" hidden>
+                <span class="verdict" id="demo-verdict-2">—</span>
+                <span class="check-text"><strong id="demo-rule-2">—</strong><em class="check-reason" id="demo-reason-2"></em></span>
+              </li>
+              <li class="check-row" id="demo-row-3" hidden>
+                <span class="verdict" id="demo-verdict-3">—</span>
+                <span class="check-text"><strong id="demo-rule-3">—</strong><em class="check-reason" id="demo-reason-3"></em></span>
+              </li>
+            </ul>
+            <p class="demo-disclaimer">Illustrative sample snapshot only — not live market data, not a signal, not financial advice. CCS does not place orders. Up to three rule lines are checked in this demo.</p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- 3. FOUR CORE MODULES -->
+  <section class="section section-alt" id="modules" aria-labelledby="modules-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">02 // 4 Core Modules</p>
+        <h2 id="modules-title">Four context layers. One pre-trade card.</h2>
+        <p class="lead">Each module answers one question. Together they give you the context to apply your own playbook in seconds — not another signal to follow.</p>
+      </div>
+
+      <div class="module-grid">
+        <article class="module-card" aria-labelledby="mod-cal">
+          <header>
+            <span class="module-no">01</span>
+            <h3 id="mod-cal">Economic Calendar Alerts</h3>
+            <span class="chip">US · JP · EU</span>
+          </header>
+          <p>Volatility events flagged ahead of release, not after. At least two major economic-calendar events are tracked for each of the US, Japan and the EU.</p>
+          <div class="cal-grid" aria-label="Example tracked events per region">
+            <div class="region" data-region="US">
+              <h4>US <span class="tag-example">Example</span></h4>
+              <ul>
+                <li>CPI — Consumer Price Index</li>
+                <li>FOMC — Rate Decision</li>
+                <li>Nonfarm Payrolls</li>
+              </ul>
+            </div>
+            <div class="region" data-region="JP">
+              <h4>JP <span class="tag-example">Example</span></h4>
+              <ul>
+                <li>BOJ — Policy Rate Decision</li>
+                <li>Tokyo CPI</li>
+              </ul>
+            </div>
+            <div class="region" data-region="EU">
+              <h4>EU <span class="tag-example">Example</span></h4>
+              <ul>
+                <li>ECB — Rate Decision</li>
+                <li>Eurozone HICP Flash</li>
+                <li>Eurozone Flash PMI</li>
+              </ul>
+            </div>
+          </div>
+          <p class="mod-fine">Event names are an illustrative list — the live calendar covers at least these major releases per region.</p>
+        </article>
+
+        <article class="module-card" aria-labelledby="mod-liq">
+          <header>
+            <span class="module-no">02</span>
+            <h3 id="mod-liq">Liquidation Spike Detector</h3>
+            <span class="chip">Real-time flag</span>
+          </header>
+          <p>Flags sudden accelerations in forced liquidations — the moments when the tape turns mechanical and volatility spikes.</p>
+          <div class="chart" role="img" aria-label="Illustrative bar chart: low activity bars with one tall liquidation spike bar.">
+            <i style="height:22%"></i><i style="height:18%"></i><i style="height:26%"></i><i style="height:20%"></i><i style="height:30%"></i><i style="height:24%"></i><i style="height:34%"></i><i class="spike" style="height:96%"></i><i style="height:40%"></i><i style="height:28%"></i><i style="height:22%"></i><i style="height:18%"></i>
+          </div>
+          <p class="fig-cap">Example / Illustrative — simulated spike shape, not live data</p>
+          <div class="alert-mock">
+            <span class="alert-tag">Illustration</span>
+            <code>[LIQ SPIKE] forced-liquidation activity above its recent baseline — illustrative sample</code>
+          </div>
+        </article>
+
+        <article class="module-card" aria-labelledby="mod-matrix">
+          <header>
+            <span class="module-no">03</span>
+            <h3 id="mod-matrix">Multi-Timeframe Regime Matrix</h3>
+            <span class="chip">Trend / Range / Transition</span>
+          </header>
+          <p>One table that answers “what is the market doing on each timeframe?” instead of ten charts answering it differently.</p>
+          <div class="matrix-wrap">
+            <table class="matrix">
+              <caption>Example / Illustrative matrix — not live data</caption>
+              <thead>
+                <tr><th scope="col">TF</th><th scope="col">Regime</th><th scope="col">Read (illustrative)</th></tr>
+              </thead>
+              <tbody>
+                <tr><th scope="row">15m</th><td><span class="regime range">Range</span></td><td>Inside the prior session range</td></tr>
+                <tr><th scope="row">1H</th><td><span class="regime trend">Trend</span></td><td>Higher lows held through the pullback</td></tr>
+                <tr><th scope="row">4H</th><td><span class="regime trend">Trend</span></td><td>Same direction as the 1H</td></tr>
+                <tr><th scope="row">1D</th><td><span class="regime transition">Transition</span></td><td>Rotating between ranges</td></tr>
+              </tbody>
+            </table>
+          </div>
+        </article>
+
+        <article class="module-card" aria-labelledby="mod-byo">
+          <header>
+            <span class="module-no">04</span>
+            <h3 id="mod-byo">BYO 10-Second Checklist Bot</h3>
+            <span class="chip">Bring Your Own Playbook</span>
+          </header>
+          <p>Upload <em>your own</em> trading rules — a pasted playbook, notes or a text file — and get a 3-line check card before you enter: <strong>Pass / Caution / Hold reason</strong>, within 10 seconds.</p>
+          <ul class="check-bullets">
+            <li>Quotes your rules, not someone else’s signals</li>
+            <li>No auto-ordering, no trading account access, no managed trading</li>
+            <li>The final decision — and the click — stays yours</li>
+          </ul>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- 4. THREE-STEP FUNNEL -->
+  <section class="section" id="how-it-works" aria-labelledby="funnel-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">03 // 3-Step Funnel</p>
+        <h2 id="funnel-title">Start free. Verify eligibility. Then personalize.</h2>
+        <p class="lead">A simple path from the free public feed to a personalized checklist bot. Restricted jurisdictions are excluded at every step.</p>
+      </div>
+
+      <ol class="steps">
+        <li class="step">
+          <div class="step-top"><span class="step-no">01</span><span class="step-tag">Free · Public</span></div>
+          <h3>Free Public Telegram Channel</h3>
+          <p>Core macro and liquidation-spike summaries for everyone — no UID needed. Informational only: no signals, no trade calls.</p>
+          <a class="btn btn-ghost btn-block" href="#waitlist">Join Early Access / Waitlist</a>
+          <p class="placeholder-note" id="tg-placeholder">The public Telegram channel opens at launch — join the Early Access / Waitlist below to be notified.</p>
+        </li>
+        <li class="step">
+          <div class="step-top"><span class="step-no">02</span><span class="step-tag">Eligible adults only</span></div>
+          <h3>Global Eligibility &amp; UID Check</h3>
+          <p>Eligible adults in non-restricted jurisdictions unlock the detailed multi-timeframe regime briefing after a short eligibility &amp; UID check.</p>
+          <p class="step-warn">KR, US, CN, IN, TH, EU and other restricted regions are excluded.</p>
+          <a class="btn btn-ghost btn-block" href="#waitlist">Join the waitlist — confirm eligibility</a>
+          <p class="placeholder-note" id="uid-placeholder">The full eligibility &amp; UID check opens at launch — the waitlist form asks you to confirm your jurisdiction now.</p>
+        </li>
+        <li class="step step-pro">
+          <div class="step-top"><span class="step-no">03</span><span class="step-tag">Personalized</span></div>
+          <h3>Pro Waitlist</h3>
+          <p>BYO personalized checklist bot plus custom alerts on the events and timeframes you choose.</p>
+          <a class="btn btn-primary btn-block" href="#waitlist">Join the Pro waitlist</a>
+          <p class="placeholder-note">Waitlist is open — use the live form below.</p>
+        </li>
+      </ol>
+
+      <p class="funnel-fine">Where partner or referral programs apply, CCS may receive a commission or fee rebate at no additional cost to you. Referral links are offered only where permitted and never to restricted jurisdictions — see the referral disclosure below.</p>
+    </div>
+  </section>
+
+  <!-- 5. WAITLIST -->
+  <section class="section section-alt" id="waitlist" aria-labelledby="waitlist-title">
+    <div class="wrap waitlist-wrap">
+      <div class="section-head">
+        <p class="kicker">04 // Pro Waitlist</p>
+        <h2 id="waitlist-title">Request waitlist access</h2>
+        <p class="lead">Tell us where to reach you once the Pro waitlist opens. We will only use your contact to reach you about CCS Radar — eligible adults in non-restricted jurisdictions only.</p>
+      </div>
+      <noscript><p class="noscript">JavaScript is off — the example card needs it. You can still join the waitlist by opening the Google Form directly: <a href="https://docs.google.com/forms/d/e/1FAIpQLSeu_9nYTDDc1Feg1nvV1p-xVeRj_FzWhEIi4DH0fwO-DuuwZg/viewform" target="_blank" rel="noopener">CCS Radar — Pro Waitlist (Pre-Launch)</a>. Static content and disclaimers remain readable.</p></noscript>
+      <form class="waitlist-form" id="waitlist-form" action="https://docs.google.com/forms/d/e/1FAIpQLSeu_9nYTDDc1Feg1nvV1p-xVeRj_FzWhEIi4DH0fwO-DuuwZg/formResponse" method="POST" target="gformSink" novalidate>
+        <iframe name="gformSink" id="gformSink" title="Waitlist submission target" hidden></iframe>
+        <div class="field">
+          <label class="field-label" for="wl-contact">Email or Telegram handle <span class="req" aria-hidden="true">*</span></label>
+          <input class="field-input" id="wl-contact" name="entry.1492411533" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="name@example.com or @yourhandle" aria-describedby="wl-contact-error wl-contact-hint" required>
+          <p class="field-hint" id="wl-contact-hint">We will only use this to contact you about the CCS Radar waitlist. Example: name@example.com or @yourhandle.</p>
+          <p class="field-error" id="wl-contact-error" role="alert" hidden></p>
+        </div>
+        <div class="field field-check">
+          <label class="check-label" for="wl-eligible">
+            <input id="wl-eligible" name="entry.1234549791" type="checkbox" value="I confirm I am 18 or older and currently live in a non-restricted jurisdiction (not KR / US / CN / IN / TH / EU or another restricted region). I understand eligibility is subject to the applicable terms and local law." aria-describedby="wl-eligible-error wl-eligible-hint">
+            <span>I confirm I am 18 or older and currently live in a non-restricted jurisdiction (not KR, US, CN, IN, TH, EU or another restricted region). I understand eligibility is subject to the applicable terms and local law.</span>
+          </label>
+          <p class="field-hint" id="wl-eligible-hint">Restricted regions include — but are not limited to — KR (Korea), US, CN (China), IN (India), TH (Thailand) and EU member states. We cannot accept waitlist entries from restricted regions.</p>
+          <p class="field-error" id="wl-eligible-error" role="alert" hidden></p>
+        </div>
+        <fieldset class="field field-set">
+          <legend class="field-label">Which feature would you most like to try first? <span class="req" aria-hidden="true">*</span></legend>
+          <div class="radio-group">
+            <label class="radio-label"><input type="radio" name="entry.560977628" value="Economic calendar alerts (US / JP / EU)" aria-describedby="wl-feature-error"> <span>Economic calendar alerts (US / JP / EU)</span></label>
+            <label class="radio-label"><input type="radio" name="entry.560977628" value="Liquidation spike detector" aria-describedby="wl-feature-error"> <span>Liquidation spike detector</span></label>
+            <label class="radio-label"><input type="radio" name="entry.560977628" value="Multi-timeframe regime matrix (Trend / Range / Transition)" aria-describedby="wl-feature-error"> <span>Multi-timeframe regime matrix (Trend / Range / Transition)</span></label>
+            <label class="radio-label"><input type="radio" name="entry.560977628" value="BYO 10-second checklist bot" aria-describedby="wl-feature-error"> <span>BYO 10-second checklist bot</span></label>
+          </div>
+          <p class="field-error" id="wl-feature-error" role="alert" hidden></p>
+        </fieldset>
+        <div class="field field-check">
+          <label class="check-label" for="wl-consent">
+            <input id="wl-consent" name="entry.825151818" type="checkbox" value="I agree that my contact will be used only to contact me about the CCS Radar waitlist. I understand CCS Radar is an educational and analytical alert tool only — not financial advice / not a signal service / no auto-trading — and that trading involves substantial risk of loss. No profit is guaranteed." aria-describedby="wl-consent-error">
+            <span>I agree that my contact will be used only to contact me about the CCS Radar waitlist. I understand CCS Radar is an educational and analytical alert tool only — not financial advice / not a signal service / no auto-trading — and that trading involves substantial risk of loss. No profit is guaranteed.</span>
+          </label>
+          <p class="field-error" id="wl-consent-error" role="alert" hidden></p>
+        </div>
+        <button class="btn btn-primary btn-block" id="wl-submit" type="submit">Request waitlist access</button>
+        <p class="form-status" id="waitlist-status" role="status" aria-live="polite"></p>
+        <p class="form-fine">Your answers go to a private Google Form used only for CCS Radar waitlist follow-up. Prefer the native form? <a href="https://docs.google.com/forms/d/e/1FAIpQLSeu_9nYTDDc1Feg1nvV1p-xVeRj_FzWhEIi4DH0fwO-DuuwZg/viewform" target="_blank" rel="noopener">Open the Google Form directly</a>. See the compliance notes below.</p>
+      </form>
+    </div>
+  </section>
+
+  <!-- 6. COMPLIANCE & DISCLAIMERS -->
+  <section class="section compliance" id="disclaimer" aria-labelledby="disclaimer-title">
+    <div class="wrap">
+      <div class="section-head">
+        <p class="kicker">05 // Compliance &amp; Disclaimers</p>
+        <h2 id="disclaimer-title">Read this before anything else.</h2>
+      </div>
+      <div class="compliance-grid">
+        <article>
+          <h3>Educational &amp; analytical tool</h3>
+          <p>CCS (Cookie Cutter System) is an educational, analytical and alert tool. Nothing on this page or in the product constitutes financial advice, a recommendation, a solicitation or an offer to buy or sell any asset.</p>
+        </article>
+        <article>
+          <h3>No auto-trading</h3>
+          <p>CCS never places orders, never accesses your exchange account to trade, and never manages money on your behalf. Every trade decision and every click is yours.</p>
+        </article>
+        <article>
+          <h3>Trading risk</h3>
+          <p>Trading, and especially leveraged trading, involves substantial risk of loss. Past performance and backtests do not guarantee future results. No profit is guaranteed.</p>
+        </article>
+        <article>
+          <h3>Restricted jurisdictions</h3>
+          <p>CCS is intended for adults (18+) in eligible non-restricted jurisdictions only. Residents of restricted regions — including KR (Korea), US, CN (China), IN (India), TH (Thailand), EU member states and others — are not eligible. Requirements change; check the applicable terms and your local law before participating.</p>
+        </article>
+        <article>
+          <h3>Referral disclosure</h3>
+          <p>If CCS includes partner or exchange referral links in eligible regions, we may receive a commission or fee rebate at no additional cost to you. Referral programs are never offered to restricted jurisdictions, and no referral link is active on this page.</p>
+        </article>
+        <article>
+          <h3>Waitlist &amp; illustrative examples</h3>
+          <p>The waitlist form sends your contact, eligibility confirmation, feature choice and consent to a private Google Form used only for CCS Radar waitlist follow-up. Example cards and snapshots are labelled “Example / Illustrative” and do not represent live market data or results.</p>
+        </article>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer class="site-footer">
+  <div class="wrap footer-inner">
+    <p class="footer-brand">CCS — Cookie Cutter System · Semi-Automated Market Radar &amp; Discipline Companion</p>
+    <p class="footer-legal">Not financial advice · No auto-trading · Trading involves substantial risk of loss · No profit is guaranteed · For eligible adults in non-restricted jurisdictions only · © 2026 CCS. All rights reserved.</p>
+    <p class="footer-legal">Free public educational tool: <a href="https://www.tradingview.com/script/K1wM4vOA-CCS-Session-VWAP-ATR-Risk-Bands-Trend-Runner/" target="_blank" rel="noopener">CCS Session VWAP + ATR Risk Bands · Trend Runner — open-source TradingView Pine Script (K1wM4vOA)</a> · no referral links on this page.</p>
+  </div>
+</footer>
+
+<script>
+/* CCS Radar landing — vanilla JS. No dependencies. The demo runs locally; the waitlist form posts to a Google Form via a hidden iframe. */
+(function () {
+  'use strict';
+
+  var EMAIL_RE = /^[^\s@]+@[^\s@]+\.[^\s@]{2,}$/;
+  var TELEGRAM_RE = /^@?[A-Za-z0-9_]{5,32}$/;
+
+  function validateWaitlist(input) {
+    var data = input || {};
+    var contact = String(data.contact == null ? '' : data.contact).trim();
+    var errors = {};
+    if (!contact) {
+      errors.contact = 'Enter your email address or Telegram handle.';
+    } else if (contact.length > 254 || (!EMAIL_RE.test(contact) && !TELEGRAM_RE.test(contact))) {
+      errors.contact = 'Enter a valid email (name@example.com) or Telegram handle (@yourhandle: 5-32 letters, numbers or underscores).';
+    }
+    if (!data.eligible) {
+      errors.eligible = 'Please confirm you are 18+ and reside in a non-restricted jurisdiction.';
+    }
+    if (!data.feature) {
+      errors.feature = 'Choose the feature you would most like to try first.';
+    }
+    if (!data.consent) {
+      errors.consent = 'Please confirm the privacy and disclaimer consent.';
+    }
+    return { ok: Object.keys(errors).length === 0, errors: errors };
+  }
+
+  function classifyRule(rule) {
+    var r = String(rule || '').toLowerCase();
+    if (/(news|event|macro|cpi|fomc|boj|ecb|calendar|blackout)/.test(r)) {
+      return { verdict: 'HOLD', tone: 'hold', reason: 'High-impact event falls inside your no-trade window on the illustrative snapshot.' };
+    }
+    if (/(liquidation|spike|volatil)/.test(r)) {
+      return { verdict: 'CAUTION', tone: 'caution', reason: 'Forced-liquidation spike flag is active on the illustrative snapshot.' };
+    }
+    if (/(trend|regime|timeframe|higher)/.test(r)) {
+      return { verdict: 'PASS', tone: 'pass', reason: 'Regime matrix reads 1H and 4H as Trend on the illustrative snapshot.' };
+    }
+    return { verdict: 'CAUTION', tone: 'caution', reason: 'No mapped illustrative check for this rule — manual review in the demo.' };
+  }
+
+  function buildChecklist(rulesText) {
+    var lines = String(rulesText || '').split(/\r?\n/);
+    var out = [];
+    for (var i = 0; i < lines.length && out.length < 3; i++) {
+      var t = lines[i].trim();
+      if (t) out.push({ rule: t, check: classifyRule(t) });
+    }
+    return out;
+  }
+
+  function setError(id, text) {
+    var el = document.getElementById(id);
+    if (!el) return;
+    if (text) {
+      el.textContent = text;
+      el.hidden = false;
+    } else {
+      el.textContent = '';
+      el.hidden = true;
+    }
+  }
+
+  function markInvalid(el, invalid) {
+    if (!el) return;
+    if (el.classList && el.classList.toggle) {
+      el.classList.toggle('is-invalid', !!invalid);
+    }
+    if (el.setAttribute) el.setAttribute('aria-invalid', invalid ? 'true' : 'false');
+  }
+
+  function initWaitlist() {
+    var form = document.getElementById('waitlist-form');
+    if (!form) return;
+    var contact = document.getElementById('wl-contact');
+    var eligible = document.getElementById('wl-eligible');
+    var consent = document.getElementById('wl-consent');
+    var status = document.getElementById('waitlist-status');
+    var submitBtn = document.getElementById('wl-submit');
+    if (!contact || !eligible || !consent || !status) return;
+
+    function chosenFeature() {
+      var checked = form.querySelector('input[name="entry.560977628"]:checked');
+      return checked ? checked.value : '';
+    }
+    function radioInputs() {
+      return form.querySelectorAll('input[name="entry.560977628"]');
+    }
+
+    form.addEventListener('submit', function (event) {
+      var result = validateWaitlist({
+        contact: contact.value,
+        eligible: !!eligible.checked,
+        feature: chosenFeature(),
+        consent: !!consent.checked
+      });
+      setError('wl-contact-error', result.errors.contact || '');
+      setError('wl-eligible-error', result.errors.eligible || '');
+      setError('wl-feature-error', result.errors.feature || '');
+      setError('wl-consent-error', result.errors.consent || '');
+      markInvalid(contact, !!result.errors.contact);
+      markInvalid(eligible, !!result.errors.eligible);
+      markInvalid(consent, !!result.errors.consent);
+      var radios = radioInputs();
+      for (var i = 0; i < radios.length; i++) {
+        if (radios[i].classList && radios[i].classList.toggle) radios[i].classList.toggle('is-invalid', !!result.errors.feature);
+      }
+
+      if (!result.ok) {
+        if (event && event.preventDefault) event.preventDefault();
+        status.textContent = 'Please fix the highlighted fields.';
+        status.className = 'form-status is-error';
+        status.setAttribute('data-state', 'error');
+        if (result.errors.contact) { if (contact.focus) contact.focus(); }
+        else if (result.errors.eligible) { if (eligible.focus) eligible.focus(); }
+        else if (result.errors.feature) { if (radios[0] && radios[0].focus) radios[0].focus(); }
+        else if (consent.focus) consent.focus();
+        return;
+      }
+      // Valid: let the native POST go to the Google Form formResponse via the hidden iframe (gformSink).
+      status.textContent = 'Thanks — you are on the waitlist. We will only contact you about CCS Radar early access.';
+      status.className = 'form-status is-success';
+      status.setAttribute('data-state', 'submitted');
+      if (submitBtn) {
+        submitBtn.disabled = true;
+        submitBtn.textContent = 'Request received';
+      }
+    });
+
+    form.addEventListener('reset', function () {
+      setError('wl-contact-error', '');
+      setError('wl-eligible-error', '');
+      setError('wl-feature-error', '');
+      setError('wl-consent-error', '');
+      markInvalid(contact, false);
+      markInvalid(eligible, false);
+      markInvalid(consent, false);
+      var radios = radioInputs();
+      for (var i = 0; i < radios.length; i++) {
+        if (radios[i].classList && radios[i].classList.remove) radios[i].classList.remove('is-invalid');
+      }
+      status.textContent = '';
+      status.className = 'form-status';
+      status.setAttribute('data-state', '');
+      if (submitBtn) {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Request waitlist access';
+      }
+    });
+  }
+
+  function renderChecklist() {
+    var input = document.getElementById('demo-rules');
+    var list = buildChecklist(input ? input.value : '');
+    for (var idx = 0; idx < 3; idx++) {
+      var n = idx + 1;
+      var row = document.getElementById('demo-row-' + n);
+      var verdict = document.getElementById('demo-verdict-' + n);
+      var rule = document.getElementById('demo-rule-' + n);
+      var reason = document.getElementById('demo-reason-' + n);
+      if (!row || !verdict || !rule || !reason) continue;
+      if (idx < list.length) {
+        row.hidden = false;
+        row.className = 'check-row ' + list[idx].check.tone;
+        verdict.textContent = list[idx].check.verdict;
+        verdict.className = 'verdict ' + list[idx].check.tone;
+        rule.textContent = list[idx].rule;
+        reason.textContent = list[idx].check.reason;
+      } else if (idx === 0) {
+        row.hidden = false;
+        row.className = 'check-row';
+        verdict.textContent = '\u2014';
+        verdict.className = 'verdict';
+        rule.textContent = 'Your playbook is empty';
+        reason.textContent = 'Add at least one rule line above to see an illustrative checklist card.';
+      } else {
+        row.hidden = true;
+      }
+    }
+  }
+
+  function initDemo() {
+    var run = document.getElementById('demo-run');
+    var input = document.getElementById('demo-rules');
+    if (!run || !input) return;
+    run.addEventListener('click', renderChecklist);
+    input.addEventListener('input', renderChecklist);
+    renderChecklist();
+  }
+
+  function boot() {
+    initWaitlist();
+    initDemo();
+  }
+
+  var api = {
+    validateWaitlist: validateWaitlist,
+    classifyRule: classifyRule,
+    buildChecklist: buildChecklist,
+    renderChecklist: renderChecklist,
+    boot: boot
+  };
+  if (typeof window !== 'undefined') window.CCSRadar = api;
+  if (typeof module !== 'undefined' && module.exports) module.exports = api;
+
+  if (typeof document !== 'undefined') {
+    if (document.readyState === 'loading') {
+      document.addEventListener('DOMContentLoaded', boot);
+    } else {
+      boot();
+    }
+  }
+})();
+</script>
+</body>
+</html>
