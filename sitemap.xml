@@ -904,4 +904,10 @@
     <xhtml:link rel="alternate" hreflang="en" href="https://radical009.github.io/koreandreammaker/tools/ccs-radar.html" />
     <xhtml:link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/tools/ccs-radar.html" />
   </url>
+  <url>
+    <loc>https://radical009.github.io/koreandreammaker/tools/compound-planner/</loc>
+    <lastmod>2026-12-23</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.8</priority>
+  </url>
 </urlset>

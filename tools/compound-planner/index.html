@@ -1,0 +1,2295 @@
+<!DOCTYPE html>
+<html lang="ko" data-wide>
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#F5F6F8" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
+<meta name="description" content="Free CCS Freedom Compound Plan Builder: enter a start amount, days, daily target % and start date to get a day-by-day compound plan table, per-trade target calculator and an offline PDF. 한국어 · English · Español · Português · 简体中文. Educational calculator only — not investment advice.">
+<title>CCS Freedom Compound Plan Builder — Free Daily Compound Interest Calculator &amp; PDF (KO · EN · ES · PT · 简体中文)</title>
+<link rel="canonical" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/">
+<meta name="robots" content="index, follow">
+<meta property="og:type" content="website">
+<meta property="og:title" content="CCS Freedom Compound Plan Builder — Free Daily Compound Calculator">
+<meta property="og:description" content="Day-by-day compound plan table, per-trade target calculator and an offline PDF. 5 languages: KO · EN · ES · PT · 简体中文. Educational calculator only; not investment advice.">
+<meta property="og:url" content="https://radical009.github.io/koreandreammaker/tools/compound-planner/">
+<meta name="twitter:card" content="summary">
+<meta name="google-adsense-account" content="ca-pub-5799281973729527">
+<script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5799281973729527" crossorigin="anonymous"></script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CCS Freedom Compound Plan Builder","url":"https://radical009.github.io/koreandreammaker/tools/compound-planner/","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":["ko","en","es","pt","zh-CN"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free day-by-day compound plan calculator with an offline PDF export. Five languages: Korean, English, Spanish, Portuguese and Simplified Chinese. Educational calculator only — not investment advice, no profit is guaranteed."}</script>
+<style>
+  :root {
+    color-scheme: light dark;
+    --ground: #F5F6F8;
+    --card: #FFFFFF;
+    --fill: #F3F4F6;
+    --text: #111214;
+    --quiet: #6B7078;
+    --key: #000000;
+    --on-key: #FFFFFF;
+    --gold: #D99A00;
+    --gold-text: #7A5800;
+    --gold-ink: #1A1400;
+    --gold-soft: rgba(217, 154, 0, .10);
+  }
+  @media (prefers-color-scheme: dark) {
+    :root {
+      --ground: #101114;
+      --card: #1B1D22;
+      --fill: rgb(255 255 255 / .07);
+      --text: #F4F5F7;
+      --quiet: #B6BAC4;
+      --key: #F4F5F7;
+      --on-key: #111214;
+      --gold: #F5C542;
+      --gold-text: #F5C542;
+      --gold-ink: #1A1500;
+      --gold-soft: rgba(245, 197, 66, .13);
+    }
+  }
+
+  *, *::before, *::after { box-sizing: border-box; }
+  html { -webkit-text-size-adjust: 100%; }
+  body {
+    margin: 0;
+    background: var(--ground);
+    color: var(--text);
+    font-family: Pretendard, system-ui, -apple-system, sans-serif;
+    font-size: 15px;
+    line-height: 1.5;
+    font-variant-numeric: tabular-nums;
+    word-break: keep-all;
+    overflow-wrap: break-word;
+    -webkit-tap-highlight-color: transparent;
+    -webkit-font-smoothing: antialiased;
+  }
+  body.modal-open { overflow: hidden; }
+  h1, h2, p, dl, dd, dt { margin: 0; }
+  button {
+    font: inherit; color: inherit; background: none; border: 0; padding: 0;
+    -webkit-appearance: none; appearance: none; cursor: pointer;
+  }
+  input, select { font: inherit; color: inherit; }
+  :focus-visible { outline: 3px solid var(--key); outline-offset: 2px; border-radius: 10px; }
+  [hidden] { display: none !important; }
+  .glyph { width: 18px; height: 18px; flex: none; }
+  .quiet { color: var(--quiet); font-weight: 500; }
+
+  .wrap {
+    max-width: 760px;
+    margin: 0 auto;
+    padding: 12px 16px calc(32px + env(safe-area-inset-bottom));
+    display: grid;
+    gap: 14px;
+  }
+  .wrap > * { min-width: 0; }
+  .col-left, .col-right { display: grid; gap: 14px; min-width: 0; }
+
+  @media (min-width: 880px) {
+    .wrap { max-width: 1080px; grid-template-columns: 420px minmax(0, 1fr); column-gap: 18px; align-items: start; }
+    .head, .foot, .print-only { grid-column: 1 / -1; }
+  }
+  @media (min-width: 880px) and (min-height: 700px) {
+    .col-left { position: sticky; top: 14px; }
+  }
+
+  /* ---------- header ---------- */
+  .head { padding: 6px 2px 0; display: grid; gap: 6px; }
+  .head h1 { font-size: 22px; font-weight: 800; letter-spacing: -.02em; line-height: 1.25; text-wrap: balance; }
+  .head-sub { display: flex; align-items: center; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+  .head-sub p { font-size: 13px; color: var(--quiet); }
+  .head-actions { display: flex; gap: 6px; flex-wrap: wrap; }
+  .mini-btn {
+    display: inline-flex; align-items: center; gap: 5px; min-height: 44px; padding: 0 12px;
+    border-radius: 999px; background: var(--fill); color: var(--text);
+    font-size: 12.5px; font-weight: 700; white-space: nowrap;
+    transition: transform .12s ease-out;
+  }
+  .mini-btn:active { transform: scale(.96); }
+  .mini-btn .glyph { width: 16px; height: 16px; }
+  .cur-badge {
+    display: inline-flex; align-items: center; justify-content: center;
+    min-width: 22px; padding: 1px 6px; border-radius: 999px;
+    background: var(--gold-soft); color: var(--gold-text); font-size: 12px; font-weight: 800;
+  }
+  .lang-wrap { gap: 5px; cursor: pointer; }
+  .lang-wrap .lang-cap { font-size: 12px; font-weight: 700; color: var(--quiet); }
+  .lang-wrap select {
+    border: 0; outline: 0; background: transparent; color: var(--text);
+    font-size: 13px; font-weight: 800; padding: 0 2px; min-height: 44px; cursor: pointer;
+    -webkit-appearance: none; appearance: none;
+  }
+  .lang-wrap:focus-within { box-shadow: 0 0 0 2px var(--key); }
+
+  /* ---------- cards ---------- */
+  .card { background: var(--card); border-radius: 20px; padding: 16px; display: grid; gap: 14px; min-width: 0; }
+  .card-sub { font-size: 12.5px; color: var(--quiet); line-height: 1.45; }
+
+  /* ---------- plan settings ---------- */
+  .plan-card { padding: 14px; gap: 10px; }
+  .seg { display: grid; gap: 6px; }
+  .seg-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .seg-btn {
+    min-height: 44px; padding: 0 4px; border-radius: 999px;
+    background: var(--fill); color: var(--text);
+    font-size: 14px; font-weight: 600; white-space: nowrap;
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+  }
+  .seg-3 .seg-btn { font-size: 13.5px; background: var(--card); }
+  .seg-btn:active { transform: scale(.96); }
+  .seg-btn.is-on { background: var(--key); color: var(--on-key); font-weight: 700; }
+
+  .fields { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 10px 8px; }
+  .field { display: grid; gap: 4px; min-width: 0; }
+  .f-label { font-size: 12px; font-weight: 600; color: var(--quiet); line-height: 1.3; }
+  .f-box {
+    display: flex; align-items: center; gap: 4px; min-height: 44px; min-width: 0;
+    padding: 0 10px; border-radius: 12px; background: var(--fill);
+  }
+  .f-box:focus-within { box-shadow: 0 0 0 2px var(--key); }
+  .f-box input {
+    flex: 1; min-width: 0; width: 100%; border: 0; outline: 0; background: transparent;
+    padding: 10px 0; font-size: 16px; font-weight: 700; text-align: right;
+    font-variant-numeric: tabular-nums;
+  }
+  .f-box input:focus-visible { outline: none; }
+  .f-box .cur, .f-box .unit { flex: none; color: var(--quiet); font-weight: 600; font-size: 12.5px; }
+  .f-box input[type=number] { -moz-appearance: textfield; appearance: textfield; }
+  .f-box input[type=number]::-webkit-outer-spin-button,
+  .f-box input[type=number]::-webkit-inner-spin-button { -webkit-appearance: none; margin: 0; }
+  .f-box input[type=date] {
+    text-align: left; font-weight: 600; -webkit-appearance: none; appearance: none; min-height: 42px;
+  }
+  .f-box input[type=date]::-webkit-calendar-picker-indicator { opacity: .55; }
+
+  /* ---------- hero ---------- */
+  .hero-body { display: grid; gap: 12px; min-width: 0; }
+  .hero-top { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .day-chip {
+    display: inline-flex; align-items: center; min-height: 30px; padding: 3px 12px;
+    border-radius: 999px; background: var(--gold-soft); color: var(--gold-text);
+    font-size: 13px; font-weight: 800; letter-spacing: .01em; white-space: nowrap;
+  }
+  .hero-progress { font-size: 12.5px; color: var(--quiet); font-weight: 500; white-space: nowrap; }
+
+  .goal { display: grid; gap: 2px; }
+  .goal-label { font-size: 13px; font-weight: 600; color: var(--quiet); }
+  .goal-num {
+    font-size: clamp(32px, 9vw, 40px); font-weight: 800; line-height: 1.08;
+    letter-spacing: -.02em; font-variant-numeric: tabular-nums;
+  }
+
+  .stat-row { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .stat-row dt { font-size: 12.5px; color: var(--quiet); }
+  .stat-row dd { font-size: 17px; font-weight: 700; letter-spacing: -.01em; margin-top: 1px; }
+
+  .hero-note { font-size: 12.5px; color: var(--quiet); margin-top: -6px; }
+
+  .calc { background: var(--fill); border-radius: 12px; padding: 12px; display: grid; gap: 10px; min-width: 0; }
+  .block-title { font-size: 13px; font-weight: 700; line-height: 1.4; }
+  .block-title span { font-weight: 500; font-size: 12px; color: var(--quiet); }
+  .calc-out { display: grid; grid-template-columns: 1fr 1fr; gap: 10px; }
+  .calc-out dt { font-size: 12px; color: var(--quiet); }
+  .calc-out dd { font-size: 20px; font-weight: 800; letter-spacing: -.01em; line-height: 1.25; }
+
+  .log { background: var(--fill); border-radius: 12px; padding: 12px; display: grid; gap: 10px; min-width: 0; }
+  .log-row { display: flex; justify-content: space-between; align-items: center; gap: 10px; min-width: 0; }
+  .log-info { display: grid; gap: 1px; min-width: 0; }
+  .log-label { font-size: 14px; font-weight: 700; }
+  .log-sub { font-size: 12px; color: var(--quiet); line-height: 1.4; }
+  .log-sub.is-ok { color: var(--gold-text); font-weight: 700; }
+
+  .stepper { display: flex; align-items: center; gap: 4px; flex: none; }
+  .step {
+    width: 44px; height: 44px; border-radius: 50%; background: var(--card);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .12s ease-out;
+  }
+  .step:active { transform: scale(.92); }
+  .step .glyph { width: 20px; height: 20px; }
+  .step-count { min-width: 44px; text-align: center; font-size: 22px; font-weight: 800; letter-spacing: -.01em; line-height: 1; }
+  .step-count .unit { font-size: 13px; font-weight: 600; color: var(--quiet); margin-left: 1px; }
+
+  .pnl-row .log-label { flex: none; }
+  .pnl-row .money-field { flex: 0 1 150px; background: var(--card); }
+  .money-field {
+    flex: 1; min-width: 0; min-height: 44px; padding: 0 12px;
+    display: flex; align-items: center; gap: 4px;
+    background: var(--fill); border-radius: 12px;
+  }
+  .money-field:focus-within { box-shadow: 0 0 0 2px var(--key); }
+  .money-field .cur { color: var(--quiet); font-weight: 700; }
+  .money-field input {
+    flex: 1; min-width: 0; border: 0; outline: 0; background: transparent;
+    padding: 10px 0; font-size: 16px; font-weight: 600;
+  }
+  .money-field input:focus-visible { outline: none; }
+  .money-field input::placeholder { color: var(--quiet); font-weight: 500; opacity: 1; }
+
+  .stamp-btn {
+    display: flex; align-items: center; justify-content: center; gap: 8px;
+    width: 100%; min-height: 54px; padding: 0 16px; border-radius: 999px;
+    background: var(--gold); color: var(--gold-ink);
+    font-size: 17px; font-weight: 800; letter-spacing: -.01em;
+    transition: transform .12s ease-out, opacity .15s ease-out;
+  }
+  .stamp-btn:active { transform: scale(.97); opacity: .92; }
+  .stamp-btn .glyph { width: 20px; height: 20px; }
+
+  /* ---------- table card ---------- */
+  .table-card { gap: 12px; padding-bottom: 10px; }
+  .sec-head { display: flex; justify-content: space-between; align-items: flex-start; gap: 10px; }
+  .sec-head h2 { font-size: 17px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; }
+  .ghost-btn {
+    display: inline-flex; align-items: center; justify-content: center; flex: none;
+    min-height: 44px; padding: 0 14px; border-radius: 999px; background: var(--fill);
+    font-size: 13px; font-weight: 700; color: var(--gold-text); white-space: nowrap;
+    transition: transform .12s ease-out;
+  }
+  .ghost-btn:active { transform: scale(.96); }
+
+  .period { display: flex; flex-wrap: wrap; align-items: baseline; gap: 2px 8px; line-height: 1.3; margin-top: -4px; }
+  .period-range { font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+  .period-days { font-size: 13px; font-weight: 600; color: var(--quiet); }
+
+  .filters { display: flex; gap: 8px; align-items: center; min-width: 0; }
+  .pills { display: flex; gap: 6px; flex: none; }
+  .pill {
+    min-height: 44px; padding: 0 13px; border-radius: 999px; background: var(--fill);
+    font-size: 13.5px; font-weight: 600; color: var(--text); white-space: nowrap;
+    transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+  }
+  .pill:active { transform: scale(.96); }
+  .pill.is-on { background: var(--key); color: var(--on-key); font-weight: 700; }
+
+  .jump { position: relative; flex: 1; min-width: 0; display: flex; }
+  .jump select {
+    width: 100%; min-width: 0; height: 44px; border: 0; background: var(--fill);
+    border-radius: 999px; padding: 0 30px 0 12px;
+    font-size: 13px; font-weight: 600; color: var(--text);
+    -webkit-appearance: none; appearance: none; text-overflow: ellipsis;
+  }
+  .jump .glyph {
+    position: absolute; right: 10px; top: 50%; transform: translateY(-50%);
+    width: 16px; height: 16px; color: var(--quiet); pointer-events: none;
+  }
+
+  .thead {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; gap: 12px;
+    padding: 0 10px; font-size: 12px; color: var(--quiet); line-height: 1.3;
+  }
+  .thead span:nth-child(2) { text-align: right; }
+
+  .rows { display: grid; min-width: 0; margin: 0 -6px; }
+  .row {
+    display: grid; grid-template-columns: minmax(0, 1fr) auto 28px; gap: 12px;
+    align-items: center; width: 100%; min-height: 56px; padding: 7px 10px;
+    border-radius: 14px; background: transparent; text-align: left;
+    transition: background-color .15s ease-out, transform .12s ease-out;
+  }
+  .row:active { transform: scale(.99); background: var(--fill); }
+  .row.today { background: var(--gold-soft); }
+  .row-l, .row-r { display: grid; gap: 1px; min-width: 0; }
+  .row-r { text-align: right; }
+  .row-title { font-size: 15px; font-weight: 700; line-height: 1.3; display: flex; align-items: center; gap: 6px; flex-wrap: wrap; }
+  .row-date { font-size: 12.5px; font-weight: 500; color: var(--quiet); }
+  .row-bal { font-size: 15px; font-weight: 700; line-height: 1.3; }
+  .row-sub { font-size: 12.5px; color: var(--quiet); line-height: 1.3; }
+  .d-short { display: none; }
+  @media (max-width: 479px) {
+    .row .d-full { display: none; }
+    .row .d-short { display: inline; }
+  }
+  .today-tag {
+    font-size: 11px; font-weight: 800; color: var(--gold-text); background: var(--card);
+    padding: 2px 7px; border-radius: 999px; line-height: 1.25; white-space: nowrap;
+  }
+
+  .stamp {
+    width: 28px; height: 28px; border-radius: 50%; border: 1.5px solid var(--quiet);
+    display: flex; align-items: center; justify-content: center;
+    color: var(--gold-ink); justify-self: end;
+    transition: background-color .15s ease-out, border-color .15s ease-out;
+  }
+  .stamp .glyph { width: 16px; height: 16px; opacity: 0; }
+  .row.done .stamp { background: var(--gold); border-color: var(--gold); }
+  .row.done .stamp .glyph { opacity: 1; }
+  .row.pop .stamp { animation: stampPop .24s ease-out; }
+  @keyframes stampPop {
+    0% { transform: scale(1); }
+    50% { transform: scale(1.22); }
+    100% { transform: scale(1); }
+  }
+
+  /* ---------- public trading tool: referral card + ad slot ---------- */
+  .ref-card { grid-column: 1 / -1; gap: 8px; border: 1px solid var(--gold); }
+  .ref-kicker { font-size: 11px; font-weight: 800; letter-spacing: .1em; text-transform: uppercase; color: var(--gold-text); }
+  .ref-title { font-size: 18px; font-weight: 800; letter-spacing: -.01em; line-height: 1.3; }
+  .ref-elig { font-size: 12.5px; font-weight: 700; color: var(--gold-text); background: var(--gold-soft); border-radius: 10px; padding: 8px 10px; line-height: 1.45; }
+  .ref-cta { display: flex; flex-wrap: wrap; gap: 8px; }
+  .ref-btn { display: inline-flex; align-items: center; justify-content: center; min-height: 46px; padding: 0 16px; border-radius: 999px; background: var(--gold); color: var(--gold-ink); font-size: 14px; font-weight: 800; text-decoration: none; }
+  .ref-btn:active { transform: scale(.97); }
+  .ref-note { font-size: 11.5px; color: var(--quiet); line-height: 1.5; }
+  .ad-slot { grid-column: 1 / -1; display: grid; gap: 4px; padding: 4px 0 0; min-height: 90px; }
+  .ad-label { font-size: 10.5px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; color: var(--quiet); }
+  .foot-links a { color: var(--gold-text); font-weight: 700; text-decoration: none; }
+  .foot-links a:hover { text-decoration: underline; }
+
+  /* ---------- footer ---------- */
+  .foot { font-size: 12px; color: var(--quiet); padding: 2px 4px 0; display: grid; gap: 2px; line-height: 1.55; }
+  .foot sup { font-size: 10px; }
+
+  /* ---------- toast & stamp fx ---------- */
+  .toast {
+    position: fixed; left: 50%; bottom: calc(20px + env(safe-area-inset-bottom));
+    transform: translate(-50%, 10px); z-index: 60;
+    background: var(--text); color: var(--ground);
+    padding: 10px 16px; border-radius: 999px; font-size: 13.5px; font-weight: 700;
+    white-space: nowrap; opacity: 0; pointer-events: none;
+    transition: opacity .18s ease-out, transform .18s ease-out;
+  }
+  .toast.is-on { opacity: 1; transform: translate(-50%, 0); }
+
+  .stamp-fx {
+    position: fixed; left: 50%; top: 42%; z-index: 70;
+    width: 92px; height: 92px; border-radius: 50%;
+    background: var(--gold); color: var(--gold-ink);
+    display: flex; align-items: center; justify-content: center;
+    pointer-events: none; opacity: 0; transform: translate(-50%, -50%) scale(1.5);
+  }
+  .stamp-fx .glyph { width: 46px; height: 46px; }
+  .stamp-fx.is-on { animation: stampFx .55s ease-out; }
+  @keyframes stampFx {
+    0% { opacity: 0; transform: translate(-50%, -50%) scale(1.5); }
+    28% { opacity: 1; transform: translate(-50%, -50%) scale(.94); }
+    48% { opacity: 1; transform: translate(-50%, -50%) scale(1); }
+    100% { opacity: 0; transform: translate(-50%, -50%) scale(1) translateY(-16px); }
+  }
+
+  /* ---------- currency sheet ---------- */
+  .modal { position: fixed; inset: 0; z-index: 50; display: flex; align-items: flex-end; justify-content: center; }
+  .modal-backdrop { position: absolute; inset: 0; background: rgba(0, 0, 0, .45); }
+  .sheet {
+    position: relative; width: 100%; max-width: 480px; max-height: 88vh; overflow: auto;
+    background: var(--card); border-radius: 24px 24px 0 0;
+    padding: 16px 16px calc(16px + env(safe-area-inset-bottom));
+    display: grid; gap: 14px; box-shadow: 0 8px 28px rgb(0 0 0 / .14);
+  }
+  @media (min-width: 600px) { .modal { align-items: center; } .sheet { border-radius: 24px; } }
+  .sheet-head { display: flex; justify-content: space-between; align-items: center; gap: 10px; }
+  .sheet-head h2 { font-size: 18px; font-weight: 800; letter-spacing: -.01em; }
+  .sheet-close {
+    width: 44px; height: 44px; border-radius: 50%; background: var(--fill);
+    display: flex; align-items: center; justify-content: center;
+    transition: transform .12s ease-out;
+  }
+  .sheet-close:active { transform: scale(.94); }
+  .group-label { font-size: 12.5px; font-weight: 700; color: var(--quiet); margin-bottom: 6px; }
+  .chips { display: grid; gap: 6px; }
+  .chips-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+  .chip {
+    min-height: 44px; border-radius: 999px; background: var(--fill);
+    font-size: 15px; font-weight: 700; display: flex; align-items: center; justify-content: center;
+    transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+  }
+  .chip:active { transform: scale(.96); }
+  .chip.is-on { background: var(--key); color: var(--on-key); }
+  .forms { display: grid; gap: 6px; }
+  .form-opt {
+    display: flex; justify-content: space-between; align-items: center; gap: 10px;
+    min-height: 48px; padding: 0 14px; border-radius: 14px; background: var(--fill); text-align: left;
+    transition: transform .12s ease-out, background-color .15s ease-out, color .15s ease-out;
+  }
+  .form-opt:active { transform: scale(.99); }
+  .form-opt.is-on { background: var(--key); color: var(--on-key); }
+  .form-name { font-size: 14.5px; font-weight: 700; font-variant-numeric: tabular-nums; }
+  .form-ex { font-size: 12.5px; font-weight: 600; color: var(--quiet); }
+  .form-opt.is-on .form-ex { color: var(--on-key); opacity: .78; }
+  .preview { background: var(--fill); border-radius: 14px; padding: 12px 14px; display: grid; gap: 2px; }
+  .preview-label { font-size: 12px; color: var(--quiet); font-weight: 600; }
+  .preview-num { font-size: 26px; font-weight: 800; letter-spacing: -.01em; color: var(--gold-text); font-variant-numeric: tabular-nums; }
+  .preview-sub { font-size: 13px; color: var(--quiet); font-weight: 600; font-variant-numeric: tabular-nums; }
+  .done-btn {
+    min-height: 50px; border-radius: 999px; background: var(--key); color: var(--on-key);
+    font-size: 16px; font-weight: 800; transition: transform .12s ease-out;
+  }
+  .done-btn:active { transform: scale(.98); }
+
+  /* ---------- print (view-only link on desktop) ---------- */
+  .print-only { display: none; }
+  @media print {
+    @page { margin: 12mm; }
+    html, body { background: #fff; color: #111; }
+    body { font-size: 11px; }
+    .wrap { display: block; max-width: none; padding: 0; }
+    .no-print, .col-left, .filters, .head-actions, .toast, .stamp-fx, .modal, .foot, .ghost-btn { display: none !important; }
+    .print-only { display: block !important; }
+    .head { padding: 0 0 6px; }
+    .head h1 { font-size: 20px; }
+    .head-sub { display: none; }
+    .card { background: transparent; border-radius: 0; padding: 0; }
+    #printSummary { margin: 6px 0 10px; display: grid; gap: 4px; }
+    .ps-period { font-size: 14px; font-weight: 800; }
+    .ps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 12px; }
+    .ps-grid dt { font-size: 10px; color: #5F646C; }
+    .ps-grid dd { font-size: 12px; font-weight: 700; }
+    .table-card { display: block; }
+    .sec-head { align-items: baseline; margin-bottom: 2px; }
+    .sec-head h2 { font-size: 14px; }
+    .card-sub, .period { font-size: 11px; margin: 0 0 4px; }
+    .period-range { font-size: 14px; }
+    .rows { margin: 0; }
+    .row[hidden] { display: grid !important; }
+    .row {
+      min-height: 0; padding: 2px 2px; border-radius: 0; gap: 6px;
+      grid-template-columns: minmax(0, 1fr) auto 0; break-inside: avoid; transition: none;
+    }
+    .row .stamp, .row .today-tag { display: none; }
+    .row .d-short { display: none !important; }
+    .row .d-full { display: inline !important; }
+    .row.today { background: transparent; }
+    .row-title, .row-bal { font-size: 11px; }
+    .row-sub, .row-date { font-size: 10px; }
+    .thead { grid-template-columns: minmax(0, 1fr) auto 0; padding: 0 2px; font-size: 10px; }
+    .thead span:nth-child(3) { display: none; }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+  }
+</style>
+</head>
+<body>
+<main class="wrap">
+  <header class="head">
+    <h1 id="appTitle">CCS 자유인 복리표 계획 만들기</h1>
+    <div class="head-sub">
+      <p id="appSub">하루 복리 계획표 · 무료 계산기</p>
+      <div class="head-actions no-print">
+        <label class="mini-btn lang-wrap" for="langSel">
+          <span class="lang-cap" id="langLabel">언어</span>
+          <select id="langSel" aria-label="언어 / Language">
+            <option value="ko">한국어</option>
+            <option value="en">English</option>
+            <option value="es">Español</option>
+            <option value="pt">Português</option>
+            <option value="zh">简体中文</option>
+          </select>
+        </label>
+        <button type="button" class="mini-btn" id="openCur" aria-haspopup="dialog" aria-controls="curModal">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-settings"></use></svg><span id="curBtnLabel">통화 · 숫자 표기</span><span class="cur-badge" id="curBadge">$</span>
+        </button>
+        <button type="button" class="mini-btn" id="pdfBtn">
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-download"></use></svg><span id="pdfBtnLabel">PDF 저장</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <section class="print-only" id="printSummary" aria-hidden="true"></section>
+
+  <div class="col-left">
+    <section class="card plan-card no-print" id="planCard" aria-label="계획 설정">
+      <div class="fields">
+        <label class="field">
+          <span class="f-label"><span id="lblStart">시작 금액</span> (<span class="sym">$</span>)</span>
+          <span class="f-box"><span class="cur sym" aria-hidden="true">$</span><input type="number" id="inStart" inputmode="decimal" min="1" max="1000000000" step="1" aria-label="시작 금액"></span>
+        </label>
+        <label class="field">
+          <span class="f-label" id="lblDays">기간 (일)</span>
+          <span class="f-box"><input type="number" id="inDays" inputmode="numeric" min="1" max="1000" step="1" aria-label="기간 (일)"><span class="unit" id="unitDays">일</span></span>
+        </label>
+        <label class="field">
+          <span class="f-label" id="lblRate">일 목표 수익률 (%)</span>
+          <span class="f-box"><input type="number" id="inRate" inputmode="decimal" min="0.1" max="100" step="0.1" aria-label="일 목표 수익률 (퍼센트)"><span class="unit">%</span></span>
+        </label>
+        <label class="field">
+          <span class="f-label" id="lblRebate">수수료 백 (%)</span>
+          <span class="f-box"><input type="number" id="inRebate" inputmode="decimal" min="0" max="100" step="1" placeholder="0" aria-label="수수료 백 (퍼센트)"><span class="unit">%</span></span>
+        </label>
+        <label class="field">
+          <span class="f-label" id="lblDate">시작 날짜</span>
+          <span class="f-box f-date"><input type="date" id="inDate" aria-label="시작 날짜"></span>
+        </label>
+      </div>
+    </section>
+
+    <section class="card hero-card" id="heroCard" aria-label="오늘의 미션">
+      <div class="hero-body" id="heroBody"></div>
+    </section>
+  </div>
+
+  <div class="col-right">
+    <section class="card table-card" id="tableCard" aria-label="복리 표">
+      <div class="sec-head">
+        <div>
+          <h2 id="tblTitle">365일 복리 표</h2>
+          <p class="card-sub" id="doneMeta">도장 0 / 365 · 완주까지 365일</p>
+        </div>
+        <button type="button" class="ghost-btn no-print" id="goToday">오늘 Day 1</button>
+      </div>
+      <p class="period" id="periodLine"><span class="period-range" id="periodRange">2026-12-23 ~ 2027-12-22</span><span class="period-days" id="periodDays">(365일)</span></p>
+      <div class="filters no-print">
+        <div class="pills" id="filterPills" role="group" aria-label="완료 상태 필터">
+          <button type="button" class="pill is-on" id="pillAll" data-filter="all" aria-pressed="true">전체</button>
+          <button type="button" class="pill" id="pillTodo" data-filter="todo" aria-pressed="false">미완료</button>
+          <button type="button" class="pill" id="pillDone" data-filter="done" aria-pressed="false">완료</button>
+        </div>
+        <div class="jump">
+          <select id="blockSel" aria-label="30일 단위 점프">
+            <option value="0">30일 단위 점프</option>
+          </select>
+          <svg class="glyph" aria-hidden="true"><use href="#glyph-chevron-down"></use></svg>
+        </div>
+      </div>
+      <div class="thead" aria-hidden="true">
+        <span id="thDay">Day · 날짜 · 목표 수익</span>
+        <span id="thBal">목표 잔고 · 누적</span>
+        <span></span>
+      </div>
+      <div class="rows" id="rows" role="group" aria-label="일별 목록"></div>
+    </section>
+  </div>
+
+  <section class="card ref-card no-print" id="referralCard" hidden aria-label="Crypfine global referral">
+    <p class="ref-kicker" id="refKicker">GLOBAL · CRYPFINE</p>
+    <h2 class="ref-title" id="refTitle"></h2>
+    <p class="card-sub" id="refBody"></p>
+    <p class="ref-elig" id="refElig"></p>
+    <div class="ref-cta"><a class="ref-btn" id="refBtn" href="https://bit.ly/4k5vH9b" target="_blank" rel="sponsored noopener"></a></div>
+    <p class="ref-note" id="refNote"></p>
+  </section>
+
+  <footer class="foot">
+    <p><span id="foot1a">목표 잔고 = 시작 금액 × (1 + 일 수익률)</span><sup id="foot1sup">일차</sup><span id="foot1b"> · 하루 수익 = 전일 잔고 × 일 수익률</span></p>
+    <p id="foot2">건당 수익 = 잔고 × 마진 2% × TP% − 명목(마진 × 50X) × 시장가 왕복 0.12% × (1 − 수수료 백 ÷ 100)</p>
+    <p id="footDisclaimer">교육·참고용 계산기입니다. 투자 자문이나 매매 권유가 아니며 수익을 보장하지 않습니다. 레버리지 선물 거래에는 큰 손실 위험이 따르며, 표시된 수치는 입력값으로 계산한 가상의 결과입니다.</p>
+    <p class="foot-links"><a id="footHub" href="../../hub/"></a></p>
+  </footer>
+
+  <section class="ad-slot no-print" id="adSlot" aria-label="Advertisement">
+    <p class="ad-label" id="adLabel">Advertisement</p>
+    <ins class="adsbygoogle"
+         style="display:block"
+         data-ad-client="ca-pub-5799281973729527"
+         data-ad-format="auto"
+         data-full-width-responsive="true"></ins>
+    <script>(adsbygoogle = window.adsbygoogle || []).push({});</script>
+  </section>
+</main>
+
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+<div class="stamp-fx" id="stampFx" aria-hidden="true"><svg class="glyph"><use href="#glyph-check"></use></svg></div>
+
+<div class="modal" id="curModal" hidden>
+  <div class="modal-backdrop" data-close-modal></div>
+  <section class="sheet" id="curSheet" role="dialog" aria-modal="true" aria-labelledby="curModalTitle" tabindex="-1">
+    <div class="sheet-head">
+      <h2 id="curModalTitle">통화 · 숫자 표기</h2>
+      <button type="button" class="sheet-close" id="closeCurBtn" data-close-modal aria-label="닫기"><svg class="glyph" aria-hidden="true"><use href="#glyph-x"></use></svg></button>
+    </div>
+    <div>
+      <p class="group-label" id="lblSymGroup">기호 · Symbol</p>
+      <div class="chips chips-4" id="symChips" role="group" aria-label="통화 기호">
+        <button type="button" class="chip" data-sym="auto" aria-pressed="false">Auto</button>
+        <button type="button" class="chip" data-sym="$" aria-pressed="false">$</button>
+        <button type="button" class="chip" data-sym="₩" aria-pressed="false">₩</button>
+        <button type="button" class="chip" data-sym="€" aria-pressed="false">€</button>
+        <button type="button" class="chip" data-sym="¥" aria-pressed="false">¥</button>
+        <button type="button" class="chip" data-sym="円" aria-pressed="false">円</button>
+        <button type="button" class="chip" data-sym="元" aria-pressed="false">元</button>
+        <button type="button" class="chip" data-sym="£" aria-pressed="false">£</button>
+      </div>
+    </div>
+    <div>
+      <p class="group-label" id="lblFormGroup">표기 형식 · Form</p>
+      <div class="forms" id="formList" role="radiogroup" aria-label="숫자 표기 형식">
+        <button type="button" class="form-opt" role="radio" aria-checked="false" data-form="auto"><span class="form-name">Auto</span><span class="form-ex">1,234,567</span></button>
+        <button type="button" class="form-opt" role="radio" aria-checked="false" data-form="comma"><span class="form-name">1,234,567</span><span class="form-ex" id="formExComma">쉼표 · 점 소수</span></button>
+        <button type="button" class="form-opt" role="radio" aria-checked="false" data-form="dot"><span class="form-name">1.234.567</span><span class="form-ex" id="formExDot">점 · 쉼표 소수</span></button>
+        <button type="button" class="form-opt" role="radio" aria-checked="false" data-form="space"><span class="form-name">1 234 567</span><span class="form-ex" id="formExSpace">공백 · 쉼표 소수</span></button>
+        <button type="button" class="form-opt" role="radio" aria-checked="false" data-form="indian"><span class="form-name">12,34,567</span><span class="form-ex" id="formExIndian">인도식 · 점 소수</span></button>
+      </div>
+    </div>
+    <div class="preview" aria-live="polite">
+      <p class="preview-label" id="previewLabel">미리보기</p>
+      <p class="preview-num" id="previewNum">$1,234,567</p>
+      <p class="preview-sub" id="previewSub">$1,234,567.89</p>
+    </div>
+    <button type="button" class="done-btn" id="doneModalBtn" data-close-modal>완료</button>
+  </section>
+</div>
+
+<script>
+(function () {
+  'use strict';
+
+  /* ================= constants ================= */
+  var MIN_DAYS = 1, MAX_DAYS = 1000;
+  var TPS = [10, 12.5, 15];
+  var SYMBOLS = ['auto', '$', '₩', '€', '¥', '円', '元', '£'];
+  var FORMS = ['auto', 'comma', 'dot', 'space', 'indian'];
+  var MARGIN = 0.02;       /* 마진 2% */
+  var LEVERAGE = 50;       /* 50X CROSS → 명목 = 마진 × 50 = 잔고 */
+  var FEE_ROUND = 0.0012;  /* 시장가 왕복 0.12% */
+  var PDF_FONT = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
+
+  /* ================= languages ================= */
+  var LANGS = ['ko', 'en', 'es', 'pt', 'zh'];
+  var LANG_HTML = { ko: 'ko', en: 'en', es: 'es', pt: 'pt', zh: 'zh-CN' };
+  var I18N = {
+    ko: {
+      appTitle: 'CCS 자유인 복리표 계획 만들기',
+      subtitle: '하루 복리 계획표 · 무료 계산기',
+      langLabel: '언어',
+      btnCurrency: '통화 · 숫자 표기',
+      btnPdf: 'PDF 저장',
+      lblStart: '시작 금액',
+      lblDays: '기간 (일)',
+      unitDays: '일',
+      lblRate: '일 목표 수익률 (%)',
+      lblRebate: '수수료 백 (%)',
+      lblDate: '시작 날짜',
+      filterAll: '전체',
+      filterTodo: '미완료',
+      filterDone: '완료',
+      jumpDefault: '30일 단위 점프',
+      thDay: 'Day · 날짜 · 목표 수익',
+      thBal: '목표 잔고 · 누적',
+      foot1a: '목표 잔고 = 시작 금액 × (1 + 일 수익률)',
+      foot1sup: '일차',
+      foot1b: ' · 하루 수익 = 전일 잔고 × 일 수익률',
+      foot2: '건당 수익 = 잔고 × 마진 2% × TP% − 명목(마진 × 50X) × 시장가 왕복 0.12% × (1 − 수수료 백 ÷ 100)',
+      modalTitle: '통화 · 숫자 표기',
+      modalSym: '기호 · Symbol',
+      modalForm: '표기 형식 · Form',
+      formCommaEx: '쉼표 · 점 소수',
+      formDotEx: '점 · 쉼표 소수',
+      formSpaceEx: '공백 · 쉼표 소수',
+      formIndianEx: '인도식 · 점 소수',
+      previewLabel: '미리보기',
+      doneBtn: '완료',
+      ariaLang: '언어 / Language',
+      ariaStart: '시작 금액',
+      ariaDays: '기간 (일)',
+      ariaRate: '일 목표 수익률 (퍼센트)',
+      ariaRebate: '수수료 백 (퍼센트)',
+      ariaDate: '시작 날짜',
+      ariaPlan: '계획 설정',
+      ariaHero: '오늘의 미션',
+      ariaTable: '복리 표',
+      ariaFilter: '완료 상태 필터',
+      ariaJump: '30일 단위 점프',
+      ariaRows: '일별 목록',
+      ariaSym: '통화 기호',
+      ariaForm: '숫자 표기 형식',
+      ariaClose: '닫기',
+      ariaTp: 'TP 선택',
+      ariaMinus: '오늘 익절 건수 빼기',
+      ariaPlus: '오늘 익절 건수 더하기',
+      dayChip: 'Day {n} · {date}',
+      dayName: 'Day {n}',
+      blockOpt: 'Day {a}–{b}',
+      stamps: '도장 {done} / {total}',
+      completeChip: '{d} / {t} 완주',
+      finalBalance: '{n}일 완주 최종 잔고',
+      startBal: '시작 잔고',
+      cumReturn: '누적 수익률',
+      completeNote: '{n}일 매일 +{rate}% 복리 완주 — 계획 완성',
+      todayGoal: '오늘 목표 수익',
+      targetBalance: '목표 잔고',
+      projected: '완주 예상 ({n}일)',
+      heroNote: '시작 {start} · 매일 +{rate}% 복리 · 오늘 누적 +{pct}',
+      perTradeTitle: '건당 수익',
+      perTradeNote: '마진 2% · 50X CROSS · 수수료 왕복 0.12%',
+      todayToGoal: '오늘 목표까지',
+      tradesCount: '{n}건',
+      unitTrades: '건',
+      countDone: '목표 {n}건 달성 — 도장 찍어도 좋아',
+      countProgress: '{n}건 중 {c}건 · {left}건 남음',
+      countNeed: '목표까지 {n}건',
+      todayTrades: '오늘 익절 건수',
+      actualPnl: '실제 손익',
+      optional: '(선택)',
+      pnlEmpty: '실제로 번 금액을 적으면 목표와 비교해 줘',
+      pnlOver: '목표 달성 · +{x} 초과',
+      pnlExact: '목표 달성 · 목표와 딱 맞음',
+      pnlRemain: '목표까지 {x} 남음',
+      stampBtn: '오늘 완주 도장 찍기',
+      toastStamp: 'Day {n} 완주 도장! 내일도 +{rate}%',
+      tblTitle: '{n}일 복리 표',
+      doneMeta: '도장 {done} / {total} · 완주까지 {left}일',
+      doneMetaDone: '도장 {done} / {total} · {total}일 완주',
+      goToday: '오늘 Day {n}',
+      periodDays: '({n}일)',
+      rowAria: 'Day {n} · {date} · 목표 수익 +{profit} · 목표 잔고 {bal} · 누적 수익률 +{pct}',
+      todayTag: '오늘',
+      sumRate: '일 목표 수익률',
+      pdfPeriodLabel: '기간',
+      pdfColDay: 'Day',
+      pdfFinal: '완주 예상 잔고',
+      pdfTotalProfit: '총 수익',
+      pdfTitle: 'CCS 자유인 복리표 계획 만들기',
+      pdfFile: 'CCS-자유인-복리표-계획.pdf',
+      pdfPeriod: '{start} ~ {end} · {n}일 · 매일 +{rate}% 복리',
+      pdfColDate: '날짜',
+      pdfColProfit: '목표 수익',
+      pdfColBal: '목표 잔고',
+      pdfColYield: '누적 수익률',
+      pdfGenerated: '생성 {date}',
+      pdfToast: 'PDF 저장 · {n}페이지',
+      pdfError: 'PDF를 만들지 못했어: {msg}',
+      footDisclaimer: '교육·참고용 계산기입니다. 투자 자문이나 매매 권유가 아니며 수익을 보장하지 않습니다. 레버리지 선물 거래에는 큰 손실 위험이 따르며, 표시된 수치는 입력값으로 계산한 가상의 결과입니다.',
+      footHub: '무료 CCS 도구 더 보기 →',
+      refKicker: '글로벌 · CRYPFINE',
+      referTitle: '글로벌 트레이더: Crypfine 거래량 기반 65%+ 수수료 리베이트',
+      referBody: '자격을 갖춘 비거주 글로벌 트레이더는 글로벌 초대 링크(초대 코드: radical009)로 Crypfine에 가입해 거래량 기반 65%+ 수수료 리베이트를 받을 수 있습니다. 리베이트는 지불한 거래 수수료에서 돌려받는 것이며 추가 수익이나 손실 보전이 아닙니다.',
+      referBtn: 'Crypfine 글로벌 초대 링크 열기 (bit.ly/4k5vH9b)',
+      referEligibility: '한국·미국·중국 본토·인도·EU 27개국·태국 외 자격을 갖춘 지역에서만 이용 가능 — KR / US / CN / IN / EU 27 / TH 거주자 불가.',
+      referDisclosure: '추천 공개: 이 링크로 가입하면 당사가 수수료나 리베이트를 받을 수 있습니다. 리베이트 비율과 자격은 거래소 프로그램 약관에 따르며 변경될 수 있습니다.',
+      ariaRef: 'Crypfine 글로벌 추천 — 자격 지역 전용',
+      adLabel: '광고',
+    },
+    en: {
+      appTitle: 'CCS Freedom Compound Plan Builder',
+      subtitle: 'Daily Compound Plan · Free Calculator',
+      langLabel: 'Language',
+      btnCurrency: 'Currency · Number format',
+      btnPdf: 'Save PDF',
+      lblStart: 'Start Amount',
+      lblDays: 'Days',
+      unitDays: 'days',
+      lblRate: 'Daily Target %',
+      lblRebate: 'Fee Rebate %',
+      lblDate: 'Start Date',
+      filterAll: 'All',
+      filterTodo: 'To do',
+      filterDone: 'Done',
+      jumpDefault: 'Jump 30 days',
+      thDay: 'Day · Date · Target Profit',
+      thBal: 'Target Balance · Cumulative',
+      foot1a: 'Target balance = Start amount × (1 + daily rate)',
+      foot1sup: 'day',
+      foot1b: ' · Daily profit = Previous balance × daily rate',
+      foot2: 'Profit per trade = Balance × 2% margin × TP% − Notional (margin × 50X) × 0.12% market round-trip × (1 − fee rebate ÷ 100)',
+      modalTitle: 'Currency · Number format',
+      modalSym: 'Symbol',
+      modalForm: 'Number form',
+      formCommaEx: 'Comma · dot decimal',
+      formDotEx: 'Dot · comma decimal',
+      formSpaceEx: 'Space · comma decimal',
+      formIndianEx: 'Indian · dot decimal',
+      previewLabel: 'Preview',
+      doneBtn: 'Done',
+      ariaLang: 'Language',
+      ariaStart: 'Start Amount',
+      ariaDays: 'Days',
+      ariaRate: 'Daily Target %',
+      ariaRebate: 'Fee Rebate %',
+      ariaDate: 'Start Date',
+      ariaPlan: 'Plan settings',
+      ariaHero: 'Today\'s mission',
+      ariaTable: 'Compound table',
+      ariaFilter: 'Completion filter',
+      ariaJump: 'Jump by 30 days',
+      ariaRows: 'Daily list',
+      ariaSym: 'Currency symbol',
+      ariaForm: 'Number format',
+      ariaClose: 'Close',
+      ariaTp: 'TP selection',
+      ariaMinus: 'Decrease take-profit count',
+      ariaPlus: 'Increase take-profit count',
+      dayChip: 'Day {n} · {date}',
+      dayName: 'Day {n}',
+      blockOpt: 'Day {a}–{b}',
+      stamps: 'Stamps {done} / {total}',
+      completeChip: '{d} / {t} done',
+      finalBalance: 'Final balance after {n} days',
+      startBal: 'Start Balance',
+      cumReturn: 'Cumulative Return',
+      completeNote: '{n} days at +{rate}% daily compounding complete — plan complete',
+      todayGoal: 'Today\'s Target Profit',
+      targetBalance: 'Target Balance',
+      projected: 'Projected ({n} days)',
+      heroNote: 'Start {start} · +{rate}% daily compounding · today +{pct}',
+      perTradeTitle: 'Profit per Trade',
+      perTradeNote: 'Margin 2% · 50X CROSS · Round-trip fee 0.12%',
+      todayToGoal: 'To today\'s target',
+      tradesCount: '{n} trades',
+      unitTrades: ' trades',
+      countDone: 'Reached {n} trades — ready to stamp',
+      countProgress: '{c} of {n} trades · {left} left',
+      countNeed: '{n} trades to target',
+      todayTrades: 'Today\'s Take-Profit Trades',
+      actualPnl: 'Actual P&L',
+      optional: '(optional)',
+      pnlEmpty: 'Enter what you actually made to compare with the target',
+      pnlOver: 'Target reached · +{x} over',
+      pnlExact: 'Target reached · exactly on target',
+      pnlRemain: '{x} left to target',
+      stampBtn: 'Stamp Today\'s Completion',
+      toastStamp: 'Day {n} stamped! +{rate}% again tomorrow',
+      tblTitle: '{n}-Day Compound Table',
+      doneMeta: 'Stamps {done} / {total} · {left} days to finish',
+      doneMetaDone: 'Stamps {done} / {total} · {total}-day plan complete',
+      goToday: 'Today · Day {n}',
+      periodDays: '({n} days)',
+      rowAria: 'Day {n} · {date} · Target profit +{profit} · Target balance {bal} · Cumulative return +{pct}',
+      todayTag: 'Today',
+      sumRate: 'Daily Target',
+      pdfPeriodLabel: 'Period',
+      pdfColDay: 'Day',
+      pdfFinal: 'Projected Final Balance',
+      pdfTotalProfit: 'Total Profit',
+      pdfTitle: 'CCS Freedom Compound Plan Builder',
+      pdfFile: 'CCS-Freedom-Compound-Plan.pdf',
+      pdfPeriod: '{start} ~ {end} · {n} days · +{rate}% daily compounding',
+      pdfColDate: 'Date',
+      pdfColProfit: 'Target Profit',
+      pdfColBal: 'Target Balance',
+      pdfColYield: 'Cum. Return',
+      pdfGenerated: 'Generated {date}',
+      pdfToast: 'PDF saved · {n} pages',
+      pdfError: 'Could not make the PDF: {msg}',
+      footDisclaimer: 'Educational calculator only — not investment advice or a solicitation to trade, and no profit is guaranteed. Leveraged futures trading involves substantial risk of loss. All figures are hypothetical projections calculated from the values you enter; actual results will differ.',
+      footHub: 'More free CCS tools →',
+      refKicker: 'GLOBAL · CRYPFINE',
+      referTitle: 'Global traders: 65%+ volume-based fee rebate on Crypfine',
+      referBody: 'Eligible non-Korean global traders can register on Crypfine through our global invite link (invite code: radical009) and access a volume-based 65%+ fee rebate. The rebate is returned from trading fees paid — it is not extra profit and does not protect against trading losses.',
+      referBtn: 'Open Crypfine global invite (bit.ly/4k5vH9b)',
+      referEligibility: 'Available only in eligible jurisdictions outside South Korea, the United States, Mainland China, India, the EU 27 member states and Thailand — not for residents of KR / US / CN / IN / EU 27 / TH.',
+      referDisclosure: 'Referral disclosure: we may receive a commission or fee rebate when you register through this link. Fee rebate rates and eligibility are subject to the exchange\'s program terms and may change.',
+      ariaRef: 'Crypfine global referral — eligible jurisdictions only',
+      adLabel: 'Advertisement',
+    },
+    es: {
+      appTitle: 'CCS Plan de interés compuesto Libertad',
+      subtitle: 'Plan de interés compuesto diario · Calculadora gratuita',
+      langLabel: 'Idioma',
+      btnCurrency: 'Moneda · Formato numérico',
+      btnPdf: 'Guardar PDF',
+      lblStart: 'Monto inicial',
+      lblDays: 'Días',
+      unitDays: 'días',
+      lblRate: 'Objetivo diario %',
+      lblRebate: 'Reembolso de comisión %',
+      lblDate: 'Fecha de inicio',
+      filterAll: 'Todos',
+      filterTodo: 'Pendientes',
+      filterDone: 'Hechos',
+      jumpDefault: 'Saltar 30 días',
+      thDay: 'Día · Fecha · Ganancia objetivo',
+      thBal: 'Saldo objetivo · Acumulado',
+      foot1a: 'Saldo objetivo = Monto inicial × (1 + tasa diaria)',
+      foot1sup: 'día',
+      foot1b: ' · Ganancia diaria = Saldo del día anterior × tasa diaria',
+      foot2: 'Ganancia por operación = Saldo × margen 2% × TP% − Nocional (margen × 50X) × 0.12% ida y vuelta a mercado × (1 − reembolso ÷ 100)',
+      modalTitle: 'Moneda · Formato numérico',
+      modalSym: 'Símbolo',
+      modalForm: 'Formato numérico',
+      formCommaEx: 'Coma · punto decimal',
+      formDotEx: 'Punto · coma decimal',
+      formSpaceEx: 'Espacio · coma decimal',
+      formIndianEx: 'India · punto decimal',
+      previewLabel: 'Vista previa',
+      doneBtn: 'Listo',
+      ariaLang: 'Idioma',
+      ariaStart: 'Monto inicial',
+      ariaDays: 'Días',
+      ariaRate: 'Objetivo diario (%)',
+      ariaRebate: 'Reembolso de comisión (%)',
+      ariaDate: 'Fecha de inicio',
+      ariaPlan: 'Ajustes del plan',
+      ariaHero: 'Misión de hoy',
+      ariaTable: 'Tabla de interés compuesto',
+      ariaFilter: 'Filtro de completados',
+      ariaJump: 'Saltar de 30 en 30 días',
+      ariaRows: 'Lista diaria',
+      ariaSym: 'Símbolo de moneda',
+      ariaForm: 'Formato numérico',
+      ariaClose: 'Cerrar',
+      ariaTp: 'Elegir TP',
+      ariaMinus: 'Quitar operación de hoy',
+      ariaPlus: 'Añadir operación de hoy',
+      dayChip: 'Día {n} · {date}',
+      dayName: 'Día {n}',
+      blockOpt: 'Día {a}–{b}',
+      stamps: 'Sellos {done} / {total}',
+      completeChip: '{d} / {t} completado',
+      finalBalance: 'Saldo final tras {n} días',
+      startBal: 'Saldo inicial',
+      cumReturn: 'Retorno acumulado',
+      completeNote: '{n} días con +{rate}% diario completados — plan completado',
+      todayGoal: 'Ganancia objetivo de hoy',
+      targetBalance: 'Saldo objetivo',
+      projected: 'Proyección ({n} días)',
+      heroNote: 'Inicio {start} · +{rate}% diario · hoy +{pct}',
+      perTradeTitle: 'Ganancia por operación',
+      perTradeNote: 'Margen 2% · 50X CROSS · Comisión ida y vuelta 0.12%',
+      todayToGoal: 'Para el objetivo de hoy',
+      tradesCount: '{n} ops',
+      unitTrades: ' ops',
+      countDone: 'Meta de {n} ops lograda — ya puedes sellar',
+      countProgress: '{c} de {n} ops · faltan {left}',
+      countNeed: '{n} ops para la meta',
+      todayTrades: 'Take-profit de hoy',
+      actualPnl: 'P&L real',
+      optional: '(opcional)',
+      pnlEmpty: 'Escribe lo que ganaste para compararlo con el objetivo',
+      pnlOver: 'Objetivo logrado · +{x} extra',
+      pnlExact: 'Objetivo logrado · justo en la meta',
+      pnlRemain: 'Faltan {x} para la meta',
+      stampBtn: 'Sellar el día de hoy',
+      toastStamp: '¡Día {n} sellado! Mañana otro +{rate}%',
+      tblTitle: 'Tabla de interés compuesto de {n} días',
+      doneMeta: 'Sellos {done} / {total} · faltan {left} días',
+      doneMetaDone: 'Sellos {done} / {total} · {total} días completados',
+      goToday: 'Hoy · Día {n}',
+      periodDays: '({n} días)',
+      rowAria: 'Día {n} · {date} · Ganancia objetivo +{profit} · Saldo objetivo {bal} · Retorno acumulado +{pct}',
+      todayTag: 'Hoy',
+      sumRate: 'Objetivo diario',
+      pdfPeriodLabel: 'Periodo',
+      pdfColDay: 'Día',
+      pdfFinal: 'Saldo final proyectado',
+      pdfTotalProfit: 'Ganancia total',
+      pdfTitle: 'CCS Plan de interés compuesto Libertad',
+      pdfFile: 'CCS-Plan-Interes-Compuesto.pdf',
+      pdfPeriod: '{start} ~ {end} · {n} días · +{rate}% diario',
+      pdfColDate: 'Fecha',
+      pdfColProfit: 'Ganancia objetivo',
+      pdfColBal: 'Saldo objetivo',
+      pdfColYield: 'Ret. acum.',
+      pdfGenerated: 'Generado {date}',
+      pdfToast: 'PDF guardado · {n} págs.',
+      pdfError: 'No se pudo crear el PDF: {msg}',
+      footDisclaimer: 'Calculadora solo con fines educativos: no es asesoramiento de inversión ni una solicitud para operar, y no se garantiza ninguna ganancia. El trading de futuros apalancados conlleva un riesgo sustancial de pérdida. Todas las cifras son proyecciones hipotéticas calculadas con los valores que introduces; los resultados reales serán distintos.',
+      footHub: 'Más herramientas gratuitas de CCS →',
+      refKicker: 'GLOBAL · CRYPFINE',
+      referTitle: 'Traders globales: reembolso de comisiones del 65%+ basado en volumen en Crypfine',
+      referBody: 'Los traders globales aptos no residentes de Corea pueden registrarse en Crypfine a través de nuestro enlace de invitación global (código de invitación: radical009) y acceder a un reembolso de comisiones del 65%+ basado en volumen. El reembolso se devuelve de las comisiones de trading pagadas: no es una ganancia adicional ni protege contra pérdidas de trading.',
+      referBtn: 'Abrir invitación global de Crypfine (bit.ly/4k5vH9b)',
+      referEligibility: 'Disponible solo en jurisdicciones elegibles fuera de Corea del Sur, Estados Unidos, China continental, India, los 27 Estados miembros de la UE y Tailandia — no disponible para residentes de KR / US / CN / IN / EU 27 / TH.',
+      referDisclosure: 'Divulgación de referidos: podemos recibir una comisión o reembolso de comisiones cuando te registras a través de este enlace. Las tasas de reembolso y la elegibilidad están sujetas a los términos del programa del exchange y pueden cambiar.',
+      ariaRef: 'Referido global de Crypfine — solo jurisdicciones elegibles',
+      adLabel: 'Publicidad',
+    },
+    pt: {
+      appTitle: 'CCS Plano de Juros Compostos Liberdade',
+      subtitle: 'Plano de juros compostos diário · Calculadora gratuita',
+      langLabel: 'Idioma',
+      btnCurrency: 'Moeda · Formato numérico',
+      btnPdf: 'Salvar PDF',
+      lblStart: 'Valor inicial',
+      lblDays: 'Dias',
+      unitDays: 'dias',
+      lblRate: 'Meta diária %',
+      lblRebate: 'Rebate de taxa %',
+      lblDate: 'Data de início',
+      filterAll: 'Todos',
+      filterTodo: 'Pendentes',
+      filterDone: 'Feitos',
+      jumpDefault: 'Pular 30 dias',
+      thDay: 'Dia · Data · Lucro alvo',
+      thBal: 'Saldo alvo · Acumulado',
+      foot1a: 'Saldo alvo = Valor inicial × (1 + taxa diária)',
+      foot1sup: 'dia',
+      foot1b: ' · Lucro diário = Saldo do dia anterior × taxa diária',
+      foot2: 'Lucro por operação = Saldo × margem 2% × TP% − Notional (margem × 50X) × 0.12% ida e volta a mercado × (1 − rebate ÷ 100)',
+      modalTitle: 'Moeda · Formato numérico',
+      modalSym: 'Símbolo',
+      modalForm: 'Formato numérico',
+      formCommaEx: 'Vírgula · ponto decimal',
+      formDotEx: 'Ponto · vírgula decimal',
+      formSpaceEx: 'Espaço · vírgula decimal',
+      formIndianEx: 'Índia · ponto decimal',
+      previewLabel: 'Prévia',
+      doneBtn: 'Concluir',
+      ariaLang: 'Idioma',
+      ariaStart: 'Valor inicial',
+      ariaDays: 'Dias',
+      ariaRate: 'Meta diária (%)',
+      ariaRebate: 'Rebate de taxa (%)',
+      ariaDate: 'Data de início',
+      ariaPlan: 'Configurações do plano',
+      ariaHero: 'Missão de hoje',
+      ariaTable: 'Tabela de juros compostos',
+      ariaFilter: 'Filtro de conclusão',
+      ariaJump: 'Pular de 30 em 30 dias',
+      ariaRows: 'Lista diária',
+      ariaSym: 'Símbolo da moeda',
+      ariaForm: 'Formato numérico',
+      ariaClose: 'Fechar',
+      ariaTp: 'Escolher TP',
+      ariaMinus: 'Diminuir operações de hoje',
+      ariaPlus: 'Aumentar operações de hoje',
+      dayChip: 'Dia {n} · {date}',
+      dayName: 'Dia {n}',
+      blockOpt: 'Dia {a}–{b}',
+      stamps: 'Carimbos {done} / {total}',
+      completeChip: '{d} / {t} concluído',
+      finalBalance: 'Saldo final após {n} dias',
+      startBal: 'Saldo inicial',
+      cumReturn: 'Retorno acumulado',
+      completeNote: '{n} dias a +{rate}% ao dia concluídos — plano concluído',
+      todayGoal: 'Lucro alvo de hoje',
+      targetBalance: 'Saldo alvo',
+      projected: 'Projeção ({n} dias)',
+      heroNote: 'Início {start} · +{rate}% ao dia · hoje +{pct}',
+      perTradeTitle: 'Lucro por operação',
+      perTradeNote: 'Margem 2% · 50X CROSS · Taxa ida e volta 0.12%',
+      todayToGoal: 'Até a meta de hoje',
+      tradesCount: '{n} ops',
+      unitTrades: ' ops',
+      countDone: 'Meta de {n} ops atingida — pode carimbar',
+      countProgress: '{c} de {n} ops · faltam {left}',
+      countNeed: '{n} ops para a meta',
+      todayTrades: 'Take-profit de hoje',
+      actualPnl: 'P&L real',
+      optional: '(opcional)',
+      pnlEmpty: 'Digite o que você ganhou para comparar com a meta',
+      pnlOver: 'Meta atingida · +{x} acima',
+      pnlExact: 'Meta atingida · exatamente na meta',
+      pnlRemain: 'Faltam {x} para a meta',
+      stampBtn: 'Carimbar o dia de hoje',
+      toastStamp: 'Dia {n} carimbado! Amanhã mais +{rate}%',
+      tblTitle: 'Tabela de juros compostos de {n} dias',
+      doneMeta: 'Carimbos {done} / {total} · faltam {left} dias',
+      doneMetaDone: 'Carimbos {done} / {total} · {total} dias concluídos',
+      goToday: 'Hoje · Dia {n}',
+      periodDays: '({n} dias)',
+      rowAria: 'Dia {n} · {date} · Lucro alvo +{profit} · Saldo alvo {bal} · Retorno acumulado +{pct}',
+      todayTag: 'Hoje',
+      sumRate: 'Meta diária',
+      pdfPeriodLabel: 'Período',
+      pdfColDay: 'Dia',
+      pdfFinal: 'Saldo final projetado',
+      pdfTotalProfit: 'Lucro total',
+      pdfTitle: 'CCS Plano de Juros Compostos Liberdade',
+      pdfFile: 'CCS-Plano-Juros-Compostos.pdf',
+      pdfPeriod: '{start} ~ {end} · {n} dias · +{rate}% ao dia',
+      pdfColDate: 'Data',
+      pdfColProfit: 'Lucro alvo',
+      pdfColBal: 'Saldo alvo',
+      pdfColYield: 'Ret. acum.',
+      pdfGenerated: 'Gerado {date}',
+      pdfToast: 'PDF salvo · {n} págs.',
+      pdfError: 'Não foi possível gerar o PDF: {msg}',
+      footDisclaimer: 'Calculadora apenas para fins educativos — não é consultoria de investimento nem solicitação para negociar, e nenhum lucro é garantido. A negociação de futuros alavancados envolve risco substancial de perda. Todos os valores são projeções hipotéticas calculadas com os números que você informa; os resultados reais serão diferentes.',
+      footHub: 'Mais ferramentas gratuitas da CCS →',
+      refKicker: 'GLOBAL · CRYPFINE',
+      referTitle: 'Traders globais: reembolso de taxas de 65%+ baseado em volume na Crypfine',
+      referBody: 'Traders globais elegíveis não residentes na Coreia podem se registrar na Crypfine pelo nosso link de convite global (código de convite: radical009) e acessar um reembolso de taxas de 65%+ baseado em volume. O reembolso é devolvido das taxas de trading pagas — não é lucro extra e não protege contra perdas no trading.',
+      referBtn: 'Abrir convite global Crypfine (bit.ly/4k5vH9b)',
+      referEligibility: 'Disponível apenas em jurisdições elegíveis fora da Coreia do Sul, Estados Unidos, China continental, Índia, dos 27 Estados-membros da UE e da Tailândia — não disponível para residentes de KR / US / CN / IN / EU 27 / TH.',
+      referDisclosure: 'Divulgação de indicação: podemos receber uma comissão ou reembolso de taxas quando você se registra através deste link. As taxas de reembolso e a elegibilidade estão sujeitas aos termos do programa da corretora e podem mudar.',
+      ariaRef: 'Indicação global Crypfine — apenas jurisdições elegíveis',
+      adLabel: 'Publicidade',
+    },
+    zh: {
+      appTitle: 'CCS 自由人复利计划表生成器',
+      subtitle: '每日复利计划表 · 免费计算器',
+      langLabel: '语言',
+      btnCurrency: '货币 · 数字格式',
+      btnPdf: '保存 PDF',
+      lblStart: '起始金额',
+      lblDays: '期限（天）',
+      unitDays: '天',
+      lblRate: '每日目标收益率 (%)',
+      lblRebate: '手续费返还 (%)',
+      lblDate: '开始日期',
+      filterAll: '全部',
+      filterTodo: '未完成',
+      filterDone: '已完成',
+      jumpDefault: '按30天跳转',
+      thDay: '天 · 日期 · 目标收益',
+      thBal: '目标余额 · 累计',
+      foot1a: '目标余额 = 起始金额 × (1 + 日收益率)',
+      foot1sup: '天数',
+      foot1b: ' · 当日收益 = 前一日余额 × 日收益率',
+      foot2: '每笔收益 = 余额 × 保证金 2% × TP% − 名义价值(保证金 × 50X) × 市价往返 0.12% × (1 − 手续费返还 ÷ 100)',
+      modalTitle: '货币 · 数字格式',
+      modalSym: '符号',
+      modalForm: '数字格式',
+      formCommaEx: '逗号 · 点小数',
+      formDotEx: '点 · 逗号小数',
+      formSpaceEx: '空格 · 逗号小数',
+      formIndianEx: '印度式 · 点小数',
+      previewLabel: '预览',
+      doneBtn: '完成',
+      ariaLang: '语言 / Language',
+      ariaStart: '起始金额',
+      ariaDays: '期限（天）',
+      ariaRate: '每日目标收益率 (%)',
+      ariaRebate: '手续费返还 (%)',
+      ariaDate: '开始日期',
+      ariaPlan: '计划设置',
+      ariaHero: '今日任务',
+      ariaTable: '复利表',
+      ariaFilter: '完成状态筛选',
+      ariaJump: '按30天跳转',
+      ariaRows: '每日列表',
+      ariaSym: '货币符号',
+      ariaForm: '数字格式',
+      ariaClose: '关闭',
+      ariaTp: '选择 TP',
+      ariaMinus: '减少今日止盈笔数',
+      ariaPlus: '增加今日止盈笔数',
+      dayChip: '第 {n} 天 · {date}',
+      dayName: '第{n}天',
+      blockOpt: '第{a}–{b}天',
+      stamps: '印章 {done} / {total}',
+      completeChip: '{d} / {t} 完成',
+      finalBalance: '{n}天后最终余额',
+      startBal: '起始余额',
+      cumReturn: '累计收益率',
+      completeNote: '{n}天每日 +{rate}% 复利完成 — 计划完成',
+      todayGoal: '今日目标收益',
+      targetBalance: '目标余额',
+      projected: '完成预计（{n}天）',
+      heroNote: '起始 {start} · 每日 +{rate}% 复利 · 今日累计 +{pct}',
+      perTradeTitle: '每笔收益',
+      perTradeNote: '保证金 2% · 50X CROSS · 往返手续费 0.12%',
+      todayToGoal: '距今日目标',
+      tradesCount: '{n}笔',
+      unitTrades: '笔',
+      countDone: '已达成目标 {n} 笔 — 可以盖章了',
+      countProgress: '{n}笔中 {c}笔 · 还剩 {left}笔',
+      countNeed: '距目标 {n}笔',
+      todayTrades: '今日止盈笔数',
+      actualPnl: '实际盈亏',
+      optional: '（可选）',
+      pnlEmpty: '填写实际赚到的金额，与目标对比',
+      pnlOver: '达成目标 · 超出 +{x}',
+      pnlExact: '达成目标 · 与目标一致',
+      pnlRemain: '距目标还差 {x}',
+      stampBtn: '盖今日完成章',
+      toastStamp: '第{n}天完成盖章！明天继续 +{rate}%',
+      tblTitle: '{n}天复利表',
+      doneMeta: '印章 {done} / {total} · 距完成 {left}天',
+      doneMetaDone: '印章 {done} / {total} · {total}天完成',
+      goToday: '今天 · 第{n}天',
+      periodDays: '（{n}天）',
+      rowAria: '第{n}天 · {date} · 目标收益 +{profit} · 目标余额 {bal} · 累计收益率 +{pct}',
+      todayTag: '今天',
+      sumRate: '每日目标收益率',
+      pdfPeriodLabel: '期限',
+      pdfColDay: '天',
+      pdfFinal: '完成预计余额',
+      pdfTotalProfit: '总收益',
+      pdfTitle: 'CCS 自由人复利计划表生成器',
+      pdfFile: 'CCS-复利计划表.pdf',
+      pdfPeriod: '{start} ~ {end} · {n}天 · 每日 +{rate}% 复利',
+      pdfColDate: '日期',
+      pdfColProfit: '目标收益',
+      pdfColBal: '目标余额',
+      pdfColYield: '累计收益',
+      pdfGenerated: '生成于 {date}',
+      pdfToast: 'PDF 已保存 · {n}页',
+      pdfError: 'PDF 生成失败：{msg}',
+      footDisclaimer: '本计算器仅供教育参考，不构成投资建议或交易招揽，也不保证任何收益。杠杆期货交易可能导致重大损失。所有数字均为根据您输入数值计算的假设性推算，实际结果会有所不同。',
+      footHub: '更多 CCS 免费工具 →',
+      refKicker: '全球 · CRYPFINE',
+      referTitle: '全球交易者：Crypfine 成交量 65%+ 手续费返还',
+      referBody: '符合条件的非韩国全球交易者可通过我们的全球邀请链接（邀请码：radical009）在 Crypfine 注册，获取基于成交量的 65%+ 手续费返还。返还是从已支付的交易手续费中返还，不是额外利润，也不能抵御交易亏损。',
+      referBtn: '打开 Crypfine 全球邀请（bit.ly/4k5vH9b）',
+      referEligibility: '仅限符合条件、非韩国居民且位于以下地区以外的用户：韩国、美国、中国大陆、印度、欧盟27国、泰国 — KR / US / CN / IN / EU 27 / TH 居民不可参与。',
+      referDisclosure: '推荐披露：您通过本链接注册时，我们可能获得佣金或手续费返还。返还比例和资格受交易所计划条款约束，可能变更。',
+      ariaRef: 'Crypfine 全球推荐 — 仅限合格司法辖区',
+      adLabel: '广告',
+    }
+  };
+  function tr(key) {
+    var d = I18N[state.lang] || I18N.ko;
+    if (Object.prototype.hasOwnProperty.call(d, key)) return d[key];
+    return Object.prototype.hasOwnProperty.call(I18N.ko, key) ? I18N.ko[key] : key;
+  }
+  function tf(key, vars) {
+    var s = tr(key);
+    if (vars) {
+      for (var k in vars) {
+        if (Object.prototype.hasOwnProperty.call(vars, k)) s = s.split('{' + k + '}').join(String(vars[k]));
+      }
+    }
+    return s;
+  }
+  var STATIC_TEXT = [
+    ['appTitle', 'appTitle'], ['appSub', 'subtitle'], ['langLabel', 'langLabel'],
+    ['curBtnLabel', 'btnCurrency'], ['pdfBtnLabel', 'btnPdf'],
+    ['lblStart', 'lblStart'], ['lblDays', 'lblDays'], ['unitDays', 'unitDays'],
+    ['lblRate', 'lblRate'], ['lblRebate', 'lblRebate'], ['lblDate', 'lblDate'],
+    ['pillAll', 'filterAll'], ['pillTodo', 'filterTodo'], ['pillDone', 'filterDone'],
+    ['thDay', 'thDay'], ['thBal', 'thBal'],
+    ['foot1a', 'foot1a'], ['foot1sup', 'foot1sup'], ['foot1b', 'foot1b'], ['foot2', 'foot2'],
+    ['curModalTitle', 'modalTitle'], ['lblSymGroup', 'modalSym'], ['lblFormGroup', 'modalForm'],
+    ['formExComma', 'formCommaEx'], ['formExDot', 'formDotEx'], ['formExSpace', 'formSpaceEx'], ['formExIndian', 'formIndianEx'],
+    ['previewLabel', 'previewLabel'], ['doneModalBtn', 'doneBtn'],
+    ['footDisclaimer', 'footDisclaimer'], ['footHub', 'footHub'], ['adLabel', 'adLabel'],
+    ['refKicker', 'refKicker'], ['refTitle', 'referTitle'], ['refBody', 'referBody'], ['refElig', 'referEligibility'],
+    ['refBtn', 'referBtn'], ['refNote', 'referDisclosure']
+  ];
+  var STATIC_ARIA = [
+    ['langSel', 'ariaLang'], ['inStart', 'ariaStart'], ['inDays', 'ariaDays'], ['inRate', 'ariaRate'],
+    ['inRebate', 'ariaRebate'], ['inDate', 'ariaDate'], ['planCard', 'ariaPlan'], ['heroCard', 'ariaHero'],
+    ['tableCard', 'ariaTable'], ['filterPills', 'ariaFilter'], ['blockSel', 'ariaJump'], ['rows', 'ariaRows'],
+    ['symChips', 'ariaSym'], ['formList', 'ariaForm'], ['closeCurBtn', 'ariaClose'],
+    ['referralCard', 'ariaRef'], ['adSlot', 'adLabel']
+  ];
+
+  /* ================= storage ================= */
+  var mem = new Map();
+  function sget(k) {
+    try { var v = localStorage.getItem(k); if (v !== null) return v; } catch (e) {}
+    return mem.has(k) ? mem.get(k) : null;
+  }
+  function sset(k, v) {
+    mem.set(k, v);
+    try { localStorage.setItem(k, v); } catch (e) {}
+  }
+  function sdel(k) {
+    mem.delete(k);
+    try { localStorage.removeItem(k); } catch (e) {}
+  }
+
+  /* ================= state ================= */
+  var state = {
+    start: 300, days: 365, rate: 2,
+    startDate: '', startDateMs: 0,
+    tp: 10, rebatePct: 0, filter: 'all', block: 0,
+    done: {},
+    symbol: '$', form: 'auto', lang: 'ko'
+  };
+
+  /* ================= small utils ================= */
+  function parseNum(text) {
+    if (text == null) return NaN;
+    var cleaned = String(text).replace(/[,$\s]/g, '');
+    if (cleaned === '' || cleaned === '-' || cleaned === '.' || cleaned === '-.') return NaN;
+    if (!/^-?\d*\.?\d*$/.test(cleaned)) return NaN;
+    var v = parseFloat(cleaned);
+    return isFinite(v) ? v : NaN;
+  }
+  function esc(s) {
+    return String(s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function clampStart(v) { return Math.min(1e9, Math.max(1, v)); }
+  function clampDays(v) { return Math.min(MAX_DAYS, Math.max(MIN_DAYS, Math.round(v))); }
+  function clampRate(v) { return Math.min(100, Math.max(0.1, Math.round(v * 100) / 100)); }
+  function clampRebate(v) { return Math.min(100, Math.max(0, Math.round(v * 100) / 100)); }
+  function vibrate(ms) { try { if (navigator.vibrate) navigator.vibrate(ms); } catch (e) {} }
+
+  /* ================= dates ================= */
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function todayLocalISO() {
+    var d = new Date();
+    return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate());
+  }
+  function parseISO(s) {
+    var m = /^(\d{4})-(\d{2})-(\d{2})$/.exec(s || '');
+    if (!m) return null;
+    var t = Date.UTC(+m[1], +m[2] - 1, +m[3]);
+    if (!isFinite(t)) return null;
+    var chk = new Date(t).toISOString().slice(0, 10);
+    if (chk !== s) return null;
+    return t;
+  }
+  function isoFromUTC(t) { return new Date(t).toISOString().slice(0, 10); }
+  function dayDate(n) { return isoFromUTC(state.startDateMs + (n - 1) * 86400000); }
+  function endDateStr() { return dayDate(state.days); }
+
+  /* ================= number formatting ================= */
+  function locSpec() {
+    var loc = 'en-US';
+    try { loc = String(navigator.language || 'en-US'); } catch (e) {}
+    var parts = loc.toUpperCase().split('-');
+    var region = parts[1] || parts[0] || 'US';
+    if (region === 'DE' || region === 'AT' || region === 'ES' || region === 'IT' || region === 'NL' || region === 'PT' || region === 'BR' || region === 'TR' || region === 'PL' || region === 'RU' || region === 'ID' || region === 'VN') return { g: '.', d: ',' };
+    if (region === 'FR' || region === 'FI' || region === 'SE' || region === 'NO' || region === 'DK') return { g: ' ', d: ',' };
+    if (region === 'IN') return { g: ',', d: '.', indian: true };
+    return { g: ',', d: '.' };
+  }
+  function formSpec() {
+    switch (state.form) {
+      case 'comma': return { g: ',', d: '.' };
+      case 'dot': return { g: '.', d: ',' };
+      case 'space': return { g: ' ', d: ',' };
+      case 'indian': return { g: ',', d: '.', indian: true };
+      default: return locSpec();
+    }
+  }
+  function groupInt(intStr, sep, indian) {
+    if (intStr.length <= 3) return intStr;
+    if (indian) {
+      var last3 = intStr.slice(-3);
+      var rest = intStr.slice(0, -3);
+      var out = '';
+      while (rest.length > 2) { out = sep + rest.slice(-2) + out; rest = rest.slice(0, -2); }
+      if (rest.length) out = rest + out;
+      return out + sep + last3;
+    }
+    return intStr.replace(/\B(?=(\d{3})+(?!\d))/g, sep);
+  }
+  function bigIntStr(n) {
+    if (n < 1e21) return String(Math.round(n));
+    try { return BigInt(Math.round(n)).toString(); } catch (e) { return null; }
+  }
+  function fmtNum(v, dec) {
+    if (!isFinite(v)) return '∞';
+    var neg = v < 0; v = Math.abs(v);
+    var spec = formSpec();
+    var intStr = '', frac = '';
+    if (dec > 0) {
+      if (v < 1e21) {
+        var s = v.toFixed(dec);
+        var dot = s.indexOf('.');
+        if (dot !== -1) { intStr = s.slice(0, dot); frac = s.slice(dot + 1); }
+        else { intStr = s; frac = '0'.repeat(dec); }
+      } else { intStr = bigIntStr(v); frac = '0'.repeat(dec); }
+    } else {
+      intStr = bigIntStr(v);
+    }
+    if (intStr === null) return (neg ? '-' : '') + v.toExponential(2);
+    return (neg ? '-' : '') + groupInt(intStr, spec.g, spec.indian) + (dec > 0 ? spec.d + frac : '');
+  }
+
+  /* ================= currency ================= */
+  var CUR = { sym: '$', code: 'USD', dec: 2 };
+  function symbolFromCode(code) {
+    switch (String(code || '').toUpperCase()) {
+      case 'USD': return '$';
+      case 'KRW': return '₩';
+      case 'EUR': return '€';
+      case 'JPY': return '¥';
+      case 'CNY': return '元';
+      case 'GBP': return '£';
+      default: return null;
+    }
+  }
+  function resolveCurrency() {
+    var key = state.symbol;
+    if (key === 'auto') {
+      var loc = 'en-US';
+      try { loc = String(navigator.language || 'en-US'); } catch (e) {}
+      var parts = loc.toUpperCase().split('-');
+      var region = parts[1] || parts[0] || 'US';
+      var map = { KR: '₩', JP: '¥', CN: '元', TW: '$', GB: '£', US: '$', DE: '€', FR: '€', ES: '€', IT: '€', NL: '€', AT: '€', BE: '€', FI: '€', IE: '€', PT: '€', GR: '€' };
+      key = map[region] || '$';
+    }
+    switch (key) {
+      case '₩': return { sym: '₩', code: 'KRW', dec: 0 };
+      case '¥': return { sym: '¥', code: 'JPY', dec: 0 };
+      case '円': return { sym: '円', code: 'JPY', dec: 0 };
+      case '元': return { sym: '元', code: 'CNY', dec: 2 };
+      case '€': return { sym: '€', code: 'EUR', dec: 2 };
+      case '£': return { sym: '£', code: 'GBP', dec: 2 };
+      default: return { sym: '$', code: 'USD', dec: 2 };
+    }
+  }
+  function refreshCur() { CUR = resolveCurrency(); }
+  function money(v) {
+    if (!isFinite(v)) return CUR.sym + '∞';
+    var abs = Math.abs(v);
+    if (abs >= 1e15) return CUR.sym + v.toExponential(2);
+    var dec = (CUR.dec > 0 && abs < 1000) ? CUR.dec : 0;
+    return CUR.sym + fmtNum(v, dec);
+  }
+  function moneyStart(v) {
+    if (!isFinite(v)) return CUR.sym + '∞';
+    if (Math.abs(v) >= 1e15) return CUR.sym + v.toExponential(2);
+    var isInt = Math.abs(v - Math.round(v)) < 1e-9;
+    return CUR.sym + fmtNum(v, isInt ? 0 : CUR.dec);
+  }
+  function fmtPctVal(v) {
+    if (!isFinite(v)) return '∞%';
+    if (Math.abs(v) >= 1e15) return v.toExponential(2) + '%';
+    return fmtNum(v, 2) + '%';
+  }
+  function rateLabel(v) {
+    var s = String(Math.round(v * 100) / 100);
+    return s.indexOf('.') === -1 ? s + '.0' : s;
+  }
+
+  /* ================= plan math ================= */
+  var cacheKey = '';
+  var profArr = [], balArr = [], pctArr = [];
+  function ensureCache() {
+    var key = state.start + '|' + state.days + '|' + state.rate;
+    if (cacheKey === key) return;
+    cacheKey = key;
+    var g = 1 + state.rate / 100;
+    var n = state.days;
+    profArr = new Array(n + 1); balArr = new Array(n + 1); pctArr = new Array(n + 1);
+    for (var d = 1; d <= n; d++) {
+      profArr[d] = state.start * Math.pow(g, d - 1) * (state.rate / 100);
+      balArr[d] = state.start * Math.pow(g, d);
+      pctArr[d] = (Math.pow(g, d) - 1) * 100;
+    }
+  }
+  function dayStartBal(d) { return state.start * Math.pow(1 + state.rate / 100, d - 1); }
+  function netPerTrade(dayStartBalance, tp) {
+    var margin = dayStartBalance * MARGIN;
+    var notional = margin * LEVERAGE;
+    var gross = margin * (tp / 100);
+    var netFee = notional * FEE_ROUND * (1 - state.rebatePct / 100);
+    return gross - netFee;
+  }
+  function tradesNeeded(d) {
+    var net = netPerTrade(dayStartBal(d), state.tp);
+    if (!(net > 0)) return 0;
+    return Math.max(1, Math.ceil(profArr[d] / net - 1e-9));
+  }
+  function nextDay() { var d = 1; while (d <= state.days && state.done[d]) d++; return d; }
+  function doneCount() { var c = 0; for (var d = 1; d <= state.days; d++) if (state.done[d]) c++; return c; }
+  function loadDone() {
+    state.done = {};
+    for (var d = 1; d <= state.days; d++) if (sget('yb_done_' + d) === '1') state.done[d] = true;
+  }
+
+  /* ================= DOM refs ================= */
+  var heroBody = document.getElementById('heroBody');
+  var filterPills = document.getElementById('filterPills');
+  var blockSel = document.getElementById('blockSel');
+  var rowsEl = document.getElementById('rows');
+  var doneMeta = document.getElementById('doneMeta');
+  var goToday = document.getElementById('goToday');
+  var toastEl = document.getElementById('toast');
+  var stampFxEl = document.getElementById('stampFx');
+  var inStart = document.getElementById('inStart');
+  var inDays = document.getElementById('inDays');
+  var inRate = document.getElementById('inRate');
+  var inRebate = document.getElementById('inRebate');
+  var inDate = document.getElementById('inDate');
+  var tblTitle = document.getElementById('tblTitle');
+  var periodRange = document.getElementById('periodRange');
+  var periodDays = document.getElementById('periodDays');
+  var printSummary = document.getElementById('printSummary');
+  var openCurBtn = document.getElementById('openCur');
+  var curBadge = document.getElementById('curBadge');
+  var curModal = document.getElementById('curModal');
+  var curSheet = document.getElementById('curSheet');
+  var symChips = document.getElementById('symChips');
+  var formList = document.getElementById('formList');
+  var previewNum = document.getElementById('previewNum');
+  var previewSub = document.getElementById('previewSub');
+  var pdfBtn = document.getElementById('pdfBtn');
+  var langSel = document.getElementById('langSel');
+
+  /* ================= load state ================= */
+  function loadState() {
+    var a = parseNum(sget('yb_start_amount'));
+    state.start = (isFinite(a) && a >= 1) ? clampStart(a) : 300;
+    var dd = parseNum(sget('yb_days'));
+    state.days = isFinite(dd) ? clampDays(dd) : 365;
+    var rr = parseFloat(sget('yb_daily_rate'));
+    state.rate = isFinite(rr) ? clampRate(rr) : 2;
+
+    var sd = sget('yb_start_date');
+    var ms = parseISO(sd);
+    state.startDate = (ms === null) ? todayLocalISO() : sd;
+    state.startDateMs = parseISO(state.startDate);
+
+    var t = parseFloat(sget('yb_tp'));
+    state.tp = TPS.indexOf(t) !== -1 ? t : 10;
+
+    var rb = parseFloat(sget('yb_rebate_pct'));
+    state.rebatePct = (isFinite(rb) && rb > 0) ? clampRebate(rb) : 0;
+
+    var sym = sget('yb_currency_symbol');
+    if (SYMBOLS.indexOf(sym) === -1) {
+      sym = symbolFromCode(sget('yb_currency')) || '$';
+      if (SYMBOLS.indexOf(sym) === -1) sym = '$';
+    }
+    state.symbol = sym;
+    var f = sget('yb_number_form');
+    state.form = FORMS.indexOf(f) !== -1 ? f : 'auto';
+
+    var lg = sget('yb_lang');
+    state.lang = LANGS.indexOf(lg) !== -1 ? lg : 'ko';
+
+    loadDone();
+    refreshCur();
+  }
+
+  /* ================= hero ================= */
+  function currentTrades(day) { return Math.max(0, parseInt(sget('yb_trades_' + day), 10) || 0); }
+
+  function pnlNoteInfo(pnl, prof) {
+    if (!isFinite(pnl)) return { text: tr('pnlEmpty'), ok: false };
+    var diff = pnl - prof;
+    if (diff >= -1e-9) {
+      if (diff > 0.004) return { text: tf('pnlOver', { x: money(diff) }), ok: true };
+      return { text: tr('pnlExact'), ok: true };
+    }
+    return { text: tf('pnlRemain', { x: money(-diff) }), ok: false };
+  }
+  function countSubInfo(cnt, n) {
+    if (cnt >= n) return { text: tf('countDone', { n: n }), ok: true };
+    if (cnt > 0) return { text: tf('countProgress', { n: n, c: cnt, left: n - cnt }), ok: false };
+    return { text: tf('countNeed', { n: n }), ok: false };
+  }
+
+  function completeHTML() {
+    var days = state.days;
+    var yEnd = balArr[days];
+    return '' +
+      '<div class="hero-top">' +
+        '<span class="day-chip">' + tf('completeChip', { d: days, t: days }) + '</span>' +
+        '<span class="hero-progress">' + tf('stamps', { done: doneCount(), total: days }) + '</span>' +
+      '</div>' +
+      '<div class="goal">' +
+        '<p class="goal-label">' + tf('finalBalance', { n: days }) + '</p>' +
+        '<p class="goal-num">' + money(yEnd) + '</p>' +
+      '</div>' +
+      '<dl class="stat-row">' +
+        '<div><dt>' + tr('startBal') + '</dt><dd>' + moneyStart(state.start) + '</dd></div>' +
+        '<div><dt>' + tr('cumReturn') + '</dt><dd>+' + fmtPctVal(pctArr[days]) + '</dd></div>' +
+      '</dl>' +
+      '<p class="hero-note">' + tf('completeNote', { n: days, rate: rateLabel(state.rate) }) + '</p>';
+  }
+
+  function renderHero() {
+    ensureCache();
+    var nd = nextDay();
+    var dc = doneCount();
+    var days = state.days;
+    if (nd > days) { heroBody.innerHTML = completeHTML(); return; }
+
+    var bal = balArr[nd];
+    var prof = profArr[nd];
+    var yEnd = balArr[days];
+    var pct = pctArr[nd];
+    var n = tradesNeeded(nd);
+    var per = netPerTrade(dayStartBal(nd), state.tp);
+    var cnt = currentTrades(nd);
+    var pnlRaw = sget('yb_pnl_' + nd) || '';
+    var pnl = parseNum(pnlRaw);
+    var sub = countSubInfo(cnt, n);
+    var note = pnlNoteInfo(pnl, prof);
+
+    var seg = TPS.map(function (t) {
+      var on = t === state.tp;
+      return '<button type="button" class="seg-btn' + (on ? ' is-on' : '') + '" data-tp="' + t + '" aria-pressed="' + (on ? 'true' : 'false') + '">TP +' + t + '%</button>';
+    }).join('');
+
+    heroBody.innerHTML = '' +
+      '<div class="hero-top">' +
+        '<span class="day-chip">' + tf('dayChip', { n: nd, date: dayDate(nd) }) + '</span>' +
+        '<span class="hero-progress">' + tf('stamps', { done: dc, total: days }) + '</span>' +
+      '</div>' +
+      '<div class="goal">' +
+        '<p class="goal-label">' + tr('todayGoal') + ' <span class="quiet">(+' + rateLabel(state.rate) + '%)</span></p>' +
+        '<p class="goal-num">+' + money(prof) + '</p>' +
+      '</div>' +
+      '<dl class="stat-row">' +
+        '<div><dt>' + tr('targetBalance') + '</dt><dd>' + money(bal) + '</dd></div>' +
+        '<div><dt>' + tf('projected', { n: days }) + '</dt><dd>' + money(yEnd) + '</dd></div>' +
+      '</dl>' +
+      '<p class="hero-note">' + tf('heroNote', { start: moneyStart(state.start), rate: rateLabel(state.rate), pct: fmtPctVal(pct) }) + '</p>' +
+      '<div class="calc">' +
+        '<p class="block-title">' + tr('perTradeTitle') + ' <span>' + tr('perTradeNote') + '</span></p>' +
+        '<div class="seg seg-3" role="group" aria-label="' + esc(tr('ariaTp')) + '">' + seg + '</div>' +
+        '<dl class="calc-out">' +
+          '<div><dt>' + tr('perTradeTitle') + '</dt><dd id="perTradeVal">+' + money(per) + '</dd></div>' +
+          '<div><dt>' + tr('todayToGoal') + '</dt><dd id="needVal">' + tf('tradesCount', { n: n }) + '</dd></div>' +
+        '</dl>' +
+      '</div>' +
+      '<div class="log">' +
+        '<div class="log-row">' +
+          '<div class="log-info">' +
+            '<p class="log-label">' + tr('todayTrades') + '</p>' +
+            '<p class="log-sub' + (sub.ok ? ' is-ok' : '') + '" id="countSub">' + sub.text + '</p>' +
+          '</div>' +
+          '<div class="stepper">' +
+            '<button type="button" class="step" id="minusBtn" aria-label="' + esc(tr('ariaMinus')) + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-minus"></use></svg></button>' +
+            '<output class="step-count" id="tradeCount" aria-live="polite">' + cnt + '<span class="unit">' + esc(tr('unitTrades')) + '</span></output>' +
+            '<button type="button" class="step" id="plusBtn" aria-label="' + esc(tr('ariaPlus')) + '"><svg class="glyph" aria-hidden="true"><use href="#glyph-plus"></use></svg></button>' +
+          '</div>' +
+        '</div>' +
+        '<div class="log-row pnl-row">' +
+          '<label class="log-label" for="pnlInput">' + tr('actualPnl') + ' <span class="quiet">' + tr('optional') + '</span></label>' +
+          '<div class="money-field" id="pnlField">' +
+            '<span class="cur" aria-hidden="true">' + esc(CUR.sym) + '</span>' +
+            '<input id="pnlInput" inputmode="decimal" autocomplete="off" placeholder="0.00" value="' + esc(pnlRaw) + '" aria-describedby="pnlNote">' +
+          '</div>' +
+        '</div>' +
+        '<p class="log-sub' + (note.ok ? ' is-ok' : '') + '" id="pnlNote">' + note.text + '</p>' +
+      '</div>' +
+      '<button type="button" class="stamp-btn" id="stampBtn"><svg class="glyph" aria-hidden="true"><use href="#glyph-check"></use></svg><span>' + tr('stampBtn') + '</span></button>';
+  }
+
+  function updateCalc() {
+    var nd = nextDay();
+    if (nd > state.days) return;
+    var n = tradesNeeded(nd);
+    var per = netPerTrade(dayStartBal(nd), state.tp);
+    var perEl = document.getElementById('perTradeVal');
+    var needEl = document.getElementById('needVal');
+    if (perEl) perEl.textContent = '+' + money(per);
+    if (needEl) needEl.textContent = tf('tradesCount', { n: n });
+    updateCountSub(currentTrades(nd));
+  }
+  function updateCountSub(cnt) {
+    var nd = nextDay();
+    if (nd > state.days) return;
+    var n = tradesNeeded(nd);
+    var el = document.getElementById('countSub');
+    if (!el) return;
+    var info = countSubInfo(cnt, n);
+    el.textContent = info.text;
+    el.classList.toggle('is-ok', info.ok);
+  }
+  function updatePnlNote(value) {
+    var nd = nextDay();
+    if (nd > state.days) return;
+    var noteEl = document.getElementById('pnlNote');
+    if (!noteEl) return;
+    var info = pnlNoteInfo(parseNum(value), profArr[nd]);
+    noteEl.textContent = info.text;
+    noteEl.classList.toggle('is-ok', info.ok);
+  }
+
+  /* ================= table rows ================= */
+  var BLOCKS = [];
+  function rebuildBlocks() {
+    BLOCKS = [];
+    for (var s = 1; s <= state.days; s += 30) BLOCKS.push([s, Math.min(s + 29, state.days)]);
+    /* 마지막 자투리 구간(≤9일)은 앞 구간에 붙인다: 365일 → … 301–330, 331–365 */
+    if (BLOCKS.length > 1) {
+      var last = BLOCKS[BLOCKS.length - 1];
+      if (last[1] - last[0] + 1 <= 9) { BLOCKS.pop(); BLOCKS[BLOCKS.length - 1][1] = state.days; }
+    }
+    var html = '<option value="0">' + esc(tr('jumpDefault')) + '</option>';
+    for (var k = 0; k < BLOCKS.length; k++) {
+      html += '<option value="' + BLOCKS[k][0] + '">' + esc(tf('blockOpt', { a: BLOCKS[k][0], b: BLOCKS[k][1] })) + '</option>';
+    }
+    blockSel.innerHTML = html;
+    if (state.block && blockEnd(state.block) === 0) state.block = 0;
+    blockSel.value = String(state.block);
+  }
+  function blockEnd(startB) {
+    for (var k = 0; k < BLOCKS.length; k++) if (BLOCKS[k][0] === startB) return BLOCKS[k][1];
+    return 0;
+  }
+  function rowVisible(d) {
+    if (state.block) {
+      var e = blockEnd(state.block);
+      if (!e || d < state.block || d > e) return false;
+    }
+    if (state.filter === 'todo' && state.done[d]) return false;
+    if (state.filter === 'done' && !state.done[d]) return false;
+    return true;
+  }
+
+  function buildRows() {
+    ensureCache();
+    var nd = nextDay();
+    var days = state.days;
+    var html = '';
+    for (var d = 1; d <= days; d++) {
+      var done = !!state.done[d];
+      var isToday = d === nd;
+      var iso = dayDate(d);
+      var aria = tf('rowAria', { n: d, date: iso, profit: money(profArr[d]), bal: money(balArr[d]), pct: fmtPctVal(pctArr[d]) });
+      html += '<button type="button" class="row' + (done ? ' done' : '') + (isToday ? ' today' : '') + '" role="checkbox" aria-checked="' + done + '" data-day="' + d + '" aria-label="' + esc(aria) + '"' + (rowVisible(d) ? '' : ' hidden') + '>' +
+        '<span class="row-l">' +
+          '<span class="row-title">' + esc(tf('dayName', { n: d })) +
+            '<span class="row-date"><span class="d-full">' + iso + '</span><span class="d-short">' + iso.slice(5, 7) + '/' + iso.slice(8, 10) + '</span></span>' +
+            (isToday ? '<span class="today-tag">' + esc(tr('todayTag')) + '</span>' : '') +
+          '</span>' +
+          '<span class="row-sub">+' + money(profArr[d]) + '</span>' +
+        '</span>' +
+        '<span class="row-r">' +
+          '<span class="row-bal">' + money(balArr[d]) + '</span>' +
+          '<span class="row-sub">+' + fmtPctVal(pctArr[d]) + '</span>' +
+        '</span>' +
+        '<span class="stamp" aria-hidden="true"><svg class="glyph"><use href="#glyph-check"></use></svg></span>' +
+      '</button>';
+    }
+    rowsEl.innerHTML = html;
+  }
+
+  function applyFilter() {
+    var kids = rowsEl.children;
+    for (var k = 0; k < kids.length; k++) {
+      var d = parseInt(kids[k].dataset.day, 10);
+      kids[k].hidden = !rowVisible(d);
+    }
+  }
+
+  function renderTableMeta() {
+    ensureCache();
+    var dc = doneCount();
+    var nd = nextDay();
+    var days = state.days;
+    tblTitle.textContent = tf('tblTitle', { n: days });
+    periodRange.textContent = state.startDate + ' ~ ' + endDateStr();
+    periodDays.textContent = tf('periodDays', { n: days });
+    if (nd > days) {
+      doneMeta.textContent = tf('doneMetaDone', { done: dc, total: days });
+      goToday.hidden = true;
+    } else {
+      doneMeta.textContent = tf('doneMeta', { done: dc, total: days, left: days - dc });
+      goToday.hidden = false;
+      goToday.textContent = tf('goToday', { n: nd });
+    }
+    printSummary.innerHTML =
+      '<p class="ps-period">' + state.startDate + ' ~ ' + endDateStr() + ' ' + tf('periodDays', { n: days }) + '</p>' +
+      '<dl class="ps-grid">' +
+        '<div><dt>' + tr('lblStart') + '</dt><dd>' + moneyStart(state.start) + '</dd></div>' +
+        '<div><dt>' + tr('sumRate') + '</dt><dd>+' + rateLabel(state.rate) + '%</dd></div>' +
+        '<div><dt>' + tr('pdfPeriodLabel') + '</dt><dd>' + tf('periodDays', { n: days }).replace(/[()（）]/g, '') + '</dd></div>' +
+        '<div><dt>' + tr('pdfFinal') + '</dt><dd>' + money(balArr[days]) + '</dd></div>' +
+        '<div><dt>' + tr('pdfTotalProfit') + '</dt><dd>' + money(balArr[days] - state.start) + '</dd></div>' +
+        '<div><dt>' + tr('cumReturn') + '</dt><dd>+' + fmtPctVal(pctArr[days]) + '</dd></div>' +
+      '</dl>';
+  }
+
+  function renderAll() {
+    ensureCache();
+    syncPlanUI();
+    renderHero();
+    buildRows();
+    renderTableMeta();
+  }
+
+  /* ================= language ================= */
+  function applyStaticI18n() {
+    var i, el;
+    for (i = 0; i < STATIC_TEXT.length; i++) {
+      el = document.getElementById(STATIC_TEXT[i][0]);
+      if (el) el.textContent = tr(STATIC_TEXT[i][1]);
+    }
+    for (i = 0; i < STATIC_ARIA.length; i++) {
+      el = document.getElementById(STATIC_ARIA[i][0]);
+      if (el) el.setAttribute('aria-label', tr(STATIC_ARIA[i][1]));
+    }
+    if (langSel) langSel.value = state.lang;
+    /* Public compliance: the Crypfine global referral card is shown ONLY for EN / ES / PT / ZH.
+       It is hidden completely (display:none via [hidden]) when the language is KO. */
+    var refCard = document.getElementById('referralCard');
+    if (refCard) refCard.hidden = (state.lang === 'ko');
+    try { document.documentElement.lang = LANG_HTML[state.lang] || state.lang; } catch (e) {}
+    try { document.title = tr('appTitle'); } catch (e) {}
+  }
+  function applyLang() {
+    applyStaticI18n();
+    rebuildBlocks();
+    syncFilterUI();
+    renderAll();
+    syncModalUI();
+  }
+  function setLang(l) {
+    if (LANGS.indexOf(l) === -1 || l === state.lang) return;
+    state.lang = l;
+    sset('yb_lang', l);
+    applyLang();
+    vibrate(6);
+  }
+
+  /* ================= UI sync ================= */
+  function syncPlanUI() {
+    var syms = document.querySelectorAll('.sym');
+    for (var i = 0; i < syms.length; i++) syms[i].textContent = CUR.sym;
+    if (curBadge) curBadge.textContent = CUR.sym;
+  }
+
+  function syncFilterUI() {
+    var btns = filterPills.querySelectorAll('[data-filter]');
+    for (var k = 0; k < btns.length; k++) {
+      var on = btns[k].dataset.filter === state.filter;
+      btns[k].classList.toggle('is-on', on);
+      btns[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    blockSel.value = String(state.block);
+  }
+
+  function syncModalUI() {
+    var symBtns = symChips.querySelectorAll('[data-sym]');
+    for (var i = 0; i < symBtns.length; i++) {
+      var on = symBtns[i].dataset.sym === state.symbol;
+      symBtns[i].classList.toggle('is-on', on);
+      symBtns[i].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    var formBtns = formList.querySelectorAll('[data-form]');
+    for (var k = 0; k < formBtns.length; k++) {
+      var on2 = formBtns[k].dataset.form === state.form;
+      formBtns[k].classList.toggle('is-on', on2);
+      formBtns[k].setAttribute('aria-checked', on2 ? 'true' : 'false');
+    }
+    previewNum.textContent = CUR.sym + fmtNum(1234567, 0);
+    previewSub.textContent = CUR.sym + fmtNum(1234567.89, CUR.dec);
+  }
+
+  function openModal() {
+    curModal.hidden = false;
+    document.body.classList.add('modal-open');
+    syncModalUI();
+    try { curSheet.focus(); } catch (e) {}
+  }
+  function closeModal() {
+    curModal.hidden = true;
+    document.body.classList.remove('modal-open');
+    try { openCurBtn.focus(); } catch (e) {}
+  }
+
+  /* ================= actions ================= */
+  function setTp(t) {
+    if (TPS.indexOf(t) === -1 || t === state.tp) return;
+    state.tp = t;
+    sset('yb_tp', String(t));
+    var btns = heroBody.querySelectorAll('[data-tp]');
+    for (var k = 0; k < btns.length; k++) {
+      var on = parseFloat(btns[k].dataset.tp) === t;
+      btns[k].classList.toggle('is-on', on);
+      btns[k].setAttribute('aria-pressed', on ? 'true' : 'false');
+    }
+    updateCalc();
+    vibrate(6);
+  }
+
+  function bumpTrades(delta) {
+    var nd = nextDay();
+    if (nd > state.days) return;
+    var cur = currentTrades(nd);
+    var nxt = Math.max(0, cur + delta);
+    if (nxt === cur) return;
+    var key = 'yb_trades_' + nd;
+    if (nxt === 0) sdel(key); else sset(key, String(nxt));
+    var el = document.getElementById('tradeCount');
+    if (el) el.innerHTML = nxt + '<span class="unit">' + esc(tr('unitTrades')) + '</span>';
+    updateCountSub(nxt);
+    vibrate(6);
+  }
+
+  function stampToday() {
+    var nd = nextDay();
+    if (nd > state.days) return;
+    state.done[nd] = true;
+    sset('yb_done_' + nd, '1');
+    vibrate(14);
+    playStampFx();
+    showToast(tf('toastStamp', { n: nd, rate: rateLabel(state.rate) }));
+    renderAll();
+  }
+
+  function toggleRow(day) {
+    if (day < 1 || day > state.days) return;
+    if (state.done[day]) {
+      delete state.done[day];
+      sdel('yb_done_' + day);
+    } else {
+      state.done[day] = true;
+      sset('yb_done_' + day, '1');
+    }
+    vibrate(8);
+    renderAll();
+    if (state.done[day]) {
+      var row = rowsEl.querySelector('.row[data-day="' + day + '"]');
+      if (row) row.classList.add('pop');
+    }
+  }
+
+  function setSymbol(sym) {
+    if (SYMBOLS.indexOf(sym) === -1 || sym === state.symbol) return;
+    state.symbol = sym;
+    sset('yb_currency_symbol', sym);
+    refreshCur();
+    sset('yb_currency', CUR.code);
+    renderAll();
+    syncModalUI();
+    vibrate(6);
+  }
+  function setForm(f) {
+    if (FORMS.indexOf(f) === -1 || f === state.form) return;
+    state.form = f;
+    sset('yb_number_form', f);
+    renderAll();
+    syncModalUI();
+    vibrate(6);
+  }
+
+  /* ================= toast / fx ================= */
+  var toastTimer = 0;
+  function showToast(msg) {
+    toastEl.textContent = msg;
+    toastEl.classList.add('is-on');
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { toastEl.classList.remove('is-on'); }, 1800);
+  }
+  function playStampFx() {
+    stampFxEl.classList.remove('is-on');
+    void stampFxEl.offsetWidth;
+    stampFxEl.classList.add('is-on');
+  }
+  stampFxEl.addEventListener('animationend', function () { stampFxEl.classList.remove('is-on'); });
+
+  /* ================= PDF (offline, canvas -> JPEG -> PDF 1.4) ================= */
+  function dataUrlToBytes(url) {
+    var comma = url.indexOf(',');
+    var b64 = comma !== -1 ? url.slice(comma + 1) : url;
+    var bin = atob(b64);
+    var out = new Uint8Array(bin.length);
+    for (var i = 0; i < bin.length; i++) out[i] = bin.charCodeAt(i) & 0xff;
+    return out;
+  }
+  function rrPath(ctx, x, y, w, h, r) {
+    ctx.beginPath();
+    ctx.moveTo(x + r, y);
+    ctx.lineTo(x + w - r, y);
+    ctx.arcTo(x + w, y, x + w, y + r, r);
+    ctx.lineTo(x + w, y + h - r);
+    ctx.arcTo(x + w, y + h, x + w - r, y + h, r);
+    ctx.lineTo(x + r, y + h);
+    ctx.arcTo(x, y + h, x, y + h - r, r);
+    ctx.lineTo(x, y + r);
+    ctx.arcTo(x, y, x + r, y, r);
+    ctx.closePath();
+  }
+  function pdfText(ctx, str, x, y, weight, size, color, align) {
+    ctx.font = weight + ' ' + size + 'px ' + PDF_FONT;
+    ctx.fillStyle = color;
+    ctx.textAlign = align || 'left';
+    ctx.fillText(str, x, y);
+  }
+  function pdfFit(ctx, str, x, y, maxW, weight, size, color, align) {
+    var s = size;
+    ctx.fillStyle = color;
+    ctx.textAlign = align || 'left';
+    ctx.font = weight + ' ' + s + 'px ' + PDF_FONT;
+    while (s > 9 && ctx.measureText(str).width > maxW) { s -= 1; ctx.font = weight + ' ' + s + 'px ' + PDF_FONT; }
+    ctx.fillText(str, x, y);
+  }
+
+  function buildPdfBlob(jpegs, pxW, pxH) {
+    var N = jpegs.length;
+    var chunks = [];
+    var pos = 0;
+    function addBytes(b) { chunks.push(b); pos += b.length; }
+    function addStr(s) {
+      var b = new Uint8Array(s.length);
+      for (var i = 0; i < s.length; i++) b[i] = s.charCodeAt(i) & 0xff;
+      addBytes(b);
+    }
+    addStr('%PDF-1.4\n');
+    addStr('%\u00E2\u00E3\u00CF\u00D3\n');
+
+    var objCount = 2 + N * 3;
+    var offsets = new Array(objCount + 1);
+    for (var z = 0; z <= objCount; z++) offsets[z] = 0;
+    function begin(id) { offsets[id] = pos; addStr(id + ' 0 obj\n'); }
+    function endObj() { addStr('\nendobj\n'); }
+
+    begin(1);
+    addStr('<< /Type /Catalog /Pages 2 0 R >>');
+    endObj();
+
+    var kids = [];
+    for (var i = 0; i < N; i++) kids.push((3 + i * 3) + ' 0 R');
+    begin(2);
+    addStr('<< /Type /Pages /Kids [' + kids.join(' ') + '] /Count ' + N + ' >>');
+    endObj();
+
+    var CONTENT = 'q 595.28 0 0 841.89 0 0 cm /Im0 Do Q';
+    for (i = 0; i < N; i++) {
+      var pageId = 3 + i * 3, contId = pageId + 1, imgId = pageId + 2;
+      var jpg = jpegs[i];
+      begin(pageId);
+      addStr('<< /Type /Page /Parent 2 0 R /MediaBox [0 0 595.28 841.89] /Resources << /XObject << /Im0 ' + imgId + ' 0 R >> >> /Contents ' + contId + ' 0 R >>');
+      endObj();
+      begin(contId);
+      addStr('<< /Length ' + CONTENT.length + ' >>\nstream\n' + CONTENT + '\nendstream');
+      endObj();
+      begin(imgId);
+      addStr('<< /Type /XObject /Subtype /Image /Width ' + pxW + ' /Height ' + pxH + ' /ColorSpace /DeviceRGB /BitsPerComponent 8 /Filter /DCTDecode /Length ' + jpg.length + ' >>\nstream\n');
+      addBytes(jpg);
+      addStr('\nendstream');
+      endObj();
+    }
+
+    var xrefPos = pos;
+    var xref = 'xref\n0 ' + (objCount + 1) + '\n0000000000 65535 f \n';
+    for (var id = 1; id <= objCount; id++) {
+      var off = String(offsets[id]);
+      while (off.length < 10) off = '0' + off;
+      xref += off + ' 00000 n \n';
+    }
+    addStr(xref);
+    addStr('trailer\n<< /Size ' + (objCount + 1) + ' /Root 1 0 R >>\nstartxref\n' + xrefPos + '\n%%EOF\n');
+
+    var buf = new Uint8Array(pos);
+    var at = 0;
+    for (var c = 0; c < chunks.length; c++) { buf.set(chunks[c], at); at += chunks[c].length; }
+    return { bytes: buf, blob: new Blob([buf], { type: 'application/pdf' }) };
+  }
+
+  function buildPdfData() {
+    ensureCache();
+    var W = 1100, H = 1556;
+    var days = state.days;
+    var FIRST_CAP = 27, OTHER_CAP = 33;
+    var ranges = [];
+    var e1 = Math.min(days, FIRST_CAP);
+    ranges.push([1, e1]);
+    var curRow = e1 + 1;
+    while (curRow <= days) {
+      var e = Math.min(days, curRow + OTHER_CAP - 1);
+      ranges.push([curRow, e]);
+      curRow = e + 1;
+    }
+    var total = ranges.length;
+    var nd = nextDay();
+    var INK = '#111214', QUIET = '#5F646C', GOLD_BG = '#F7F1E0', LINE = 'rgba(17,18,20,.10)';
+    var left = 64, right = W - 64;
+    var cDayL = left + 8, cDateL = left + 118, cProfitR = left + 600, cTotalR = left + 820, cYieldR = right - 6;
+    var rowH = 40;
+    var periodText = tf('pdfPeriod', { start: state.startDate, end: endDateStr(), n: days, rate: rateLabel(state.rate) });
+    var jpegs = [];
+
+    for (var p = 0; p < total; p++) {
+      var cv = document.createElement('canvas');
+      cv.width = W; cv.height = H;
+      var ctx = cv.getContext('2d');
+      ctx.fillStyle = '#FFFFFF';
+      ctx.fillRect(0, 0, W, H);
+      ctx.textBaseline = 'top';
+
+      var yHeader, yRows;
+      if (p === 0) {
+        pdfFit(ctx, tr('pdfTitle'), left, 58, right - left, 800, 38, INK, 'left');
+        pdfFit(ctx, periodText, left, 112, right - left, 500, 19, QUIET, 'left');
+        var sumTop = 152, sumH = 176;
+        rrPath(ctx, left, sumTop, right - left, sumH, 16);
+        ctx.fillStyle = '#F5F6F8';
+        ctx.fill();
+        var cells = [
+          [tr('lblStart'), moneyStart(state.start)],
+          [tr('sumRate'), '+' + rateLabel(state.rate) + '%'],
+          [tr('pdfPeriodLabel'), tf('periodDays', { n: days }).replace(/[()（）]/g, '')],
+          [tr('pdfFinal'), money(balArr[days])],
+          [tr('pdfTotalProfit'), money(balArr[days] - state.start)],
+          [tr('cumReturn'), '+' + fmtPctVal(pctArr[days])]
+        ];
+        var colW = (right - left) / 3;
+        for (var c = 0; c < 6; c++) {
+          var cx = left + 26 + (c % 3) * colW;
+          var cy = sumTop + 20 + Math.floor(c / 3) * 80;
+          pdfFit(ctx, cells[c][0], cx, cy, colW - 50, 600, 16, QUIET, 'left');
+          pdfFit(ctx, cells[c][1], cx, cy + 26, colW - 44, 800, 27, INK, 'left');
+        }
+        yHeader = 352;
+        yRows = 390;
+      } else {
+        pdfFit(ctx, tr('pdfTitle'), left, 54, 640, 700, 20, INK, 'left');
+        pdfFit(ctx, periodText, right, 58, 360, 500, 15, QUIET, 'right');
+        ctx.fillStyle = LINE;
+        ctx.fillRect(left, 90, right - left, 1.5);
+        yHeader = 100;
+        yRows = 136;
+      }
+
+      pdfFit(ctx, tr('pdfColDay'), cDayL, yHeader + 6, 100, 700, 15, QUIET, 'left');
+      pdfFit(ctx, tr('pdfColDate'), cDateL, yHeader + 6, 120, 700, 15, QUIET, 'left');
+      pdfFit(ctx, tr('pdfColProfit'), cProfitR, yHeader + 6, 240, 700, 15, QUIET, 'right');
+      pdfFit(ctx, tr('pdfColBal'), cTotalR, yHeader + 6, 190, 700, 15, QUIET, 'right');
+      pdfFit(ctx, tr('pdfColYield'), cYieldR, yHeader + 6, 180, 700, 15, QUIET, 'right');
+      ctx.fillStyle = 'rgba(17,18,20,.22)';
+      ctx.fillRect(left, yHeader + (p === 0 ? 32 : 30), right - left, 1.5);
+
+      var r0 = ranges[p][0], r1 = ranges[p][1];
+      var y = yRows;
+      for (var d = r0; d <= r1; d++) {
+        if (d === nd) { ctx.fillStyle = GOLD_BG; ctx.fillRect(left, y, right - left, rowH); }
+        var iso = dayDate(d);
+        pdfFit(ctx, tf('dayName', { n: d }), cDayL, y + 10, 100, 700, 17, INK, 'left');
+        pdfText(ctx, iso, cDateL, y + 10, 500, 17, QUIET, 'left');
+        pdfFit(ctx, '+' + money(profArr[d]), cProfitR, y + 10, 250, 600, 17, INK, 'right');
+        pdfFit(ctx, money(balArr[d]), cTotalR, y + 10, 200, 700, 17, INK, 'right');
+        pdfFit(ctx, '+' + fmtPctVal(pctArr[d]), cYieldR, y + 10, 190, 500, 17, QUIET, 'right');
+        ctx.fillStyle = 'rgba(17,18,20,.07)';
+        ctx.fillRect(left, y + rowH - 1, right - left, 1);
+        y += rowH;
+      }
+
+      var fy = H - 52;
+      ctx.fillStyle = LINE;
+      ctx.fillRect(left, H - 66, right - left, 1);
+      pdfFit(ctx, tr('pdfTitle'), left, fy, 480, 600, 14, QUIET, 'left');
+      pdfText(ctx, tf('pdfGenerated', { date: todayLocalISO() }), (left + right) / 2, fy, 500, 13, QUIET, 'center');
+      pdfText(ctx, (p + 1) + ' / ' + total, right, fy, 700, 15, QUIET, 'right');
+
+      var dataUrl = cv.toDataURL('image/jpeg', 0.9);
+      jpegs.push(dataUrlToBytes(dataUrl));
+      cv.width = 0; cv.height = 0;
+    }
+    var out = buildPdfBlob(jpegs, W, H);
+    return { blob: out.blob, bytes: out.bytes, pages: total };
+  }
+
+  function exportPdf() {
+    try {
+      var out = buildPdfData();
+      var url = URL.createObjectURL(out.blob);
+      var a = document.createElement('a');
+      a.href = url;
+      a.download = tr('pdfFile');
+      a.rel = 'noopener';
+      document.body.appendChild(a);
+      a.click();
+      a.remove();
+      setTimeout(function () { try { URL.revokeObjectURL(url); } catch (e) {} }, 30000);
+      showToast(tf('pdfToast', { n: out.pages }));
+    } catch (e) {
+      showToast(tf('pdfError', { msg: (e && e.message ? e.message : e) }));
+    }
+  }
+
+  /* ================= events ================= */
+  inStart.addEventListener('input', function () {
+    var v = parseFloat(inStart.value);
+    if (!isFinite(v) || v < 1) return;
+    var c = clampStart(v);
+    if (c === state.start) return;
+    state.start = c;
+    sset('yb_start_amount', String(c));
+    renderAll();
+  });
+  inStart.addEventListener('change', function () { inStart.value = String(state.start); });
+
+  inDays.addEventListener('input', function () {
+    var v = parseInt(inDays.value, 10);
+    if (!isFinite(v)) return;
+    var c = clampDays(v);
+    if (c === state.days) return;
+    state.days = c;
+    sset('yb_days', String(c));
+    loadDone();
+    rebuildBlocks();
+    renderAll();
+  });
+  inDays.addEventListener('change', function () { inDays.value = String(state.days); });
+
+  inRate.addEventListener('input', function () {
+    var v = parseFloat(inRate.value);
+    if (!isFinite(v) || v <= 0) return;
+    var c = clampRate(v);
+    if (c === state.rate) return;
+    state.rate = c;
+    sset('yb_daily_rate', String(c));
+    renderAll();
+  });
+  inRate.addEventListener('change', function () { inRate.value = String(state.rate); });
+
+  inRebate.addEventListener('input', function () {
+    var raw = String(inRebate.value).trim();
+    if (raw === '') {
+      state.rebatePct = 0;
+      sdel('yb_rebate_pct');
+      updateCalc();
+      return;
+    }
+    var v = parseFloat(raw);
+    if (!isFinite(v)) return;
+    var c = clampRebate(v);
+    state.rebatePct = c;
+    sset('yb_rebate_pct', String(c));
+    updateCalc();
+  });
+  inRebate.addEventListener('change', function () { inRebate.value = String(state.rebatePct); });
+
+  inDate.addEventListener('change', function () {
+    var ms = parseISO(inDate.value);
+    if (ms === null) { inDate.value = state.startDate; return; }
+    state.startDate = inDate.value;
+    state.startDateMs = ms;
+    sset('yb_start_date', state.startDate);
+    renderAll();
+  });
+
+  heroBody.addEventListener('click', function (e) {
+    var tpBtn = e.target.closest('[data-tp]');
+    if (tpBtn) { setTp(parseFloat(tpBtn.dataset.tp)); return; }
+    if (e.target.closest('#minusBtn')) { bumpTrades(-1); return; }
+    if (e.target.closest('#plusBtn')) { bumpTrades(1); return; }
+    if (e.target.closest('#stampBtn')) { stampToday(); return; }
+  });
+
+  heroBody.addEventListener('input', function (e) {
+    if (e.target && e.target.id === 'pnlInput') {
+      var nd = nextDay();
+      if (nd > state.days) return;
+      var val = e.target.value;
+      if (val.trim() === '') sdel('yb_pnl_' + nd); else sset('yb_pnl_' + nd, val.trim());
+      updatePnlNote(val);
+    }
+  });
+
+  rowsEl.addEventListener('click', function (e) {
+    var row = e.target.closest('.row');
+    if (!row) return;
+    toggleRow(parseInt(row.dataset.day, 10));
+  });
+
+  filterPills.addEventListener('click', function (e) {
+    var btn = e.target.closest('[data-filter]');
+    if (!btn) return;
+    if (state.filter === btn.dataset.filter) return;
+    state.filter = btn.dataset.filter;
+    syncFilterUI();
+    applyFilter();
+  });
+
+  blockSel.addEventListener('change', function () {
+    state.block = parseInt(blockSel.value, 10) || 0;
+    applyFilter();
+  });
+
+  goToday.addEventListener('click', function () {
+    state.filter = 'all';
+    state.block = 0;
+    syncFilterUI();
+    applyFilter();
+    var nd = nextDay();
+    var target = nd <= state.days ? nd : state.days;
+    var row = rowsEl.querySelector('.row[data-day="' + target + '"]');
+    if (row) { try { row.scrollIntoView({ behavior: 'smooth', block: 'center' }); } catch (e) {} }
+  });
+
+  openCurBtn.addEventListener('click', openModal);
+  curModal.addEventListener('click', function (e) {
+    if (e.target.closest('[data-close-modal]')) { closeModal(); return; }
+    var sBtn = e.target.closest('[data-sym]');
+    if (sBtn) { setSymbol(sBtn.dataset.sym); return; }
+    var fBtn = e.target.closest('[data-form]');
+    if (fBtn) { setForm(fBtn.dataset.form); return; }
+  });
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' && !curModal.hidden) closeModal();
+  });
+
+  langSel.addEventListener('change', function () { setLang(langSel.value); });
+
+  pdfBtn.addEventListener('click', exportPdf);
+
+  /* ================= init ================= */
+  (function init() {
+    loadState();
+    ensureCache();
+    rebuildBlocks();
+    inStart.value = String(state.start);
+    inDays.value = String(state.days);
+    inRate.value = String(state.rate);
+    inRebate.value = String(state.rebatePct);
+    inDate.value = state.startDate;
+    syncFilterUI();
+    syncModalUI();
+    applyStaticI18n();
+    renderAll();
+  })();
+})();
+</script>
+</body>
+</html>
