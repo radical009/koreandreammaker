@@ -10,6 +10,12 @@
 <title>CCS Freedom Compound Plan Builder — Free Daily Compound Interest Calculator &amp; PDF (KO · EN · ES · PT · 简体中文)</title>
 <link rel="canonical" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/">
 <meta name="robots" content="index, follow">
+<link rel="alternate" hreflang="ko" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=ko">
+<link rel="alternate" hreflang="en" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=en">
+<link rel="alternate" hreflang="es" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=es">
+<link rel="alternate" hreflang="pt" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=pt">
+<link rel="alternate" hreflang="zh-Hans" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=zh">
+<link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/">
 <meta property="og:type" content="website">
 <meta property="og:title" content="CCS Freedom Compound Plan Builder — Free Daily Compound Calculator">
 <meta property="og:description" content="Day-by-day compound plan table, per-trade target calculator and an offline PDF. 5 languages: KO · EN · ES · PT · 简体中文. Educational calculator only; not investment advice.">
@@ -435,6 +441,7 @@
     .head-sub { display: none; }
     .card { background: transparent; border-radius: 0; padding: 0; }
     #printSummary { margin: 6px 0 10px; display: grid; gap: 4px; }
+    #printDisclaimer { display: block !important; font-size: 10px; line-height: 1.45; color: #5F646C; margin: 4px 0 10px; }
     .ps-period { font-size: 14px; font-weight: 800; }
     .ps-grid { display: grid; grid-template-columns: repeat(3, 1fr); gap: 4px 12px; }
     .ps-grid dt { font-size: 10px; color: #5F646C; }
@@ -493,6 +500,7 @@
   </header>
 
   <section class="print-only" id="printSummary" aria-hidden="true"></section>
+  <p class="print-only print-disc" id="printDisclaimer"></p>
 
   <div class="col-left">
     <section class="card plan-card no-print" id="planCard" aria-label="계획 설정">
@@ -560,7 +568,7 @@
 </main>
 
 <div class="foot-wrap">
-  <section class="card ref-card no-print" id="referralCard" hidden aria-label="Crypfine global referral">
+  <section class="card ref-card no-print" id="referralCard" hidden aria-label="CrypFine global referral">
     <p class="ref-kicker" id="refKicker">GLOBAL · CRYPFINE</p>
     <h2 class="ref-title" id="refTitle"></h2>
     <p class="card-sub" id="refBody"></p>
@@ -749,14 +757,15 @@
       pdfToast: 'PDF 저장 · {n}페이지',
       pdfError: 'PDF를 만들지 못했어: {msg}',
       footDisclaimer: '교육·참고용 계산기입니다. 투자 자문이나 매매 권유가 아니며 수익을 보장하지 않습니다. 레버리지 선물 거래에는 큰 손실 위험이 따르며, 표시된 수치는 입력값으로 계산한 가상의 결과입니다.',
+      pdfDisclaimer: '교육용 시뮬레이션입니다 · 투자 자문 아님 · 수익 보장 없음 · 가상의 결과',
       footHub: '무료 CCS 도구 더 보기 →',
       refKicker: '글로벌 · CRYPFINE',
-      referTitle: '글로벌 트레이더: Crypfine 거래량 기반 65%+ 수수료 리베이트',
-      referBody: '자격을 갖춘 비거주 글로벌 트레이더는 글로벌 초대 링크(초대 코드: radical009)로 Crypfine에 가입해 거래량 기반 65%+ 수수료 리베이트를 받을 수 있습니다. 리베이트는 지불한 거래 수수료에서 돌려받는 것이며 추가 수익이나 손실 보전이 아닙니다.',
-      referBtn: 'Crypfine 글로벌 초대 링크 열기 (bit.ly/4k5vH9b)',
+      referTitle: '글로벌 트레이더: CrypFine 거래량 기반 높은 수수료 혜택',
+      referBody: '자격을 갖춘 비거주 글로벌 트레이더는 글로벌 초대 링크(초대 코드: radical009)로 CrypFine에 가입해 거래량 기반 높은 수수료 혜택을 받을 수 있습니다. 혜택은 지불한 거래 수수료에서 돌려받는 것이며 추가 수익이나 손실 보전이 아닙니다.',
+      referBtn: 'CrypFine 글로벌 초대 링크 열기 (bit.ly/4k5vH9b)',
       referEligibility: '한국·미국·중국 본토·인도·EU 27개국·태국 외 자격을 갖춘 지역에서만 이용 가능 — KR / US / CN / IN / EU 27 / TH 거주자 불가.',
       referDisclosure: '추천 공개: 이 링크로 가입하면 당사가 수수료나 리베이트를 받을 수 있습니다. 리베이트 비율과 자격은 거래소 프로그램 약관에 따르며 변경될 수 있습니다.',
-      ariaRef: 'Crypfine 글로벌 추천 — 자격 지역 전용',
+      ariaRef: 'CrypFine 글로벌 추천 — 자격 지역 전용',
       adLabel: '광고',
     },
     en: {
@@ -861,14 +870,15 @@
       pdfToast: 'PDF saved · {n} pages',
       pdfError: 'Could not make the PDF: {msg}',
       footDisclaimer: 'Educational calculator only — not investment advice or a solicitation to trade, and no profit is guaranteed. Leveraged futures trading involves substantial risk of loss. All figures are hypothetical projections calculated from the values you enter; actual results will differ.',
+      pdfDisclaimer: 'Educational simulation only · Not investment advice · No profit is guaranteed · Hypothetical figures',
       footHub: 'More free CCS tools →',
       refKicker: 'GLOBAL · CRYPFINE',
-      referTitle: 'Global traders: 65%+ volume-based fee rebate on Crypfine',
-      referBody: 'Eligible non-Korean global traders can register on Crypfine through our global invite link (invite code: radical009) and access a volume-based 65%+ fee rebate. The rebate is returned from trading fees paid — it is not extra profit and does not protect against trading losses.',
-      referBtn: 'Open Crypfine global invite (bit.ly/4k5vH9b)',
+      referTitle: 'Global traders: high volume-based fee rebates on CrypFine',
+      referBody: 'Eligible non-Korean global traders can register on CrypFine through our global invite link (invite code: radical009) and access high volume-based fee rebates. The rebate is returned from trading fees paid — it is not extra profit and does not protect against trading losses.',
+      referBtn: 'Open CrypFine global invite (bit.ly/4k5vH9b)',
       referEligibility: 'Available only in eligible jurisdictions outside South Korea, the United States, Mainland China, India, the EU 27 member states and Thailand — not for residents of KR / US / CN / IN / EU 27 / TH.',
       referDisclosure: 'Referral disclosure: we may receive a commission or fee rebate when you register through this link. Fee rebate rates and eligibility are subject to the exchange\'s program terms and may change.',
-      ariaRef: 'Crypfine global referral — eligible jurisdictions only',
+      ariaRef: 'CrypFine global referral — eligible jurisdictions only',
       adLabel: 'Advertisement',
     },
     es: {
@@ -973,14 +983,15 @@
       pdfToast: 'PDF guardado · {n} págs.',
       pdfError: 'No se pudo crear el PDF: {msg}',
       footDisclaimer: 'Calculadora solo con fines educativos: no es asesoramiento de inversión ni una solicitud para operar, y no se garantiza ninguna ganancia. El trading de futuros apalancados conlleva un riesgo sustancial de pérdida. Todas las cifras son proyecciones hipotéticas calculadas con los valores que introduces; los resultados reales serán distintos.',
+      pdfDisclaimer: 'Solo simulación educativa · No es asesoramiento financiero · Sin ganancias garantizadas · Cifras hipotéticas',
       footHub: 'Más herramientas gratuitas de CCS →',
       refKicker: 'GLOBAL · CRYPFINE',
-      referTitle: 'Traders globales: reembolso de comisiones del 65%+ basado en volumen en Crypfine',
-      referBody: 'Los traders globales aptos no residentes de Corea pueden registrarse en Crypfine a través de nuestro enlace de invitación global (código de invitación: radical009) y acceder a un reembolso de comisiones del 65%+ basado en volumen. El reembolso se devuelve de las comisiones de trading pagadas: no es una ganancia adicional ni protege contra pérdidas de trading.',
-      referBtn: 'Abrir invitación global de Crypfine (bit.ly/4k5vH9b)',
+      referTitle: 'Traders globales: altos reembolsos de comisiones basados en volumen en CrypFine',
+      referBody: 'Los traders globales aptos no residentes de Corea pueden registrarse en CrypFine a través de nuestro enlace de invitación global (código de invitación: radical009) y acceder a altos reembolsos de comisiones basados en volumen. El reembolso se devuelve de las comisiones de trading pagadas: no es una ganancia adicional ni protege contra pérdidas de trading.',
+      referBtn: 'Abrir invitación global de CrypFine (bit.ly/4k5vH9b)',
       referEligibility: 'Disponible solo en jurisdicciones elegibles fuera de Corea del Sur, Estados Unidos, China continental, India, los 27 Estados miembros de la UE y Tailandia — no disponible para residentes de KR / US / CN / IN / EU 27 / TH.',
       referDisclosure: 'Divulgación de referidos: podemos recibir una comisión o reembolso de comisiones cuando te registras a través de este enlace. Las tasas de reembolso y la elegibilidad están sujetas a los términos del programa del exchange y pueden cambiar.',
-      ariaRef: 'Referido global de Crypfine — solo jurisdicciones elegibles',
+      ariaRef: 'Referido global de CrypFine — solo jurisdicciones elegibles',
       adLabel: 'Publicidad',
     },
     pt: {
@@ -1085,14 +1096,15 @@
       pdfToast: 'PDF salvo · {n} págs.',
       pdfError: 'Não foi possível gerar o PDF: {msg}',
       footDisclaimer: 'Calculadora apenas para fins educativos — não é consultoria de investimento nem solicitação para negociar, e nenhum lucro é garantido. A negociação de futuros alavancados envolve risco substancial de perda. Todos os valores são projeções hipotéticas calculadas com os números que você informa; os resultados reais serão diferentes.',
+      pdfDisclaimer: 'Apenas simulação educacional · Não é consultoria de investimento · Sem lucro garantido · Valores hipotéticos',
       footHub: 'Mais ferramentas gratuitas da CCS →',
       refKicker: 'GLOBAL · CRYPFINE',
-      referTitle: 'Traders globais: reembolso de taxas de 65%+ baseado em volume na Crypfine',
-      referBody: 'Traders globais elegíveis não residentes na Coreia podem se registrar na Crypfine pelo nosso link de convite global (código de convite: radical009) e acessar um reembolso de taxas de 65%+ baseado em volume. O reembolso é devolvido das taxas de trading pagas — não é lucro extra e não protege contra perdas no trading.',
-      referBtn: 'Abrir convite global Crypfine (bit.ly/4k5vH9b)',
+      referTitle: 'Traders globais: altos reembolsos de taxas baseados em volume na CrypFine',
+      referBody: 'Traders globais elegíveis não residentes na Coreia podem se registrar na CrypFine pelo nosso link de convite global (código de convite: radical009) e acessar altos reembolsos de taxas baseados em volume. O reembolso é devolvido das taxas de trading pagas — não é lucro extra e não protege contra perdas no trading.',
+      referBtn: 'Abrir convite global CrypFine (bit.ly/4k5vH9b)',
       referEligibility: 'Disponível apenas em jurisdições elegíveis fora da Coreia do Sul, Estados Unidos, China continental, Índia, dos 27 Estados-membros da UE e da Tailândia — não disponível para residentes de KR / US / CN / IN / EU 27 / TH.',
       referDisclosure: 'Divulgação de indicação: podemos receber uma comissão ou reembolso de taxas quando você se registra através deste link. As taxas de reembolso e a elegibilidade estão sujeitas aos termos do programa da corretora e podem mudar.',
-      ariaRef: 'Indicação global Crypfine — apenas jurisdições elegíveis',
+      ariaRef: 'Indicação global CrypFine — apenas jurisdições elegíveis',
       adLabel: 'Publicidade',
     },
     zh: {
@@ -1197,14 +1209,15 @@
       pdfToast: 'PDF 已保存 · {n}页',
       pdfError: 'PDF 生成失败：{msg}',
       footDisclaimer: '本计算器仅供教育参考，不构成投资建议或交易招揽，也不保证任何收益。杠杆期货交易可能导致重大损失。所有数字均为根据您输入数值计算的假设性推算，实际结果会有所不同。',
+      pdfDisclaimer: '仅供教育模拟 · 不构成投资建议 · 不保证收益 · 均为假设性数字',
       footHub: '更多 CCS 免费工具 →',
       refKicker: '全球 · CRYPFINE',
-      referTitle: '全球交易者：Crypfine 成交量 65%+ 手续费返还',
-      referBody: '符合条件的非韩国全球交易者可通过我们的全球邀请链接（邀请码：radical009）在 Crypfine 注册，获取基于成交量的 65%+ 手续费返还。返还是从已支付的交易手续费中返还，不是额外利润，也不能抵御交易亏损。',
-      referBtn: '打开 Crypfine 全球邀请（bit.ly/4k5vH9b）',
+      referTitle: '全球交易者：CrypFine 成交量高比例手续费返佣',
+      referBody: '符合条件的非韩国全球交易者可通过我们的全球邀请链接（邀请码：radical009）在 CrypFine 注册，获取基于成交量的高比例手续费返佣。返还是从已支付的交易手续费中返还，不是额外利润，也不能抵御交易亏损。',
+      referBtn: '打开 CrypFine 全球邀请（bit.ly/4k5vH9b）',
       referEligibility: '仅限符合条件、非韩国居民且位于以下地区以外的用户：韩国、美国、中国大陆、印度、欧盟27国、泰国 — KR / US / CN / IN / EU 27 / TH 居民不可参与。',
       referDisclosure: '推荐披露：您通过本链接注册时，我们可能获得佣金或手续费返还。返还比例和资格受交易所计划条款约束，可能变更。',
-      ariaRef: 'Crypfine 全球推荐 — 仅限合格司法辖区',
+      ariaRef: 'CrypFine 全球推荐 — 仅限合格司法辖区',
       adLabel: '广告',
     }
   };
@@ -1233,7 +1246,7 @@
     ['curModalTitle', 'modalTitle'], ['lblSymGroup', 'modalSym'], ['lblFormGroup', 'modalForm'],
     ['formExComma', 'formCommaEx'], ['formExDot', 'formDotEx'], ['formExSpace', 'formSpaceEx'], ['formExIndian', 'formIndianEx'],
     ['previewLabel', 'previewLabel'], ['doneModalBtn', 'doneBtn'],
-    ['footDisclaimer', 'footDisclaimer'], ['footHub', 'footHub'], ['adLabel', 'adLabel'],
+    ['footDisclaimer', 'footDisclaimer'], ['printDisclaimer', 'pdfDisclaimer'], ['footHub', 'footHub'], ['adLabel', 'adLabel'],
     ['refKicker', 'refKicker'], ['refTitle', 'referTitle'], ['refBody', 'referBody'], ['refElig', 'referEligibility'],
     ['refBtn', 'referBtn'], ['refNote', 'referDisclosure']
   ];
@@ -1515,6 +1528,11 @@
     state.form = FORMS.indexOf(f) !== -1 ? f : 'auto';
 
     var lg = sget('yb_lang');
+    /* CP-3: ?lang=ko|en|es|pt|zh URL parameter overrides the saved language on load */
+    try {
+      var ql = new URLSearchParams(location.search).get('lang');
+      if (ql && LANGS.indexOf(ql) !== -1) { lg = ql; sset('yb_lang', ql); }
+    } catch (e) {}
     state.lang = LANGS.indexOf(lg) !== -1 ? lg : 'ko';
 
     loadDone();
@@ -1775,7 +1793,7 @@
       if (el) el.setAttribute('aria-label', tr(STATIC_ARIA[i][1]));
     }
     if (langSel) langSel.value = state.lang;
-    /* Public compliance: the Crypfine global referral card is shown ONLY for EN / ES / PT / ZH.
+    /* Public compliance: the CrypFine global referral card is shown ONLY for EN / ES / PT / ZH.
        It is hidden completely (display:none via [hidden]) when the language is KO. */
     var refCard = document.getElementById('referralCard');
     if (refCard) refCard.hidden = (state.lang === 'ko');
@@ -1793,6 +1811,12 @@
     if (LANGS.indexOf(l) === -1 || l === state.lang) return;
     state.lang = l;
     sset('yb_lang', l);
+    /* CP-3: keep ?lang= in the address bar in sync with the language switcher */
+    try {
+      var sp = new URLSearchParams(location.search);
+      sp.set('lang', l);
+      history.replaceState(null, '', location.pathname + '?' + sp.toString() + location.hash);
+    } catch (e) {}
     applyLang();
     vibrate(6);
   }
@@ -2121,12 +2145,14 @@
         y += rowH;
       }
 
-      var fy = H - 52;
+      /* CP-1: every PDF page footer carries the short simulation/educational disclaimer */
+      var fy = H - 66;
       ctx.fillStyle = LINE;
-      ctx.fillRect(left, H - 66, right - left, 1);
-      pdfFit(ctx, tr('pdfTitle'), left, fy, 480, 600, 14, QUIET, 'left');
-      pdfText(ctx, tf('pdfGenerated', { date: todayLocalISO() }), (left + right) / 2, fy, 500, 13, QUIET, 'center');
-      pdfText(ctx, (p + 1) + ' / ' + total, right, fy, 700, 15, QUIET, 'right');
+      ctx.fillRect(left, H - 74, right - left, 1);
+      pdfFit(ctx, tr('pdfTitle'), left, fy, 480, 600, 13, QUIET, 'left');
+      pdfText(ctx, tf('pdfGenerated', { date: todayLocalISO() }), (left + right) / 2, fy, 500, 12, QUIET, 'center');
+      pdfText(ctx, (p + 1) + ' / ' + total, right, fy, 700, 13, QUIET, 'right');
+      pdfFit(ctx, tr('pdfDisclaimer'), (left + right) / 2, H - 48, right - left, 600, 11, QUIET, 'center');
 
       var dataUrl = cv.toDataURL('image/jpeg', 0.9);
       jpegs.push(dataUrlToBytes(dataUrl));
