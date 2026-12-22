@@ -5,17 +5,17 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
   <title>Satoshi &amp; Lightning Goal Tracker — Free Sats Tracker (ZBD Daily Poll, Games, Surveys)</title>
-  <meta name="description" content="Free Satoshi &amp; Lightning Goal Tracker: log daily sats from ZBD Daily Poll, games and surveys, set a goal, watch your progress bar, and compare with a real 270 sats withdrawal. Saves in your browser. Rewards vary; not financial advice." />
+  <meta name="description" content="Free Satoshi &amp; Lightning Goal Tracker: log daily sats from ZBD Daily Poll, games and surveys, set a goal, watch your progress bar, and compare with a real 260 sats withdrawal. Saves in your browser. Rewards vary; not financial advice." />
   <link rel="canonical" href="https://radical009.github.io/koreandreammaker/tools/sats-tracker.html" />
   <meta name="robots" content="index, follow" />
   <meta name="keywords" content="satoshi tracker, sats tracker, Lightning goal tracker, ZBD daily poll, earn sats, bitcoin micro rewards" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="Satoshi &amp; Lightning Goal Tracker — Free Sats Tracker" />
-  <meta property="og:description" content="Log daily sats from Daily Poll, games and surveys, set a goal, and compare with a real 270 sats withdrawal. Free, no sign-up, saves in your browser." />
+  <meta property="og:description" content="Log daily sats from Daily Poll, games and surveys, set a goal, and compare with a real 260 sats withdrawal. Free, no sign-up, saves in your browser." />
   <meta property="og:url" content="https://radical009.github.io/koreandreammaker/tools/sats-tracker.html" />
   <meta property="og:locale" content="en_US" />
   <meta name="twitter:card" content="summary" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Satoshi & Lightning Goal Tracker","url":"https://radical009.github.io/koreandreammaker/tools/sats-tracker.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"description":"Free Satoshi & Lightning Goal Tracker: log daily sats from Daily Poll, games and surveys, set a goal, and compare with a real 270 sats withdrawal. ZBD official supported countries: US, CA, UK, AU, BR, MX, DE, NL, SG. Rewards vary; not financial advice."}</script>
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Satoshi & Lightning Goal Tracker","url":"https://radical009.github.io/koreandreammaker/tools/sats-tracker.html","applicationCategory":"FinanceApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"description":"Free Satoshi & Lightning Goal Tracker: log daily sats from Daily Poll, games and surveys, set a goal, and compare with a real 260 sats withdrawal. ZBD official supported countries: US, CA, UK, AU, BR, MX, DE, NL, SG. Rewards vary; not financial advice."}</script>
   <style>
     :root {
       color-scheme: light dark;
@@ -214,7 +214,7 @@
           <button id="saveGoal" class="btn btn-primary" type="button">Save goal</button>
         </div>
         <div class="presets" aria-label="Goal presets">
-          <button class="preset" type="button" data-goal="270">270 sats · real withdrawal benchmark</button>
+          <button class="preset" type="button" data-goal="260">260 sats · real withdrawal benchmark</button>
           <button class="preset" type="button" data-goal="1000">1,000 sats</button>
           <button class="preset" type="button" data-goal="5000">5,000 sats</button>
           <button class="preset" type="button" data-goal="10000">10,000 sats</button>
@@ -222,7 +222,7 @@
 
         <div class="bar" role="progressbar" id="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" aria-label="Sats goal progress">
           <div class="bar-fill" id="barFill"></div>
-          <div class="bar-marker" id="barMarker" title="270 sats real-withdrawal benchmark"></div>
+          <div class="bar-marker" id="barMarker" title="260 sats real-withdrawal benchmark"></div>
         </div>
         <div class="bar-caption" aria-live="polite">
           <span><strong id="progressText">0</strong> / <span id="goalText">1,000</span> sats · <span id="pctText">0%</span></span>
@@ -233,15 +233,14 @@
           <div class="stat"><div class="k">Total earned</div><div class="v" id="statTotal">0 sats</div></div>
           <div class="stat"><div class="k">Entries</div><div class="v" id="statEntries">0</div></div>
           <div class="stat"><div class="k">Days logged</div><div class="v" id="statDays">0</div></div>
-          <div class="stat"><div class="k">× 270 benchmark</div><div class="v" id="statBench">0.00×</div></div>
+          <div class="stat"><div class="k">× 260 benchmark</div><div class="v" id="statBench">0.00×</div></div>
         </div>
 
         <div class="bench">
-          <strong>Real withdrawal benchmark: 270 sats (Dec 2026).</strong> Payment Sent −210 / −50 / −10 sats, with one Payment Failed attempt for 60 sats shown on the same screen. It is one honest reference point — not a promise of what you will earn.
+          <strong>Real withdrawal benchmark: 260 sats visible in the screenshot (Dec 2026).</strong> Payment Sent −210 sats and −50 sats, with one Payment Failed attempt for 60 sats shown on the same screen. Rewards shown on the same screen: +20, +16, +31 and +28 sats. It is one honest reference point — not a promise of what you will earn.
           <div class="bench-figures">
             <span class="chip gold">−210 sats · Payment Sent</span>
             <span class="chip gold">−50 sats · Payment Sent</span>
-            <span class="chip gold">−10 sats · Payment Sent</span>
             <span class="chip">Payment Failed attempt</span>
           </div>
         </div>
@@ -333,7 +332,7 @@
     (function () {
       "use strict";
       var STORAGE_KEY = "satsTracker.v1";
-      var BENCHMARK = 270;
+      var BENCHMARK = 260;
       var state = { goal: 1000, entries: [] };
 
       var el = function (id) { return document.getElementById(id); };
