@@ -100,6 +100,7 @@
   .hero-badges { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 26px; }
   .hero-cta { display: flex; flex-wrap: wrap; gap: 12px; margin-bottom: 18px; }
   .hero-fine { font-size: .8rem; color: var(--faint); margin: 0; }
+  .hero-demo-link { display: inline-flex; align-items: center; font-size: .84rem; color: var(--cyan); text-decoration: underline; text-underline-offset: 3px; }
   .term { background: linear-gradient(180deg, #0c141e, #080d13); border: 1px solid var(--line-strong); border-radius: 16px; box-shadow: 0 30px 60px -30px rgba(0, 0, 0, .8), inset 0 1px 0 rgba(255, 255, 255, .03); overflow: hidden; font-family: var(--mono); min-width: 0; }
   .term-bar { display: flex; align-items: center; gap: 10px; padding: 10px 14px; background: rgba(255, 255, 255, .02); border-bottom: 1px solid var(--line); flex-wrap: wrap; }
   .dots { display: inline-flex; gap: 5px; }
@@ -140,6 +141,14 @@
   .solution-banner p { color: var(--muted); font-size: .92rem; margin: 0; }
   .axis-chips { display: flex; flex-wrap: wrap; gap: 8px; list-style: none; margin: 0; padding: 0; }
   .axis-chips li { font-family: var(--mono); font-size: .7rem; color: var(--cyan); border: 1px solid rgba(86, 200, 255, .3); background: rgba(86, 200, 255, .06); padding: 5px 9px; border-radius: 999px; white-space: nowrap; }
+
+  .audience-split { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 0 0 26px; }
+  .audience-split > div { background: var(--panel); border: 1px solid var(--line); border-radius: 14px; padding: 18px 20px; min-width: 0; }
+  .audience-split h3 { font-size: .95rem; margin: 0 0 8px; }
+  .audience-split ul { margin: 0; padding-left: 18px; display: flex; flex-direction: column; gap: 5px; }
+  .audience-split li { font-size: .86rem; color: var(--muted); line-height: 1.45; }
+  .audience-split .notfor { border-color: rgba(246, 185, 76, .3); }
+  .audience-split .notfor h3 { color: var(--amber); }
 
   /* Demo */
   .demo { background: var(--panel); border: 1px solid var(--line-strong); border-radius: 18px; padding: 26px; box-shadow: 0 30px 60px -40px #000; scroll-margin-top: 84px; }
@@ -213,6 +222,8 @@
   .step h3 { font-size: 1.12rem; margin: 0 0 8px; }
   .step p { color: var(--muted); font-size: .9rem; margin: 0 0 12px; }
   .step .btn { margin-top: auto; }
+  .step-status { margin-top: auto; display: block; text-align: center; font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); border: 1px dashed rgba(246, 185, 76, .45); background: rgba(246, 185, 76, .06); border-radius: 999px; padding: 9px 12px; }
+  .step-link { font-size: .8rem !important; color: var(--green) !important; margin: 2px 0 10px !important; }
   .step-warn { font-size: .78rem !important; color: var(--amber) !important; background: rgba(246, 185, 76, .07); border: 1px solid rgba(246, 185, 76, .25); border-radius: 8px; padding: 8px 10px; }
   .placeholder-note { font-family: var(--mono); font-size: .66rem; color: var(--faint); margin: 8px 0 0 !important; }
   .funnel-fine { font-size: .76rem; color: var(--faint); margin: 20px 0 0; max-width: 85ch; }
@@ -235,6 +246,8 @@
   .check-label { display: flex; gap: 10px; align-items: flex-start; font-size: .86rem; color: #cbd8e6; line-height: 1.5; cursor: pointer; }
   .check-label input { margin-top: 3px; width: 18px; height: 18px; accent-color: var(--green); flex: 0 0 auto; }
   .check-label input.is-invalid { outline: 2px solid var(--red); outline-offset: 2px; }
+  .form-notice { font-size: .78rem; color: var(--amber); background: rgba(246, 185, 76, .07); border: 1px solid rgba(246, 185, 76, .25); border-radius: 8px; padding: 9px 12px; margin: 0; line-height: 1.5; }
+  .form-reassure { font-size: .78rem; color: var(--muted); margin: -6px 0 0; text-align: center; font-family: var(--mono); }
   .form-status { margin: 0; font-size: .86rem; min-height: 1.2em; }
   .form-status.is-error { color: var(--red); font-weight: 600; }
   .form-fine { font-size: .72rem; color: var(--faint); margin: 0; }
@@ -278,6 +291,7 @@
     .waitlist-form { padding: 18px; }
     .solution-banner { padding: 18px; }
     .compliance-grid { grid-template-columns: minmax(0, 1fr); }
+    .audience-split { grid-template-columns: minmax(0, 1fr); }
     .cal-grid { grid-template-columns: minmax(0, 1fr); }
     .section-head { margin-bottom: 28px; }
     .term-body { font-size: .76rem; padding: 14px 12px; }
@@ -322,16 +336,16 @@
       <div class="hero-copy">
         <p class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span> CCS — Cookie Cutter System</p>
         <h1 id="hero-title" aria-label="Your rules. Live market context. You decide.">Your rules. Live market context. <span class="grad">You decide.</span></h1>
-        <p class="hero-sub">CCS is a <strong>semi-automated market radar &amp; discipline companion</strong> — macro calendar alerts, liquidation-spike detection, a multi-timeframe regime matrix and a BYO 10-second checklist bot that runs <em>your</em> playbook. It never runs your orders.</p>
+        <p class="hero-sub">CCS is a <strong>semi-automated market radar &amp; discipline companion</strong>: macro calendar alerts, liquidation-spike detection, a regime matrix and a 10-second checklist built on <em>your</em> own rules. It never places orders.</p>
         <div class="hero-badges">
           <span class="pill pill-green">Not financial advice · No auto-trading</span>
           <span class="pill">Educational &amp; analytical alert tool</span>
         </div>
         <div class="hero-cta">
-          <a class="btn btn-primary" href="#waitlist">Join the Pro waitlist</a>
-          <a class="btn btn-ghost" href="#solution">Try the 10-second example card</a>
+          <a class="btn btn-primary" href="#waitlist">Join Early Access Waitlist · ~20 sec</a>
+          <a class="hero-demo-link" href="#solution">Try the 10-second example card ↓</a>
         </div>
-        <p class="hero-fine">Pre-launch · Pro waitlist is open below · For eligible adults in non-restricted jurisdictions only.</p>
+        <p class="hero-fine">Pre-launch · Free waitlist · No payment now · For eligible adults in non-restricted jurisdictions only.</p>
       </div>
       <div class="hero-visual" role="img" aria-label="Illustrative CCS pre-trade radar snapshot showing regime, macro event, liquidation flag and a three-line checklist card.">
         <div class="term">
@@ -405,13 +419,31 @@
         </ul>
       </div>
 
+      <div class="audience-split">
+        <div>
+          <h3>Built for</h3>
+          <ul>
+            <li>Discretionary traders who already have their own written rules</li>
+            <li>Traders who want fast pre-trade macro and liquidation context</li>
+            <li>Anyone who values process and discipline over hype</li>
+          </ul>
+        </div>
+        <div class="notfor">
+          <h3>Not for</h3>
+          <ul>
+            <li>Anyone looking for buy/sell signals or trade calls</li>
+            <li>Anyone wanting auto-trading, order execution or managed accounts</li>
+            <li>Residents of restricted regions (KR, US, CN, IN, TH, EU)</li>
+          </ul>
+        </div>
+      </div>
+
       <div class="demo" id="byo-demo" aria-labelledby="demo-title">
         <div class="demo-head">
           <div>
             <p class="kicker">Interactive example — BYO 10-second checklist</p>
             <h3 id="demo-title">Edit the example playbook. Get a 3-line card.</h3>
           </div>
-          <span class="tag-example">Example / Illustrative</span>
         </div>
         <div class="demo-grid">
           <div class="demo-panel">
@@ -430,17 +462,17 @@ No new entries within 15 minutes of a high-impact US, JP or EU event.</textarea>
               <span class="tag-example">Example / Illustrative</span>
             </div>
             <ul class="check-list" id="demo-lines">
-              <li class="check-row" id="demo-row-1">
-                <span class="verdict" id="demo-verdict-1">—</span>
-                <span class="check-text"><strong id="demo-rule-1">—</strong><em class="check-reason" id="demo-reason-1">Run the demo to generate an illustrative card.</em></span>
+              <li class="check-row pass" id="demo-row-1">
+                <span class="verdict pass" id="demo-verdict-1">PASS</span>
+                <span class="check-text"><strong id="demo-rule-1">Only trade with the higher-timeframe trend.</strong><em class="check-reason" id="demo-reason-1">Regime matrix reads 1H and 4H as Trend on the illustrative snapshot.</em></span>
               </li>
-              <li class="check-row" id="demo-row-2" hidden>
-                <span class="verdict" id="demo-verdict-2">—</span>
-                <span class="check-text"><strong id="demo-rule-2">—</strong><em class="check-reason" id="demo-reason-2"></em></span>
+              <li class="check-row caution" id="demo-row-2">
+                <span class="verdict caution" id="demo-verdict-2">CAUTION</span>
+                <span class="check-text"><strong id="demo-rule-2">Skip entries after a liquidation spike.</strong><em class="check-reason" id="demo-reason-2">Forced-liquidation spike flag is active on the illustrative snapshot.</em></span>
               </li>
-              <li class="check-row" id="demo-row-3" hidden>
-                <span class="verdict" id="demo-verdict-3">—</span>
-                <span class="check-text"><strong id="demo-rule-3">—</strong><em class="check-reason" id="demo-reason-3"></em></span>
+              <li class="check-row hold" id="demo-row-3">
+                <span class="verdict hold" id="demo-verdict-3">HOLD</span>
+                <span class="check-text"><strong id="demo-rule-3">No new entries within 15 minutes of a high-impact US, JP or EU event.</strong><em class="check-reason" id="demo-reason-3">High-impact event falls inside your no-trade window on the illustrative snapshot.</em></span>
               </li>
             </ul>
             <p class="demo-disclaimer">Illustrative sample snapshot only — not live market data, not a signal, not financial advice. CCS does not place orders. Up to three rule lines are checked in this demo.</p>
@@ -499,7 +531,7 @@ No new entries within 15 minutes of a high-impact US, JP or EU event.</textarea>
           <header>
             <span class="module-no">02</span>
             <h3 id="mod-liq">Liquidation Spike Detector</h3>
-            <span class="chip">Real-time flag</span>
+            <span class="chip">Flag at launch</span>
           </header>
           <p>Flags sudden accelerations in forced liquidations — the moments when the tape turns mechanical and volatility spikes.</p>
           <div class="chart" role="img" aria-label="Illustrative bar chart: low activity bars with one tall liquidation spike bar.">
@@ -565,24 +597,25 @@ No new entries within 15 minutes of a high-impact US, JP or EU event.</textarea>
         <li class="step">
           <div class="step-top"><span class="step-no">01</span><span class="step-tag">Free · Public</span></div>
           <h3>Free Public Telegram Channel</h3>
-          <p>Core macro and liquidation-spike summaries for everyone — no UID needed. Informational only: no signals, no trade calls.</p>
-          <a class="btn btn-ghost btn-block" href="#waitlist">Join Early Access / Waitlist</a>
+          <p>Core macro and liquidation-spike summaries for everyone — no eligibility check needed. Informational only: no signals, no trade calls.</p>
+          <span class="step-status">Opens at launch</span>
           <p class="placeholder-note" id="tg-placeholder">The public Telegram channel opens at launch — join the Early Access / Waitlist below to be notified.</p>
         </li>
         <li class="step">
           <div class="step-top"><span class="step-no">02</span><span class="step-tag">Eligible adults only</span></div>
-          <h3>Global Eligibility &amp; UID Check</h3>
-          <p>Eligible adults in non-restricted jurisdictions unlock the detailed multi-timeframe regime briefing after a short eligibility &amp; UID check.</p>
+          <h3>Regional Eligibility Check</h3>
+          <p>Eligible adults in non-restricted jurisdictions unlock the detailed multi-timeframe regime briefing after a short regional eligibility check.</p>
           <p class="step-warn">KR, US, CN, IN, TH, EU and other restricted regions are excluded.</p>
-          <a class="btn btn-ghost btn-block" href="#waitlist">Join the waitlist — confirm eligibility</a>
-          <p class="placeholder-note" id="uid-placeholder">The full eligibility &amp; UID check opens at launch — the waitlist form asks you to confirm your jurisdiction now.</p>
+          <p class="step-link">→ Eligible? Step 03 unlocks the Pro BYO checklist bot and custom alerts.</p>
+          <span class="step-status">Opens at launch</span>
+          <p class="placeholder-note" id="elig-placeholder">The full eligibility check opens at launch — the waitlist form asks you to confirm your jurisdiction now.</p>
         </li>
         <li class="step step-pro">
           <div class="step-top"><span class="step-no">03</span><span class="step-tag">Personalized</span></div>
           <h3>Pro Waitlist</h3>
           <p>BYO personalized checklist bot plus custom alerts on the events and timeframes you choose.</p>
-          <a class="btn btn-primary btn-block" href="#waitlist">Join the Pro waitlist</a>
-          <p class="placeholder-note">Waitlist is open — use the live form below.</p>
+          <span class="step-status">Opens at launch</span>
+          <p class="placeholder-note">Waitlist is open now — use the live form below. Pro access opens at launch.</p>
         </li>
       </ol>
 
@@ -596,11 +629,12 @@ No new entries within 15 minutes of a high-impact US, JP or EU event.</textarea>
       <div class="section-head">
         <p class="kicker">04 // Pro Waitlist</p>
         <h2 id="waitlist-title">Request waitlist access</h2>
-        <p class="lead">Tell us where to reach you once the Pro waitlist opens. We will only use your contact to reach you about CCS Radar — eligible adults in non-restricted jurisdictions only.</p>
+        <p class="lead">Join the pre-launch waitlist and we will email you when Pro access opens. We will only use your contact to reach you about CCS Radar — eligible adults in non-restricted jurisdictions only.</p>
       </div>
       <noscript><p class="noscript">JavaScript is off — the example card needs it. You can still join the waitlist by opening the Google Form directly: <a href="https://docs.google.com/forms/d/e/1FAIpQLSeu_9nYTDDc1Feg1nvV1p-xVeRj_FzWhEIi4DH0fwO-DuuwZg/viewform" target="_blank" rel="noopener">CCS Radar — Pro Waitlist (Pre-Launch)</a>. Static content and disclaimers remain readable.</p></noscript>
       <form class="waitlist-form" id="waitlist-form" action="https://docs.google.com/forms/d/e/1FAIpQLSeu_9nYTDDc1Feg1nvV1p-xVeRj_FzWhEIi4DH0fwO-DuuwZg/formResponse" method="POST" target="gformSink" novalidate>
         <iframe name="gformSink" id="gformSink" title="Waitlist submission target" hidden></iframe>
+        <p class="form-notice">Important: CCS Radar is for adults (18+) in non-restricted jurisdictions only. Residents of KR, US, CN, IN, TH, EU and other restricted regions are not eligible.</p>
         <div class="field">
           <label class="field-label" for="wl-contact">Email or Telegram handle <span class="req" aria-hidden="true">*</span></label>
           <input class="field-input" id="wl-contact" name="entry.1492411533" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="254" placeholder="name@example.com or @yourhandle" aria-describedby="wl-contact-error wl-contact-hint" required>
@@ -633,6 +667,7 @@ No new entries within 15 minutes of a high-impact US, JP or EU event.</textarea>
           <p class="field-error" id="wl-consent-error" role="alert" hidden></p>
         </div>
         <button class="btn btn-primary btn-block" id="wl-submit" type="submit">Request waitlist access</button>
+        <p class="form-reassure">Free to join · Launch notice only · No spam · Eligible regions only · Unsubscribe anytime.</p>
         <p class="form-status" id="waitlist-status" role="status" aria-live="polite"></p>
         <p class="form-fine">Your answers go to a private Google Form used only for CCS Radar waitlist follow-up. Prefer the native form? <a href="https://docs.google.com/forms/d/e/1FAIpQLSeu_9nYTDDc1Feg1nvV1p-xVeRj_FzWhEIi4DH0fwO-DuuwZg/viewform" target="_blank" rel="noopener">Open the Google Form directly</a>. See the compliance notes below.</p>
       </form>
@@ -649,7 +684,7 @@ No new entries within 15 minutes of a high-impact US, JP or EU event.</textarea>
       <div class="compliance-grid">
         <article>
           <h3>Educational &amp; analytical tool</h3>
-          <p>CCS (Cookie Cutter System) is an educational, analytical and alert tool. Nothing on this page or in the product constitutes financial advice, a recommendation, a solicitation or an offer to buy or sell any asset.</p>
+          <p>CCS (Cookie Cutter System) is an educational, analytical and alert tool. Nothing on this page or in the product constitutes financial advice, a recommendation, a solicitation or an offer to buy or sell any asset. CCS Radar is pre-launch: example cards and snapshots are illustrative, and every trade decision is yours.</p>
         </article>
         <article>
           <h3>No auto-trading</h3>
