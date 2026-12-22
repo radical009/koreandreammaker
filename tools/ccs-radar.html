@@ -72,6 +72,17 @@
   .nav .nav-link { color: var(--muted); text-decoration: none; font-size: .88rem; }
   .nav .nav-link:hover { color: var(--text); }
   .header-cta { min-height: 40px; padding: 8px 15px; font-size: .88rem; }
+  .nav .nav-link-tg { color: var(--green); }
+  .nav .nav-link-tg:hover { color: #63f0bf; }
+
+  /* Top announcement bar — live free public Telegram channel */
+  .topbar-tg { background: linear-gradient(90deg, rgba(62, 230, 168, .12), rgba(86, 200, 255, .08)); border-bottom: 1px solid var(--line); }
+  .topbar-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: center; gap: 4px 14px; padding-top: 8px; padding-bottom: 8px; text-align: center; font-size: .8rem; }
+  .topbar-text { color: var(--muted); display: inline-flex; align-items: center; justify-content: center; gap: 7px; flex-wrap: wrap; }
+  .topbar-text strong { color: var(--text); font-family: var(--mono); font-weight: 700; }
+  .topbar-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--green); box-shadow: 0 0 10px var(--green); flex: 0 0 auto; }
+  .topbar-link { color: var(--green); font-weight: 700; text-decoration: none; white-space: nowrap; }
+  .topbar-link:hover { text-decoration: underline; }
 
   /* Buttons & pills */
   .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 46px; padding: 11px 18px; border-radius: 10px; font-weight: 700; font-size: .95rem; line-height: 1.2; text-decoration: none; border: 1px solid transparent; cursor: pointer; font-family: var(--sans); text-align: center; transition: transform .15s ease, background .15s ease, border-color .15s ease, color .15s ease; }
@@ -223,9 +234,12 @@
   .step p { color: var(--muted); font-size: .9rem; margin: 0 0 12px; }
   .step .btn { margin-top: auto; }
   .step-status { margin-top: auto; display: block; text-align: center; font-family: var(--mono); font-size: .68rem; letter-spacing: .08em; text-transform: uppercase; color: var(--amber); border: 1px dashed rgba(246, 185, 76, .45); background: rgba(246, 185, 76, .06); border-radius: 999px; padding: 9px 12px; }
+  .step-status-live { color: var(--green); border: 1px solid rgba(62, 230, 168, .45); background: rgba(62, 230, 168, .08); }
+  .step-status-live + .btn { margin-top: 10px; }
   .step-link { font-size: .8rem !important; color: var(--green) !important; margin: 2px 0 10px !important; }
   .step-warn { font-size: .78rem !important; color: var(--amber) !important; background: rgba(246, 185, 76, .07); border: 1px solid rgba(246, 185, 76, .25); border-radius: 8px; padding: 8px 10px; }
   .placeholder-note { font-family: var(--mono); font-size: .66rem; color: var(--faint); margin: 8px 0 0 !important; }
+  .step p.tg-live { color: var(--green); font-family: var(--mono); font-size: .72rem; margin: 8px 0 0 !important; }
   .funnel-fine { font-size: .76rem; color: var(--faint); margin: 20px 0 0; max-width: 85ch; }
 
   /* Waitlist */
@@ -270,6 +284,9 @@
   .footer-inner { display: flex; flex-direction: column; gap: 8px; }
   .footer-brand { font-family: var(--mono); font-size: .76rem; color: var(--muted); margin: 0; }
   .footer-legal { font-size: .7rem; color: var(--faint); margin: 0; line-height: 1.7; }
+  .footer-tg { font-family: var(--mono); font-size: .78rem; color: var(--muted); margin: 0; line-height: 1.7; }
+  .footer-tg a { color: var(--green); font-weight: 700; text-decoration: none; }
+  .footer-tg a:hover { text-decoration: underline; }
 
   @media (max-width: 980px) {
     .hero-grid { grid-template-columns: minmax(0, 1fr); gap: 34px; }
@@ -295,6 +312,7 @@
     .cal-grid { grid-template-columns: minmax(0, 1fr); }
     .section-head { margin-bottom: 28px; }
     .term-body { font-size: .76rem; padding: 14px 12px; }
+    .topbar-inner { padding-top: 7px; padding-bottom: 7px; font-size: .76rem; }
   }
   @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -305,6 +323,13 @@
 <body>
 
 <a class="skip-link" href="#main">Skip to content</a>
+
+<div class="topbar-tg" role="region" aria-label="Free public Telegram channel">
+  <div class="wrap topbar-inner">
+    <span class="topbar-text"><span class="topbar-dot" aria-hidden="true"></span>Free public channel is live: <strong>@ccsmarketradar</strong></span>
+    <a class="topbar-link" href="https://t.me/ccsmarketradar" target="_blank" rel="noopener">Open channel →</a>
+  </div>
+</div>
 
 <header class="site-header">
   <div class="wrap header-inner">
@@ -323,6 +348,7 @@
       <a class="nav-link" href="#modules">Modules</a>
       <a class="nav-link" href="#how-it-works">How it works</a>
       <a class="nav-link" href="#waitlist">Waitlist</a>
+      <a class="nav-link nav-link-tg" href="https://t.me/ccsmarketradar" target="_blank" rel="noopener">Free Telegram <span aria-hidden="true">↗</span></a>
       <a class="btn btn-primary header-cta" href="#waitlist">Join waitlist</a>
     </nav>
   </div>
@@ -598,8 +624,9 @@ No new entries within 15 minutes of a high-impact US, JP or EU event.</textarea>
           <div class="step-top"><span class="step-no">01</span><span class="step-tag">Free · Public</span></div>
           <h3>Free Public Telegram Channel</h3>
           <p>Core macro and liquidation-spike summaries for everyone — no eligibility check needed. Informational only: no signals, no trade calls.</p>
-          <span class="step-status">Opens at launch</span>
-          <p class="placeholder-note" id="tg-placeholder">The public Telegram channel opens at launch — join the Early Access / Waitlist below to be notified.</p>
+          <span class="step-status step-status-live">Live now · Free</span>
+          <a class="btn btn-ghost btn-block step-cta" href="https://t.me/ccsmarketradar" target="_blank" rel="noopener">Open Free Channel →</a>
+          <p class="placeholder-note tg-live" id="tg-placeholder">Free public channel is live: @ccsmarketradar</p>
         </li>
         <li class="step">
           <div class="step-top"><span class="step-no">02</span><span class="step-tag">Eligible adults only</span></div>
@@ -715,6 +742,7 @@ No new entries within 15 minutes of a high-impact US, JP or EU event.</textarea>
 <footer class="site-footer">
   <div class="wrap footer-inner">
     <p class="footer-brand">CCS — Cookie Cutter System · Semi-Automated Market Radar &amp; Discipline Companion</p>
+    <p class="footer-tg">Free public channel is live: <a href="https://t.me/ccsmarketradar" target="_blank" rel="noopener">@ccsmarketradar — Open Free Channel →</a></p>
     <p class="footer-legal">Not financial advice · No auto-trading · Trading involves substantial risk of loss · No profit is guaranteed · For eligible adults in non-restricted jurisdictions only · © 2026 CCS. All rights reserved.</p>
     <p class="footer-legal">Free public educational tool: <a href="https://www.tradingview.com/script/K1wM4vOA-CCS-Session-VWAP-ATR-Risk-Bands-Trend-Runner/" target="_blank" rel="noopener">CCS Session VWAP + ATR Risk Bands · Trend Runner — open-source TradingView Pine Script (K1wM4vOA)</a> · no referral links on this page.</p>
   </div>
