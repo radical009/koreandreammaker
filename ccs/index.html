@@ -149,7 +149,7 @@ html[lang="en"] .hero-quote-en{display:none}
 .sig-card{display:flex;flex-direction:column;gap:12px;min-width:0}
 .sig-head{display:flex;align-items:center;gap:10px;flex-wrap:wrap}
 .sig-card h3{font-size:clamp(20px,2.4vw,26px);font-weight:800;letter-spacing:-.015em}
-.sig-desc{color:var(--muted);font-size:14.5px;word-break:keep-all}
+.sig-desc{color:var(--muted);font-size:14.5px;word-break:keep-all;overflow-wrap:anywhere}
 .sig-list{list-style:none;display:grid;gap:6px;font-size:13.5px;color:var(--text)}
 .sig-list li{display:flex;gap:8px;align-items:flex-start}
 .sig-list li::before{content:"▸";color:var(--em);font-weight:800;flex:none}
@@ -325,14 +325,18 @@ table.day-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:4
   .main-nav{gap:4px;padding-bottom:2px}
   .main-nav a{display:inline-flex;align-items:center;min-height:44px;padding:0 12px;font-size:13px}
   .foot-links{gap:6px}
-  .foot-links a{display:inline-flex;align-items:center;min-height:44px}
+  .foot-links a{display:inline-flex;align-items:center;justify-content:center;min-height:44px;min-width:44px}
   .play-btn{width:48px;height:48px;flex:none;margin-top:6px;font-size:20px}
   .video-poster{padding:14px 16px;gap:4px}
   .modal-x{width:44px;height:44px}
   .auth-tabs button{min-height:44px}
   .link-btn{display:inline-flex;align-items:center;min-height:44px}
-  .stamp-toggle{width:38px;height:38px}
+  .stamp-toggle{width:44px;height:44px}
+  .crow{flex-wrap:wrap}
+  .state{white-space:normal}
 }
+.hero-grid > *{min-width:0}
+.member-app > *, .plan-layout > *{min-width:0}
 @media (prefers-reduced-motion:reduce){
   *,*::before,*::after{animation:none !important;transition:none !important;scroll-behavior:auto !important}
 }
