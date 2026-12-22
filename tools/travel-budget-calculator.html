@@ -155,6 +155,7 @@
     .cta-box { margin-top: 16px; padding: 18px 16px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
     .cta-box h2 { font-size: 20px; font-weight: 800; }
     .cta-box p { margin-top: 6px; font-size: 14.5px; color: var(--text-soft); }
+    .cta-box .cta-sep { margin: 14px 0 10px; border: 0; border-top: 1px solid var(--line); }
     .cta-row { display: flex; gap: 10px; flex-wrap: wrap; margin-top: 12px; }
     .facts { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 6px; font-size: 14px; color: var(--text-soft); }
     .facts li { display: flex; gap: 8px; align-items: flex-start; }
@@ -348,6 +349,8 @@
   .hf3-card .hf3-alt:hover{color:var(--hf3-accent)}
   .hf3-card .hf3-btn:focus-visible,.hf3-card .hf3-alt:focus-visible{outline:2px solid var(--hf3-accent);outline-offset:2px}
   .hf3-card .hf3-note{margin-top:10px;font-size:12.5px;color:var(--hf3-soft)}
+  .hf3-card .hf3-sep{margin:12px 0 0;border:0;border-top:1px dashed var(--hf3-line)}
+  .hf3-card .hf3-altline{margin:8px 0 0;font-size:13px;color:var(--hf3-soft)}
   @media (max-width:480px){.hf3-card .hf3-btn{width:100%}}
 </style>
 <aside class="hf3-card" aria-labelledby="hf3-title">
@@ -355,15 +358,34 @@
     <span class="hf3-badge">$3 · Instant PDF download</span>
     <span class="hf3-meta">One-time payment · No subscription</span>
   </div>
-  <h3 id="hf3-title">Before you book: the 20-point hotel hidden-fee checklist</h3>
-  <p>A 4-page printable PDF (English + Simplified Chinese): decode 8 checkout fee names, run the 60-second real-total formula, and check 10 cancellation questions. Example fee amounts are for illustration.</p>
+  <h3 id="hf3-title">Checkout total higher than the nightly rate? Run the 20-point hidden-fee checklist before you pay.</h3>
+  <p>4 printable pages (5 with cover) · 简体中文 + English · 20-point checklist, 8 fee names, 60-second real-total formula. Example figures only.</p>
   <div class="hf3-actions">
-    <a class="hf3-btn" href="https://radicalmind83.gumroad.com/l/hotel-fee-checklist-starter" target="_blank" rel="noopener">Get the $3 Starter (Card / PayPal)</a>
-    <a class="hf3-alt" href="kit-checkout.html?kit=starter">Or pay with Lightning / USDT →</a>
+    <a class="hf3-btn" href="https://bit.ly/4ktjFrx" target="_blank" rel="noopener">Get the $3 Starter — Card / PayPal · instant PDF download · one-time</a>
   </div>
   <p class="hf3-note">One-time payment · No subscription · Instant PDF download after checkout · Example figures only.</p>
+  <hr class="hf3-sep" />
+  <p class="hf3-altline">Prefer crypto? <a class="hf3-alt" href="kit-checkout.html?kit=starter">Pay with Lightning / USDT →</a></p>
 </aside>
 
+      <!-- TravelBudget PDF Kit (independent printable toolkit) — Card/PayPal via Gumroad primary + crypto (Lightning / USDT) secondary + $3 Starter -->
+      <section class="cta-box span-2" id="travelbudget-kit" aria-labelledby="tbudget-kit-title">
+        <p class="kicker" style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);">Printable PDF toolkit · one-time payment · on sale now</p>
+        <h2 id="tbudget-kit-title">TravelBudget PDF Kit — hotel hidden fees, real total, cancellation risk &amp; N-person split</h2>
+        <p>A 15-page printable bilingual (Simplified Chinese + English) PDF toolkit: hidden-fee checklist, true-total comparison sheet, cancellation risk review, group split ledger, booking confirmation sheets, a 12-city quick reference and a 7-day pre-departure checklist. Independent budgeting reference — not affiliated with any hotel, airline or booking platform, and savings are not guaranteed.</p>
+        <ul class="facts">
+          <li><strong>TravelBudget Travel Kit — $12:</strong> full 15-page printable toolkit (Simplified Chinese + English).</li>
+        </ul>
+        <div class="cta-row">
+          <a class="btn btn-primary" href="https://bit.ly/4BGizOW" target="_blank" rel="noopener">💳 Pay with Card / PayPal — $12 (Gumroad · instant download)</a>
+          <a class="btn btn-ghost" href="travel-budget-zh.html" hreflang="zh-Hans" lang="zh-Hans">简体中文版 TravelBudget →</a>
+        </div>
+        <hr class="cta-sep" />
+        <div class="cta-row">
+          <a class="btn btn-ghost" href="kit-checkout.html?kit=travel">⚡ Prefer Crypto? $12 (Lightning / USDT)</a>
+        </div>
+        <p class="note">Card / PayPal payments are processed by Gumroad and download instantly; crypto payments (Bitcoin Lightning / USDT BEP20) are verified on the checkout page. Digital goods, generally no refunds after delivery. Not for residents of Korea or other restricted jurisdictions.</p>
+      </section>
       <!-- CTA -->
       <section class="cta-box span-2" aria-labelledby="cta-title">
         <h2 id="cta-title">Compare member travel rates on your own trip</h2>
@@ -383,21 +405,6 @@
         <p class="note">Independent Lifestyle Ambassador. Savings vary by trip and are not guaranteed. Membership pricing varies by dates and availability.</p>
       </section>
 
-      <!-- TravelBudget PDF Kit (independent printable toolkit) — Card/PayPal via Gumroad primary + crypto (Lightning / USDT) secondary + $3 Starter -->
-      <section class="cta-box span-2" id="travelbudget-kit" aria-labelledby="tbudget-kit-title">
-        <p class="kicker" style="font-size:12px;font-weight:800;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);">Printable PDF toolkit · one-time payment · on sale now</p>
-        <h2 id="tbudget-kit-title">TravelBudget PDF Kit — hotel hidden fees, real total, cancellation risk &amp; N-person split</h2>
-        <p>A 15-page printable bilingual (Simplified Chinese + English) PDF toolkit: hidden-fee checklist, true-total comparison sheet, cancellation risk review, group split ledger, booking confirmation sheets, a 12-city quick reference and a 7-day pre-departure checklist. Independent budgeting reference — not affiliated with any hotel, airline or booking platform, and savings are not guaranteed.</p>
-        <ul class="facts">
-          <li><strong>TravelBudget Travel Kit — $12:</strong> full 15-page printable toolkit (Simplified Chinese + English).</li>
-        </ul>
-        <div class="cta-row">
-          <a class="btn btn-primary" href="https://radicalmind83.gumroad.com/l/travel-budget-kit" target="_blank" rel="noopener">💳 Pay with Card / PayPal — $12 (Gumroad · instant download)</a>
-          <a class="btn btn-ghost" href="kit-checkout.html?kit=travel">⚡ Prefer Crypto? $12 (Lightning / USDT)</a>
-          <a class="btn btn-ghost" href="travel-budget-zh.html" hreflang="zh-Hans" lang="zh-Hans">简体中文版 TravelBudget →</a>
-        </div>
-        <p class="note">Card / PayPal payments are processed by Gumroad and download instantly; crypto payments (Bitcoin Lightning / USDT BEP20) are verified on the checkout page. Digital goods, generally no refunds after delivery. Not for residents of Korea or other restricted jurisdictions.</p>
-      </section>
     </div>
 
     <footer>
