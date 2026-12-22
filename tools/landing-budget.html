@@ -19,9 +19,18 @@
   <meta property="og:site_name" content="Landing Budget" />
   <meta property="og:url" content="https://radical009.github.io/koreandreammaker/tools/landing-budget.html" />
   <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:locale:alternate" content="zh_TW" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="Landing Budget — First-Month Cash &amp; Monthly Fixed Costs Calculator" />
   <meta name="twitter:description" content="How much do you need to land abroad? Use 4 destinations × Work / Study example presets to work out first-month cash, monthly fixed costs and your funding gap in one go." />
+  <meta property="og:image" content="https://radical009.github.io/koreandreammaker/assets/og/og-landing-budget.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="Landing Budget — first-month cash and monthly fixed costs calculator (Simplified Chinese page)" />
+  <meta name="twitter:image" content="https://radical009.github.io/koreandreammaker/assets/og/og-landing-budget.png" />
+  <meta name="twitter:image:alt" content="Landing Budget — first-month cash and monthly fixed costs calculator (Simplified Chinese page)" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Landing Budget — First-Month Cash & Monthly Fixed Costs Calculator","url":"https://radical009.github.io/koreandreammaker/tools/landing-budget.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free relocation budget calculator: Singapore, Sydney, Silicon Valley Bay Area and Toronto × Work / Study example presets. Enter visa fees, flights, temporary stay, deposit, rent, living costs and an emergency reserve; separate first-month cash needed from monthly fixed costs, compare against your own funds to see the gap or surplus, and generate a summary card. Runs in your browser, no sign-up. Preset amounts and built-in FX rates are illustrative planning estimates, not real-time quotes."}</script>
   <style>
     :root {
@@ -230,6 +239,14 @@
     .fine { margin-top: 12px; font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
     footer { margin-top: 26px; padding: 18px 0 30px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    .lang-link { display: inline-flex; align-items: center; min-height: 44px; padding: 0 14px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--soft); font-size: 13.5px; font-weight: 800; text-decoration: none; }
+    @media (max-width: 560px) {
+      .btn-sm { min-height: 44px; }
+      .seg-btn { min-height: 44px; }
+      .brand { min-height: 44px; }
+      .brand small { font-size: 12px; }
+      .ck-item input[type="checkbox"] { width: 22px; height: 22px; }
+    }
   </style>
 </head>
 <body>
@@ -247,6 +264,7 @@
           <small data-i18n="brandSub">Relocation starter-cash calculator</small>
         </span>
       </div>
+      <a class="lang-link" href="landing-budget-zh.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
     </div>
   </header>
 

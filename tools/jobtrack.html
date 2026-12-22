@@ -8,17 +8,28 @@
   <meta name="description" content="Free JobTrack tool: paste a job description and resume to check your ATS keyword match, see missing keywords, and get ready-to-use bullet tips. Track every application in your browser with CSV/JSON backup. No sign-up, no upload." />
   <link rel="canonical" href="https://radical009.github.io/koreandreammaker/tools/jobtrack.html" />
   <link rel="alternate" hreflang="en" href="https://radical009.github.io/koreandreammaker/tools/jobtrack.html" />
-  <link rel="alternate" hreflang="zh-CN" href="https://radical009.github.io/koreandreammaker/tools/jobtrack-zh.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://radical009.github.io/koreandreammaker/tools/jobtrack-zh.html" />
   <link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/tools/jobtrack.html" />
   <meta name="robots" content="index, follow" />
   <meta name="keywords" content="ats keyword checker, resume keyword matcher, job application tracker, free job tracker, ats resume checker, job search tracker csv, keyword match rate" />
+  <meta property="og:image" content="https://radical009.github.io/koreandreammaker/assets/og/og-jobtrack.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="JobTrack — free ATS resume keyword matcher and job application tracker" />
+  <meta name="twitter:image" content="https://radical009.github.io/koreandreammaker/assets/og/og-jobtrack.png" />
+  <meta name="twitter:image:alt" content="JobTrack — free ATS resume keyword matcher and job application tracker" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="JobTrack — Free ATS Resume Keyword Matcher &amp; Job Application Tracker" />
   <meta property="og:description" content="Paste a job description and resume for an instant keyword match score, missing keywords and bullet tips — then track every application privately in your browser." />
   <meta property="og:url" content="https://radical009.github.io/koreandreammaker/tools/jobtrack.html" />
   <meta property="og:locale" content="en_US" />
+  <meta property="og:locale:alternate" content="zh_CN" />
+  <meta property="og:site_name" content="JobTrack" />
   <meta name="twitter:card" content="summary" />
-  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"JobTrack — Free ATS Resume Keyword Matcher & Job Application Tracker","url":"https://radical009.github.io/koreandreammaker/tools/jobtrack.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser-only tool that compares a job description with a resume, calculates a weighted keyword match score, lists top missing keywords and provides bullet improvement tips, plus a local job application tracker with CSV and JSON backup."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is JobTrack really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The ATS keyword check and the application tracker are free, require no sign-up, and run entirely in your browser. A separate paid template called Job Hunt OS ($12, planned) is not on sale yet and is not required to use this page."}},{"@type":"Question","name":"Does a high match score guarantee my resume passes ATS?","acceptedAnswer":{"@type":"Answer","text":"No. Every applicant tracking system scores and ranks candidates differently, and many roles are reviewed by people. JobTrack is a self-check that shows which keywords from the job description appear in your resume; it does not guarantee an interview or job offer."}},{"@type":"Question","name":"Where are my resume and application data stored?","acceptedAnswer":{"@type":"Answer","text":"Only in this browser using localStorage. Nothing is uploaded to a server. Clearing browser data removes it, so export a JSON backup when you want to keep or move your application list."}},{"@type":"Question","name":"How is the keyword match percentage calculated?","acceptedAnswer":{"@type":"Answer","text":"JobTrack extracts known skills, tools, and repeated terms from the job description, weights each keyword by how often the job mentions it, and checks whether the keyword or a common alias appears in your resume. The result is a weighted coverage percentage, not an employer's ATS score."}}]}]}</script>
+  <meta name="twitter:title" content="JobTrack — Free ATS Resume Keyword Matcher &amp; Job Application Tracker" />
+  <meta name="twitter:description" content="Paste a job description and resume for an instant keyword match score, missing keywords and bullet tips — then track every application privately in your browser." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"JobTrack — Free ATS Resume Keyword Matcher & Job Application Tracker","url":"https://radical009.github.io/koreandreammaker/tools/jobtrack.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free browser-only tool that compares a job description with a resume, calculates a weighted keyword match score, lists top missing keywords and provides bullet improvement tips, plus a local job application tracker with CSV and JSON backup."},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"Is JobTrack really free?","acceptedAnswer":{"@type":"Answer","text":"Yes. The ATS keyword check and the application tracker are free, require no sign-up, and run entirely in your browser. A separate optional paid PDF kit — JobTrack Overseas Job-Search OS (Basic $12 · Pro $24) — is on sale now via Gumroad; it is not required to use this page."}},{"@type":"Question","name":"Does a high match score guarantee my resume passes ATS?","acceptedAnswer":{"@type":"Answer","text":"No. Every applicant tracking system scores and ranks candidates differently, and many roles are reviewed by people. JobTrack is a self-check that shows which keywords from the job description appear in your resume; it does not guarantee an interview or job offer."}},{"@type":"Question","name":"Where are my resume and application data stored?","acceptedAnswer":{"@type":"Answer","text":"Only in this browser using localStorage. Nothing is uploaded to a server. Clearing browser data removes it, so export a JSON backup when you want to keep or move your application list."}},{"@type":"Question","name":"How is the keyword match percentage calculated?","acceptedAnswer":{"@type":"Answer","text":"JobTrack extracts known skills, tools, and repeated terms from the job description, weights each keyword by how often the job mentions it, and checks whether the keyword or a common alias appears in your resume. The result is a weighted coverage percentage, not an employer's ATS score."}}]}]}</script>
   <style>
     :root {
       color-scheme: light dark;
@@ -230,6 +241,8 @@
     .banner h2 { margin-top: 4px; font-size: clamp(20px, 3vw, 26px); line-height: 1.22; }
     .banner p { margin-top: 6px; max-width: 74ch; font-size: 14px; color: var(--text-soft); }
     .banner-actions { display: flex; gap: 8px; flex-wrap: wrap; }
+    .banner .plan-facts { margin: 10px 0 0; padding-left: 1.15em; display: grid; gap: 4px; font-size: 13.5px; line-height: 1.55; color: var(--text-soft); }
+    .banner .plan-facts li::marker { color: var(--gold); }
     footer { margin-top: 28px; padding: 22px 0 30px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
     footer .foot-links { margin-top: 8px; display: flex; flex-wrap: wrap; gap: 6px 14px; }
     footer .foot-links a { font-weight: 700; }
@@ -237,6 +250,11 @@
     @media (max-width: 640px) {
       .nav a.navlink { display: none; }
       .sec { padding: 18px 14px 20px; border-radius: 18px; }
+      .btn-sm, .filter-btn, .kw-chip { min-height: 44px; }
+      .matched-details summary, .faq summary { min-height: 44px; display: flex; align-items: center; }
+      .foot-links a { display: inline-flex; align-items: center; min-height: 44px; }
+      .brand { min-height: 44px; }
+      .score-unit, .kw-rank, .tip-badge { font-size: 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -256,7 +274,7 @@
         <a class="navlink" href="#tracker">Tracker</a>
         <a class="navlink" href="#faq">FAQ</a>
         <a class="navlink" href="../hub/">Free tools hub</a>
-        <a class="navlink" href="jobtrack-zh.html" hreflang="zh-CN" lang="zh-CN">简体中文</a>
+        <a class="navlink" href="jobtrack-zh.html" hreflang="zh-Hans" lang="zh-CN">简体中文</a>
         <a class="btn btn-primary btn-sm" href="#ats">Check my resume</a>
       </nav>
     </div>
@@ -478,6 +496,10 @@
         <p class="banner-kicker">On sale now · Card / PayPal via Gumroad (instant download)</p>
         <h2 id="banner-title">JobTrack Overseas Job-Search OS — Basic $12 · Pro $24</h2>
         <p>A one-time bilingual (Simplified Chinese + English) PDF kit for running your whole search: 40-point ATS checklist, resume templates, action-verb formulas, follow-up checklist, interview prep, cold-email and outreach scripts. Pay by <strong>card or PayPal on Gumroad</strong> for an instant PDF download — or pay by Bitcoin Lightning / USDT (BEP20) on the crypto checkout page. The free keyword check and tracker on this page stay free.</p>
+        <ul class="plan-facts">
+          <li><strong>Basic $12:</strong> 40-point ATS pre-submission checklist · 2 ATS-friendly resume templates · 50 action verbs with result formulas · ATS keyword lists for 4 roles · keyword worksheet and application log · 10 AI rewrite prompts · 20-page bilingual PDF</li>
+          <li><strong>Pro $24:</strong> everything in Basic · 10 cold-email + 3 cover-letter templates · 8 LinkedIn messages + 8-point profile checklist · STAR interview scripts, 30 questions and 15 questions to ask · salary-negotiation scripts and total-comp table · 30-day tracker · 37-page bilingual PDF</li>
+        </ul>
       </div>
       <div class="banner-actions">
         <a class="btn btn-primary" href="https://bit.ly/4Dfsxby" target="_blank" rel="noopener">💳 Pay with Card / PayPal — Basic $12 (Gumroad)</a>

@@ -19,10 +19,18 @@
   <meta property="og:site_name" content="落地预算 中文版" />
   <meta property="og:url" content="https://radical009.github.io/koreandreammaker/tools/landing-budget-zh.html" />
   <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="zh_TW" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="落地预算 中文版 — 海外落地首月现金与每月固定支出计算器" />
   <meta name="twitter:description" content="海外落地要备多少钱？用 4 个目的地 × 就业 / 留学示例预设，一次算清首月所需现金、每月固定支出和资金缺口。" />
+  <meta property="og:image" content="https://radical009.github.io/koreandreammaker/assets/og/og-landing-budget.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="落地预算 中文版 — 海外落地首月现金与每月固定支出计算器（免费）" />
+  <meta name="twitter:image" content="https://radical009.github.io/koreandreammaker/assets/og/og-landing-budget.png" />
+  <meta name="twitter:image:alt" content="落地预算 中文版 — 海外落地首月现金与每月固定支出计算器（免费）" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"落地预算 中文版 — 海外落地首月现金与每月固定支出计算器","url":"https://radical009.github.io/koreandreammaker/tools/landing-budget-zh.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["zh-Hans","zh-Hant"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"免费海外落地预算计算器：新加坡、悉尼、硅谷湾区、多伦多 4 个目的地 × 就业 / 留学示例预设，按项填写签证、机票、临时住宿、押金、房租、生活费与应急备用金，分清首月所需现金与每月固定支出，对照自己准备的资金看缺口或结余，并生成预算摘要卡。纯浏览器本地计算，无需注册，不上传数据。示例金额与内置汇率为规划估算，实际费用以官方收费页、合同与银行汇率为准。"}</script>
   <style>
     :root {
@@ -236,6 +244,15 @@
     .fine { margin-top: 12px; font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
     footer { margin-top: 26px; padding: 18px 0 30px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
     @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+    .lang-switch a.lang-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+    @media (max-width: 560px) {
+      .lang-btn { min-height: 44px; min-width: 44px; }
+      .btn-sm { min-height: 44px; }
+      .seg-btn { min-height: 44px; }
+      .brand { min-height: 44px; }
+      .brand small { font-size: 12px; }
+      .ck-item input[type="checkbox"] { width: 22px; height: 22px; }
+    }
   </style>
 </head>
 <body>
@@ -256,6 +273,7 @@
       <div class="lang-switch" role="group" aria-label="Language / 语言">
         <button type="button" class="lang-btn" id="langHansBtn" aria-pressed="true">简体</button>
         <button type="button" class="lang-btn" id="langHantBtn" aria-pressed="false">繁體</button>
+        <a class="lang-btn" href="landing-budget.html" hreflang="en" lang="en">English</a>
       </div>
     </div>
   </header>

@@ -8,7 +8,7 @@
   <meta name="description" content="免费工具 JobTrack 海外求职 OS：粘贴岗位描述（JD）和简历，立即查看 ATS 关键词匹配率、最该补充的 15 个缺失关键词和可直接改写的简历要点；在浏览器本地追踪每一份求职申请，支持 CSV/JSON 备份。纯浏览器本地计算，不上传简历。无需注册。" />
   <link rel="canonical" href="https://radical009.github.io/koreandreammaker/tools/jobtrack-zh.html" />
   <link rel="alternate" hreflang="en" href="https://radical009.github.io/koreandreammaker/tools/jobtrack.html" />
-  <link rel="alternate" hreflang="zh-CN" href="https://radical009.github.io/koreandreammaker/tools/jobtrack-zh.html" />
+  <link rel="alternate" hreflang="zh-Hans" href="https://radical009.github.io/koreandreammaker/tools/jobtrack-zh.html" />
   <link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/tools/jobtrack.html" />
   <meta name="robots" content="index, follow" />
   <meta name="keywords" content="JobTrack 海外求职 OS, ATS 简历关键词匹配, 简历关键词匹配, 求职申请追踪, 留学生求职, 美国求职, 英国求职, 澳洲求职, 加拿大求职, 简历优化, JD 关键词, 海投, 求职追踪表, 海外求职" />
@@ -19,6 +19,13 @@
   <meta property="og:url" content="https://radical009.github.io/koreandreammaker/tools/jobtrack-zh.html" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:locale:alternate" content="en_US" />
+  <meta property="og:image" content="https://radical009.github.io/koreandreammaker/assets/og/og-jobtrack.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="JobTrack 海外求职 OS — 免费 ATS 简历关键词匹配与求职申请追踪器" />
+  <meta name="twitter:image" content="https://radical009.github.io/koreandreammaker/assets/og/og-jobtrack.png" />
+  <meta name="twitter:image:alt" content="JobTrack 海外求职 OS — 免费 ATS 简历关键词匹配与求职申请追踪器" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="JobTrack 海外求职 OS — 免费 ATS 简历关键词匹配 &amp; 求职申请追踪器" />
   <meta name="twitter:description" content="粘贴岗位描述和简历，立即看到关键词匹配率和缺失关键词；申请追踪只在你的浏览器里。" />
@@ -241,6 +248,11 @@
     @media (max-width: 640px) {
       .nav a.navlink { display: none; }
       .sec { padding: 18px 14px 20px; border-radius: 18px; }
+      .btn-sm, .filter-btn, .kw-chip { min-height: 44px; }
+      .matched-details summary, .faq summary { min-height: 44px; display: flex; align-items: center; }
+      .foot-links a { display: inline-flex; align-items: center; min-height: 44px; }
+      .brand { min-height: 44px; }
+      .score-unit, .kw-rank, .tip-badge { font-size: 12px; }
     }
     @media (prefers-reduced-motion: reduce) {
       html { scroll-behavior: auto; }
@@ -276,6 +288,7 @@
         <a class="navlink" href="#tracker">申请追踪</a>
         <a class="navlink" href="#upgrade">进阶资料包</a>
         <a class="navlink" href="#faq">常见问题</a>
+        <a class="navlink" href="jobtrack.html" hreflang="en" lang="en">English</a>
         <a class="btn btn-primary btn-sm" href="#ats">检查我的简历</a>
       </nav>
     </div>
@@ -545,6 +558,7 @@
         <a href="#upgrade">进阶资料包 · 直接购买</a>
         <a href="#faq">常见问题</a>
         <a href="#top">回到顶部</a>
+        <a href="jobtrack.html" hreflang="en" lang="en">English</a>
       </p>
     </footer>
   </main>

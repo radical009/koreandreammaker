@@ -19,10 +19,18 @@
   <meta property="og:description" content="显示价不等于真实总价。把税费、设施费、早餐和取消条款一起算进去，再看清 N 人怎么分摊。" />
   <meta property="og:url" content="https://radical009.github.io/koreandreammaker/tools/travel-budget-zh.html" />
   <meta property="og:locale" content="zh_CN" />
+  <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="zh_TW" />
   <meta name="twitter:card" content="summary" />
   <meta name="twitter:title" content="TravelBudget 中文版 — 酒店真实总价对比 & N 人分摊计算器" />
   <meta name="twitter:description" content="显示价不等于真实总价。把税费、设施费、早餐和取消条款一起算进去，再看清 N 人怎么分摊。" />
+  <meta property="og:image" content="https://radical009.github.io/koreandreammaker/assets/og/og-travel-budget.png" />
+  <meta property="og:image:type" content="image/png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:image:alt" content="TravelBudget 中文版 — 酒店「显示价」vs「真实总价」对比计算器（免费）" />
+  <meta name="twitter:image" content="https://radical009.github.io/koreandreammaker/assets/og/og-travel-budget.png" />
+  <meta name="twitter:image:alt" content="TravelBudget 中文版 — 酒店「显示价」vs「真实总价」对比计算器（免费）" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"TravelBudget 中文版 — 酒店真实总价对比 & N 人分摊计算器","url":"https://radical009.github.io/koreandreammaker/tools/travel-budget-zh.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":["zh-Hans","zh-Hant"],"isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"免费旅行预算计算器：对比 2–3 个酒店方案的每晚显示价与真实总价，算清税费、设施费、早餐和取消条款；输入 1–10 人一键生成 N 人分摊文字卡片。纯浏览器本地计算，无需注册，不上传数据。示例数据仅供演示，实际价格以酒店或预订平台结算页为准。"}</script>
   <style>
     :root {
@@ -215,6 +223,16 @@
     .upgrade-status { margin-top: 14px; padding: 12px 14px; border: 1px dashed var(--dash); border-radius: 12px; font-size: 13.5px; line-height: 1.6; color: var(--soft); background: var(--card-2); }
     .fine { margin-top: 12px; font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
     footer { margin-top: 26px; padding: 18px 0 30px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
+    .lang-switch a.lang-btn { display: inline-flex; align-items: center; justify-content: center; text-decoration: none; }
+    @media (max-width: 560px) {
+      .lang-btn { min-height: 44px; min-width: 44px; }
+      .btn-sm { min-height: 44px; }
+      .brand { min-height: 44px; }
+      .brand small { font-size: 12px; }
+      .risk-box input[type="checkbox"] { width: 22px; height: 22px; }
+      .hf3-card .hf3-alt, .hf3-card .hf3-altline a { display: inline-flex; align-items: center; min-height: 44px; }
+      .tag, .cancel-badge, .chip { font-size: 12px; }
+    }
   </style>
 </head>
 <body>
@@ -233,6 +251,7 @@
       <div class="lang-switch" role="group" aria-label="Language / 语言">
         <button type="button" class="lang-btn" id="langHansBtn" aria-pressed="true">简体</button>
         <button type="button" class="lang-btn" id="langHantBtn" aria-pressed="false">繁體</button>
+        <a class="lang-btn" href="travel-budget-calculator.html" hreflang="en" lang="en">English</a>
       </div>
     </div>
   </header>
@@ -390,6 +409,38 @@
       <div class="compare-grid" id="compareGrid"></div>
     </section>
 
+    <!-- 4. Split bill -->
+    <section class="card" aria-labelledby="split-title">
+      <h2 id="split-title" data-i18n="splitTitle">③ N 人分摊文字卡片</h2>
+      <p class="sub" data-i18n="splitSub">选择方案和人数，生成可直接发到群聊的分摊卡片。</p>
+      <div class="split-grid">
+        <div>
+          <div class="field" style="margin-top:12px;">
+            <label for="splitOption" data-i18n="splitOptionLabel">按哪个方案分摊</label>
+            <select id="splitOption">
+              <option value="auto" data-i18n="splitAuto">自动（选真实总价最低的方案）</option>
+              <option value="A" data-i18n="optATitle">方案 A</option>
+              <option value="B" data-i18n="optBTitle">方案 B</option>
+              <option value="C" data-i18n="optCTitle">方案 C</option>
+            </select>
+          </div>
+          <div class="split-result">
+            <div class="split-k" data-i18n="splitPerPersonLabel">每人应付</div>
+            <div class="split-v" id="splitPerPerson">—</div>
+            <div class="split-round" id="splitRoundLine"></div>
+          </div>
+        </div>
+        <div>
+          <div class="split-preview-label" data-i18n="splitPreviewLabel" style="margin-top:12px;">分摊卡片预览</div>
+          <pre class="split-preview" id="splitPreview">—</pre>
+          <div class="split-actions">
+            <button type="button" class="btn btn-primary btn-sm" id="copySplitBtn" data-i18n="copySplitBtn" disabled>复制定额分摊文字卡片</button>
+            <span class="copy-done" id="copyNotice" role="status"></span>
+          </div>
+        </div>
+      </div>
+    </section>
+
     <!-- $3 酒店隐藏费用清单 Starter 追加卡片（Track D · 独立样式 · 无外部资源） -->
 <style>
   .hf3-card{--hf3-bg:#ffffff;--hf3-ink:#12233a;--hf3-soft:#4a5d73;--hf3-line:#d8e3e8;--hf3-accent:#0e7490;--hf3-accent-soft:#e6f4f7;--hf3-btn:#0e7490;--hf3-btn-ink:#ffffff;--hf3-shadow:0 14px 30px -22px rgba(15,34,49,.45);box-sizing:border-box;grid-column:1 / -1;margin:18px 0 0;padding:18px 16px;border:1px solid var(--hf3-line);border-radius:16px;background:var(--hf3-bg);color:var(--hf3-ink);font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei","Malgun Gothic",sans-serif;line-height:1.55;box-shadow:var(--hf3-shadow)}
@@ -426,38 +477,6 @@
   <hr class="hf3-sep" />
   <p class="hf3-altline"><a class="hf3-alt" href="kit-checkout.html?kit=starter" data-i18n="hf3Alt">或用 Lightning / USDT 支付 →</a></p>
 </aside>
-
-    <!-- 4. Split bill -->
-    <section class="card" aria-labelledby="split-title">
-      <h2 id="split-title" data-i18n="splitTitle">③ N 人分摊文字卡片</h2>
-      <p class="sub" data-i18n="splitSub">选择方案和人数，生成可直接发到群聊的分摊卡片。</p>
-      <div class="split-grid">
-        <div>
-          <div class="field" style="margin-top:12px;">
-            <label for="splitOption" data-i18n="splitOptionLabel">按哪个方案分摊</label>
-            <select id="splitOption">
-              <option value="auto" data-i18n="splitAuto">自动（选真实总价最低的方案）</option>
-              <option value="A" data-i18n="optATitle">方案 A</option>
-              <option value="B" data-i18n="optBTitle">方案 B</option>
-              <option value="C" data-i18n="optCTitle">方案 C</option>
-            </select>
-          </div>
-          <div class="split-result">
-            <div class="split-k" data-i18n="splitPerPersonLabel">每人应付</div>
-            <div class="split-v" id="splitPerPerson">—</div>
-            <div class="split-round" id="splitRoundLine"></div>
-          </div>
-        </div>
-        <div>
-          <div class="split-preview-label" data-i18n="splitPreviewLabel" style="margin-top:12px;">分摊卡片预览</div>
-          <pre class="split-preview" id="splitPreview">—</pre>
-          <div class="split-actions">
-            <button type="button" class="btn btn-primary btn-sm" id="copySplitBtn" data-i18n="copySplitBtn" disabled>复制定额分摊文字卡片</button>
-            <span class="copy-done" id="copyNotice" role="status"></span>
-          </div>
-        </div>
-      </div>
-    </section>
 
     <!-- Paid bundle CTA slot -->
     <section class="cta-box" aria-labelledby="cta-title">
