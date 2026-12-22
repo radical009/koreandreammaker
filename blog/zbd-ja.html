@@ -28,7 +28,7 @@
   <link rel="alternate" hreflang="pl" href="https://radical009.github.io/koreandreammaker/blog/zbd-pl.html" />
   <link rel="alternate" hreflang="tr" href="https://radical009.github.io/koreandreammaker/blog/zbd-tr.html" />
   <link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/blog/zbd.html" />
-  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ゲームでビットコインを貯める！ZBDアプリの使い方とsatsの始め方（日本も公式対応・47か国）", "description": "モバイルゲームでビットコインの最小単位satsを集めるZBDアプリの仕組みを解説。日本は ZBD 公式対応国（公式リスト47か国・米国はNY州除く）です。実際の出金記録 270 sats、公式招待リンク（PWXL24）と Lightning ウォレット「Wallet of Satoshi」の初期設定を紹介します。", "inLanguage": "ja", "datePublished": "2026-12-20", "dateModified": "2026-12-20", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://radical009.github.io/koreandreammaker/blog/zbd-ja.html"}, "url": "https://radical009.github.io/koreandreammaker/blog/zbd-ja.html", "keywords": "ZBD, ビットコイン, sats, モバイルゲーム, Wallet of Satoshi", "author": {"@type": "Organization", "name": "Play & Earn Sats · ZBD Guide"}, "publisher": {"@type": "Organization", "name": "Play & Earn Sats · ZBD Guide"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "ゲームでビットコインを貯める！ZBDアプリの使い方とsatsの始め方（日本も公式対応・47か国）", "description": "モバイルゲームでビットコインの最小単位satsを集めるZBDアプリの仕組みを解説。日本は ZBD 公式対応国（公式リスト47か国・米国はNY州除く）です。実際の出金記録 270 sats、公式招待リンク（PWXL24）と Lightning ウォレット「Wallet of Satoshi」の初期設定を紹介します。", "inLanguage": "ja", "datePublished": "2026-12-20", "dateModified": "2026-12-22", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://radical009.github.io/koreandreammaker/blog/zbd-ja.html"}, "url": "https://radical009.github.io/koreandreammaker/blog/zbd-ja.html", "keywords": "ZBD, ビットコイン, sats, モバイルゲーム, Wallet of Satoshi", "author": {"@type": "Organization", "name": "Play & Earn Sats · ZBD Guide"}, "publisher": {"@type": "Organization", "name": "Play & Earn Sats · ZBD Guide"}}</script>
   <style>
     :root {
       color-scheme: light dark;
@@ -185,18 +185,31 @@
       </header>
       <div class="post-body">
 <!-- upgrade-proof -->
+<div id="country-badge" role="note" style="border:1px solid var(--line);border-left:5px solid #1F8A4C;border-radius:12px;background:var(--card);padding:12px 16px;margin:0 0 16px;line-height:1.6;">
+  <p style="margin:0;font-size:15.5px;"><strong>🌍 1秒の対応国チェック — ZBD は47か国で利用可能です。</strong> ✅ 日本・韓国・台湾・シンガポール・米国（NY州除く）・英国・オーストラリア・ニュージーランド・ブラジル・EU諸国の大半 ❌ 未対応：中国本土・インド・タイ・インドネシア・ベトナム・マレーシア・フィリピン・メキシコ。Android 版はカナダ・イスラエル・南アフリカ・スイス・UAE の Google Play では提供されていません。 <a href="https://docs.zbdpay.com/embedded-rewards/coverage" target="_blank" rel="noopener"><strong>公式リストで確認 →</strong></a></p>
+</div>
 <div class="cta-callout" id="country-banner" role="note" style="border-left-color:#B45309;background:var(--gold-soft);margin-bottom:18px;">
   <p><strong>⚠️ ZBD 公式対応国のみ利用可能（2026年12月21日確認）。</strong> ZBD App &amp; Earn は ZBD 公式カバレッジリストによると <strong>47か国</strong>で利用できます — <strong>日本、韓国、台湾、シンガポール、米国（ニューヨーク州を除く）、カナダ*、英国、オーストラリア、ニュージーランド、ブラジル、アルゼンチン、チリ、トルコ、カタール、イスラエル、南アフリカ、スイス、UAE、EU/EEA の大半</strong>（ドイツ・フランス・イタリア・スペイン・オランダ・ポルトガル・ポーランド等）を含みます。<strong>未対応：</strong>中国本土、インド、タイ、インドネシア、ベトナム、マレーシア、フィリピン、メキシコ、ロシア、ウクライナなど。*カナダ・イスラエル・南アフリカ・スイス・UAE では Google Play で ZBD の Android アプリが提供されていません。登録前に公式リストで確認してください：<a href="https://docs.zbdpay.com/embedded-rewards/coverage" target="_blank" rel="noopener">docs.zbdpay.com/embedded-rewards/coverage</a></p>
 </div>
 <p style="font-size:1.24em;line-height:1.4;font-weight:800;margin:0 0 14px;">270 sats 支払い済み、1件 60 sats 失敗。これが ZBD の正直な規模です。※日本も公式対応国です。</p>
 <figure style="margin:22px auto 26px;padding:0;max-width:400px;">
   <img src="assets/zbd-proof.jpg" alt="ZBDのActivities画面の実績：Payment Sent −210 sats・−50 sats、Payment Failedの試行、アンケート報酬 +20・+16 sats（2026年12月）。" loading="lazy" decoding="async" style="display:block;width:100%;height:auto;border-radius:14px;border:1px solid var(--line);" />
-  <figcaption style="margin-top:8px;font-size:13.5px;line-height:1.6;color:var(--quiet);">ZBD出金履歴の実測（2026年12月）：Payment Sent −210・−50 sats（別途 −10 sats の出金もあり、合計 270 sats）。失敗試行（Payment Failed・60 sats）も同じ画面に表示。報酬は保証されません。</figcaption>
+  <figcaption style="margin-top:8px;font-size:13.5px;line-height:1.6;color:var(--quiet);">ZBD出金履歴の実測（2026年12月）：270 sats の小額ライトニング出金テスト（3回の別送金：−210・−50・−10 sats）。同じ画面に失敗試行（Payment Failed・60 sats）も表示。実際のテスト記録；報酬は変動し、保証されません。</figcaption>
 </figure>
+<div id="start-3-step" role="note" style="border:1px solid var(--line);border-radius:12px;background:var(--card);padding:14px 16px 12px;margin:0 0 18px;">
+  <p style="margin:0 0 8px;font-weight:800;font-size:16.5px;">⏱️ 3ステップではじめ方（約3分）</p>
+  <ol style="margin:0 0 12px;padding-left:22px;font-size:15.5px;line-height:1.7;">
+    <li><strong>このリンクからインストール：</strong><a href="https://bit.ly/4jYuvG1" target="_blank" rel="noopener"><strong>bit.ly/4jYuvG1</strong></a> を開いて ZBD アカウントを作成（対応国のみ — 上のチェックを参照）。</li>
+    <li><strong>コード <code>PWXL24</code> を入力：</strong>登録時にコードを入力。忘れた場合は、48時間以内にサイドメニューの「Enter Referral Code」から追加できます。</li>
+    <li><strong>スターター活動を1つ完了：</strong>デイリーポールに回答するか、簡単なゲームを1つ試して、少額のライトニング出金を試してみてください（手数料がかかる場合があり、成功は保証されません）。</li>
+  </ol>
+  <p style="margin:0;"><a class="btn btn-primary" href="https://bit.ly/4jYuvG1" target="_blank" rel="noopener">ZBD公式招待リンクを開く（コード PWXL24）</a></p>
+  <p style="margin:10px 0 0;font-size:13px;line-height:1.55;color:var(--quiet);">紹介リンク — このリンクから登録すると、私は報酬を受け取ることがあります。個人的な結果であり、一般的な結果ではありません。投資助言ではありません。</p>
+</div>
 <div class="cta-callout" id="country-notice" role="note">
 <p><strong>日本は ZBD の公式対応国です。</strong> ZBD App &amp; Earn の公式対応国は、2026年12月21日時点の公式ドキュメントで <strong>47か国</strong>（米国はニューヨーク州を除く）。日本・韓国・台湾・シンガポール・米国（NY州除く）・カナダ※・英国・豪州・ニュージーランド・ブラジル・アルゼンチン・チリ・トルコ・カタール・イスラエル・南アフリカ・スイス・UAE・EU/EEA の大半（ドイツ・フランス・イタリア・スペイン・オランダ・ポルトガル・ポーランド等）が対象です。未対応：中国本土・インド・タイ・インドネシア・ベトナム・マレーシア・フィリピン・メキシコ・ロシア・ウクライナなど。※カナダ・イスラエル・南アフリカ・スイス・UAE では Google Play で ZBD の Android アプリが提供されていません。出金可否は ZBD Payments の制裁・高リスク地域リストにも左右されます。登録前に公式リストで確認してください：<a href="https://docs.zbdpay.com/embedded-rewards/coverage" target="_blank" rel="noopener">docs.zbdpay.com/embedded-rewards/coverage</a></p>
 <p style="margin-top:12px;"><a class="btn btn-primary" href="https://bit.ly/4jYuvG1" target="_blank" rel="noopener">ZBD公式招待リンクを開く (PWXL24)</a> <a class="btn btn-ghost" href="https://bit.ly/4kqg79t" target="_blank" rel="noopener">ZBDガイド（13言語）</a></p>
-<p class="post-note" style="margin-top:10px;">報酬は地域・端末・アプリ内オファーによって異なり、保証されません。投資助言ではありません。リンク経由の登録で紹介報酬を受け取る場合があります。</p>
+<p class="post-note" style="margin-top:10px;">紹介リンク — このリンクから登録すると、私は報酬を受け取ることがあります。個人的な結果であり、一般的な結果ではありません。投資助言ではありません。報酬は地域・端末・アプリ内オファーによって異なり、保証されません。</p>
 </div>
 <p>スマートフォンで手軽に遊べるモバイルゲーム。普段のスキマ時間に楽しんでいるゲームプレイが、少額のビットコイン獲得につながるとしたら興味が湧きませんか。</p>
 <p>今回は、ゲームプレイやアンケートなどを通じて「sats（サトシ）」と呼ばれるビットコインの最小単位をコツコツ貯められるアプリ「ZBD」の特徴や使い方、そして受け取りに便利なライトニングウォレット「Wallet of Satoshi」について分かりやすく解説します。</p>
@@ -285,7 +298,7 @@
   <footer>
     <div class="wrap">
       <p class="foot-brand">Play &amp; Earn Sats · ZBD Guide</p>
-      <p class="foot-note">Compensation may be received when you join through our links. Rewards depend on new-user sign-up and in-app conditions and are not guaranteed. This is not financial advice. ZBD and Wallet of Satoshi are third-party services; features, rates and availability may change.</p>
+      <p class="foot-note">紹介リンク — このリンクから登録すると、私は報酬を受け取ることがあります。個人的な結果であり、一般的な結果ではありません。投資助言ではありません。報酬は新規ユーザー登録とアプリ内条件に依存し、保証されません。ZBD と Wallet of Satoshi は第三者サービスであり、機能・料金・提供状況は変わる場合があります。</p>
       <p class="foot-links">
         <a href="https://bit.ly/4jYuvG1" target="_blank" rel="noopener">ZBD公式招待リンク (PWXL24)</a>
         <a href="https://bit.ly/4jQMRsj" target="_blank" rel="noopener">Track B · Global travel landing</a>
