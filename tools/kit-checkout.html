@@ -4,8 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <meta name="color-scheme" content="light dark" />
-  <title>Kit Checkout — JobTrack · TravelBudget · Landing Budget PDF Kits (Bitcoin Lightning / USDT BEP20)</title>
-  <meta name="description" content="Direct checkout for 4 bilingual (Simplified Chinese + English) PDF kits: JobTrack Basic $12, JobTrack Pro $24, TravelBudget $12, Landing Budget $16. Pay by Bitcoin Lightning (Wallet of Satoshi) or USDT on BNB Smart Chain (BEP20), then submit the confirmation form to get the download link by email. Not for residents of Korea or other restricted jurisdictions." />
+  <title>Kit Checkout — JobTrack · TravelBudget · Landing Budget PDF Kits (Card / PayPal via Gumroad · Lightning / USDT optional)</title>
+  <meta name="description" content="Checkout for 5 bilingual (Simplified Chinese + English) PDF kits: Hotel Fee Starter $3, JobTrack Basic $12, JobTrack Pro $24, TravelBudget $12, Landing Budget $16. Pay by card or PayPal on Gumroad (instant download, automatic delivery) — or optionally pay by Bitcoin Lightning (Wallet of Satoshi) or USDT on BNB Smart Chain (BEP20) and submit the confirmation form. Not for residents of Korea or other restricted jurisdictions." />
   <meta name="robots" content="index, follow" />
   <link rel="canonical" href="https://radical009.github.io/koreandreammaker/tools/kit-checkout.html" />
   <link rel="alternate" hreflang="zh-Hans" href="https://radical009.github.io/koreandreammaker/tools/kit-checkout.html" />
@@ -14,15 +14,15 @@
   <meta name="keywords" content="JobTrack kit checkout, TravelBudget PDF kit, Landing Budget PDF kit, ATS resume kit, travel budget worksheet, relocation budget kit, Bitcoin Lightning payment, USDT BEP20, 海外求职资料包, 旅行预算 PDF, 落地预算 PDF" />
   <meta property="og:type" content="website" />
   <meta property="og:site_name" content="Kit Checkout" />
-  <meta property="og:title" content="Kit Checkout — PDF Kits · Bitcoin Lightning / USDT (BEP20)" />
-  <meta property="og:description" content="Pick a kit ($12 / $24 / $12 / $16), pay directly with Bitcoin Lightning or USDT (BEP20), then submit the confirmation form. Download link by email. Not for residents of Korea or other restricted jurisdictions." />
+  <meta property="og:title" content="Kit Checkout — PDF Kits · Card / PayPal via Gumroad · Lightning / USDT optional" />
+  <meta property="og:description" content="Pick a kit ($3 / $12 / $24 / $12 / $16): pay by card or PayPal on Gumroad (instant download) — or optionally pay by Bitcoin Lightning / USDT (BEP20) and submit the confirmation form. Not for residents of Korea or other restricted jurisdictions." />
   <meta property="og:url" content="https://radical009.github.io/koreandreammaker/tools/kit-checkout.html" />
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta name="twitter:card" content="summary" />
-  <meta name="twitter:title" content="Kit Checkout — PDF Kits · Bitcoin Lightning / USDT (BEP20)" />
-  <meta name="twitter:description" content="Pick a kit ($12 / $24 / $12 / $16), pay directly with Bitcoin Lightning or USDT (BEP20), then submit the confirmation form. Download link by email." />
-  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Kit Checkout — JobTrack · TravelBudget · Landing Budget PDF Kits (Bitcoin Lightning / USDT BEP20)","url":"https://radical009.github.io/koreandreammaker/tools/kit-checkout.html","inLanguage":["zh-Hans","en"],"description":"Direct checkout for 4 bilingual (Simplified Chinese + English) PDF kits: JobTrack Basic $12, JobTrack Pro $24, TravelBudget $12, Landing Budget $16. Pay by Bitcoin Lightning (Wallet of Satoshi) or USDT on BNB Smart Chain (BEP20), then submit the confirmation form to get the download link by email. Not for residents of Korea or other restricted jurisdictions.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"12","highPrice":"24","offerCount":"4"}}</script>
+  <meta name="twitter:title" content="Kit Checkout — PDF Kits · Card / PayPal via Gumroad · Lightning / USDT optional" />
+  <meta name="twitter:description" content="Pick a kit ($3 / $12 / $24 / $12 / $16): pay by card or PayPal on Gumroad (instant download) — or optionally by Bitcoin Lightning / USDT (BEP20)." />
+  <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebPage","name":"Kit Checkout — JobTrack · TravelBudget · Landing Budget PDF Kits (Bitcoin Lightning / USDT BEP20)","url":"https://radical009.github.io/koreandreammaker/tools/kit-checkout.html","inLanguage":["zh-Hans","en"],"description":"Checkout for 5 bilingual (Simplified Chinese + English) PDF kits: Hotel Fee Starter $3, JobTrack Basic $12, JobTrack Pro $24, TravelBudget $12, Landing Budget $16. Pay by card or PayPal on Gumroad (instant download, automatic delivery) — or optionally pay by Bitcoin Lightning (Wallet of Satoshi) or USDT on BNB Smart Chain (BEP20) and submit the confirmation form. Not for residents of Korea or other restricted jurisdictions.","offers":{"@type":"AggregateOffer","priceCurrency":"USD","lowPrice":"3","highPrice":"24","offerCount":"5"}}</script>
   <style>
     :root {
       color-scheme: light dark;
@@ -211,6 +211,16 @@
     footer { margin-top: 26px; padding: 18px 0 30px; border-top: 1px solid var(--line); font-size: 12.5px; line-height: 1.6; color: var(--quiet); }
     footer p + p { margin-top: 6px; }
     footer .foot-restrict { font-weight: 800; color: var(--danger); }
+    .pay-card { margin-top: 12px; padding: 16px; border: 2px solid var(--accent); border-radius: 16px; background: var(--accent-soft); }
+    .pay-card h3 { font-size: 21px; font-weight: 800; line-height: 1.25; }
+    .pay-card .btn { margin-top: 12px; font-size: 16px; padding: 14px 18px; }
+    .pay-divider { margin: 20px 0 2px; display: flex; align-items: center; gap: 10px; font-size: 13px; font-weight: 800; letter-spacing: .04em; text-transform: uppercase; color: var(--quiet); }
+    .pay-divider::before, .pay-divider::after { content: ""; flex: 1; height: 1px; background: var(--line); }
+    .gumroad-links { margin-top: 10px; display: grid; gap: 8px; grid-template-columns: repeat(auto-fit, minmax(230px, 1fr)); }
+    .gumroad-link { display: flex; flex-direction: column; gap: 2px; padding: 10px 12px; border: 1.5px solid var(--line); border-radius: 12px; background: var(--card); color: var(--text); text-decoration: none; font-size: 13.5px; font-weight: 800; line-height: 1.4; }
+    .gumroad-link:hover { border-color: var(--accent); }
+    .gumroad-link small { font-size: 12px; font-weight: 700; color: var(--quiet); }
+    .gumroad-link .gl-cta { color: var(--accent); font-size: 12.5px; }
     [hidden] { display: none !important; }
   </style>
 </head>
@@ -236,13 +246,13 @@
 
   <main class="wrap">
     <section class="hero">
-      <p class="kicker" data-i18n="heroKicker">DIRECT CHECKOUT · LIGHTNING / USDT (BEP20) · NO SIGN-UP</p>
-      <h1 data-i18n="heroH1">选好资料包 · 直接付款 · 邮箱收 PDF</h1>
-      <p class="lede" data-i18n="heroLede">四份简体中文 + English 双语 PDF 资料包：一次付费、个人授权、无订阅。用 Bitcoin Lightning（Wallet of Satoshi）或 USDT（BNB Smart Chain / BEP20）直接付款，再填写下方确认表——我们会核对付款，把下载链接发到你的邮箱。</p>
+      <p class="kicker" data-i18n="heroKicker">CARD / PAYPAL (GUMROAD · INSTANT) · OPTIONAL ⚡ LIGHTNING / USDT · NO SIGN-UP</p>
+      <h1 data-i18n="heroH1">选好资料包 · 刷卡 / PayPal 即时下载 · 也可加密付款</h1>
+      <p class="lede" data-i18n="heroLede">五份简体中文 + English 双语 PDF 资料包：一次付费、个人授权、无订阅。推荐用 💳 银行卡 / PayPal 在 Gumroad 直接结账——付款后即时下载 PDF，并自动发送到邮箱。也可以选下方的加密方式（⚡ Bitcoin Lightning 或 💵 USDT BEP20），付款后填写确认表，我们会核对付款并把下载链接发到你的邮箱。</p>
       <div class="chips">
-        <span class="chip" data-i18n="chip1">4 份资料包 · $12–$24</span>
-        <span class="chip" data-i18n="chip2">⚡ Lightning · 💵 USDT (BEP20)</span>
-        <span class="chip" data-i18n="chip3">确认后 24 小时内邮箱收链接</span>
+        <span class="chip" data-i18n="chip1">5 份资料包 · $3–$24</span>
+        <span class="chip" data-i18n="chip2">💳 Card / PayPal (Gumroad) · ⚡ Lightning · 💵 USDT (BEP20)</span>
+        <span class="chip" data-i18n="chip3">Gumroad 即时下载 · 加密核对后 24 小时内邮箱收链接</span>
       </div>
       <p class="alert" role="note"><strong data-i18n="restrictTitle">地区限制：</strong><span data-i18n="restrictText">本页面及资料包不面向韩国居民，以及当地法律或平台规则限制此类销售的其他国家或地区居民。如果你属于上述地区，请不要购买。</span></p>
       <p class="alert warn" role="note"><strong data-i18n="cryptoWarnTitle">加密付款提示：</strong><span data-i18n="cryptoWarnText">加密付款不可撤回。发送前请核对地址、网络与金额；转错地址或网络的资金无法找回。</span></p>
@@ -258,7 +268,7 @@
     <!-- Step 2: pay -->
     <section class="card" id="pay" aria-labelledby="step2-title">
       <h2 id="step2-title" data-i18n="step2Title">② 付款</h2>
-      <p class="sub" data-i18n="step2Sub">任选一种方式，按当前所选资料包的金额付款。付款后请到 ③ 填写确认表。</p>
+      <p class="sub" data-i18n="step2Sub">推荐用银行卡 / PayPal（Gumroad · 即时下载）；也可以选加密付款（Lightning / USDT）后到 ③ 填写确认表。</p>
       <div class="summary-strip" aria-live="polite">
         <span class="sum-part" data-i18n="summaryLabel">当前选择：</span>
         <strong id="summaryKit">—</strong>
@@ -266,6 +276,19 @@
         <span class="sum-part" id="summarySats">—</span>
         <span class="sum-part" id="summaryUsdt">—</span>
       </div>
+
+      <div class="pay-card" id="payCard" aria-labelledby="card-title">
+        <div class="pay-head">
+          <h3 id="card-title"><span data-i18n="cardTitle">💳 Pay with Card / PayPal (Instant · Gumroad)</span></h3>
+          <span class="net-pill" data-i18n="cardBadge">Recommended · instant download</span>
+        </div>
+        <p data-i18n="cardDesc">Pay by card or PayPal on Gumroad. Gumroad delivers the PDF download link automatically right after checkout — no confirmation form needed on this page.</p>
+        <a class="btn btn-primary btn-block" id="gumroadBtn" href="https://radicalmind83.gumroad.com/l/hotel-fee-checklist-starter" target="_blank" rel="noopener">💳 Pay with Card / PayPal (Instant · Gumroad)</a>
+        <p class="note" data-i18n="cardNote">Opens secure Gumroad checkout in USD. Card / PayPal availability depends on Gumroad's payment partners in your country. If you are in Korea or another restricted region, please do not purchase.</p>
+        <p class="note" data-i18n="cardLinkNote">Direct Gumroad links for every kit:</p>
+        <div class="gumroad-links" id="gumroadLinks" aria-label="Gumroad direct links"></div>
+      </div>
+      <div class="pay-divider"><span data-i18n="cryptoDivider">Prefer Crypto? (Lightning / USDT)</span></div>
 
       <div class="pay-grid">
         <!-- Lightning -->
@@ -350,8 +373,8 @@
 
     <!-- Step 3: confirmation -->
     <section class="card" id="confirm" aria-labelledby="step3-title">
-      <h2 id="step3-title" data-i18n="step3Title">③ 付款完成后填写确认表</h2>
-      <p class="sub" data-i18n="step3Sub">提交后我们会核对付款，并把 PDF 下载链接发到你的邮箱（通常 24 小时内）。</p>
+      <h2 id="step3-title" data-i18n="step3Title">③ 加密付款确认表（仅用 Lightning / USDT 付款后填写）</h2>
+      <p class="sub" data-i18n="step3Sub">用银行卡 / PayPal（Gumroad）付款的话不需要填这里——Gumroad 会直接发下载链接。用 Lightning 或 USDT 付款后，请提交下表；我们会核对付款并把 PDF 下载链接发到你的邮箱（通常 24 小时内）。</p>
 
       <div class="success" id="successPanel" hidden tabindex="-1" role="status" aria-live="polite">
         <h3 data-i18n="okTitle">✅ 已收到你的订单确认</h3>
@@ -425,9 +448,9 @@
       <h2 id="faq-title" data-i18n="faqTitle">常见问题</h2>
       <div class="faq">
         <details><summary data-i18n="faqQ1">付款后多久能收到 PDF？</summary><p data-i18n="faqA1">提交确认表后，我们会核对付款，并把下载链接发到你填写的邮箱，通常在 24 小时内。请同时检查垃圾邮件文件夹。</p></details>
-        <details><summary data-i18n="faqQ2">资料包是什么语言、什么格式？</summary><p data-i18n="faqA2">四份都是简体中文 + English 双语的 PDF，可打印；页数分别为 20 页（JobTrack Basic）、37 页（JobTrack Pro）、15 页（Travel Kit）、13 页（Landing Kit）。</p></details>
-        <details><summary data-i18n="faqQ3">可以退款吗？</summary><p data-i18n="faqA3">数字商品发出后一般不支持退款；加密付款也不可撤回，请在付款前确认资料包内容与金额。如出现重复付款或付款后没收到文件，请在确认表中说明，我们会核实处理。</p></details>
-        <details><summary data-i18n="faqQ4">为什么只支持 Lightning 和 USDT (BEP20)？</summary><p data-i18n="faqA4">直接收款不需要第三方支付平台，也不用注册账号。请只按本页显示的地址、网络和金额付款；不要相信其他渠道发来的地址。</p></details>
+        <details><summary data-i18n="faqQ2">资料包是什么语言、什么格式？</summary><p data-i18n="faqA2">五份都是简体中文 + English 双语的 PDF，可打印；页数分别为 5 页（Starter · 酒店隐藏费用速查）、20 页（JobTrack Basic）、37 页（JobTrack Pro）、15 页（Travel Kit）、13 页（Landing Kit）。</p></details>
+        <details><summary data-i18n="faqQ3">可以退款吗？</summary><p data-i18n="faqA3">数字商品发出后一般不支持退款；加密付款也不可撤回，请在付款前确认资料包内容与金额。如出现重复付款或付款后没收到文件，请在确认表中说明（加密付款）或直接回复 Gumroad 收据邮件（卡 / PayPal），我们会核实处理。</p></details>
+        <details><summary data-i18n="faqQ4">有哪些付款方式？</summary><p data-i18n="faqA4">推荐用银行卡 / PayPal 在 Gumroad 结账（即时下载，自动发送到邮箱）；也可以选 ⚡ Bitcoin Lightning 或 💵 USDT (BEP20) 直接付款，再填写 ③ 确认表。选加密付款时，请只按本页显示的地址、网络和金额付款；不要相信其他渠道发来的地址。</p></details>
         <details><summary data-i18n="faqQ5">Lightning 的 sats 数额和页面显示略有不同？</summary><p data-i18n="faqA5">页面按公开行情换算参考 sats；你的钱包可能按自己的实时汇率和手续费显示略有差异。以钱包报价为准，支付接近所选资料包美元价的等值金额即可，并在确认表里填写实际付款金额。</p></details>
         <details><summary data-i18n="faqQ6">我在韩国或受限地区，可以买吗？</summary><p data-i18n="faqA6">不可以。本页面及资料包不面向韩国居民，以及当地法律或平台规则限制此类销售的其他国家或地区居民。</p></details>
         <details><summary data-i18n="faqQ7">需要提供身份证明吗？</summary><p data-i18n="faqA7">本页不要求注册账号，也不收集身份证件；只需在确认表填写邮箱，用于接收下载链接。付款前请务必核对地址、网络与金额。</p></details>
@@ -463,10 +486,43 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
 
   var PRODUCTS = [
     {
+      id: "starter", price: 3, pages: 5,
+      formValue: "Hotel Hidden-Fee Checklist · Starter — $3",
+      gumroad: "https://radicalmind83.gumroad.com/l/hotel-fee-checklist-starter",
+      zh: {
+        badge: "迷你 Starter",
+        short: "酒店隐藏费用速查 Starter",
+        name: "酒店隐藏费用速查清单 · Starter 迷你版",
+        desc: "花 $3 先看最常漏算的三件事：20 项隐藏费用核对清单、真实总价公式与取消条款快查。",
+        points: [
+          "20 项海外酒店隐藏费用核对清单（付款前逐项打勾）",
+          "真实总价公式 + 新加坡示例（3 晚 · 2 间 · 4 人）+ 空白对比表",
+          "取消条款快查：10 个问题 + 0–12 风险评分 + 给酒店的 3 句英文确认",
+          "预订后 8 项核对 + 6 城市费用速查 + 出发前 5 件事",
+          "简体中文 + English 双语 PDF · 含封面共 5 页（4 页可打印）"
+        ]
+      },
+      en: {
+        badge: "Starter",
+        short: "Hotel Hidden-Fee Checklist Starter",
+        name: "Hotel Hidden-Fee Checklist — Starter",
+        desc: "Start with $3: a 20-point hidden-fee checklist, the real-total formula and a cancellation quick check.",
+        points: [
+          "20-point overseas hotel hidden-fee checklist — tick each item before you pay",
+          "Real-total formula + Singapore worked example (3 nights · 2 rooms · 4 guests) + blank comparison table",
+          "Cancellation quick check: 10 questions + 0–12 risk score + 3 sentences to ask the hotel in English",
+          "8 post-booking checks + 6-city fee quick reference + 5 pre-departure items",
+          "Bilingual PDF (Simplified Chinese + English) · 5 pages including cover (4 printable pages)"
+        ]
+      }
+    },
+    {
       id: "jobtrack-basic", price: 12, pages: 20,
       formValue: "JobTrack 海外求职 OS · Basic Kit — $12",
+      gumroad: "https://radicalmind83.gumroad.com/l/jobtrack-ats-kit-basic",
       zh: {
         badge: "基础版 Basic",
+        short: "JobTrack Basic",
         name: "JobTrack 海外求职 OS · Basic Kit",
         desc: "把免费扫描出的关键词缺口，真正改到英文简历里。",
         points: [
@@ -481,6 +537,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       },
       en: {
         badge: "Basic",
+        short: "JobTrack Basic",
         name: "JobTrack Overseas Job-Search OS · Basic Kit",
         desc: "Turn the keyword gaps from the free scanner into real edits on your English resume.",
         points: [
@@ -497,8 +554,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     {
       id: "jobtrack-pro", price: 24, pages: 37,
       formValue: "JobTrack 海外求职 OS · Pro Kit — $24",
+      gumroad: "https://radicalmind83.gumroad.com/l/jobtrack-ats-kit-pro",
       zh: {
         badge: "进阶版 Pro",
+        short: "JobTrack Pro",
         name: "JobTrack 海外求职 OS · Pro Kit",
         desc: "包含基础版全部内容，加上冷邮件、STAR 面试、薪资谈判与 30 天追踪。",
         points: [
@@ -513,6 +572,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       },
       en: {
         badge: "Pro",
+        short: "JobTrack Pro",
         name: "JobTrack Overseas Job-Search OS · Pro Kit",
         desc: "Everything in Basic, plus cold emails, STAR interview answers, salary negotiation and a 30-day tracker.",
         points: [
@@ -529,8 +589,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     {
       id: "travel", price: 12, pages: 15,
       formValue: "TravelBudget 中文版 · Travel Kit — $12",
+      gumroad: "https://radicalmind83.gumroad.com/l/travel-budget-kit",
       zh: {
         badge: "旅行 Travel",
+        short: "TravelBudget",
         name: "TravelBudget 中文版 · Travel Kit",
         desc: "出发前把海外酒店的隐藏费用、取消风险与 N 人分摊一次核对完。",
         points: [
@@ -545,6 +607,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       },
       en: {
         badge: "Travel",
+        short: "TravelBudget",
         name: "TravelBudget · Travel Kit",
         desc: "Check hidden hotel fees, cancellation risk and group splitting before you book.",
         points: [
@@ -561,8 +624,10 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     {
       id: "landing", price: 16, pages: 13,
       formValue: "落地预算 中文版 · Landing Kit — $16",
+      gumroad: "https://radicalmind83.gumroad.com/l/landing-budget-kit",
       zh: {
         badge: "落地 Landing",
+        short: "LandingBudget",
         name: "落地预算 中文版 · Landing Kit",
         desc: "海外落地首月要备多少现金、每月固定支出多少，用 4 城 8 场景基准照着填。",
         points: [
@@ -577,6 +642,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       },
       en: {
         badge: "Landing",
+        short: "LandingBudget",
         name: "Landing Budget · Landing Kit",
         desc: "Use 4-city × 8-scenario baselines to plan your first-month cash and monthly fixed costs abroad.",
         points: [
@@ -596,15 +662,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     zh: {
       brand: "Kit Checkout",
       brandSub: "PDF 资料包直接结账",
-      heroKicker: "直接结账 · LIGHTNING / USDT (BEP20) · 无需注册",
-      heroH1: "选好资料包 · 直接付款 · 邮箱收 PDF",
-      heroLede: "四份简体中文 + English 双语 PDF 资料包：一次付费、个人授权、无订阅。用 Bitcoin Lightning（Wallet of Satoshi）或 USDT（BNB Smart Chain / BEP20）直接付款，再填写下方确认表——我们会核对付款，把下载链接发到你的邮箱。",
-      chip1: "4 份资料包 · $12–$24",
-      chip2: "⚡ Lightning · 💵 USDT (BEP20)",
-      chip3: "确认后 24 小时内邮箱收链接",
+      heroKicker: "CARD / PAYPAL（GUMROAD · 即时下载）· 可选 ⚡ LIGHTNING / USDT · 无需注册",
+      heroH1: "选好资料包 · 刷卡 / PayPal 即时下载 · 也可加密付款",
+      heroLede: "五份简体中文 + English 双语 PDF 资料包：一次付费、个人授权、无订阅。推荐用 💳 银行卡 / PayPal 在 Gumroad 直接结账——付款后即时下载 PDF，并自动发送到邮箱。也可以选下方的加密方式（⚡ Bitcoin Lightning 或 💵 USDT BEP20），付款后填写确认表，我们会核对付款并把下载链接发到你的邮箱。",
+      chip1: "5 份资料包 · $3–$24",
+      chip2: "💳 Card / PayPal (Gumroad) · ⚡ Lightning · 💵 USDT (BEP20)",
+      chip3: "Gumroad 即时下载 · 加密核对后 24 小时内邮箱收链接",
       restrictTitle: "地区限制：",
       restrictText: "本页面及资料包不面向韩国居民，以及当地法律或平台规则限制此类销售的其他国家或地区居民。如果你属于上述地区，请不要购买。",
-      cryptoWarnTitle: "加密付款提示：",
+      cryptoWarnTitle: "加密付款提示（仅选加密付款时）：",
       cryptoWarnText: "加密付款不可撤回。发送前请核对地址、网络与金额；转错地址或网络的资金无法找回。",
       step1Title: "① 选择资料包",
       step1Sub: "均为美元价（USD）· 一次付费 · 个人授权 · 无订阅。点击卡片选择一份。",
@@ -612,7 +678,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       oneTime: "一次性",
       summaryLabel: "当前选择：",
       step2Title: "② 付款",
-      step2Sub: "任选一种方式，按当前所选资料包的金额付款。付款后请到 ③ 填写确认表。",
+      step2Sub: "推荐用银行卡 / PayPal（Gumroad · 即时下载）；也可以选加密付款（Lightning / USDT）后到 ③ 填写确认表。",
+      cardTitle: "💳 刷卡 / PayPal（即时下载 · Gumroad）",
+      cardBadge: "推荐 · 即时下载",
+      cardDesc: "在 Gumroad 用银行卡或 PayPal 结账。Gumroad 会在付款完成后自动把 PDF 下载链接发送到你的邮箱，不需要填写本页的确认表。",
+      cardBtn: "💳 刷卡 / PayPal 购买 {price} · {name}（Gumroad 即时下载）",
+      cardNote: "将打开 Gumroad 的安全结账页（美元计价）。能否使用银行卡 / PayPal 取决于 Gumroad 在你所在国家的支付合作方。如果你在韩国或其他受限地区，请不要购买。",
+      cardLinkNote: "各资料包 Gumroad 直达链接：",
+      cryptoDivider: "想用加密货币付款？（Lightning / USDT）",
+      glPay: "💳 刷卡 / PayPal（即时下载 · Gumroad）→",
       lnTitle: "Bitcoin Lightning",
       lnWallet: "Wallet of Satoshi",
       lnAmountLabel: "应付金额（SATS）",
@@ -646,8 +720,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       usdtStep3: "输入上方显示的精确 USDT 金额并提交。",
       usdtStep4: "复制交易哈希（TxID），填到下方 ③ 确认表。",
       usdtPaidBtn: "我已用 USDT (BEP20) 付款 → 填写确认表",
-      step3Title: "③ 付款完成后填写确认表",
-      step3Sub: "提交后我们会核对付款，并把 PDF 下载链接发到你的邮箱（通常 24 小时内）。",
+      step3Title: "③ 加密付款确认表（仅用 Lightning / USDT 付款后填写）",
+      step3Sub: "用银行卡 / PayPal（Gumroad）付款的话不需要填这里——Gumroad 会直接发下载链接。用 Lightning 或 USDT 付款后，请提交下表；我们会核对付款并把 PDF 下载链接发到你的邮箱（通常 24 小时内）。",
       fProduct: "所选资料包：",
       fProductChange: "更改选择",
       fEmailLabel: "邮箱（接收 PDF 下载链接）",
@@ -672,11 +746,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       faqQ1: "付款后多久能收到 PDF？",
       faqA1: "提交确认表后，我们会核对付款，并把下载链接发到你填写的邮箱，通常在 24 小时内。请同时检查垃圾邮件文件夹。",
       faqQ2: "资料包是什么语言、什么格式？",
-      faqA2: "四份都是简体中文 + English 双语的 PDF，可打印；页数分别为 20 页（JobTrack Basic）、37 页（JobTrack Pro）、15 页（Travel Kit）、13 页（Landing Kit）。",
+      faqA2: "五份都是简体中文 + English 双语的 PDF，可打印；页数分别为 5 页（Starter · 酒店隐藏费用速查）、20 页（JobTrack Basic）、37 页（JobTrack Pro）、15 页（Travel Kit）、13 页（Landing Kit）。",
       faqQ3: "可以退款吗？",
-      faqA3: "数字商品发出后一般不支持退款；加密付款也不可撤回，请在付款前确认资料包内容与金额。如出现重复付款或付款后没收到文件，请在确认表中说明，我们会核实处理。",
-      faqQ4: "为什么只支持 Lightning 和 USDT (BEP20)？",
-      faqA4: "直接收款不需要第三方支付平台，也不用注册账号。请只按本页显示的地址、网络和金额付款；不要相信其他渠道发来的地址。",
+      faqA3: "数字商品发出后一般不支持退款；加密付款也不可撤回，请在付款前确认资料包内容与金额。如出现重复付款或付款后没收到文件，请在确认表中说明（加密付款）或直接回复 Gumroad 收据邮件（卡 / PayPal），我们会核实处理。",
+      faqQ4: "有哪些付款方式？",
+      faqA4: "推荐用银行卡 / PayPal 在 Gumroad 结账（即时下载，自动发送到邮箱）；也可以选 ⚡ Bitcoin Lightning 或 💵 USDT (BEP20) 直接付款，再填写 ③ 确认表。选加密付款时，请只按本页显示的地址、网络和金额付款；不要相信其他渠道发来的地址。",
       faqQ5: "Lightning 的 sats 数额和页面显示略有不同？",
       faqA5: "页面按公开行情换算参考 sats；你的钱包可能按自己的实时汇率和手续费显示略有差异。以钱包报价为准，支付接近所选资料包美元价的等值金额即可，并在确认表里填写实际付款金额。",
       faqQ6: "我在韩国或受限地区，可以买吗？",
@@ -690,15 +764,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     en: {
       brand: "Kit Checkout",
       brandSub: "PDF kit direct checkout",
-      heroKicker: "DIRECT CHECKOUT · LIGHTNING / USDT (BEP20) · NO SIGN-UP",
-      heroH1: "Pick a kit · Pay directly · Get the PDF by email",
-      heroLede: "Four bilingual (Simplified Chinese + English) PDF kits: one-time payment, personal license, no subscription. Pay directly with Bitcoin Lightning (Wallet of Satoshi) or USDT on BNB Smart Chain (BEP20), then submit the confirmation form below — we verify the payment and email your download link.",
-      chip1: "4 kits · $12–$24",
-      chip2: "⚡ Lightning · 💵 USDT (BEP20)",
-      chip3: "Download link emailed within 24h",
+      heroKicker: "CARD / PAYPAL (GUMROAD · INSTANT) · OPTIONAL ⚡ LIGHTNING / USDT · NO SIGN-UP",
+      heroH1: "Pick a kit · Pay by card / PayPal for instant download · Crypto optional",
+      heroLede: "Five bilingual (Simplified Chinese + English) PDF kits: one-time payment, personal license, no subscription. The recommended way is 💳 card or PayPal on Gumroad — the PDF downloads instantly and the link is emailed automatically. Optionally pay by Bitcoin Lightning (Wallet of Satoshi) or USDT on BNB Smart Chain (BEP20), then submit the confirmation form below — we verify the payment and email your download link.",
+      chip1: "5 kits · $3–$24",
+      chip2: "💳 Card / PayPal (Gumroad) · ⚡ Lightning · 💵 USDT (BEP20)",
+      chip3: "Instant download on Gumroad · Crypto: link emailed within 24h",
       restrictTitle: "Restricted jurisdictions: ",
       restrictText: "This page and these digital kits are not directed at residents of Korea or of any other country or region where such a sale is restricted by law or platform rules. If you are a resident of Korea or another restricted jurisdiction, please do not purchase.",
-      cryptoWarnTitle: "Crypto payment notice: ",
+      cryptoWarnTitle: "Crypto payment notice (crypto payments only): ",
       cryptoWarnText: "Crypto payments are irreversible. Check the address, network and amount before sending — funds sent to a wrong address or wrong network cannot be recovered.",
       step1Title: "① Choose a kit",
       step1Sub: "Prices in USD · one-time payment · personal license · no subscription. Tap a card to select it.",
@@ -706,7 +780,15 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       oneTime: "one-time",
       summaryLabel: "Current selection: ",
       step2Title: "② Pay",
-      step2Sub: "Use either method and send the amount for the kit selected above. Then complete step ③.",
+      step2Sub: "Recommended: card / PayPal on Gumroad (instant download). Or pay by crypto (Lightning / USDT) and complete step ③.",
+      cardTitle: "💳 Pay with Card / PayPal (Instant · Gumroad)",
+      cardBadge: "Recommended · instant download",
+      cardDesc: "Check out on Gumroad with a card or PayPal. Gumroad sends the PDF download link automatically right after checkout — no confirmation form needed on this page.",
+      cardBtn: "💳 Pay with Card / PayPal — {price} · {name} (Instant · Gumroad)",
+      cardNote: "Opens secure Gumroad checkout in USD. Card / PayPal availability depends on Gumroad's payment partners in your country. If you are in Korea or another restricted region, please do not purchase.",
+      cardLinkNote: "Direct Gumroad links for every kit:",
+      cryptoDivider: "Prefer Crypto? (Lightning / USDT)",
+      glPay: "💳 Pay with Card / PayPal (Instant · Gumroad) →",
       lnTitle: "Bitcoin Lightning",
       lnWallet: "Wallet of Satoshi",
       lnAmountLabel: "SEND EXACTLY (SATS)",
@@ -740,8 +822,8 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       usdtStep3: "Enter the exact USDT amount shown above and submit.",
       usdtStep4: "Copy the transaction hash (TxID) and add it to the confirmation form in step ③.",
       usdtPaidBtn: "I've paid with USDT (BEP20) → fill the confirmation form",
-      step3Title: "③ Confirm your payment",
-      step3Sub: "After you submit, we verify the payment and email the PDF download link to the address you give (usually within 24 hours).",
+      step3Title: "③ Crypto payment confirmation (Lightning / USDT payers only)",
+      step3Sub: "Card / PayPal (Gumroad) buyers do not need this form — Gumroad sends the download link automatically. If you paid with Lightning or USDT, submit the form below; we verify the payment and email your PDF download link (usually within 24 hours).",
       fProduct: "Selected kit: ",
       fProductChange: "Change selection",
       fEmailLabel: "Email (where we send the PDF download link)",
@@ -766,11 +848,11 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
       faqQ1: "How soon do I get the PDF after paying?",
       faqA1: "After you submit the confirmation form we verify the payment and email the download link to your address, usually within 24 hours. Please check your spam folder too.",
       faqQ2: "What language and format are the kits?",
-      faqA2: "All four are printable bilingual PDFs (Simplified Chinese + English): 20 pages (JobTrack Basic), 37 pages (JobTrack Pro), 15 pages (Travel Kit) and 13 pages (Landing Kit).",
+      faqA2: "All five are printable bilingual PDFs (Simplified Chinese + English): 5 pages (Starter · hotel hidden-fee checklist), 20 pages (JobTrack Basic), 37 pages (JobTrack Pro), 15 pages (Travel Kit) and 13 pages (Landing Kit).",
       faqQ3: "Can I get a refund?",
-      faqA3: "Digital goods are generally not refundable once delivered, and crypto payments cannot be reversed — please check the contents and price before paying. If you were charged twice or paid but received nothing, say so in the confirmation form and we will look into it.",
-      faqQ4: "Why only Lightning and USDT (BEP20)?",
-      faqA4: "Direct payment needs no third-party payment processor and no account sign-up. Pay only to the address, network and amount shown on this page; do not trust addresses from other channels.",
+      faqA3: "Digital goods are generally not refundable once delivered, and crypto payments cannot be reversed — please check the contents and price before paying. If you were charged twice or paid but received nothing, say so in the confirmation form (crypto) or reply to your Gumroad receipt email (card / PayPal) and we will look into it.",
+      faqQ4: "Which payment methods can I use?",
+      faqA4: "Recommended: card or PayPal on Gumroad (instant download, link sent automatically by email). Or pay directly with ⚡ Bitcoin Lightning or 💵 USDT (BEP20) and fill in the step ③ confirmation form. If you choose crypto, pay only to the address, network and amount shown on this page; do not trust addresses from other channels.",
       faqQ5: "The sats amount differs slightly from what my wallet shows?",
       faqA5: "The page converts a public market rate for reference; your wallet may show a slightly different quote with its own rate and fees. Follow your wallet's quote, pay close to the USD price of the selected kit, and note the actual amount paid in the confirmation form.",
       faqQ6: "Can I buy if I am in Korea or another restricted region?",
@@ -783,7 +865,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     }
   };
 
-  var state = { lang: "zh", kit: "jobtrack-basic", btc: null, src: "", when: null, cached: false, lastOrder: null, rateLoaded: false };
+  var state = { lang: "zh", kit: "starter", btc: null, src: "", when: null, cached: false, lastOrder: null, rateLoaded: false };
   var timers = {};
 
   function $(id) { return document.getElementById(id); }
@@ -845,6 +927,28 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     var btns = grid.querySelectorAll(".kit");
     for (var j = 0; j < btns.length; j++) {
       btns[j].addEventListener("click", function () { selectKit(this.getAttribute("data-kit")); });
+    }
+    renderGumroad();
+  }
+  function renderGumroad() {
+    var p = curProduct(), L = p[state.lang] || p.zh;
+    var btn = $("gumroadBtn");
+    if (btn) {
+      btn.href = p.gumroad;
+      btn.textContent = t("cardBtn", { price: "$" + p.price, name: L.short || L.name });
+    }
+    var box = $("gumroadLinks");
+    if (box) {
+      var html = "";
+      for (var i = 0; i < PRODUCTS.length; i++) {
+        var q = PRODUCTS[i], Q = q[state.lang] || q.zh;
+        html += '<a class="gumroad-link" href="' + q.gumroad + '" target="_blank" rel="noopener">' +
+          '<span>$' + q.price + ' · ' + (Q.short || Q.name) + '</span>' +
+          '<small>' + t("glPay") + '</small>' +
+          '<span class="gl-cta">' + Q.name + ' →</span>' +
+          '</a>';
+      }
+      box.innerHTML = html;
     }
   }
   function selectKit(id) {
@@ -1043,7 +1147,7 @@ var qrcode=function(){var t=function(t,r){var e=t,n=g[r],o=null,i=0,a=null,u=[],
     if (initLang !== "zh" && initLang !== "en") { try { initLang = localStorage.getItem(LS_LANG); } catch (e2) { initLang = null; } }
     if (initLang !== "zh" && initLang !== "en") initLang = "zh";
     state.lang = initLang;
-    var alias = { "jobtrack": "jobtrack-basic", "jobtrack-basic": "jobtrack-basic", "basic": "jobtrack-basic", "jobtrack-pro": "jobtrack-pro", "pro": "jobtrack-pro", "travel": "travel", "travel-budget": "travel", "travel-budget-zh": "travel", "landing": "landing", "landing-budget": "landing", "landing-budget-zh": "landing" };
+    var alias = { "starter": "starter", "hotel": "starter", "hotel-fee-checklist-starter": "starter", "hotel-starter": "starter", "jobtrack": "jobtrack-basic", "jobtrack-basic": "jobtrack-basic", "basic": "jobtrack-basic", "jobtrack-pro": "jobtrack-pro", "pro": "jobtrack-pro", "travel": "travel", "travel-budget": "travel", "travel-budget-zh": "travel", "landing": "landing", "landing-budget": "landing", "landing-budget-zh": "landing" };
     var qk = (q.kit || "").toLowerCase();
     if (qk && alias[qk]) state.kit = alias[qk];
 
