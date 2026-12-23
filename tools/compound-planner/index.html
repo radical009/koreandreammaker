@@ -670,10 +670,9 @@
   var FEE_ROUND = 0.0012;  /* 시장가 왕복 0.12% */
   var PDF_FONT = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
 
-  /* Compliance hold (2026-12-23): hide the CrypFine global referral card in ALL languages until
-     country-blocking (geo gate) is live. Set SHOW_REFERRAL_CARD = true to restore the previous
-     behavior (EN / ES / PT / ZH visible; KO always hidden). */
-  var SHOW_REFERRAL_CARD = false;
+  /* 2026-12-24: CrypFine global referral card shown on EN / ES / PT / ZH views; KO always hidden.
+     Set SHOW_REFERRAL_CARD = false to hide the card in every language. */
+  var SHOW_REFERRAL_CARD = true;
 
   /* ================= languages ================= */
   var LANGS = ['ko', 'en', 'es', 'pt', 'zh'];
@@ -1819,8 +1818,7 @@
     if (langSel) langSel.value = state.lang;
     /* Public compliance: the CrypFine global referral card is shown ONLY for EN / ES / PT / ZH.
        It is hidden completely (display:none via [hidden]) when the language is KO.
-       Compliance hold (2026-12-23): also hidden in every language while SHOW_REFERRAL_CARD is false
-       (until country-blocking is live). */
+       Hidden in every language while SHOW_REFERRAL_CARD is false. */
     var refCard = document.getElementById('referralCard');
     if (refCard) refCard.hidden = !SHOW_REFERRAL_CARD || (state.lang === 'ko');
     try { document.documentElement.lang = LANG_HTML[state.lang] || state.lang; } catch (e) {}

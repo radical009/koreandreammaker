@@ -807,8 +807,8 @@ table.day-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:4
         <p class="section-intro" data-i18n="glIntro"></p>
       </div>
       <div class="grid-2">
-        <!-- Referral card: hidden in ALL languages while CCS_CONFIG.SHOW_REFERRAL_CARD is false
-             (compliance hold 2026-12-23 until country-blocking / geo gate is live). -->
+        <!-- Referral card: shown on EN / ES / PT / 简体中文 views, hidden on KO (inside #global-gate).
+             2026-12-24: CCS_CONFIG.SHOW_REFERRAL_CARD back to true. -->
         <article class="card ref-card" id="cfRefCard" hidden style="display:none">
           <h3 data-i18n="glCardTitle"></h3>
           <p data-i18n="glCardBody"></p>
@@ -933,10 +933,9 @@ table.day-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:4
     VIDEO_EMBED_URL: '',
     /* Verified CrypFine global invite link — destination host: crypfine.com (invite path/code not written in source) */
     CRYPFINE_URL: 'https://bit.ly/4k5vH9b',
-    /* Compliance hold (2026-12-23): hide the CrypFine referral card in ALL languages until
-       country-blocking (geo gate) is live. Set SHOW_REFERRAL_CARD: true to restore the card
-       (previous behavior: EN / ES / PT / ZH visible, KO always hidden). */
-    SHOW_REFERRAL_CARD: false,
+    /* 2026-12-24: referral card shown again on EN / ES / PT / ZH views (KO always hidden).
+       Set SHOW_REFERRAL_CARD: false to hide the card in every language. */
+    SHOW_REFERRAL_CARD: true,
     COMPOUND_PLANNER_URL: '../tools/compound-planner/'
   };
 
@@ -1187,9 +1186,8 @@ table.day-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:4
     }
 
     /* Compliance split: Korean hides the global CrypFine referral + UID gate completely.
-       Compliance hold (2026-12-23): the CrypFine referral card itself is hidden in ALL
-       languages while CCS_CONFIG.SHOW_REFERRAL_CARD is false (until country-blocking is live).
-       The UID gate below stays visible for non-KO languages as before. */
+       The CrypFine referral card is shown on non-KO (EN / ES / PT / ZH) views while
+       CCS_CONFIG.SHOW_REFERRAL_CARD is true, and hidden everywhere when false. */
     var showGlobal = lang !== 'ko';
     var gate = $('global-gate');
     var navG = $('navGlobal');
