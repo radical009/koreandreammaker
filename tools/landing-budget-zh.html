@@ -21,7 +21,7 @@
   <meta property="og:locale" content="zh_CN" />
   <meta property="og:locale:alternate" content="en_US" />
   <meta property="og:locale:alternate" content="zh_TW" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="落地预算 中文版 — 海外落地首月现金与每月固定支出计算器" />
   <meta name="twitter:description" content="海外落地要备多少钱？用 4 个目的地 × 就业 / 留学示例预设，一次算清首月所需现金、每月固定支出和资金缺口。" />
   <meta property="og:image" content="https://radical009.github.io/koreandreammaker/assets/og/og-landing-budget.png" />
@@ -490,6 +490,23 @@
       </div>
     </section>
 
+    <!-- Track D cross-sell · 简中 · landing-budget-zh.html → free TravelBudget + free hotel-fee-preview (after ③ result, before ④ checklist) · self-contained · tdx-* classes only -->
+      <style>
+        .tdx-card{box-sizing:border-box;grid-column:1 / -1;margin:18px 0 0;padding:16px;border:1px solid #d5e3e8;border-radius:16px;background:#fff;color:#0f2231;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55;box-shadow:0 18px 44px -28px rgba(15,34,49,.45)}
+        .tdx-card *{box-sizing:border-box}
+        .tdx-card .tdx-kicker{margin:0;font-size:12px;font-weight:800;letter-spacing:.04em;color:#0e7490}
+        .tdx-card h3{margin:6px 0 0;font-size:clamp(18px,3vw,22px);line-height:1.3;font-weight:800}
+        .tdx-card p{margin:8px 0 0;font-size:14.5px;color:#3e5a6b}
+        .tdx-card a.tdx-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:12px;padding:0 18px;border-radius:12px;background:#0e7490;color:#fff;font-size:15px;font-weight:800;text-decoration:none;line-height:1.2;text-align:center}
+        .tdx-card a.tdx-btn:hover{background:#155e75}
+        .tdx-card a.tdx-link{font-size:13.5px;font-weight:700;color:#0e7490;text-decoration:underline;text-underline-offset:2px}
+        .tdx-card .tdx-fine{margin-top:10px;font-size:12.5px;color:#5e7686}
+        .tdx-line{margin:14px 0 0;font-size:14px;font-weight:700;line-height:1.6}
+        .tdx-line a{color:#0e7490;text-decoration:underline;text-underline-offset:2px}
+        @media (prefers-color-scheme:dark){.tdx-card{background:#0d2430;color:#eef6f7;border-color:#23414e}.tdx-card p{color:#a9c3c9}.tdx-card .tdx-kicker,.tdx-card a.tdx-link{color:#5eead4}.tdx-card a.tdx-btn{background:#2dd4bf;color:#06232b}.tdx-card .tdx-fine{color:#a9c3c9}.tdx-line a{color:#5eead4}}
+      </style>
+    <p class="tdx-line"><a href="travel-budget-zh.html">订第一周的酒店前，用免费《TravelBudget 中文版》对比真实总价 →</a> · <a href="hotel-fee-preview-zh.html">先看 5 项隐藏费用（免费预览）→</a></p>
+
     <!-- 4. Checklist -->
     <section class="card" aria-labelledby="checklistTitle">
       <h2 id="checklistTitle" data-i18n="checklistTitle">④ 落地准备清单</h2>
@@ -577,6 +594,16 @@
       <p class="upgrade-status" id="upgradeStatus" data-i18n="upgradeStatus">付款方式：推荐 💳 银行卡 / PayPal（Gumroad · 即时下载，自动发送到邮箱）；也可选 ⚡ Bitcoin Lightning（Wallet of Satoshi）或 💵 USDT（BNB Smart Chain / BEP20），付款后填写确认表，核对后 24 小时内把 landing-budget-16-kit.pdf 下载链接发到你的邮箱。不面向韩国居民及其他受限地区居民。</p>
       <p class="fine" data-i18n="ctaNote">交付方式：Gumroad 订单付款后即时下载 PDF，并由 Gumroad 自动发送收据与下载链接；加密付款在核对后通过邮件发送 landing-budget-16-kit.pdf 下载链接。PDF 工具包仅供个人使用，不可转售或再分发。</p>
     </section>
+
+    <!-- Track D cross-sell · 简中 · landing-budget-zh.html → TravelBudget ($12) + Starter ($3) · uses tdx-* style defined above -->
+    <aside class="tdx-card" aria-label="TravelBudget 旅行预算包">
+      <p class="tdx-kicker">订临时住宿前 · 可选</p>
+      <h3>订临时住宿前，先看清酒店真实总价。</h3>
+      <p>想要完整的 30 项结算页检查、0–12 分取消风险表与 N 人分摊表，15 页的《TravelBudget 旅行预算包》是 $12；只想要付款前的快速清单，$3 的《Hotel Hidden-Fee Checklist — Starter》有完整 20 项（5 页）。示例金额仅供参考。</p>
+      <a class="tdx-btn" href="https://bit.ly/4BGizOW" target="_blank" rel="noopener">💳 刷卡 / PayPal 购买 $12（Gumroad 即时下载）</a>
+      <p><a class="tdx-link" href="https://bit.ly/4ktjFrx" target="_blank" rel="noopener">先买 $3 清单（5 页 PDF）→</a> · <a class="tdx-link" href="jobtrack-zh.html">还没开始找工作？用免费 JobTrack 检查简历关键词 →</a></p>
+      <p class="tdx-fine">一次付款 · 无订阅。退款政策：不允许退款（No refunds allowed）。如文件损坏或缺失，请在购买后 7 天内发邮件至 [SUPPORT_EMAIL]，我们会补发。</p>
+    </aside>
 
     <footer>
       <p data-i18n="footer">落地预算 中文版 · 免费浏览器本地计算 · 无需注册 · 不上传任何数据。</p>

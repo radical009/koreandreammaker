@@ -26,7 +26,7 @@
   <meta property="og:image:alt" content="JobTrack 海外求职 OS — 免费 ATS 简历关键词匹配与求职申请追踪器" />
   <meta name="twitter:image" content="https://radical009.github.io/koreandreammaker/assets/og/og-jobtrack.png" />
   <meta name="twitter:image:alt" content="JobTrack 海外求职 OS — 免费 ATS 简历关键词匹配与求职申请追踪器" />
-  <meta name="twitter:card" content="summary" />
+  <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="JobTrack 海外求职 OS — 免费 ATS 简历关键词匹配 &amp; 求职申请追踪器" />
   <meta name="twitter:description" content="粘贴岗位描述和简历，立即看到关键词匹配率和缺失关键词；申请追踪只在你的浏览器里。" />
   <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"WebApplication","name":"JobTrack 海外求职 OS — 免费 ATS 简历关键词匹配 & 求职申请追踪器","url":"https://radical009.github.io/koreandreammaker/tools/jobtrack-zh.html","applicationCategory":"BusinessApplication","operatingSystem":"Any","inLanguage":"zh-CN","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"纯浏览器本地的免费工具：比较岗位描述（JD）与简历，计算加权关键词匹配率，列出最该补充的 15 个缺失关键词并给出可直接改写的英文简历要点模板；同时在本地追踪每一份求职申请并支持 CSV/JSON 备份。不上传简历。"},{"@type":"FAQPage","mainEntity":[{"@type":"Question","name":"JobTrack 真的免费吗？","acceptedAnswer":{"@type":"Answer","text":"是的。ATS 关键词匹配和申请追踪都免费、无需注册，全部在你的浏览器里运行。另有可选的一次性付费资料包「JobTrack 海外求职 OS」（基础版 $12 / 进阶版 $24，可在 Gumroad 刷卡 / PayPal 即时下载，也可用 Bitcoin Lightning 或 USDT BEP20 直接付款），不使用也不影响本页的免费功能。"}},{"@type":"Question","name":"匹配分数高就能保证通过 ATS 吗？","acceptedAnswer":{"@type":"Answer","text":"不能。每家招聘系统（ATS）打分和排序的方式都不同，很多岗位还会由人来审核。JobTrack 只是帮你自查岗位描述里的关键词有哪些出现在简历里，不保证获得面试或录用。"}},{"@type":"Question","name":"我的简历和申请数据存在哪里？","acceptedAnswer":{"@type":"Answer","text":"只存在这个浏览器的 localStorage 里，不会上传到任何服务器。清除浏览器数据会删掉它们，想保留或迁移申请列表时请先导出 JSON 备份。"}},{"@type":"Question","name":"关键词匹配率是怎么算的？","acceptedAnswer":{"@type":"Answer","text":"JobTrack 从岗位描述里提取已知技能、工具和重复出现的词，按出现次数加权，再检查每个词（或其常见别名）是否出现在你的简历里。结果是加权覆盖率，不是雇主的 ATS 分数。"}},{"@type":"Question","name":"中文简历 / 中文 JD 能用吗？","acceptedAnswer":{"@type":"Answer","text":"本页关键词库针对美、英、澳、加常见的英文岗位描述和英文简历优化，并内置了常用中文术语对照（如 数据分析、机器学习、项目管理、仪表盘）。英文 JD + 英文简历的匹配最全；中文岗位描述也可以粘贴，但只识别内置的常用中文术语，覆盖范围比英文少。中英文混排同样可以识别。"}}]}]}</script>
@@ -549,6 +549,30 @@
       <p class="upgrade-status" id="upgradeStatus">付款方式：推荐 💳 银行卡 / PayPal（Gumroad · 即时下载，自动发送到邮箱）；也可选 ⚡ Bitcoin Lightning（Wallet of Satoshi）或 💵 USDT（BNB Smart Chain / BEP20）直接付款，付款后填写确认表，核对后 24 小时内把 PDF 下载链接发到你的邮箱。PDF 仅供个人使用，不可转售或再分发。不面向韩国居民及其他受限地区居民。</p>
       <p class="fineprint">价格、包含内容以本页与结账页为准，可能调整；本资料包为自助参考资料，不保证通过 ATS、获得面试或录用，也不构成法律、移民或求职保证。所有模板与话术中的 [方括号] 都要替换成真实信息，示例数字仅用于演示。</p>
     </section>
+
+    <!-- Track D cross-sell · 简中 · jobtrack-zh.html → Landing Budget 90-Day Kit ($16) · self-contained · tdx-* classes only -->
+      <style>
+        .tdx-card{box-sizing:border-box;grid-column:1 / -1;margin:18px 0 0;padding:16px;border:1px solid #d5e3e8;border-radius:16px;background:#fff;color:#0f2231;font-family:-apple-system,BlinkMacSystemFont,"Segoe UI","PingFang SC","Microsoft YaHei",sans-serif;line-height:1.55;box-shadow:0 18px 44px -28px rgba(15,34,49,.45)}
+        .tdx-card *{box-sizing:border-box}
+        .tdx-card .tdx-kicker{margin:0;font-size:12px;font-weight:800;letter-spacing:.04em;color:#0e7490}
+        .tdx-card h3{margin:6px 0 0;font-size:clamp(18px,3vw,22px);line-height:1.3;font-weight:800}
+        .tdx-card p{margin:8px 0 0;font-size:14.5px;color:#3e5a6b}
+        .tdx-card a.tdx-btn{display:inline-flex;align-items:center;justify-content:center;min-height:46px;margin-top:12px;padding:0 18px;border-radius:12px;background:#0e7490;color:#fff;font-size:15px;font-weight:800;text-decoration:none;line-height:1.2;text-align:center}
+        .tdx-card a.tdx-btn:hover{background:#155e75}
+        .tdx-card a.tdx-link{font-size:13.5px;font-weight:700;color:#0e7490;text-decoration:underline;text-underline-offset:2px}
+        .tdx-card .tdx-fine{margin-top:10px;font-size:12.5px;color:#5e7686}
+        .tdx-line{margin:14px 0 0;font-size:14px;font-weight:700;line-height:1.6}
+        .tdx-line a{color:#0e7490;text-decoration:underline;text-underline-offset:2px}
+        @media (prefers-color-scheme:dark){.tdx-card{background:#0d2430;color:#eef6f7;border-color:#23414e}.tdx-card p{color:#a9c3c9}.tdx-card .tdx-kicker,.tdx-card a.tdx-link{color:#5eead4}.tdx-card a.tdx-btn{background:#2dd4bf;color:#06232b}.tdx-card .tdx-fine{color:#a9c3c9}.tdx-line a{color:#5eead4}}
+      </style>
+    <aside class="tdx-card" aria-label="Landing Budget 90-Day Kit">
+      <p class="tdx-kicker">下一步 · 可选</p>
+      <h3>拿到 offer 之后，落地第一个月要备多少现金？</h3>
+      <p>《Landing Budget 90-Day Kit（落地预算 90 天工具包）》是 13 页可打印 PDF（简体中文 + English）：4 城 8 场景基准表、首月预算工作表、20 项落地清单详解、初始 30 天安顿清单与 90 天复盘。</p>
+      <a class="tdx-btn" href="https://bit.ly/4ku4kqA" target="_blank" rel="noopener">💳 刷卡 / PayPal 购买 $16（Gumroad 即时下载）</a>
+      <p><a class="tdx-link" href="landing-budget-zh.html">先免费用《落地预算 中文版》算一算 →</a></p>
+      <p class="tdx-fine">一次付款 $16 · 无订阅。退款政策：不允许退款（No refunds allowed）。如文件损坏或缺失，请在购买后 7 天内发邮件至 [SUPPORT_EMAIL]，我们会补发。</p>
+    </aside>
 
     <footer>
       <p><strong>纯浏览器本地计算，不上传简历。仅供参考，不构成法律/移民/求职保证。</strong> JobTrack 完全在你的浏览器里运行：岗位描述、简历和申请记录只保存在本浏览器的 localStorage 中，本页不会上传。匹配结果只是关键词估算，不是雇主的 ATS 分数，也不保证获得面试或录用。JobTrack 是独立工具，与任何 ATS 或招聘平台无关。</p>

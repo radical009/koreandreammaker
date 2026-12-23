@@ -17,13 +17,22 @@
 <link rel="alternate" hreflang="zh-Hans" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=zh">
 <link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/">
 <meta property="og:type" content="website">
-<meta property="og:title" content="CCS Freedom Compound Plan Builder — Free Daily Compound Calculator">
-<meta property="og:description" content="Day-by-day compound plan table, per-trade target calculator and an offline PDF. 5 languages: KO · EN · ES · PT · 简体中文. Educational calculator only; not investment advice.">
+<meta property="og:site_name" content="CCS (Cookie Cutter Shark)">
+<meta property="og:title" content="CCS Freedom Compound Plan Builder — Free Daily Compound Calculator · CCS (Cookie Cutter Shark)">
+<meta property="og:description" content="CCS (Cookie Cutter Shark) free compound plan builder: day-by-day compound table, per-trade target calculator, stamp tracker and an offline PDF. Korean · English · Español · Português · 简体中文. Educational calculator only — not investment advice, no profit is guaranteed.">
 <meta property="og:url" content="https://radical009.github.io/koreandreammaker/tools/compound-planner/">
+<meta property="og:locale" content="ko_KR">
+<meta property="og:locale:alternate" content="en_US">
+<meta property="og:locale:alternate" content="es_ES">
+<meta property="og:locale:alternate" content="pt_BR">
+<meta property="og:locale:alternate" content="zh_CN">
 <meta name="twitter:card" content="summary">
+<meta name="twitter:title" content="CCS Freedom Compound Plan Builder — Free Daily Compound Calculator · CCS (Cookie Cutter Shark)">
+<meta name="twitter:description" content="CCS (Cookie Cutter Shark) free compound plan builder: day-by-day compound table, per-trade target calculator, stamp tracker and an offline PDF. Korean · English · Español · Português · 简体中文. Educational calculator only — not investment advice, no profit is guaranteed.">
 <meta name="google-adsense-account" content="ca-pub-5799281973729527">
 <script async src="https://pagead2.googlesyndication.com/pagead/js/adsbygoogle.js?client=ca-pub-5799281973729527" crossorigin="anonymous"></script>
-<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CCS Freedom Compound Plan Builder","url":"https://radical009.github.io/koreandreammaker/tools/compound-planner/","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":["ko","en","es","pt","zh-CN"],"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free day-by-day compound plan calculator with an offline PDF export. Five languages: Korean, English, Spanish, Portuguese and Simplified Chinese. Educational calculator only — not investment advice, no profit is guaranteed."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"CCS Freedom Compound Plan Builder","url":"https://radical009.github.io/koreandreammaker/tools/compound-planner/","applicationCategory":"FinanceApplication","operatingSystem":"Any","isAccessibleForFree":true,"inLanguage":["ko","en","es","pt","zh-CN"],"isPartOf":{"@type":"WebSite","name":"CCS (Cookie Cutter Shark)","url":"https://radical009.github.io/koreandreammaker/ccs/"},"author":{"@type":"Person","name":"Winston Kim"},"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free day-by-day compound plan calculator with an offline PDF export. Five languages: Korean, English, Spanish, Portuguese and Simplified Chinese. Educational calculator only — not investment advice, no profit is guaranteed."}</script>
+<script type="application/ld+json">{"@context":"https://schema.org","@type":"FAQPage","inLanguage":"en","mainEntity":[{"@type":"Question","name":"What is the CCS Freedom Compound Plan Builder?","acceptedAnswer":{"@type":"Answer","text":"It is a free CCS (Cookie Cutter Shark) calculator that turns a start amount, a number of days, a daily target rate and a start date into a day-by-day compound plan table, a per-trade target view and an offline PDF."}},{"@type":"Question","name":"Is the CCS compound plan builder free?","acceptedAnswer":{"@type":"Answer","text":"Yes. It is free, works without an account, runs in the browser, and is available in Korean, English, Spanish, Portuguese and Simplified Chinese."}},{"@type":"Question","name":"Does the calculator guarantee profits?","acceptedAnswer":{"@type":"Answer","text":"No. It is an educational calculator only — not investment advice, not a solicitation to trade, and no profit is guaranteed. All figures are hypothetical projections calculated from the values you enter; actual results will differ, and leveraged futures trading involves substantial risk of loss."}},{"@type":"Question","name":"What do the daily stamps track?","acceptedAnswer":{"@type":"Answer","text":"Stamps record your daily discipline — marking each day you completed your plan — not profits. They stay in your browser, or sync across phone and PC when you optionally sign in with a free member account."}},{"@type":"Question","name":"Can I save or print my compound plan?","acceptedAnswer":{"@type":"Answer","text":"Yes. The builder generates an offline PDF with the day-by-day table and the simulation disclaimer on every page, and the print layout carries the same disclaimer."}},{"@type":"Question","name":"Which languages and currencies does it support?","acceptedAnswer":{"@type":"Answer","text":"The interface is available in Korean, English, Spanish, Portuguese and Simplified Chinese, with currency symbols such as $, ₩, €, ¥, 円, 元 and £, and several number formats."}}]}</script>
 <style>
   :root {
     color-scheme: light dark;
@@ -473,6 +482,16 @@
 </style>
 </head>
 <body>
+<!-- NR-1: inline SVG glyph sprite — defines the 7 symbols used by the 9 <use href="#glyph-*"> references (24px stroke geometry based on Feather Icons, MIT) -->
+<svg class="glyph-sprite" aria-hidden="true" focusable="false" width="0" height="0" style="position:absolute;width:0;height:0;overflow:hidden">
+  <symbol id="glyph-settings" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.65 1.65 0 0 0 .33 1.82l.06.06a2 2 0 0 1 0 2.83 2 2 0 0 1-2.83 0l-.06-.06a1.65 1.65 0 0 0-1.82-.33 1.65 1.65 0 0 0-1 1.51V21a2 2 0 0 1-2 2 2 2 0 0 1-2-2v-.09A1.65 1.65 0 0 0 9 19.4a1.65 1.65 0 0 0-1.82.33l-.06.06a2 2 0 0 1-2.83 0 2 2 0 0 1 0-2.83l.06-.06a1.65 1.65 0 0 0 .33-1.82 1.65 1.65 0 0 0-1.51-1H3a2 2 0 0 1-2-2 2 2 0 0 1 2-2h.09A1.65 1.65 0 0 0 4.6 9a1.65 1.65 0 0 0-.33-1.82l-.06-.06a2 2 0 0 1 0-2.83 2 2 0 0 1 2.83 0l.06.06a1.65 1.65 0 0 0 1.82.33H9a1.65 1.65 0 0 0 1-1.51V3a2 2 0 0 1 2-2 2 2 0 0 1 2 2v.09a1.65 1.65 0 0 0 1 1.51 1.65 1.65 0 0 0 1.82-.33l.06-.06a2 2 0 0 1 2.83 0 2 2 0 0 1 0 2.83l-.06.06a1.65 1.65 0 0 0-.33 1.82V9a1.65 1.65 0 0 0 1.51 1H21a2 2 0 0 1 2 2 2 2 0 0 1-2 2h-.09a1.65 1.65 0 0 0-1.51 1z"/></symbol>
+  <symbol id="glyph-download" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M21 15v4a2 2 0 0 1-2 2H5a2 2 0 0 1-2-2v-4"/><polyline points="7 10 12 15 17 10"/><line x1="12" y1="15" x2="12" y2="3"/></symbol>
+  <symbol id="glyph-chevron-down" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="6 9 12 15 18 9"/></symbol>
+  <symbol id="glyph-check" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><polyline points="20 6 9 17 4 12"/></symbol>
+  <symbol id="glyph-minus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="glyph-plus" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="12" y1="5" x2="12" y2="19"/><line x1="5" y1="12" x2="19" y2="12"/></symbol>
+  <symbol id="glyph-x" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><line x1="18" y1="6" x2="6" y2="18"/><line x1="6" y1="6" x2="18" y2="18"/></symbol>
+</svg>
 <main class="wrap">
   <header class="head">
     <h1 id="appTitle">CCS 자유인 복리표 계획 만들기</h1>
@@ -650,6 +669,11 @@
   var LEVERAGE = 50;       /* 50X CROSS → 명목 = 마진 × 50 = 잔고 */
   var FEE_ROUND = 0.0012;  /* 시장가 왕복 0.12% */
   var PDF_FONT = 'Pretendard, "Apple SD Gothic Neo", "Noto Sans KR", system-ui, sans-serif';
+
+  /* Compliance hold (2026-12-23): hide the CrypFine global referral card in ALL languages until
+     country-blocking (geo gate) is live. Set SHOW_REFERRAL_CARD = true to restore the previous
+     behavior (EN / ES / PT / ZH visible; KO always hidden). */
+  var SHOW_REFERRAL_CARD = false;
 
   /* ================= languages ================= */
   var LANGS = ['ko', 'en', 'es', 'pt', 'zh'];
@@ -1794,9 +1818,11 @@
     }
     if (langSel) langSel.value = state.lang;
     /* Public compliance: the CrypFine global referral card is shown ONLY for EN / ES / PT / ZH.
-       It is hidden completely (display:none via [hidden]) when the language is KO. */
+       It is hidden completely (display:none via [hidden]) when the language is KO.
+       Compliance hold (2026-12-23): also hidden in every language while SHOW_REFERRAL_CARD is false
+       (until country-blocking is live). */
     var refCard = document.getElementById('referralCard');
-    if (refCard) refCard.hidden = (state.lang === 'ko');
+    if (refCard) refCard.hidden = !SHOW_REFERRAL_CARD || (state.lang === 'ko');
     try { document.documentElement.lang = LANG_HTML[state.lang] || state.lang; } catch (e) {}
     try { document.title = tr('appTitle'); } catch (e) {}
   }
