@@ -608,6 +608,7 @@ table.day-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:4
   </section>
 
   <!-- ===== MEMBER APP ===== -->
+  <span id="signup" aria-hidden="true"></span>
   <section id="member" class="section" aria-labelledby="memTitle">
     <div class="wrap">
       <div class="section-head">
@@ -1959,6 +1960,13 @@ table.day-table{width:100%;border-collapse:collapse;font-size:13.5px;min-width:4
     renderMember();
     renderGate();
     syncAuthModal();
+    try {
+      if (location.hash === '#signup' && !state.session) {
+        var suM = $('member');
+        if (suM && suM.scrollIntoView) suM.scrollIntoView();
+        openAuth('up');
+      }
+    } catch (e) { /* ignore */ }
   }
 
   if (document.readyState === 'loading') {
