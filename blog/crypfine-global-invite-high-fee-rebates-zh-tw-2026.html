@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-TW">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <meta name="color-scheme" content="light dark" />
+  <title>CrypFine 全球邀請（2026）：面向合格非韓國居民的高比例手續費回饋 + 免費 CCS TradingView 指標</title>
+  <meta name="description" content="CrypFine 全球邀請如何運作：面向合格非韓國居民的基於成交量的高比例手續費回饋（來自已支付交易手續費的回饋）、限制國家/地區，以及免費的 CCS Pine Script v6 指標。" />
+  <link rel="canonical" href="https://radical009.github.io/koreandreammaker/blog/crypfine-global-invite-high-fee-rebates-zh-tw-2026.html" />
+  <meta name="keywords" content="CrypFine 全球邀請, 邀請碼 radical009, 高比例手續費回饋, CCS 指標, Pine Script v6, 非韓國居民" />
+  <meta property="og:type" content="article" />
+  <meta property="og:title" content="CrypFine 全球邀請（2026）：面向合格非韓國居民的高比例手續費回饋 + 免費 CCS TradingView 指標" />
+  <meta property="og:description" content="CrypFine 全球邀請如何運作：面向合格非韓國居民的基於成交量的高比例手續費回饋（來自已支付交易手續費的回饋）、限制國家/地區，以及免費的 CCS Pine Script v6 指標。" />
+  <meta property="og:url" content="https://radical009.github.io/koreandreammaker/blog/crypfine-global-invite-high-fee-rebates-zh-tw-2026.html" />
+  <meta property="og:locale" content="zh_TW" />
+  <meta name="twitter:card" content="summary" />
+  <link rel="alternate" hreflang="en" href="https://radical009.github.io/koreandreammaker/blog/crypfine-global-invite-high-fee-rebates-2026.html" />
+  <link rel="alternate" hreflang="es" href="https://radical009.github.io/koreandreammaker/blog/crypfine-invitacion-global-altos-reembolsos-comisiones-2026.html" />
+  <link rel="alternate" hreflang="pt" href="https://radical009.github.io/koreandreammaker/blog/crypfine-convite-global-altos-reembolsos-taxas-2026.html" />
+  <link rel="alternate" hreflang="ja" href="https://radical009.github.io/koreandreammaker/blog/crypfine-global-invite-high-fee-rebates-ja-2026.html" />
+  <link rel="alternate" hreflang="zh-CN" href="https://radical009.github.io/koreandreammaker/blog/crypfine-global-invite-high-fee-rebates-zh-cn-2026.html" />
+  <link rel="alternate" hreflang="zh-TW" href="https://radical009.github.io/koreandreammaker/blog/crypfine-global-invite-high-fee-rebates-zh-tw-2026.html" />
+  <link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/blog/crypfine-global-invite-high-fee-rebates-2026.html" />
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "BlogPosting", "headline": "CrypFine 全球邀請（2026）：面向合格非韓國居民的高比例手續費回饋 + 免費 CCS TradingView 指標", "description": "CrypFine 全球邀請如何運作：面向合格非韓國居民的基於成交量的高比例手續費回饋（來自已支付交易手續費的回饋）、限制國家/地區，以及免費的 CCS Pine Script v6 指標。", "inLanguage": "zh-TW", "datePublished": "2026-12-24", "dateModified": "2026-12-24", "mainEntityOfPage": {"@type": "WebPage", "@id": "https://radical009.github.io/koreandreammaker/blog/crypfine-global-invite-high-fee-rebates-zh-tw-2026.html"}, "url": "https://radical009.github.io/koreandreammaker/blog/crypfine-global-invite-high-fee-rebates-zh-tw-2026.html", "keywords": "CrypFine 全球邀請, 邀請碼 radical009, 高比例手續費回饋, CCS 指標, Pine Script v6, 非韓國居民", "author": {"@type": "Person", "name": "Winston Kim"}, "publisher": {"@type": "Organization", "name": "CCS (Cookie Cutter Shark)"}}</script>
+  <script type="application/ld+json">{"@context": "https://schema.org", "@type": "FAQPage", "inLanguage": "zh-TW", "mainEntity": [{"@type": "Question", "name": "CCS 交易指標是免費的嗎？", "acceptedAnswer": {"@type": "Answer", "text": "是。Pine Script v6 代碼可免費複製並加入 TradingView。僅使用標準 OHLCV 資料，因此適用於 TradingView 免費方案。"}}, {"@type": "Question", "name": "這是投資建議或利潤保證嗎？", "acceptedAnswer": {"@type": "Answer", "text": "否。指標、計算機與儀表板僅為教育工具。它們不構成投資建議，也不保證任何利潤。交易涉及重大虧損風險。"}}, {"@type": "Question", "name": "誰有資格獲得 高比例基於成交量的手續費回饋？", "acceptedAnswer": {"@type": "Answer", "text": "僅限非韓國居民 / 合格全球交易者，且須符合交易所計畫條款。本頁面不針對韓國居民。"}}, {"@type": "Question", "name": "如何獲得符合我交易風格的自訂機器人？", "acceptedAnswer": {"@type": "Answer", "text": "提交英文 CCS 表單 (bit.ly/4Ay892U)。我們僅提供技術設置支援 (自訂指標 + Webhook 警報自動化) — 不保證利潤，也不構成投資建議。"}}]}</script>
+  <style>
+    :root {
+      color-scheme: light dark;
+      --ground: #F3EDE1;
+      --card: #FBF7EE;
+      --text: #0C1B2E;
+      --text-soft: #35475D;
+      --quiet: #586779;
+      --line: rgba(12, 27, 46, .14);
+      --dash: rgba(12, 27, 46, .30);
+      --gold: #9A6B22;
+      --gold-soft: rgba(154, 107, 34, .13);
+      --btn: #E7C57E;
+      --btn-edge: rgba(96, 66, 14, .38);
+      --btn-text: #0B1A2C;
+      --btn-hover: #F1D491;
+      --bar-bg: rgba(243, 237, 225, .9);
+      --shadow: 0 22px 46px -28px rgba(12, 27, 46, .5);
+      --focus: #0C1B2E;
+    }
+    @media (prefers-color-scheme: dark) {
+      :root {
+        --ground: #071221;
+        --card: #0C1D31;
+        --text: #F3ECDD;
+        --text-soft: #D2D9E4;
+        --quiet: #A3B0C1;
+        --line: rgba(243, 236, 221, .15);
+        --dash: rgba(243, 236, 221, .28);
+        --gold: #E0BE7C;
+        --gold-soft: rgba(224, 190, 124, .14);
+        --btn: #E7C57E;
+        --btn-edge: rgba(0, 0, 0, .45);
+        --btn-text: #08131F;
+        --btn-hover: #F2D492;
+        --bar-bg: rgba(7, 18, 33, .9);
+        --shadow: 0 24px 50px -26px rgba(0, 0, 0, .75);
+        --focus: #F3ECDD;
+      }
+    }
+    *, *::before, *::after { box-sizing: border-box; }
+    html { -webkit-text-size-adjust: 100%; overflow-x: clip; }
+    body {
+      margin: 0;
+      background: var(--ground);
+      color: var(--text);
+      font-family: Pretendard, system-ui, -apple-system, "Segoe UI", sans-serif;
+      font-size: 16px;
+      line-height: 1.65;
+      overflow-wrap: break-word;
+      -webkit-font-smoothing: antialiased;
+    }
+    h1, h2, h3, p, ul, ol, li { margin: 0; padding: 0; }
+    a { color: inherit; }
+    :focus-visible { outline: 3px solid var(--focus); outline-offset: 3px; border-radius: 6px; }
+    .wrap { width: 100%; max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+    .display { font-family: "Bodoni Moda", Hahmlet, Georgia, "Times New Roman", serif; font-weight: 800; letter-spacing: -.015em; text-wrap: balance; }
+    .cond { font-family: "Barlow Condensed", Pretendard, "Arial Narrow", sans-serif; }
+
+    .topbar { position: sticky; top: 0; z-index: 30; background: var(--bar-bg); -webkit-backdrop-filter: blur(14px); backdrop-filter: blur(14px); border-bottom: 1px solid var(--line); }
+    .topbar-inner { max-width: 1080px; margin: 0 auto; padding: 9px 20px; display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+    .brand { display: inline-flex; align-items: center; gap: 9px; font-family: "Barlow Condensed", Pretendard, sans-serif; font-weight: 700; font-size: 14px; letter-spacing: .1em; text-transform: uppercase; line-height: 1.15; text-decoration: none; color: var(--text); }
+    .brand-mark { width: 22px; height: 22px; flex: none; color: var(--gold); }
+    .nav { display: flex; align-items: center; gap: 8px; flex-wrap: wrap; }
+    .nav a.navlink { padding: 8px 10px; font-size: 14px; font-weight: 700; color: var(--text-soft); text-decoration: none; border-radius: 8px; }
+    .nav a.navlink:hover { color: var(--text); text-decoration: underline; text-underline-offset: 3px; }
+
+    .btn { display: inline-flex; align-items: center; justify-content: center; gap: 8px; min-height: 48px; padding: 0 18px; border-radius: 14px; border: 1px solid transparent; font-weight: 800; font-size: 15px; line-height: 1.2; text-align: center; text-decoration: none; transition: background .18s ease; }
+    .btn-primary { background: var(--btn); border-color: var(--btn-edge); color: var(--btn-text); box-shadow: 0 12px 24px -14px rgba(122, 86, 24, .8), inset 0 1px 0 rgba(255, 255, 255, .55); }
+    .btn-primary:hover { background: var(--btn-hover); }
+    .btn-ghost { background: transparent; border-color: var(--dash); color: var(--text); }
+
+    .page-head { padding: 46px 0 8px; }
+    .kicker { font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .14em; text-transform: uppercase; color: var(--gold); }
+    .page-head h1 { margin-top: 10px; font-size: clamp(30px, 5vw, 46px); line-height: 1.16; max-width: 22ch; }
+    .lede { margin-top: 14px; max-width: 68ch; font-size: 17px; color: var(--text-soft); }
+    .head-actions { margin-top: 22px; display: flex; gap: 12px; flex-wrap: wrap; }
+
+    .post-wrap { max-width: 780px; margin: 0 auto; padding: 0 20px; }
+    .post { padding: 34px 0 10px; }
+    .post-head { margin-bottom: 26px; }
+    .lang-badge { display: inline-block; padding: 4px 11px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); color: var(--gold); font-family: "Barlow Condensed", Pretendard, sans-serif; font-weight: 700; font-size: 13px; letter-spacing: .08em; text-transform: uppercase; }
+    .post-head h1 { margin-top: 14px; font-size: clamp(28px, 4.6vw, 42px); line-height: 1.2; }
+    .post-meta { margin-top: 12px; font-size: 13.5px; color: var(--quiet); }
+
+    .post-body { font-size: 17px; line-height: 1.8; }
+    .post-body h2 { margin: 34px 0 10px; font-size: clamp(21px, 2.8vw, 26px); line-height: 1.3; font-weight: 800; }
+    .post-body h3 { margin: 26px 0 8px; font-size: 19px; line-height: 1.35; font-weight: 800; }
+    .post-body p { margin: 0 0 16px; }
+    .post-body ul, .post-body ol { margin: 0 0 18px; padding-left: 24px; }
+    .post-body ul { list-style: disc; }
+    .post-body ol { list-style: decimal; }
+    .post-body li { margin: 0 0 8px; padding-left: 4px; }
+    .post-body strong { font-weight: 800; }
+    .post-body a { color: var(--gold); font-weight: 700; text-underline-offset: 3px; }
+    .post-body a:hover { text-decoration-thickness: 2px; }
+    .post-body .rule { margin: 30px 0 24px; border: 0; border-top: 1px dashed var(--dash); }
+    .post-body .cta-callout { padding: 16px 18px; border: 1px solid var(--line); border-left: 4px solid var(--gold); border-radius: 12px; background: var(--card); }
+    .post-body .post-note { font-size: 13.5px; line-height: 1.65; color: var(--quiet); }
+    .tags { margin-top: 30px; padding-top: 18px; border-top: 1px solid var(--line); display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
+    .tags span.label { font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 12.5px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--quiet); }
+    .tags a, .tags span.tag { display: inline-block; padding: 4px 10px; border-radius: 999px; border: 1px solid var(--line); background: var(--card); font-size: 12.5px; color: var(--text-soft); text-decoration: none; }
+
+    .post-nav { margin-top: 30px; padding: 20px; border: 1px solid var(--line); border-radius: 14px; background: var(--card); display: flex; flex-wrap: wrap; gap: 10px 14px; align-items: center; justify-content: space-between; }
+    .post-nav a { color: var(--gold); font-weight: 700; text-decoration: none; }
+    .post-nav a:hover { text-decoration: underline; text-underline-offset: 3px; }
+    .other-langs { margin-top: 18px; font-size: 13.5px; color: var(--quiet); }
+    .other-langs a { color: var(--gold); font-weight: 700; text-decoration: none; margin-right: 10px; white-space: nowrap; }
+    .other-langs a:hover { text-decoration: underline; }
+
+    /* hub */
+    .lang-section { padding: 26px 0 6px; }
+    .lang-section > h2 { display: flex; align-items: baseline; gap: 10px; font-size: 22px; font-weight: 800; margin-bottom: 14px; }
+    .lang-section > h2 small { font-family: "Barlow Condensed", Pretendard, sans-serif; font-size: 13px; font-weight: 700; letter-spacing: .1em; text-transform: uppercase; color: var(--quiet); }
+    .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: 16px; }
+    .card { display: flex; flex-direction: column; gap: 10px; padding: 20px; border: 1px solid var(--line); border-radius: 16px; background: var(--card); box-shadow: var(--shadow); }
+    .card h3 { font-size: 19px; line-height: 1.35; font-weight: 800; }
+    .card h3 a { text-decoration: none; }
+    .card h3 a:hover { color: var(--gold); text-decoration: underline; text-underline-offset: 3px; }
+    .card p { font-size: 14.5px; line-height: 1.6; color: var(--text-soft); }
+    .card .more { margin-top: auto; padding-top: 6px; font-size: 14px; font-weight: 800; color: var(--gold); text-decoration: none; }
+    .card .more:hover { text-decoration: underline; text-underline-offset: 3px; }
+
+    footer { margin-top: 46px; padding: 30px 0 34px; border-top: 1px solid var(--line); }
+    .foot-brand { font-family: "Bodoni Moda", Hahmlet, Georgia, serif; font-weight: 700; font-size: 19px; }
+    .foot-id { margin-top: 8px; font-size: 12.5px; line-height: 1.55; color: var(--text-soft); font-weight: 700; }
+    .foot-note { margin-top: 6px; max-width: 74ch; font-size: 12.5px; line-height: 1.55; color: var(--quiet); }
+    .foot-links { margin-top: 12px; display: flex; flex-wrap: wrap; gap: 8px 16px; font-size: 13px; }
+    .foot-links a { color: var(--gold); font-weight: 700; text-underline-offset: 3px; }
+    @media (max-width: 560px) {
+      .nav a.navlink { display: none; }
+      .page-head { padding-top: 32px; }
+    }
+
+    .post-body table { width: 100%; border-collapse: collapse; margin: 14px 0 20px; font-size: 14.5px; }
+    .post-body th, .post-body td { border: 1px solid var(--line); padding: 8px 10px; text-align: left; vertical-align: top; }
+    .post-body .table-wrap { overflow-x: auto; }
+    .post-body h3.faq-q { margin: 22px 0 6px; font-size: 17.5px; }
+    .post-body .cta-callout a { font-weight: 800; }
+  </style>
+</head>
+<body>
+  <header class="topbar">
+    <div class="topbar-inner">
+      <a class="brand" href="../ccs/"><span>CCS · Cookie Cutter Shark</span></a>
+      <nav class="nav" aria-label="Site navigation">
+        <a class="navlink" href="../ccs/">CCS</a>
+        <a class="navlink" href="../tools/ccs-indicator.html">Indicator</a>
+        <a class="navlink" href="../tools/compound-planner/">Planner</a>
+        <a class="navlink" href="index.html">All Guides</a>
+        <a class="btn btn-primary" href="https://bit.ly/4k5vH9b" target="_blank" rel="sponsored noopener">CrypFine global invite</a>
+      </nav>
+    </div>
+  </header>
+<main class="post-wrap">
+  <article class="post" lang="zh-TW">
+    <header class="post-head">
+      <span class="lang-badge">繁體中文 · CCS · CrypFine</span>
+      <h1 class="display">CrypFine 全球邀請（2026）：面向合格非韓國居民的高比例手續費回饋 + 免費 CCS TradingView 指標</h1>
+      <p class="post-meta">作者 Winston Kim · 2026年12月24日 · CCS / CrypFine 指南</p>
+      <p class="post-note" style="margin-top:10px;">推薦揭露：透過我們的連結註冊時（邀請碼：radical009），我們可能會收到佣金或手續費回饋。僅供教育 — 不構成投資建議。交易涉及重大虧損風險。不適用於韓國、美國、中國大陸、印度、歐盟 27 國及泰國居民。</p>
+    </header>
+    <div class="post-body">
+<p><strong>資格與免責聲明</strong> 不適用於韓國、美國、中國大陸、印度、歐盟 27 國及泰國居民 — 限制國家：`KR · US · CN · IN · EU 27 · TH`。僅供教育與資訊用途；不構成投資建議；不保證任何收益。交易涉及重大虧損風險。</p>
+<p><strong>為什麼是 CCS (Cookie Cutter Shark)</strong> CCS (Cookie Cutter Shark) 是由 Winston Kim 創立的交易方法：小而乾淨、守紀律的一口 — 反覆執行。它不試圖預測市場，而是日復一日重複基於規則的小步驟，並每天復盤。</p>
+<p><strong>免費 CCS 指標包含</strong></p>
+<ul><li>交易時段 VWAP + ATR(14) 1x / 2x 風險帶 — 進場參考、1R 停損區、TP1 與 TP2 區域。</li><li>EMA 20 / EMA 50 趨勢對齊、成交量激增與強實體 K 線標記。</li><li>不重繪的高時間週期趨勢過濾 + ADX(14) 強度過濾。</li><li>即時風險儀表板與可用於 Webhook 的 alertconditions。</li><li>僅使用標準 OHLCV 資料，可在 TradingView 免費方案上使用。</li></ul>
+<p><strong>手續費回饋（一般條款）</strong> 合格的非韓國全球交易者可透過 CCS 官方全球邀請在 CrypFine 取得高比例手續費回饋。回饋金來自已支付的交易手續費 — 不是額外利潤，也不能抵禦交易虧損。計畫條款與資格由交易所設定並可能變更。全球邀請詳情請見 CCS 官方網站。</p>
+<h2>角度 1 — 零售交易者</h2>
+<p>三步安裝免費 Pine Script v6 指標：開啟 TradingView → Pine 編輯器 → 新增空白指標；從 CCS 指標頁面複製完整程式碼貼上；儲存 → 加入圖表。以 CCS Long Setup 或 CCS Short Setup 條件新增警報。保持每筆交易風險較小，並記錄每一筆交易。</p>
+<h2>CrypFine 全球邀請 — 基於成交量的手續費回饋如何運作</h2>
+<p>高比例基於成交量的手續費回饋 / 償還 — 僅限合格的非韓國全球交易者，且須符合交易所條款。 在 CrypFine 降低您的交易成本。合格的非韓國全球交易者可透過我們的全球推薦連結 (邀請碼：radical009) 存取基於成交量的手續費回饋。回饋金來自您支付的交易手續費 — 它不是額外利潤，也不對抗交易虧損。</p>
+<ol><li>透過全球邀請連結 (bit.ly/4k5vH9b，碼 radical009) 在 CrypFine 註冊。</li><li>符合交易所回饋計畫的成交量與合格條件。</li><li>依照交易所計畫條款領取您的手續費回饋。</li></ol>
+<p>手續費回饋費率與合格資格須視交易所計畫條款而定，且可能變更。回饋金來自已付手續費，並不保證任何利潤或對抗虧損。推薦 / 關聯披露：當您透過我們的連結註冊時，我們可能會收到佣金或手續費回饋。 CrypFine 全球邀請連結：<a href="https://bit.ly/4k5vH9b">https://bit.ly/4k5vH9b</a> — 邀請碼：radical009。</p>
+<h2>常見問題</h2>
+<h3>CCS 交易指標是免費的嗎？</h3>
+<p>是。Pine Script v6 代碼可免費複製並加入 TradingView。僅使用標準 OHLCV 資料，因此適用於 TradingView 免費方案。</p>
+<h3>這是投資建議或利潤保證嗎？</h3>
+<p>否。指標、計算機與儀表板僅為教育工具。它們不構成投資建議，也不保證任何利潤。交易涉及重大虧損風險。</p>
+<h3>誰有資格獲得 高比例基於成交量的手續費回饋？</h3>
+<p>僅限非韓國居民 / 合格全球交易者，且須符合交易所計畫條款。本頁面不針對韓國居民。</p>
+<h3>如何獲得符合我交易風格的自訂機器人？</h3>
+<p>提交英文 CCS 表單 (bit.ly/4Ay892U)。我們僅提供技術設置支援 (自訂指標 + Webhook 警報自動化) — 不保證利潤，也不構成投資建議。</p>
+<p><strong>官方頁面</strong></p>
+<ul><li>CCS 官方網站：<a href="https://radical009.github.io/koreandreammaker/ccs/">https://radical009.github.io/koreandreammaker/ccs/</a></li><li>免費複利計算器：<a href="https://radical009.github.io/koreandreammaker/tools/compound-planner/">https://radical009.github.io/koreandreammaker/tools/compound-planner/</a></li><li>指標指南：<a href="https://radical009.github.io/koreandreammaker/tools/ccs-indicator.html">https://radical009.github.io/koreandreammaker/tools/ccs-indicator.html</a></li></ul>
+<p><strong>重要聲明</strong> 推薦披露：當您透過我們的連結註冊時，我們可能獲得佣金或手續費回饋。僅供教育用途 — 不構成投資建議。交易與期貨涉及重大虧損風險。手續費、回饋比例、資格與計畫條款由交易所設定並可能變更。聯絡： 。</p>
+<hr class="rule" />
+    </div>
+    <div class="tags"><span class="label">Tags</span><span class="tag">CrypFine</span><span class="tag">全球邀請</span><span class="tag">radical009</span><span class="tag">高比例手續費回饋</span><span class="tag">CCS 指標</span><span class="tag">Pine Script v6</span></div>
+    <nav class="post-nav" aria-label="Guide navigation">
+      <a href="../ccs/">← CCS 官方網站</a>
+      <a href="../tools/ccs-indicator.html">CCS 指標指南 →</a>
+      <a href="index.html">所有指南</a>
+    </nav>
+    <div class="other-langs">其他語言：<a href="crypfine-global-invite-high-fee-rebates-2026.html" hreflang="en" lang="en">English</a> <a href="crypfine-invitacion-global-altos-reembolsos-comisiones-2026.html" hreflang="es" lang="es">Español</a> <a href="crypfine-convite-global-altos-reembolsos-taxas-2026.html" hreflang="pt" lang="pt">Português</a> <a href="crypfine-global-invite-high-fee-rebates-ja-2026.html" hreflang="ja" lang="ja">日本語</a> <a href="crypfine-global-invite-high-fee-rebates-zh-cn-2026.html" hreflang="zh-CN" lang="zh-CN">简体中文</a> <a href="../ccs/" hreflang="en">CCS official site</a></div>
+  </article>
+</main>
+  <footer>
+    <div class="wrap">
+      <p class="foot-brand">CCS (Cookie Cutter Shark) · Winston Kim</p>
+      <p class="foot-note">Educational only — not investment advice. Trading and futures involve substantial risk of loss. Not for residents of Korea, the United States, Mainland China, India, the EU 27 member states or Thailand (KR · US · CN · IN · EU 27 · TH). Fee rebate rates, eligibility and program terms are set by the exchange and may change. The rebate is returned from trading fees paid — it is not extra profit and does not protect against trading losses. Referral disclosure: we may receive a commission or fee rebate when you register through our links.</p>
+      <p class="foot-links">
+        <a href="../ccs/">CCS official site</a>
+        <a href="../tools/ccs-indicator.html">CCS indicator guide</a>
+        <a href="../tools/compound-planner/">Free compound planner</a>
+        <a href="index.html">All Guides</a>
+      </p>
+    </div>
+  </footer>
+</body>
+</html>
