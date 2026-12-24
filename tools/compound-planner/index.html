@@ -8,9 +8,9 @@
 <meta name="theme-color" content="#101114" media="(prefers-color-scheme: dark)">
 <meta name="description" content="Free CCS Freedom Compound Plan Builder: enter a start amount, days, daily target % and start date to get a day-by-day compound plan table, per-trade target calculator and an offline PDF. 한국어 · English · Español · Português · 简体中文. Educational calculator only — not investment advice.">
 <title>CCS Freedom Compound Plan Builder — Free Daily Compound Interest Calculator &amp; PDF (KO · EN · ES · PT · 简体中文)</title>
-<link rel="canonical" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/">
+<!-- rel=canonical is injected per language by syncSeoMeta(): base URL for Korean, ?lang=en|es|pt|zh for the others (no static canonical, per Google's JS-canonical guidance) -->
 <meta name="robots" content="index, follow">
-<link rel="alternate" hreflang="ko" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=ko">
+<link rel="alternate" hreflang="ko" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/">
 <link rel="alternate" hreflang="en" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=en">
 <link rel="alternate" hreflang="es" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=es">
 <link rel="alternate" hreflang="pt" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=pt">
@@ -591,7 +591,7 @@
     <p class="ref-kicker" id="suKicker">FREE ACCOUNT · CCS OFFICIAL SITE</p>
     <h2 class="ref-title" id="suTitle">Create a free account and keep your compound plan in the cloud</h2>
     <p class="card-sub" id="suBody">With a free account on the CCS official site, your compound plan and daily stamps sync across phone and PC automatically. The calculator still works without an account.</p>
-    <div class="ref-cta"><a class="ref-btn" id="suBtn" href="../ccs/#signup">Create a free account →</a></div>
+    <div class="ref-cta"><a class="ref-btn" id="suBtn" href="../../ccs/#signup">Create a free account →</a></div>
     <p class="ref-note" id="suNote">Opens the CCS official site sign-up directly. Free — no payment details required.</p>
   </section>
 
@@ -1839,6 +1839,37 @@
   }
 
   /* ================= language ================= */
+  /* SEO: one HTML file serves every language via ?lang= (Korean is the default).
+     The old static canonical pointed every ?lang= view at the Korean URL, which contradicts the
+     hreflang cluster. Google's guidance (JavaScript SEO basics / consolidate duplicate URLs):
+     when the canonical can't differ in the static HTML, leave it out of the HTML and set it
+     with JavaScript. So the canonical is created here, one link only, matching state.lang:
+     ko -> base URL (same as hreflang ko + x-default), en/es/pt/zh -> ?lang=<lang>. */
+  var SEO_BASE = 'https://radical009.github.io/koreandreammaker/tools/compound-planner/';
+  var OG_LOCALES = { ko: 'ko_KR', en: 'en_US', es: 'es_ES', pt: 'pt_BR', zh: 'zh_CN' };
+  function seoCanonicalHref(lang) {
+    return lang === 'ko' ? SEO_BASE : SEO_BASE + '?lang=' + lang;
+  }
+  function syncSeoMeta() {
+    try {
+      var head = document.head || document.getElementsByTagName('head')[0];
+      if (!head) return;
+      var href = seoCanonicalHref(state.lang);
+      var cans = head.querySelectorAll('link[rel="canonical"]');
+      var can = cans.length ? cans[0] : null;
+      for (var ci = cans.length - 1; ci > 0; ci--) head.removeChild(cans[ci]);
+      if (!can) {
+        can = document.createElement('link');
+        can.setAttribute('rel', 'canonical');
+        head.appendChild(can);
+      }
+      can.setAttribute('href', href);
+      var ogUrl = head.querySelector('meta[property="og:url"]');
+      if (ogUrl) ogUrl.setAttribute('content', href);
+      var ogLocale = head.querySelector('meta[property="og:locale"]');
+      if (ogLocale) ogLocale.setAttribute('content', OG_LOCALES[state.lang] || 'ko_KR');
+    } catch (e) {}
+  }
   function applyStaticI18n() {
     var i, el;
     for (i = 0; i < STATIC_TEXT.length; i++) {
@@ -1851,7 +1882,7 @@
     }
     if (langSel) langSel.value = state.lang;
     var suBtnEl = document.getElementById('suBtn');
-    if (suBtnEl) suBtnEl.setAttribute('href', '../ccs/?lang=' + state.lang + '#signup');
+    if (suBtnEl) suBtnEl.setAttribute('href', '../../ccs/?lang=' + state.lang + '#signup');
     /* Public compliance: the CrypFine global referral card is shown ONLY for EN / ES / PT / ZH.
        It is hidden completely (display:none via [hidden]) when the language is KO.
        Hidden in every language while SHOW_REFERRAL_CARD is false. */
@@ -1859,6 +1890,7 @@
     if (refCard) refCard.hidden = !SHOW_REFERRAL_CARD || (state.lang === 'ko');
     try { document.documentElement.lang = LANG_HTML[state.lang] || state.lang; } catch (e) {}
     try { document.title = tr('appTitle'); } catch (e) {}
+    syncSeoMeta();
   }
   function applyLang() {
     applyStaticI18n();

@@ -906,9 +906,63 @@
   </url>
   <url>
     <loc>https://radical009.github.io/koreandreammaker/tools/compound-planner/</loc>
-    <lastmod>2026-12-23</lastmod>
+    <lastmod>2026-12-24</lastmod>
     <changefreq>monthly</changefreq>
     <priority>0.8</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/" />
+  </url>
+  <url>
+    <loc>https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=en</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/" />
+  </url>
+  <url>
+    <loc>https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=es</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/" />
+  </url>
+  <url>
+    <loc>https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=pt</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/" />
+  </url>
+  <url>
+    <loc>https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=zh</loc>
+    <lastmod>2026-12-24</lastmod>
+    <changefreq>monthly</changefreq>
+    <priority>0.7</priority>
+    <xhtml:link rel="alternate" hreflang="ko" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/" />
+    <xhtml:link rel="alternate" hreflang="en" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=en" />
+    <xhtml:link rel="alternate" hreflang="es" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=es" />
+    <xhtml:link rel="alternate" hreflang="pt" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=pt" />
+    <xhtml:link rel="alternate" hreflang="zh-Hans" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/?lang=zh" />
+    <xhtml:link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/tools/compound-planner/" />
   </url>
   <url>
     <loc>https://radical009.github.io/koreandreammaker/ccs/</loc>
