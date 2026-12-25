@@ -24,13 +24,13 @@
   <meta name="twitter:card" content="summary_large_image" />
   <meta name="twitter:title" content="Landing Budget — First-Month Cash &amp; Monthly Fixed Costs Calculator" />
   <meta name="twitter:description" content="How much do you need to land abroad? Use 4 destinations × Work / Study example presets to work out first-month cash, monthly fixed costs and your funding gap in one go." />
-  <meta property="og:image" content="https://radical009.github.io/koreandreammaker/assets/og/og-landing-budget.png" />
+  <meta property="og:image" content="https://radical009.github.io/koreandreammaker/assets/og/og-landing-budget-en.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="Landing Budget — first-month cash and monthly fixed costs calculator (Simplified Chinese page)" />
-  <meta name="twitter:image" content="https://radical009.github.io/koreandreammaker/assets/og/og-landing-budget.png" />
-  <meta name="twitter:image:alt" content="Landing Budget — first-month cash and monthly fixed costs calculator (Simplified Chinese page)" />
+  <meta property="og:image:alt" content="Landing Budget — free first-month cash calculator for moving abroad (English)" />
+  <meta name="twitter:image" content="https://radical009.github.io/koreandreammaker/assets/og/og-landing-budget-en.png" />
+  <meta name="twitter:image:alt" content="Landing Budget — free first-month cash calculator for moving abroad (English)" />
   <script type="application/ld+json">{"@context":"https://schema.org","@type":"WebApplication","name":"Landing Budget — First-Month Cash & Monthly Fixed Costs Calculator","url":"https://radical009.github.io/koreandreammaker/tools/landing-budget.html","applicationCategory":"UtilitiesApplication","operatingSystem":"Any","inLanguage":"en","isAccessibleForFree":true,"offers":{"@type":"Offer","price":"0","priceCurrency":"USD"},"description":"Free relocation budget calculator: Singapore, Sydney, Silicon Valley Bay Area and Toronto × Work / Study example presets. Enter visa fees, flights, temporary stay, deposit, rent, living costs and an emergency reserve; separate first-month cash needed from monthly fixed costs, compare against your own funds to see the gap or surplus, and generate a summary card. Runs in your browser, no sign-up. Preset amounts and built-in FX rates are illustrative planning estimates, not real-time quotes."}</script>
   <style>
     :root {
@@ -264,7 +264,10 @@
           <small data-i18n="brandSub">Relocation starter-cash calculator</small>
         </span>
       </div>
-      <a class="lang-link" href="landing-budget-zh.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+      <div class="topbar-links">
+        <a class="lang-link kit-toplink" href="#landing-kit">Printable kit · $16 ↓</a>
+        <a class="lang-link" href="landing-budget-zh.html" hreflang="zh-Hans" lang="zh-Hans">简体中文</a>
+      </div>
     </div>
   </header>
 
@@ -497,6 +500,30 @@
       </style>
     <p class="tdx-line"><a href="travel-budget-calculator.html">Before you book temporary housing: compare hotel true totals with the free TravelBudget calculator →</a> · <a href="hotel-fee-preview.html">See the 5 free hidden-fee items first →</a></p>
 
+    <!-- Track D kit bridge · EN · landing-budget.html → Landing Budget 90-Day Kit ($16) · self-contained · kit-bridge-* classes only -->
+    <style>
+      .topbar-links{display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+      .lang-link.kit-toplink{border-color:var(--accent);color:var(--accent)}
+      .lang-link.kit-toplink:hover{background:var(--accent-soft)}
+      #landing-kit{scroll-margin-top:70px}
+      .kit-bridge{margin-top:14px;padding:14px 16px 12px;border:1px solid var(--line);border-left:4px solid var(--accent);border-radius:14px;background:var(--card);color:var(--text);box-shadow:var(--shadow)}
+      .kit-bridge-kicker{margin:0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--accent-2)}
+      .kit-bridge-title{margin:4px 0 0;font-size:16px;font-weight:800;line-height:1.35}
+      .kit-bridge-text{margin:4px 0 0;max-width:72ch;font-size:13.5px;line-height:1.55;color:var(--soft)}
+      .kit-bridge-actions{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+      .kit-bridge-fine{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--quiet)}
+      @media (max-width:560px){.kit-bridge-actions .btn{min-height:44px}}
+    </style>
+    <aside class="kit-bridge" aria-labelledby="kit-bridge-title">
+      <p class="kit-bridge-kicker">Optional · paid kit</p>
+      <h3 class="kit-bridge-title" id="kit-bridge-title">Want this as a printable 90-day worksheet set?</h3>
+      <p class="kit-bridge-text">The Landing Budget 90-Day Kit ($16) has the 4-city baselines, first-month worksheets and a 20-item landing checklist.</p>
+      <div class="kit-bridge-actions">
+        <a class="btn btn-primary btn-sm" href="#landing-kit">See the Landing Budget 90-Day Kit · $16 ↓</a>
+      </div>
+      <p class="kit-bridge-fine">The free tool stays free — no sign-up, nothing uploaded. Kit: one-time payment, instant PDF download.</p>
+    </aside>
+
     <!-- 4. Checklist -->
     <section class="card" aria-labelledby="checklistTitle">
       <h2 id="checklistTitle" data-i18n="checklistTitle">④ Landing checklist</h2>
@@ -559,7 +586,7 @@
     </section>
 
     <!-- Paid digital product CTA slot -->
-    <section class="cta-box" aria-labelledby="cta-title">
+    <section class="cta-box" id="landing-kit" aria-labelledby="cta-title">
       <p class="cta-kicker" data-i18n="ctaKicker">Relocation toolkit · One-time payment · On sale now (Card / PayPal via Gumroad · instant download)</p>
       <h2 id="cta-title" data-i18n="ctaTitle">Want the 90-day landing budget as a printable worksheet set?</h2>
       <p class="desc" data-i18n="ctaDesc">A 13-page printable bilingual (Simplified Chinese + English) PDF kit: 4-city × 8-scenario baselines, first-month one-time / monthly fixed / emergency-reserve worksheets, a detailed 20-item landing checklist and a first-30-day lease, bank, visa &amp; telecom setup checklist.</p>
@@ -592,7 +619,7 @@
       <p>TravelBudget ($12, 15 pages) has a 30-item checkout check, a cancellation-risk review with a 0–12 score and N-person split sheets. If you only need a quick checklist before checkout, the $3 Starter covers all 20 items (5 pages). Example figures only.</p>
       <a class="tdx-btn" href="https://radicalmind83.gumroad.com/l/travel-budget-kit" target="_blank" rel="noopener">💳 Get TravelBudget — $12 (Gumroad · instant download)</a>
       <p><a class="tdx-link" href="https://radicalmind83.gumroad.com/l/hotel-fee-checklist-starter" target="_blank" rel="noopener">Or start with the $3 Hotel Hidden-Fee Checklist — Starter →</a></p>
-      <p class="tdx-fine">One-time payment · no subscription. Refund policy: No refunds allowed. If your file is damaged or missing, email [SUPPORT_EMAIL] within 7 days of purchase and we'll send a replacement.</p>
+      <p class="tdx-fine">One-time payment · no subscription. Refund policy: No refunds allowed. If your file is damaged or missing, email winstonkim556@gmail.com within 7 days of purchase and we'll send a replacement.</p>
     </aside>
 
     <footer>

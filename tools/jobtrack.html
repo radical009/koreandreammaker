@@ -12,13 +12,13 @@
   <link rel="alternate" hreflang="x-default" href="https://radical009.github.io/koreandreammaker/tools/jobtrack.html" />
   <meta name="robots" content="index, follow" />
   <meta name="keywords" content="ats keyword checker, resume keyword matcher, job application tracker, free job tracker, ats resume checker, job search tracker csv, keyword match rate" />
-  <meta property="og:image" content="https://radical009.github.io/koreandreammaker/assets/og/og-jobtrack.png" />
+  <meta property="og:image" content="https://radical009.github.io/koreandreammaker/assets/og/og-jobtrack-en.png" />
   <meta property="og:image:type" content="image/png" />
   <meta property="og:image:width" content="1200" />
   <meta property="og:image:height" content="630" />
-  <meta property="og:image:alt" content="JobTrack — free ATS resume keyword matcher and job application tracker" />
-  <meta name="twitter:image" content="https://radical009.github.io/koreandreammaker/assets/og/og-jobtrack.png" />
-  <meta name="twitter:image:alt" content="JobTrack — free ATS resume keyword matcher and job application tracker" />
+  <meta property="og:image:alt" content="JobTrack — free ATS resume keyword matcher and application tracker (English)" />
+  <meta name="twitter:image" content="https://radical009.github.io/koreandreammaker/assets/og/og-jobtrack-en.png" />
+  <meta name="twitter:image:alt" content="JobTrack — free ATS resume keyword matcher and application tracker (English)" />
   <meta property="og:type" content="website" />
   <meta property="og:title" content="JobTrack — Free ATS Resume Keyword Matcher &amp; Job Application Tracker" />
   <meta property="og:description" content="Paste a job description and resume for an instant keyword match score, missing keywords and bullet tips — then track every application privately in your browser." />
@@ -274,6 +274,7 @@
         <a class="navlink" href="#tracker">Tracker</a>
         <a class="navlink" href="#faq">FAQ</a>
         <a class="navlink" href="../hub/">Free tools hub</a>
+        <a class="navlink" href="#upgrade">Job-search kit · from $12 ↓</a>
         <a class="navlink" href="jobtrack-zh.html" hreflang="zh-Hans" lang="zh-CN">简体中文</a>
         <a class="btn btn-primary btn-sm" href="#ats">Check my resume</a>
       </nav>
@@ -347,6 +348,33 @@
               </div>
             </div>
           </div>
+
+          <!-- Track D kit bridge · EN · jobtrack.html → Job-Search OS kit (Basic $12 · Pro $24) · self-contained · kit-bridge-* classes only -->
+          <style>
+            #upgrade{scroll-margin-top:70px}
+            .kit-bridge{margin-top:14px;padding:14px 14px 12px;border:1px solid var(--line);border-left:4px solid var(--gold);border-radius:12px;background:var(--card);color:var(--text)}
+            .kit-bridge-kicker{margin:0;font-size:12px;font-weight:800;letter-spacing:.1em;text-transform:uppercase;color:var(--gold)}
+            .kit-bridge-title{margin:4px 0 0;font-size:15px;font-weight:800;line-height:1.35}
+            .kit-bridge-text{margin:4px 0 0;font-size:13.5px;line-height:1.55;color:var(--text-soft)}
+            .kit-bridge-actions{margin-top:10px;display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+            .kit-bridge-fine{margin:8px 0 0;font-size:12px;line-height:1.5;color:var(--quiet)}
+            @media (max-width:640px){.kit-bridge-actions .btn{min-height:44px}}
+            @supports selector(:has(*)){
+              .kit-bridge{display:none}
+              #atsResults:has(#missingList:not([hidden])) .kit-bridge,
+              #atsResults:has(#tipsList:not([hidden])) .kit-bridge,
+              #atsResults:has(#missingPlaceholder.good) .kit-bridge{display:block}
+            }
+          </style>
+          <aside class="kit-bridge" aria-labelledby="kit-bridge-title">
+            <p class="kit-bridge-kicker">Optional · paid kit</p>
+            <h3 class="kit-bridge-title" id="kit-bridge-title">Your match is an estimate — the gaps are the point.</h3>
+            <p class="kit-bridge-text">Fix them before your next application with the JobTrack Job-Search OS kit: 40-point ATS checklist, 2 resume templates, 50 bullet formulas. Basic $12 · Pro $24.</p>
+            <div class="kit-bridge-actions">
+              <a class="btn btn-primary btn-sm" href="#upgrade">See the job-search kit · from $12 ↓</a>
+            </div>
+            <p class="kit-bridge-fine">The free tool stays free — no sign-up, nothing uploaded. Kit: one-time payment, instant PDF download.</p>
+          </aside>
 
           <div class="result-block">
             <div class="block-head">
@@ -491,7 +519,7 @@
     </section>
 
     <!-- PAID KIT BANNER — Card/PayPal via Gumroad (instant) primary + crypto checkout (Lightning / USDT) secondary -->
-    <section class="banner" aria-labelledby="banner-title">
+    <section class="banner" id="upgrade" aria-labelledby="banner-title">
       <div>
         <p class="banner-kicker">On sale now · Card / PayPal via Gumroad (instant download)</p>
         <h2 id="banner-title">JobTrack Overseas Job-Search OS — Basic $12 · Pro $24</h2>
@@ -532,7 +560,7 @@
       <p>The Landing Budget 90-Day Kit is a 13-page printable PDF (Simplified Chinese + English): 4-city × 8-scenario baselines, first-month budget worksheets, a 20-item landing checklist and a 90-day review.</p>
       <a class="tdx-btn" href="https://radicalmind83.gumroad.com/l/landing-budget-kit" target="_blank" rel="noopener">💳 Get the Landing Budget Kit — $16 (Gumroad · instant download)</a>
       <p><a class="tdx-link" href="landing-budget.html">Try the free Landing Budget calculator first →</a></p>
-      <p class="tdx-fine">One-time $16 · no subscription. Refund policy: No refunds allowed. If your file is damaged or missing, email [SUPPORT_EMAIL] within 7 days of purchase and we'll send a replacement.</p>
+      <p class="tdx-fine">One-time $16 · no subscription. Refund policy: No refunds allowed. If your file is damaged or missing, email winstonkim556@gmail.com within 7 days of purchase and we'll send a replacement.</p>
     </aside>
 
     <footer>
