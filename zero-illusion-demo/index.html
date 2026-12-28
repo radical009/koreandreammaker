@@ -3,9 +3,29 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<meta name="robots" content="noindex,nofollow">
+<meta name="robots" content="index,follow">
+<link rel="canonical" href="https://radical009.github.io/koreandreammaker/zero-illusion-demo/">
 <title>Zero-Illusion Backtest Audit — CCS · Winston Kim</title>
 <meta name="description" content="Zero-Illusion Backtest Audit Kit — a Python toolkit and two playbooks that audit any OHLCV backtest for the six illusion traps. By Winston Kim.">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Zero-Illusion">
+<meta property="og:title" content="Zero-Illusion Backtest Audit — A 15-Minute Wick Is Not a Fill">
+<meta property="og:description" content="Audit any OHLCV backtest for six illusion traps — strict fills, real costs, out-of-sample survival. Free scroll demo by Winston Kim.">
+<meta property="og:url" content="https://radical009.github.io/koreandreammaker/zero-illusion-demo/">
+<meta property="og:image" content="https://radical009.github.io/koreandreammaker/zero-illusion-demo/og-image.jpg">
+<meta property="og:image:secure_url" content="https://radical009.github.io/koreandreammaker/zero-illusion-demo/og-image.jpg">
+<meta property="og:image:type" content="image/jpeg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Zero-Illusion Backtest Audit — candlestick chart, BOLL bands and order book on a dark trading screen">
+<meta property="og:locale" content="en_US">
+<meta property="og:locale:alternate" content="ko_KR">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Zero-Illusion Backtest Audit — A 15-Minute Wick Is Not a Fill">
+<meta name="twitter:description" content="Audit any OHLCV backtest for six illusion traps — strict fills, real costs, out-of-sample survival. Free scroll demo by Winston Kim.">
+<meta name="twitter:image" content="https://radical009.github.io/koreandreammaker/zero-illusion-demo/og-image.jpg">
+<meta name="twitter:image:alt" content="Zero-Illusion Backtest Audit — candlestick chart, BOLL bands and order book on a dark trading screen">
+<link rel="image_src" href="og-image.jpg">
 <style>
 *,*::before,*::after{box-sizing:border-box}
 html,body{margin:0;padding:0}
@@ -31,6 +51,9 @@ a{color:inherit}
 #gl{position:absolute;inset:0;width:100%;height:100%;display:block}
 #stage.no-gl #gl{display:none}
 
+#tc{position:absolute;inset:0;width:100%;height:100%;display:block;pointer-events:none;z-index:1}
+#stage::before{transition:opacity .25s linear}
+#stage.noscrim::before{opacity:0!important}
 /* ---------- nav ---------- */
 .nav{position:absolute;left:0;right:0;top:0;height:calc(92*var(--u));display:flex;align-items:center;padding:0 calc(44*var(--u)) 0 calc(71*var(--u));z-index:10;opacity:0}
 .brand{display:flex;align-items:center;gap:calc(10*var(--u));text-decoration:none;color:var(--ink)}
@@ -38,7 +61,7 @@ a{color:inherit}
 .bname{font-size:calc(16*var(--u));font-weight:600;letter-spacing:-.01em;white-space:nowrap}
 .btag{font-size:calc(9.5*var(--u));font-weight:600;letter-spacing:.14em;padding:calc(3*var(--u)) calc(6*var(--u));border:1px solid var(--hair);border-radius:calc(4*var(--u));color:var(--gold)}
 .links{position:absolute;left:calc(615*var(--u));display:flex;gap:calc(28*var(--u))}
-.links a{color:rgba(245,244,247,.78);text-decoration:none;font-size:calc(11*var(--u));font-weight:600;letter-spacing:.09em;text-transform:uppercase}
+.links a{color:rgba(245,244,247,.88);text-decoration:none;font-size:calc(11*var(--u));font-weight:600;letter-spacing:.09em;text-transform:uppercase;text-shadow:0 1px 2px rgba(6,10,18,.9),0 0 calc(12*var(--u)) rgba(6,10,18,.85)}
 .links a:hover{color:#fff}
 .navr{margin-left:auto;display:flex;align-items:center;gap:calc(14*var(--u))}
 .lang{display:flex;border:1px solid rgba(255,255,255,.14);border-radius:999px;padding:calc(2.5*var(--u));background:rgba(10,16,26,.5)}
@@ -67,15 +90,17 @@ a{color:inherit}
 .eyebrow .ring{display:inline-block;width:calc(13*var(--u));height:calc(13*var(--u));border-radius:50%;border:calc(1.6*var(--u)) solid var(--gold);box-shadow:0 0 calc(10*var(--u)) rgba(231,189,100,.55),inset 0 0 calc(4*var(--u)) rgba(231,189,100,.5);flex:0 0 auto}
 .h1{font-size:calc(50*var(--u));line-height:1.1;font-weight:400;letter-spacing:-.022em;margin:calc(20*var(--u)) 0 0;color:var(--ink);text-shadow:0 0 calc(30*var(--u)) rgba(6,10,18,.7)}
 .h1 .l,.h2b .l,.h2c .l{display:block}
-.lead{font-size:calc(17*var(--u));line-height:1.55;color:var(--muted);margin:calc(22*var(--u)) 0 0;max-width:calc(430*var(--u));text-shadow:0 0 calc(18*var(--u)) rgba(6,10,18,.85),0 1px 2px rgba(6,10,18,.6)}
+.lead{font-size:calc(17*var(--u));line-height:1.55;color:rgba(245,244,247,.9);margin:calc(22*var(--u)) 0 0;max-width:calc(430*var(--u));text-shadow:0 1px 2px rgba(6,10,18,.95),0 0 calc(22*var(--u)) rgba(6,10,18,.95),0 0 calc(44*var(--u)) rgba(6,10,18,.8)}
 .lead.small{font-size:calc(15.5*var(--u));max-width:calc(480*var(--u))}
+.hero::before,.secB::before{content:"";position:absolute;inset:calc(-44*var(--u)) calc(-96*var(--u)) calc(-44*var(--u)) calc(-44*var(--u));background:linear-gradient(90deg,rgba(6,10,18,.84) 0%,rgba(6,10,18,.66) 46%,rgba(6,10,18,.28) 68%,rgba(6,10,18,0) 82%);z-index:-1;pointer-events:none}
 .ctarow{display:flex;gap:calc(12*var(--u));margin-top:calc(30*var(--u));align-items:center}
 .h2b{font-size:calc(38*var(--u));line-height:1.12;font-weight:400;letter-spacing:-.022em;margin:calc(18*var(--u)) 0 0;color:var(--ink)}
 .h2c{font-size:calc(34*var(--u));line-height:1.15;font-weight:400;letter-spacing:-.022em;margin:calc(18*var(--u)) 0 0;color:var(--ink)}
 .scr .u{opacity:.45}
+html[lang="ko"] .lead,html[lang="ko"] .h1,html[lang="ko"] .h2b,html[lang="ko"] .h2c,html[lang="ko"] .ah2,html[lang="ko"] .card p,html[lang="ko"] .dv-v{word-break:keep-all}
 
 /* ---------- dashboard ---------- */
-.dash{position:absolute;left:50%;top:calc(104*var(--u));width:calc(1262*var(--u));height:calc(636*var(--u));margin-left:calc(-631*var(--u));
+.dash{position:absolute;left:50%;top:calc(104*var(--u));width:calc(1262*var(--u));height:calc(680*var(--u));margin-left:calc(-631*var(--u));
   display:grid;grid-template-columns:calc(206*var(--u)) 1fr;
   background:linear-gradient(180deg,#0f1725 0%,#0c1320 100%);
   border:1px solid rgba(231,189,100,.16);border-radius:calc(16*var(--u));
@@ -88,6 +113,9 @@ a{color:inherit}
 .ditem{display:flex;align-items:center;gap:calc(9*var(--u));padding:calc(9*var(--u)) calc(11*var(--u));border-radius:calc(9*var(--u));color:rgba(233,231,238,.55);font-size:calc(12*var(--u));font-weight:500}
 .ditem .dot{width:calc(6*var(--u));height:calc(6*var(--u));border-radius:50%;background:currentColor;opacity:.75;flex:0 0 auto}
 .ditem.on{background:linear-gradient(90deg,rgba(231,189,100,.24),rgba(231,189,100,.04));color:#f7e6c4;box-shadow:inset 0 0 0 1px rgba(231,189,100,.26)}
+.dbrand>span:not(.dbadge){white-space:nowrap}
+.dbadge{margin-left:auto;flex:0 0 auto;font-size:calc(7*var(--u));font-weight:600;letter-spacing:.1em;padding:calc(1.5*var(--u)) calc(4*var(--u));border:1px solid rgba(231,189,100,.35);border-radius:999px;color:#f4d898;background:rgba(231,189,100,.1)}
+.ditem[aria-disabled="true"]{cursor:default}
 .dside-foot{margin-top:auto;font-size:calc(10*var(--u));color:rgba(233,231,238,.36);line-height:1.55;padding:0 calc(8*var(--u))}
 .dmain{padding:calc(18*var(--u)) calc(22*var(--u)) calc(16*var(--u));display:flex;flex-direction:column;gap:calc(10*var(--u));min-width:0}
 .dhead{display:flex;align-items:center;justify-content:space-between}
@@ -114,6 +142,11 @@ a{color:inherit}
 .dct .dcs{font-size:calc(9.5*var(--u));letter-spacing:.1em;color:rgba(233,231,238,.42);text-transform:uppercase;white-space:nowrap}
 .dchart{display:flex;flex-direction:column}
 .bars{display:flex;align-items:flex-end;gap:calc(12*var(--u));height:calc(150*var(--u));margin-top:calc(10*var(--u));padding:0 calc(4*var(--u))}
+.tlegend{display:flex;flex-direction:column;gap:calc(2.5*var(--u));margin-top:calc(7*var(--u));padding-top:calc(6*var(--u));border-top:1px solid rgba(255,255,255,.06)}
+.tleg{display:flex;align-items:baseline;gap:calc(6*var(--u));font-size:calc(9*var(--u));line-height:1.25;white-space:nowrap;overflow:hidden}
+.tleg b{flex:0 0 auto;font-family:ui-monospace,Menlo,Consolas,monospace;font-size:calc(8*var(--u));font-weight:600;letter-spacing:.06em;color:#f7e6c4;background:rgba(231,189,100,.14);border:1px solid rgba(231,189,100,.3);border-radius:calc(4*var(--u));padding:calc(.5*var(--u)) calc(4*var(--u))}
+.tleg .tn{flex:0 0 auto;font-weight:600;color:#eceaf1}
+.tleg .td{flex:1 1 auto;min-width:0;font-style:normal;color:rgba(233,231,238,.55);overflow:hidden;text-overflow:ellipsis}
 .bar{flex:1;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:calc(4*var(--u));height:100%}
 .bar .b{width:calc(34*var(--u));max-width:80%;border-radius:calc(3*var(--u)) calc(3*var(--u)) 2px 2px;background:linear-gradient(90deg,#f9e6b6 0%,#e7bd64 30%,#d2a052 60%,#9c6a2e 100%);box-shadow:0 0 calc(16*var(--u)) rgba(231,189,100,.25),inset 0 calc(2*var(--u)) 0 rgba(255,255,255,.35)}
 .bar .bv{font-size:calc(10.5*var(--u));color:rgba(247,230,196,.85);font-variant-numeric:tabular-nums}
@@ -169,10 +202,11 @@ a{color:inherit}
   #stage::before{content:"";position:absolute;left:0;right:0;bottom:0;height:50%;background:linear-gradient(180deg,rgba(6,10,18,0) 0%,rgba(6,10,18,.86) 28%,rgba(6,10,18,.985) 100%);pointer-events:none;z-index:2}
   .bname{font-size:calc(15*var(--u))}
   .btag{font-size:calc(9*var(--u))}
-  .navcta{height:calc(36*var(--u));padding:0 calc(13*var(--u));font-size:calc(9.5*var(--u));letter-spacing:.06em}
-  .lang button{font-size:calc(10*var(--u));padding:calc(4*var(--u)) calc(8*var(--u))}
+  .navcta{height:44px;min-height:44px;padding:0 calc(11*var(--u));font-size:calc(9*var(--u));letter-spacing:.05em}
+  .lang button{min-height:44px;min-width:44px;font-size:calc(11*var(--u));padding:0 calc(5*var(--u));display:inline-flex;align-items:center;justify-content:center}
   .navr{gap:calc(8*var(--u))}
   .block{left:calc(22*var(--u));right:calc(22*var(--u));top:auto;bottom:12vh;text-align:left}
+  .hero::before,.secB::before{inset:calc(-16*var(--u)) calc(-18*var(--u)) calc(-16*var(--u)) calc(-18*var(--u));background:linear-gradient(180deg,rgba(6,10,18,.8) 0%,rgba(6,10,18,.6) 55%,rgba(6,10,18,.25) 100%)}
   .secC .eyebrow{justify-content:flex-start}
   .eyebrow{font-size:calc(11*var(--u));letter-spacing:.2em}
   .h1{font-size:clamp(34px, calc(48*var(--u)), 54px);margin-top:calc(14*var(--u))}
@@ -181,7 +215,7 @@ a{color:inherit}
   .lead{font-size:calc(15*var(--u));max-width:none;margin-top:calc(16*var(--u))}
   .lead.small{font-size:calc(14*var(--u))}
   .ctarow{margin-top:calc(22*var(--u));gap:calc(8*var(--u));flex-wrap:wrap}
-  .pill{height:calc(42*var(--u));padding:0 calc(16*var(--u));font-size:calc(10.5*var(--u))}
+  .pill{height:44px;min-height:44px;padding:0 calc(15*var(--u));font-size:calc(10.5*var(--u))}
   .pill-light{padding-left:calc(6*var(--u))}
   .pill-light .plus{width:calc(28*var(--u));height:calc(28*var(--u))}
   .pill-light .plus::before{width:calc(10*var(--u));height:calc(1.8*var(--u))}
@@ -194,6 +228,9 @@ a{color:inherit}
   .drow{display:block}
   .bars{height:calc(122*var(--u))}
   .tiles{grid-template-columns:1fr 1fr}
+  .tlegend{gap:calc(4*var(--u))}
+  .tleg{flex-wrap:wrap;white-space:normal;row-gap:0;font-size:calc(10.5*var(--u));line-height:1.3}
+  .tleg .td{flex:0 0 100%;padding-left:calc(32*var(--u));white-space:normal}
   .tile .tv{font-size:calc(13.5*var(--u))}
   .tile .ts{white-space:normal}
   .endcta{display:none}
@@ -212,6 +249,7 @@ a{color:inherit}
 
 <div id="stage">
   <canvas id="gl" aria-hidden="true"></canvas>
+  <canvas id="tc" aria-hidden="true"></canvas>
 
   <header class="nav" id="nav">
     <a class="brand" href="#top" data-go="top" aria-label="Zero-Illusion">
@@ -227,8 +265,8 @@ a{color:inherit}
     </nav>
     <div class="navr">
       <div class="lang" id="lang" role="group" aria-label="Language">
-        <button type="button" data-lang="en" class="on">EN</button>
-        <button type="button" data-lang="ko">KO</button>
+        <button type="button" data-lang="en" class="on" aria-pressed="true" aria-label="English">EN</button>
+        <button type="button" data-lang="ko" aria-pressed="false" aria-label="한국어">KO</button>
       </div>
       <a class="pill pill-dark navcta" href="https://radicalmind83.gumroad.com/l/zero-illusion-backtest-audit-kit" target="_blank" rel="noopener"><span data-en="GET THE KIT — $47" data-ko="키트 받기 — $47">GET THE KIT — $47</span></a>
     </div>
@@ -240,7 +278,7 @@ a{color:inherit}
       <span class="l scr" id="heroL1" data-en="Zero-Illusion" data-ko="제로 일루전">Zero-Illusion</span>
       <span class="l scr" id="heroL2" data-en="Backtest Audit" data-ko="백테스트 감사">Backtest Audit</span>
     </h1>
-    <p class="lead" id="heroLead" data-en="A Python toolkit and two playbooks that audit any OHLCV backtest for the six illusion traps — strict fills, real costs, out-of-sample survival. By Winston Kim." data-ko="OHLCV 백테스트의 여섯 가지 착시를 내 CSV 원장에서 명령 한 줄로 감사합니다. 엄격 체결 · 비용 민감도 · 표본 밖 생존. Winston Kim.">A Python toolkit and two playbooks that audit any OHLCV backtest for the six illusion traps — strict fills, real costs, out-of-sample survival. By Winston Kim.</p>
+    <p class="lead" id="heroLead" data-en="A Python toolkit and two playbooks that audit any OHLCV backtest for the six illusion traps — strict fills, real costs, out-of-sample survival. By Winston Kim." data-ko="내 CSV 원장의 OHLCV 백테스트에서 여섯 가지 착시를 명령 한 줄로 감사하는 파이썬 툴킷 + 영·한 플레이북. 엄격 체결 · 실제 비용 · 표본 밖 생존. Winston Kim.">A Python toolkit and two playbooks that audit any OHLCV backtest for the six illusion traps — strict fills, real costs, out-of-sample survival. By Winston Kim.</p>
     <div class="ctarow">
       <a class="pill pill-light wipe" id="heroCta1" href="https://radicalmind83.gumroad.com/l/zero-illusion-backtest-audit-kit" target="_blank" rel="noopener"><i class="plus"></i><span data-en="GET THE KIT — $47" data-ko="키트 받기 — $47">GET THE KIT — $47</span></a>
       <a class="pill pill-dark" id="heroCta2" href="https://radicalmind83.gumroad.com/l/trading-attitude-diary-template-pack" target="_blank" rel="noopener" data-en="TRADING DIARY — $7" data-ko="거래일기 — $7">TRADING DIARY — $7</a>
@@ -251,9 +289,9 @@ a{color:inherit}
     <div class="eyebrow"><i class="ring"></i><span class="scr" data-en="THE METHOD" data-ko="방법론">THE METHOD</span></div>
     <h2 class="h2b">
       <span class="l scr" data-en="A Touch Is Not a Fill." data-ko="터치는 체결이 아닙니다.">A Touch Is Not a Fill.</span>
-      <span class="l scr" data-en="Audit It to Zero." data-ko="0% 착시로 감사합니다.">Audit It to Zero.</span>
+      <span class="l scr" data-en="Audit It to Zero." data-ko="착시가 0이 될 때까지 감사합니다.">Audit It to Zero.</span>
     </h2>
-    <p class="lead small" id="secBLead" data-en="A 15-minute wick that touches a band is not a fill. Every verdict is read at a confirmed close, every fill at the next bar's open — clamped inside the bar's low–high range and asserted on every trade. Clamp violations: 0." data-ko="15분 봉이 밴드에 닿았다고 체결된 것은 아닙니다. 판정은 확정봉 종가, 체결은 다음 봉 시가 — 모든 체결을 봉의 고가·저가 안으로 클램프하고 전수 검증합니다. clamp 위반 0건.">A 15-minute wick that touches a band is not a fill. Every verdict is read at a confirmed close, every fill at the next bar's open — clamped inside the bar's low–high range and asserted on every trade. Clamp violations: 0.</p>
+    <p class="lead small" id="secBLead" data-en="A 15-minute wick that touches a band is not a fill. Every verdict is read at a confirmed close, every fill at the next bar's open — clamped inside the bar's low–high range and asserted on every trade. Clamp violations: 0." data-ko="15분 봉이 밴드에 닿았다고 체결된 것은 아닙니다. 판정은 확정봉 종가로, 체결은 다음 봉 시가로 — 모든 체결을 봉의 고가·저가 안으로 클램프(clamp)해 전수 검증합니다. 클램프 위반 0건.">A 15-minute wick that touches a band is not a fill. Every verdict is read at a confirmed close, every fill at the next bar's open — clamped inside the bar's low–high range and asserted on every trade. Clamp violations: 0.</p>
   </section>
 
   <section class="block secC" id="secC">
@@ -269,24 +307,25 @@ a{color:inherit}
       <div class="dbrand">
         <svg class="logo" viewBox="0 0 38 26" aria-hidden="true"><path d="M2 23 L11 5 h5.4 L7.4 23 Z" fill="#e7bd64"/><path d="M14.5 23 L21.5 10 h5.4 L19.9 23 Z" fill="#e7bd64" opacity=".85"/><path d="M26 23 L31.6 13 h5.4 L31.4 23 Z" fill="#e7bd64" opacity=".7"/></svg>
         <span data-en="Audit Console" data-ko="감사 콘솔">Audit Console</span>
+        <span class="dbadge">DEMO</span>
       </div>
-      <div class="ditem on"><i class="dot"></i><span data-en="Overview" data-ko="개요">Overview</span></div>
-      <div class="ditem"><i class="dot"></i><span data-en="Six traps" data-ko="여섯 함정">Six traps</span></div>
-      <div class="ditem"><i class="dot"></i><span data-en="Cost sweep" data-ko="비용 스윕">Cost sweep</span></div>
-      <div class="ditem"><i class="dot"></i><span data-en="Strict re-run" data-ko="엄격 재실행">Strict re-run</span></div>
-      <div class="ditem"><i class="dot"></i><span data-en="Settings" data-ko="설정">Settings</span></div>
+      <div class="ditem on" aria-disabled="true"><i class="dot"></i><span data-en="Overview" data-ko="개요">Overview</span></div>
+      <div class="ditem" aria-disabled="true"><i class="dot"></i><span data-en="Six traps" data-ko="여섯 함정">Six traps</span></div>
+      <div class="ditem" aria-disabled="true"><i class="dot"></i><span data-en="Cost sweep" data-ko="비용 스윕">Cost sweep</span></div>
+      <div class="ditem" aria-disabled="true"><i class="dot"></i><span data-en="Strict re-run" data-ko="엄격 재실행">Strict re-run</span></div>
+      <div class="ditem" aria-disabled="true"><i class="dot"></i><span data-en="Settings" data-ko="설정">Settings</span></div>
       <div class="dside-foot">Python 3.8+ · stdlib only<br>v1.0 · Winston Kim</div>
     </aside>
     <div class="dmain">
       <div class="dhead">
         <div class="dtitle"><span data-en="Zero-Illusion Audit" data-ko="제로 일루전 감사">Zero-Illusion Audit</span><span class="sep">—</span><span data-en="Overview" data-ko="개요">Overview</span></div>
         <div class="chips">
-          <span class="chip" data-en="2-year window" data-ko="2년 창">2-year window</span>
+          <span class="chip" data-en="2-year window" data-ko="2년 구간">2-year window</span>
           <span class="chip ok" data-en="0 violations" data-ko="위반 0건">0 violations</span>
         </div>
       </div>
       <div class="dkpis">
-        <div class="dkpi"><div class="k" data-en="IN-BAR FILLS" data-ko="체결 전수 검증">IN-BAR FILLS</div><div class="v">5,298</div><div class="s" data-en="2-year assert" data-ko="2년 전수 assert">2-year assert</div></div>
+        <div class="dkpi"><div class="k" data-en="IN-BAR FILLS" data-ko="체결 전수 검증">IN-BAR FILLS</div><div class="v">5,298</div><div class="s" data-en="2-year assert" data-ko="2년 전수 검증">2-year assert</div></div>
         <div class="dkpi"><div class="k" data-en="CLAMP VIOLATIONS" data-ko="클램프 위반">CLAMP VIOLATIONS</div><div class="v">0</div><div class="s" data-en="every fill inside low–high" data-ko="모든 체결을 봉 안으로">every fill inside low–high</div></div>
         <div class="dkpi"><div class="k" data-en="OUT-OF-SAMPLE" data-ko="표본 밖 검증">OUT-OF-SAMPLE</div><div class="v">Y1 → Y2</div><div class="s" data-en="both halves survive" data-ko="두 해 모두 생존">both halves survive</div></div>
         <div class="dkpi"><div class="k" data-en="SLEEVES" data-ko="슬리브">SLEEVES</div><div class="v">3 · 60/20/20</div><div class="s">BOLL / DON / MOM</div></div>
@@ -296,7 +335,7 @@ a{color:inherit}
           <div class="dv-t" data-en="STRICT RE-RUN · DEMO LEDGER" data-ko="엄격 재실행 · 데모 원장">STRICT RE-RUN · DEMO LEDGER</div>
           <div class="dv-v"><span data-en="37 of 72 trades never existed" data-ko="72건 중 37건이 존재하지 않음">37 of 72 trades never existed</span><span class="dim">→</span><span data-en="win rate 91.7% → 60.0%" data-ko="승률 91.7% → 60.0%">win rate 91.7% → 60.0%</span></div>
         </div>
-        <div class="dv-r"><span data-en="ILLUSION SCORE" data-ko="착시 점수">ILLUSION SCORE</span><b>6 / 6</b></div>
+        <div class="dv-r"><span data-en="ILLUSION SCORE" data-ko="착시 점수">ILLUSION SCORE</span><b>6/6</b></div>
       </div>
       <div class="drow">
         <div class="dcard dchart">
@@ -309,17 +348,25 @@ a{color:inherit}
             <div class="bar"><span class="bv">1</span><div class="b" style="height:calc(8*var(--u))"></div><span class="bl">T5</span></div>
             <div class="bar"><span class="bv">2</span><div class="b" style="height:calc(13*var(--u))"></div><span class="bl">T6</span></div>
           </div>
+          <div class="tlegend" role="list" aria-label="Six illusion traps">
+            <div class="tleg" role="listitem"><b>T1</b><span class="tn" data-en="Same-bar limit-fill fantasy" data-ko="같은 봉 지정가 체결 착시">Same-bar limit-fill fantasy</span><i class="td" data-en="a limit “filled” at the candle’s low — touched, not crossed" data-ko="봉 저가에 “체결”된 지정가 — 터치일 뿐 관통 없음">a limit “filled” at the candle’s low — touched, not crossed</i></div>
+            <div class="tleg" role="listitem"><b>T2</b><span class="tn" data-en="Missing cost sensitivity" data-ko="비용 민감도 누락">Missing cost sensitivity</span><i class="td" data-en="0 bp ledger re-priced at 0 / 1 / 2 / 4 / 6 bp per side" data-ko="0 bp 원장을 0 / 1 / 2 / 4 / 6 bp로 다시 매겨 손익분기점 탐색">0 bp ledger re-priced at 0 / 1 / 2 / 4 / 6 bp per side</i></div>
+            <div class="tleg" role="listitem"><b>T3</b><span class="tn" data-en="Look-ahead leak" data-ko="미래 봉 누수">Look-ahead leak</span><i class="td" data-en="entry stamped before the signal bar closed" data-ko="신호 봉이 닫기 전에 진입 시각이 찍힘">entry stamped before the signal bar closed</i></div>
+            <div class="tleg" role="listitem"><b>T4</b><span class="tn" data-en="Out-of-range TP/SL &amp; gap fills" data-ko="범위 밖 TP/SL·갭 체결">Out-of-range TP/SL &amp; gap fills</span><i class="td" data-en="TP above the bar high; the stop gapped straight through" data-ko="봉 고가 위 TP, 갭으로 관통된 손절">TP above the bar high; the stop gapped straight through</i></div>
+            <div class="tleg" role="listitem"><b>T5</b><span class="tn" data-en="Leverage buffer breach" data-ko="레버리지 완충선 이탈">Leverage buffer breach</span><i class="td" data-en="the buffer level traded during the hold" data-ko="보유 중 완충 가격이 거래됨">the buffer level traded during the hold</i></div>
+            <div class="tleg" role="listitem"><b>T6</b><span class="tn" data-en="Regime &amp; sample-size fragility" data-ko="국면·표본 취약성">Regime &amp; sample-size fragility</span><i class="td" data-en="&lt; 100 trades, long win streaks, second-half decay" data-ko="100건 미만, 긴 연승, 후반부 붕괴">&lt; 100 trades, long win streaks, second-half decay</i></div>
+          </div>
         </div>
         <div class="dcard dlog">
-          <div class="dct"><span data-en="Out-of-sample log" data-ko="표본 밖 기록">Out-of-sample log</span><span class="dcs" data-en="2-year window" data-ko="2년 창">2-year window</span></div>
+          <div class="dct"><span data-en="Out-of-sample log" data-ko="표본 밖 기록">Out-of-sample log</span><span class="dcs" data-en="2-year window" data-ko="2년 구간">2-year window</span></div>
           <div class="logi"><i></i><div><b>Y1</b><span>2024-12 → 2025-12</span></div><em data-en="survives" data-ko="생존">survives</em></div>
           <div class="logi"><i></i><div><b>Y2</b><span>2025-12 → 2026-12</span></div><em data-en="survives" data-ko="생존">survives</em></div>
         </div>
       </div>
       <div class="dcard dtiles">
-        <div class="dct"><span data-en="Portfolio structure · three sleeves" data-ko="포트폴리오 구조 · 3슬리브">Portfolio structure · three sleeves</span><span class="dcs" data-en="60 / 20 / 20 · daily UTC rebalance" data-ko="60 / 20 / 20 · 매일 UTC 리밸런스">60 / 20 / 20 · daily UTC rebalance</span></div>
+        <div class="dct"><span data-en="Portfolio structure · three sleeves" data-ko="포트폴리오 구조 · 3슬리브">Portfolio structure · three sleeves</span><span class="dcs" data-en="60 / 20 / 20 · daily 00:00 UTC rebalance" data-ko="60 / 20 / 20 · 매일 00:00 UTC 리밸런스">60 / 20 / 20 · daily UTC rebalance</span></div>
         <div class="tiles">
-          <div class="tile"><div class="tl"><i></i>BOLL · 60%</div><div class="tv" data-en="2h BOLL (20, 1.0σ)" data-ko="2h BOLL(20, 1.0σ)">2h BOLL (20, 1.0σ)</div><div class="ts" data-en="SL mid-band · ETH" data-ko="SL 중심선 · ETH">SL mid-band · ETH</div></div>
+          <div class="tile"><div class="tl"><i></i>BOLL · 60%</div><div class="tv" data-en="2h BOLL (20, 1.0σ)" data-ko="2h BOLL (20, 1.0σ)">2h BOLL (20, 1.0σ)</div><div class="ts" data-en="SL mid-band · ETH" data-ko="중심선 손절(SL) · ETH">SL mid-band · ETH</div></div>
           <div class="tile"><div class="tl"><i></i>DON · 20%</div><div class="tv" data-en="Donchian 20 · 4H" data-ko="돈치안 20 · 4H">Donchian 20 · 4H</div><div class="ts" data-en="EMA200 filter · ETH + SOL" data-ko="EMA200 필터 · ETH + SOL">EMA200 filter · ETH + SOL</div></div>
           <div class="tile"><div class="tl"><i></i>MOM · 20%</div><div class="tv" data-en="168 / 336h momentum" data-ko="168 / 336h 모멘텀">168 / 336h momentum</div><div class="ts" data-en="12h rebalance · vol-scaled" data-ko="12h 리밸런스 · 변동성 비례">12h rebalance · vol-scaled</div></div>
           <div class="tile"><div class="tl"><i></i>REBALANCE</div><div class="tv" data-en="60 / 20 / 20" data-ko="60 / 20 / 20">60 / 20 / 20</div><div class="ts" data-en="daily 00:00 UTC" data-ko="매일 00:00 UTC">daily 00:00 UTC</div></div>
@@ -331,14 +378,14 @@ a{color:inherit}
   <div class="endcta" id="endcta">
     <a class="pill pill-light" href="https://radicalmind83.gumroad.com/l/zero-illusion-backtest-audit-kit" target="_blank" rel="noopener"><i class="plus"></i><span data-en="GET THE KIT — $47" data-ko="키트 받기 — $47">GET THE KIT — $47</span></a>
     <a class="pill pill-dark" href="https://radicalmind83.gumroad.com/l/trading-attitude-diary-template-pack" target="_blank" rel="noopener" data-en="TRADING DIARY — $7" data-ko="거래일기 — $7">TRADING DIARY — $7</a>
-    <span class="notice" data-en="Not financial advice · Backtest verification tooling only." data-ko="Not financial advice · Backtest verification tooling only. — 금융 조언 아님 · 백테스트 검증 도구">Not financial advice · Backtest verification tooling only.</span>
+    <span class="notice" data-en="Not financial advice · Backtest verification tooling only." data-ko="투자 조언 아님 · 백테스트 검증 도구 전용.">Not financial advice · Backtest verification tooling only.</span>
   </div>
 </div>
 
 <main id="after">
   <div class="after-inner">
-    <div class="eyebrow"><i class="ring"></i><span data-en="TRACK A · CCS" data-ko="트랙 A · CCS">TRACK A · CCS</span></div>
-    <h2 class="ah2" data-en="Two ways to start." data-ko="두 가지 시작.">Two ways to start.</h2>
+    <div class="eyebrow"><i class="ring"></i><span data-en="TRACK A · CCS" data-ko="CCS · 제로 일루전">TRACK A · CCS</span></div>
+    <h2 class="ah2" data-en="Two ways to start." data-ko="시작하는 두 가지 방법.">Two ways to start.</h2>
     <div class="cards">
       <article class="card">
         <div class="ctag" data-en="AUDIT KIT · $47" data-ko="감사 키트 · $47">AUDIT KIT · $47</div>
@@ -349,7 +396,7 @@ a{color:inherit}
       </article>
       <article class="card">
         <div class="ctag" data-en="JOURNAL · $7" data-ko="거래일기 · $7">JOURNAL · $7</div>
-        <h3 data-en="Trading Attitude Diary" data-ko="트레이딩 애티튜드 다이어리">Trading Attitude Diary</h3>
+        <h3 data-en="Trading Attitude Diary" data-ko="트레이딩 태도 일기 (Trading Attitude Diary)">Trading Attitude Diary</h3>
         <p data-en="Printable PDF template pack — 8 A4 pages, English + Korean. A one-minute daily record of attitude, not numbers." data-ko="출력 가능한 PDF 템플릿 팩 — A4 8쪽, 영어 + 한국어. 숫자가 아닌 태도를 1분씩 기록합니다.">Printable PDF template pack — 8 A4 pages, English + Korean. A one-minute daily record of attitude, not numbers.</p>
         <div class="meta" data-en="Pre-session check · trade card · weekly review · monthly reset" data-ko="세션 전 점검 · 거래 카드 · 주간 리뷰 · 월간 리셋">Pre-session check · trade card · weekly review · monthly reset</div>
         <div class="crow"><span class="price">$7</span><a class="pill pill-dark" href="https://radicalmind83.gumroad.com/l/trading-attitude-diary-template-pack" target="_blank" rel="noopener"><span data-en="GET THE DIARY — $7" data-ko="거래일기 받기 — $7">GET THE DIARY — $7</span></a></div>
@@ -361,7 +408,7 @@ a{color:inherit}
       <div><span>3</span><em data-en="Strict re-run → cost sweep → Go / No-Go checklist" data-ko="엄격 재실행 → 비용 스윕 → Go / No-Go 체크리스트" style="font-style:normal">Strict re-run → cost sweep → Go / No-Go checklist</em></div>
     </div>
     <footer class="afoot">
-      <span data-en="Not financial advice · Backtest verification tooling only. Educational auditing tool. No signals, no performance promise." data-ko="Not financial advice · Backtest verification tooling only. 교육용 감사 도구 · 시그널 없음 · 성과 약속 없음.">Not financial advice · Backtest verification tooling only. Educational auditing tool. No signals, no performance promise.</span>
+      <span data-en="Not financial advice · Backtest verification tooling only. Educational auditing tool. No signals, no performance promise." data-ko="투자 조언 아님 · 백테스트 검증 도구 전용. 교육용 감사 도구 · 시그널 없음 · 성과 약속 없음.">Not financial advice · Backtest verification tooling only. Educational auditing tool. No signals, no performance promise.</span>
       <span>© 2026 Winston Kim</span>
     </footer>
   </div>
@@ -557,7 +604,7 @@ function setLang(l) {
   lang = l;
   document.documentElement.lang = l;
   $$('[data-en]').forEach(el => { const v = el.dataset[l]; if (v !== undefined) el.textContent = v; });
-  $$('.lang button').forEach(b => b.classList.toggle('on', b.dataset.lang === l));
+  $$('.lang button').forEach(b => { const on = b.dataset.lang === l; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
   $$('.scr').forEach(el => {
     const st = scrStateOf(el);
     st.target = el.dataset[l] || '';
@@ -575,8 +622,8 @@ $$('[data-go]').forEach(a => a.addEventListener('click', e => {
   const k = a.dataset.go;
   const ku = 0.22 * innerHeight;
   let y = 0;
-  if (k === 'method') y = 1.75 * ku;
-  else if (k === 'traps') y = 15.3 * ku;
+  if (k === 'method') y = 2.55 * ku;
+  else if (k === 'traps') y = 4.45 * ku;
   else if (k === 'structure') y = 16.4 * ku;
   else if (k === 'pricing') y = document.getElementById('after').offsetTop;
   window.scrollTo({ top: y, behavior: reduced ? 'auto' : 'smooth' });
@@ -597,11 +644,8 @@ function measure() {
    ====================================================================== */
 const canvas = document.getElementById('gl');
 let gl = null;
-try {
-  gl = canvas.getContext('webgl2', { alpha: false, antialias: false, depth: false, stencil: false, premultipliedAlpha: false, powerPreference: 'high-performance' });
-} catch (e) { gl = null; }
-let hasGL = !!gl;
-if (!hasGL) stageEl.classList.add('no-gl');
+let hasGL = false; /* v2 trading variant: no fibre layer — canvas #tc draws the hero */
+stageEl.classList.add('no-gl');
 
 const GLH = 1.6077; /* tan(15deg) * 6 */
 let dpr = 1, floatRT = false;
@@ -1364,6 +1408,1558 @@ function renderGL(tau, introT) {
 }
 
 /* ======================================================================
+   V2 — Canvas2D trading scenes (crisp DPR)   [injected engine]
+   MODE: 'hybrid' (hero fibre fan -> trading scenes)
+         'trading' (3D trading hero -> traps -> curves -> audit -> dashboard)
+   ====================================================================== */
+const V2MODE = 'trading';
+const tcEl = document.getElementById('tc');
+let tctx = null;
+try { tctx = tcEl ? tcEl.getContext('2d') : null; } catch (e) { tctx = null; }
+let tDpr = 1, tW = Math.max(1, innerWidth), tH = Math.max(1, innerHeight);
+function resizeTC() {
+  tW = Math.max(1, innerWidth); tH = Math.max(1, innerHeight);
+  tDpr = Math.min(window.devicePixelRatio || 1, 2);
+  if (!tcEl) return;
+  tcEl.width = Math.round(tW * tDpr); tcEl.height = Math.round(tH * tDpr);
+}
+resizeTC();
+window.addEventListener('resize', resizeTC);
+
+const VF = '"Geist","KRG","Noto Sans KR",system-ui,sans-serif';
+const VM = 'ui-monospace,Menlo,Consolas,"KRG",monospace';
+const G_ = a => 'rgba(231,189,100,' + a + ')';
+const H_ = a => 'rgba(247,230,196,' + a + ')';
+const U_ = a => 'rgba(52,211,162,' + a + ')';
+const D_ = a => 'rgba(238,93,124,' + a + ')';
+const R_ = a => 'rgba(255,93,143,' + a + ')';
+const V_ = a => 'rgba(157,123,255,' + a + ')';
+const C_ = a => 'rgba(111,200,255,' + a + ')';
+const I_ = a => 'rgba(245,244,247,' + a + ')';
+const BG_ = a => 'rgba(6,10,18,' + a + ')';
+
+/* ---------------- i18n for canvas copy ---------------- */
+const V2TX = {
+  en: {
+    heroHud1: '2H BOLL (20, 1.0σ) · DEMO TAPE', heroHud2: 'EMA RIBBON · WICK SWEEP',
+    heroBook: 'ORDER BOOK · DEMO TAPE',
+    t1cap: 'T1 · TOUCH-FILL ILLUSION GAP', tape: '2H · DEMO TAPE',
+    limLabel: 'LIMIT · TOUCH ONLY', penLabel: '1-TICK PENETRATION ZONE · NOT TOUCHED', penLabelS: '1-TICK ZONE',
+    touchFill: 'TOUCH FILL — NEVER EXISTED', touchFillS: 'TOUCH FILL · FAKE',
+    realFill: 'REAL FILL · NEXT BAR OPEN', realFillS: 'REAL FILL · NEXT OPEN',
+    gapLabel: 'ILLUSION GAP', legReal: 'REAL FILL · NEXT OPEN', legTouch: 'TOUCH FILL · REJECTED', legLim: 'LIMIT',
+    bHud1: 'BOLL (20, 1.0σ) · 2H DEMO TAPE', bHud2: 'IN-BAR FILLS 5,298', bHud3: 'CLAMP VIOLATIONS 0',
+    cIll: 'ILLUSION · AS GIVEN · 72 TRADES', cStr: 'STRICT REAL-FILL · 35 TRADES',
+    cY1: 'Y1 · 2024-12 → 2025-12', cY2: 'Y2 · 2025-12 → 2026-12', cGap: 'ILLUSION GAP',
+    walkTitle: 'SIX ILLUSION TRAPS · AUDIT WALKTHROUGH',
+    tn1: 'Same-bar limit-fill fantasy', td1: 'a limit “filled” at the candle’s low — touched, not crossed, or already inside the signal candle',
+    tn2: 'Missing cost sensitivity', td2: '0 bp ledgers, re-priced at 0 / 1 / 2 / 4 / 6 bp per side to find the breakeven',
+    tn3: 'Look-ahead leak', td3: 'entry stamped before the signal bar closed — the future bar was already visible',
+    tn4: 'Out-of-range TP/SL & gap fills', td4: 'TP printed above the bar high; the stop gapped straight through',
+    tn5: 'Leverage buffer breach', td5: 'the buffer level traded during the hold — a stop sitting behind it',
+    tn6: 'Regime & sample-size fragility', td6: 'fewer than 100 trades, long win streaks, second-half decay',
+    costCap: 'COST SWEEP · bp per side', costCapK: '비용 스윕 · 편도 bp',
+    t1note: 'TOUCH ≠ FILL', t3note: 'ENTRY BEFORE CLOSE', t3close: 'SIGNAL CLOSE', t3future: 'FUTURE',
+    t4tp: 'TP ABOVE HIGH', t4gap: 'STOP GAPPED THROUGH', t4sl: 'STOP',
+    t5buf: 'BUFFER', t5stop: 'STOP', t5note: 'BUFFER TRADED DURING HOLD',
+    t6a: 'FIRST HALF', t6b: 'SECOND HALF · DECAY', t6n: 'n < 100 trades',
+    dTitle: 'STRICT RE-RUN · 72 → 35 TRADES', dFlag: 'FLAGGED', dKeep: 'KEPT', dDone: 'CLAMP VIOLATIONS 0',
+    dSub: '37 of 72 trades never existed', dScan: 'AUDIT PASS'
+  },
+  ko: {
+    heroHud1: '2H BOLL (20, 1.0σ) · 데모 테이프', heroHud2: 'EMA 리본 · 윅 스윕',
+    heroBook: '호가창 · 데모 테이프',
+    t1cap: 'T1 · 터치 체결 착시 간극', tape: '2H · 데모 테이프',
+    limLabel: '지정가 · 터치만', penLabel: '1틱 관통 구간 · 닿지 않음', penLabelS: '1틱 구간',
+    touchFill: '터치 체결 — 존재하지 않음', touchFillS: '터치 체결 · 가짜',
+    realFill: '실제 체결 · 다음 봉 시가', realFillS: '실제 체결 · 다음 봉 시가',
+    gapLabel: '착시 간극', legReal: '실제 체결 · 다음 봉 시가', legTouch: '터치 체결 · 기각', legLim: '지정가',
+    bHud1: 'BOLL (20, 1.0σ) · 2H 데모 테이프', bHud2: '체결 전수 검증 5,298', bHud3: '클램프 위반 0',
+    cIll: '착시 · 원본 원장 · 72건', cStr: '엄격 실체결 · 35건',
+    cY1: 'Y1 · 2024-12 → 2025-12', cY2: 'Y2 · 2025-12 → 2026-12', cGap: '착시 간극',
+    walkTitle: '여섯 착시 함정 · 감사 워크스루',
+    tn1: '같은 봉 지정가 체결 착시', td1: '봉 저가에 “체결”된 지정가 — 터치일 뿐 관통 없음, 또는 신호 봉 안에서 이미 체결',
+    tn2: '비용 민감도 누락', td2: '0bp 원장을 0 / 1 / 2 / 4 / 6 bp로 다시 매겨 손익분기점을 찾습니다',
+    tn3: '미래 봉 누수', td3: '신호 봉이 닫기 전에 진입 시각이 찍힘 — 미래 봉을 이미 본 것',
+    tn4: '범위 밖 TP/SL·갭 체결', td4: '봉 고가 위에 TP가 찍히고, 손절은 갭으로 그대로 관통',
+    tn5: '레버리지 완충선 이탈', td5: '보유 중 완충 가격이 거래됨 — 그 뒤에 놓인 손절',
+    tn6: '국면·표본 취약성', td6: '100건 미만, 긴 연승, 후반부 붕괴',
+    costCap: 'COST SWEEP · bp per side', costCapK: '비용 스윕 · 편도 bp',
+    t1note: '터치 ≠ 체결', t3note: '닫기 전 진입', t3close: '신호봉 종가', t3future: '미래',
+    t4tp: '고가 위 TP', t4gap: '갭으로 관통된 손절', t4sl: '손절',
+    t5buf: '완충선', t5stop: '손절', t5note: '보유 중 완충선 거래됨',
+    t6a: '전반부', t6b: '후반부 · 붕괴', t6n: 'n < 100건',
+    dTitle: '엄격 재실행 · 72 → 35건', dFlag: '적발', dKeep: '유지', dDone: '클램프 위반 0',
+    dSub: '72건 중 37건이 존재하지 않음', dScan: '감사 통과'
+  }
+};
+function tt(k) { const d = V2TX[lang] || V2TX.en; return d[k] !== undefined ? d[k] : (V2TX.en[k] || k); }
+
+/* ---------------- tiny canvas kit ---------------- */
+function segFade(tauV, i0, i1, o0, o1) {
+  const a = i1 <= i0 ? 1 : smooth(i0, i1, tauV);
+  const b = o1 <= o0 ? 1 : 1 - smooth(o0, o1, tauV);
+  return Math.min(a, b);
+}
+function cRound(c, x, y, w, h, r) {
+  r = Math.max(0, Math.min(r, w / 2, h / 2));
+  c.beginPath();
+  c.moveTo(x + r, y);
+  c.lineTo(x + w - r, y); c.arcTo(x + w, y, x + w, y + r, r);
+  c.lineTo(x + w, y + h - r); c.arcTo(x + w, y + h, x + w - r, y + h, r);
+  c.lineTo(x + r, y + h); c.arcTo(x, y + h, x, y + h - r, r);
+  c.lineTo(x, y + r); c.arcTo(x, y, x + r, y, r);
+  c.closePath();
+}
+function cT(c, txt, x, y, size, weight, color, align, ls, mono) {
+  c.save();
+  c.font = weight + ' ' + size + 'px ' + (mono ? VM : VF);
+  c.letterSpacing = ls || '0px';
+  c.fillStyle = color; c.textAlign = align || 'left'; c.textBaseline = 'alphabetic';
+  c.fillText(txt, x, y);
+  c.restore();
+}
+function cChip(c, txt, x, y, o) {
+  o = o || {};
+  const size = o.size || 10.5, padX = o.padX === undefined ? 10 : o.padX;
+  c.save();
+  c.font = (o.weight || 600) + ' ' + size + 'px ' + (o.mono ? VM : VF);
+  c.letterSpacing = o.ls === undefined ? '0.08em' : o.ls;
+  const tw = c.measureText(txt).width;
+  const h = o.h || Math.round(size * 2.05), w = tw + padX * 2;
+  const rx = o.align === 'right' ? x - w : (o.align === 'center' ? x - w / 2 : x);
+  if (o.bg) { c.fillStyle = o.bg; cRound(c, rx, y, w, h, o.r === undefined ? h / 2 : o.r); c.fill(); }
+  if (o.stroke) { c.strokeStyle = o.stroke; c.lineWidth = 1; cRound(c, rx + .5, y + .5, w - 1, h - 1, o.r === undefined ? h / 2 : o.r); c.stroke(); }
+  c.fillStyle = o.color || I_(.95);
+  c.textBaseline = 'middle'; c.textAlign = 'left';
+  c.fillText(txt, rx + padX, y + h / 2 + 0.5);
+  c.restore();
+  return { x: rx, w: w, h: h };
+}
+function cWrap(c, txt, x, y, maxW, lh) {
+  const words = txt.split(' '); let line = ''; let yy = y;
+  for (let i = 0; i < words.length; i++) {
+    const test = line ? line + ' ' + words[i] : words[i];
+    if (c.measureText(test).width > maxW && line) { c.fillText(line, x, yy); yy += lh; line = words[i]; }
+    else line = test;
+  }
+  if (line) c.fillText(line, x, yy);
+  return yy + lh;
+}
+function glowOn(c, col, blur) { c.shadowColor = col; c.shadowBlur = blur; }
+function glowOff(c) { c.shadowColor = 'transparent'; c.shadowBlur = 0; }
+function dot(c, x, y, r, col) { c.beginPath(); c.arc(x, y, r, 0, 6.2832); c.fillStyle = col; c.fill(); }
+
+/* ---------------- synthetic tape ---------------- */
+function mkBars(seed, n, p0, vol, driftFn, wick) {
+  const rnd = mulberry32(seed);
+  const b = []; let prev = p0;
+  for (let i = 0; i < n; i++) {
+    const o = prev + (rnd() - 0.5) * vol * 0.30;
+    const cl = o + driftFn(i, n) + (rnd() - 0.5) * vol * 1.5;
+    const hi = Math.max(o, cl) + rnd() * vol * (wick === undefined ? 0.8 : wick);
+    const lo = Math.min(o, cl) - rnd() * vol * (wick === undefined ? 0.8 : wick);
+    b.push({ o: o, h: hi, l: lo, c: cl });
+    prev = cl;
+  }
+  return b;
+}
+function bollOf(bars, period, mult) {
+  const up = [], mid = [], lo = [];
+  for (let i = 0; i < bars.length; i++) {
+    if (i < period - 1) { up.push(null); mid.push(null); lo.push(null); continue; }
+    let s = 0; for (let j = i - period + 1; j <= i; j++) s += bars[j].c;
+    const m = s / period;
+    let v = 0; for (let j = i - period + 1; j <= i; j++) { const d = bars[j].c - m; v += d * d; }
+    const sd = Math.sqrt(v / period) * mult;
+    mid.push(m); up.push(m + sd); lo.push(m - sd);
+  }
+  return { up: up, mid: mid, lo: lo };
+}
+
+const TD = { ready: false };
+function initTD() {
+  if (TD.ready) return;
+  TD.ready = true;
+
+  /* ---- Serial A: the touch-fill case (window 14..45, touch bar 34) ---- */
+  (function () {
+    const n = 46, rnd = mulberry32(0xC0FFEE11);
+    const s = []; let prev = 100;
+    for (let i = 0; i <= 33; i++) {
+      let tr;
+      if (i < 12) tr = 0.26 + Math.sin(i * 0.55) * 0.14;
+      else if (i < 26) tr = 0.40 + Math.sin(i * 0.5) * 0.18;
+      else tr = -0.34;
+      const o = prev + (rnd() - 0.5) * 0.26;
+      const cl = o + tr + (rnd() - 0.5) * 0.5;
+      const hi = Math.max(o, cl) + rnd() * 0.36;
+      const lo = Math.min(o, cl) - rnd() * 0.36;
+      s.push({ o: o, h: hi, l: lo, c: cl });
+      prev = cl;
+    }
+    /* bar 34 — the signal candle, closes soft below the mid band */
+    const b33 = s[33];
+    s.push({ o: b33.c + 0.04, h: b33.c + 0.34, l: b33.c - 0.38, c: b33.c - 0.10 });
+    /* provisional band at 34 (uses closes 15..34) */
+    let m = 0; for (let j = 15; j <= 34; j++) m += s[j].c; m /= 20;
+    let v = 0; for (let j = 15; j <= 34; j++) { const d = s[j].c - m; v += d * d; }
+    const loBand34 = m - Math.sqrt(v / 20) * 1.0;
+    /* bar 34 = the touch bar: wick stops exactly on the lower band */
+    const o34 = s[34].c + 0.02;
+    s[34] = { o: o34, h: Math.max(o34, s[34].c) + 0.30, l: loBand34, c: s[34].c };
+    /* bar 35 — next bar opens with a gap above */
+    const o35 = s[34].c + 0.92;
+    s.push({ o: o35, h: o35 + 0.62, l: o35 - 0.20, c: o35 + 0.40 });
+    /* bars 36..45 — the rally continues */
+    let p2 = s[35].c;
+    for (let i = 36; i < 46; i++) {
+      const o = p2 + (rnd() - 0.5) * 0.2;
+      const cl = o + 0.34 + (rnd() - 0.5) * 0.3;
+      s.push({ o: o, h: Math.max(o, cl) + 0.18 + rnd() * 0.2, l: Math.min(o, cl) - 0.16 - rnd() * 0.16, c: cl });
+      p2 = cl;
+    }
+    TD.barsA = s; TD.bollA = bollOf(s, 20, 1.0);
+    TD.aTouch = 34; TD.aSig = 33; TD.aNext = 35;
+    TD.aLim = s[34].l;
+  })();
+
+  /* ---- Serial B: scrolling BOLL tape (150 bars) ---- */
+  (function () {
+    const bars = mkBars(0xB0117A, 150, 100, 1.0, function (i) {
+      return 0.10 + 0.42 * Math.sin(i * 0.21) + 0.24 * Math.sin(i * 0.075 + 1.0) + 0.10 * Math.sin(i * 0.45 + 2.0);
+    }, 0.9);
+    const bb = bollOf(bars, 20, 1.0);
+    TD.barsB = bars; TD.bollB = bb;
+    let mn = 1e9, mx = -1e9;
+    for (let i = 0; i < bars.length; i++) {
+      mn = Math.min(mn, bars[i].l); mx = Math.max(mx, bars[i].h);
+      if (bb.lo[i] !== null) { mn = Math.min(mn, bb.lo[i]); mx = Math.max(mx, bb.up[i]); }
+    }
+    const pad = (mx - mn) * 0.08;
+    TD.rngB = { lo: mn - pad, hi: mx + pad };
+    TD.touchesB = [];
+    for (let i = 22; i < bars.length; i++) if (bars[i].l <= bb.lo[i]) { TD.touchesB.push(i); i += 10; }
+    TD.touchSetB = new Set(TD.touchesB);
+  })();
+
+  /* ---- Serial C: diverging equity curves ---- */
+  (function () {
+    const rnd = mulberry32(0x51C0DE);
+    let vi = 1, vs = 1; const n = 121;
+    TD.eqI = []; TD.eqS = [];
+    for (let i = 0; i < n; i++) {
+      const u = i / (n - 1);
+      vi += (0.008 + 0.075 * u * u) * (0.72 + 0.56 * rnd());
+      vs += 0.0011 + (rnd() - 0.5) * 0.006 + 0.0002 * Math.sin(i * 0.4);
+      if (vs < 0.985) vs = 0.985;
+      TD.eqI.push(vi); TD.eqS.push(vs);
+    }
+    let mn = 1e9, mx = -1e9;
+    for (let i = 0; i < n; i++) { mn = Math.min(mn, TD.eqS[i], TD.eqI[i]); mx = Math.max(mx, TD.eqI[i]); }
+    TD.eqRng = { lo: mn - (mx - mn) * 0.06, hi: mx + (mx - mn) * 0.05 };
+  })();
+
+  /* ---- Serial D: strict re-run scan (46 bars) ---- */
+  (function () {
+    const bars = mkBars(0xD5CA27, 46, 100, 0.9, function (i) {
+      return 0.10 + 0.26 * Math.sin(i * 0.22) + 0.12 * Math.sin(i * 0.07);
+    }, 0.8);
+    const bb = bollOf(bars, 20, 1.0);
+    TD.barsD = bars; TD.bollD = bb;
+    const rnd = mulberry32(0xF1A66ED);
+    TD.flagD = [];
+    let mn = 1e9, mx = -1e9;
+    for (let i = 0; i < bars.length; i++) {
+      TD.flagD.push(rnd() < 0.5);
+      mn = Math.min(mn, bars[i].l); mx = Math.max(mx, bars[i].h);
+      if (bb.lo[i] !== null) { mn = Math.min(mn, bb.lo[i]); mx = Math.max(mx, bb.up[i]); }
+    }
+    const pad = (mx - mn) * 0.1;
+    TD.rngD = { lo: mn - pad, hi: mx + pad };
+  })();
+
+  /* ---- Serial H: 3D hero tape (56 bars) ---- */
+  (function () {
+    const bars = mkBars(0xAE20, 56, 100, 1.05, function (i) {
+      return 0.16 + 0.44 * Math.sin(i * 0.16 + 0.4) + 0.34 * Math.sin(i * 0.05 + 2.1) + 0.05 * i * 0.03;
+    }, 0.9);
+    const bb = bollOf(bars, 20, 1.0);
+    TD.barsH = bars; TD.bollH = bb;
+    let mn = 1e9, mx = -1e9;
+    for (let i = 0; i < bars.length; i++) { mn = Math.min(mn, bars[i].l); mx = Math.max(mx, bars[i].h); }
+    TD.rngH = { lo: mn, hi: mx, mid: (mn + mx) / 2 };
+  })();
+
+  /* ---- Serial T: six trap zoom panels ---- */
+  (function () {
+    const T = [];
+    const seeds = [0x71A1, 0x72A2, 0x73A3, 0x74A4, 0x75A5];
+    function push(bars, extra) { const o = extra || {}; o.bars = bars; o.bb = bollOf(bars, 12, 1.0); T.push(o); }
+
+    /* T1 — touch-only limit at bar 9 low */
+    let b = mkBars(seeds[0], 14, 100, 0.85, function (i) { return i < 6 ? 0.24 : i < 9 ? -0.62 : 0.52; }, 0.8);
+    push(b, { lim: b[9].l, at: 9 });
+
+    /* T2 — cost sensitivity strip */
+    b = mkBars(seeds[1], 14, 100, 0.85, function (i) { return i < 5 ? 0.30 : i < 9 ? -0.45 : 0.5; }, 0.8);
+    push(b, {});
+
+    /* T3 — look-ahead: entry inside bar 8 before it closes */
+    b = mkBars(seeds[2], 14, 100, 0.85, function (i) { return i < 6 ? 0.10 : i === 8 ? -0.85 : 0.42; }, 0.8);
+    push(b, { sig: 8 });
+
+    /* T4 — TP above the high, then a gap through the stop */
+    b = mkBars(seeds[3], 14, 100, 0.8, function (i) { return i < 4 ? 0.4 : i < 8 ? 0.55 : -0.1; }, 0.6);
+    const hi7 = b[7].h, slLvl = b[8].l - 0.15;
+    b[9] = { o: b[8].l - 1.75, h: b[8].l - 1.45, l: b[8].l - 2.35, c: b[8].l - 2.05 };
+    let pv = b[9].c;
+    for (let i = 10; i < 14; i++) { const o = pv + 0.05; const cl = o - 0.22; b[i] = { o: o, h: o + 0.2, l: cl - 0.3, c: cl }; pv = cl; }
+    push(b, { tp: hi7 + 0.85, sl: slLvl, gapAt: 9 });
+
+    /* T5 — buffer level traded during the hold */
+    b = mkBars(seeds[4], 14, 100, 0.7, function (i) { return i < 4 ? 0.35 : i < 7 ? -0.25 : i === 8 ? 0.3 : 0.12; }, 0.5);
+    const buf = Math.min(b[4].l, b[5].l, b[6].l) - 0.35;
+    b[8].l = buf - 1.05; b[8].h = Math.max(b[8].h, b[8].o + 0.3);
+    push(b, { buf: buf, stop: buf - 0.62, dipAt: 8 });
+
+    TD.traps = T;
+  })();
+
+  /* ---- T6: decay curve ---- */
+  (function () {
+    const rnd = mulberry32(0x76A6);
+    const pts = []; let v = 1;
+    for (let i = 0; i <= 34; i++) {
+      let d;
+      if (i < 17) d = 0.016 + 0.0038 * i + (rnd() - 0.5) * 0.045;
+      else d = -0.020 - 0.0042 * (i - 17) + (rnd() - 0.5) * 0.055;
+      v += d; pts.push(v);
+    }
+    TD.decay = pts;
+  })();
+}
+
+/* ======================================================================
+   Scene A — "A Touch Is Not a Fill" (wick-sweep touch-fill illusion gap)
+   ====================================================================== */
+function drawSceneA(c, tauV, t) {
+  const A = segFade(tauV, 4.4, 5.2, 8.05, 8.5);
+  if (A <= 0.002) return;
+  const p = clamp((tauV - 4.4) / (8.5 - 4.4), 0, 1);
+  const tc = reduced ? 0.6 : t;
+  const narrow = isNarrowNow;
+  const S = TD.barsA, BB = TD.bollA;
+  const x0 = narrow ? 14 : Math.round(tW * 0.452);
+  const x1 = narrow ? tW - 14 : tW - 52;
+  const y0 = narrow ? 66 : 118;
+  const y1 = narrow ? Math.round(tH * 0.555) : tH - 104;
+  const w = x1 - x0, h = y1 - y0;
+  const iA = narrow ? 29 : 19, iB = 45, V = iB - iA + 1;
+  const cw = w / V;
+  let lo = 1e9, hi = -1e9;
+  for (let i = iA; i <= iB; i++) {
+    lo = Math.min(lo, S[i].l); hi = Math.max(hi, S[i].h);
+    if (BB.lo[i] !== null) { lo = Math.min(lo, BB.lo[i]); hi = Math.max(hi, BB.up[i]); }
+  }
+  const padY = (hi - lo) * 0.07; lo -= padY; hi += padY;
+  const X = i => x0 + (i - iA + 0.5) * cw;
+  const Y = v => y1 - (v - lo) / (hi - lo) * h;
+  const touch = TD.aTouch, sig = TD.aSig, nxt = TD.aNext, lim = TD.aLim;
+
+  c.save();
+  c.globalAlpha = A;
+
+  /* soft backlight behind chart */
+  let gr = c.createRadialGradient((x0 + x1) / 2, (y0 + y1) / 2, 20, (x0 + x1) / 2, (y0 + y1) / 2, w * 0.72);
+  gr.addColorStop(0, G_(0.07)); gr.addColorStop(0.55, G_(0.02)); gr.addColorStop(1, G_(0));
+  c.fillStyle = gr; c.fillRect(x0 - 40, y0 - 40, w + 80, h + 80);
+
+  /* desktop scrim so left copy stays crisp */
+  if (!narrow) {
+    const sg = c.createLinearGradient(0, 0, x0 + 70, 0);
+    sg.addColorStop(0, BG_(0.98)); sg.addColorStop(0.72, BG_(0.9)); sg.addColorStop(1, BG_(0));
+    c.fillStyle = sg; c.fillRect(0, 0, x0 + 70, tH);
+  }
+
+  /* panel frame */
+  const fr = smooth(0, 0.07, p);
+  c.save();
+  c.globalAlpha = A * fr;
+  cRound(c, x0, y0, w, h, 16); c.fillStyle = 'rgba(8,13,24,0.55)'; c.fill();
+  c.strokeStyle = G_(0.16); c.lineWidth = 1; cRound(c, x0 + .5, y0 + .5, w - 1, h - 1, 16); c.stroke();
+  c.restore();
+
+  /* clip interior */
+  c.save();
+  cRound(c, x0, y0, w, h, 16); c.clip();
+  c.globalAlpha = A;
+
+  /* grid */
+  c.strokeStyle = I_(0.045); c.lineWidth = 1;
+  for (let k = 1; k < 4; k++) { const gy = y0 + h * k / 4; c.beginPath(); c.moveTo(x0, gy); c.lineTo(x1, gy); c.stroke(); }
+
+  const rv = iA + (iB - iA) * smooth(0, 0.42, p);
+
+  /* BOLL fill */
+  c.beginPath(); let started = false;
+  for (let i = iA; i <= iB && i <= rv; i++) { if (BB.up[i] === null) continue; const px = X(i); if (!started) { c.moveTo(px, Y(BB.up[i])); started = true; } else c.lineTo(px, Y(BB.up[i])); }
+  for (let i = Math.min(iB, Math.floor(rv)); i >= iA; i--) { if (BB.up[i] === null) continue; c.lineTo(X(i), Y(BB.lo[i])); }
+  if (started) { c.closePath(); c.fillStyle = G_(0.065); c.fill(); }
+
+  /* BOLL lines */
+  function bandPath(idx, upto) {
+    c.beginPath(); let st = false;
+    for (let i = iA; i <= iB && i <= upto; i++) { const v = BB[idx][i]; if (v === null || v === undefined) continue; const px = X(i), py = Y(v); if (!st) { c.moveTo(px, py); st = true; } else c.lineTo(px, py); }
+    return st;
+  }
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  if (bandPath('up', rv)) { c.strokeStyle = G_(0.55); c.lineWidth = 1.4; c.stroke(); }
+  if (bandPath('mid', rv)) { c.setLineDash([4, 4]); c.strokeStyle = G_(0.75); c.lineWidth = 1.2; c.stroke(); c.setLineDash([]); }
+  if (bandPath('lo', rv)) {
+    c.strokeStyle = G_(0.18); c.lineWidth = 7; c.stroke();
+    c.strokeStyle = G_(0.95); c.lineWidth = 1.8; c.stroke();
+  }
+
+  /* candles */
+  const bw = Math.max(3, cw * 0.62);
+  for (let i = iA; i <= iB; i++) {
+    const ba = clamp(rv - i + 0.5, 0, 1);
+    if (ba <= 0) continue;
+    const b = S[i], up = b.c >= b.o;
+    const x = X(i);
+    const col = up ? U_ : D_, hiCol = up ? U_ : D_;
+    c.globalAlpha = A * ba;
+    c.strokeStyle = col(up ? 0.85 : 0.85); c.lineWidth = Math.max(1, cw * 0.075);
+    c.beginPath(); c.moveTo(x, Y(b.h)); c.lineTo(x, Y(b.l)); c.stroke();
+    const top = Y(Math.max(b.o, b.c)), bot = Y(Math.min(b.o, b.c));
+    c.fillStyle = col(0.88);
+    cRound(c, x - bw / 2, top, bw, Math.max(1.5, bot - top), Math.min(2.5, bw * 0.18)); c.fill();
+    c.fillStyle = hiCol(0.22);
+    c.fillRect(x - bw / 2, top, bw, Math.max(1, Math.min(2, bot - top) * 0.5));
+  }
+  c.globalAlpha = A;
+
+  /* --- limit line --- */
+  const la = smooth(0.28, 0.42, p);
+  if (la > 0.001) {
+    c.save(); c.globalAlpha = A * la;
+    const ly = Y(lim);
+    c.setLineDash([6, 5]); c.strokeStyle = G_(0.9); c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(X(sig - 1) - cw * 0.2, ly); c.lineTo(x1 - 6, ly); c.stroke(); c.setLineDash([]);
+    c.restore();
+    c.save(); c.globalAlpha = A * la;
+    if (narrow) cT(c, tt('limLabel'), X(touch) - cw * 0.45, Y(lim) - 12, 7.5, 600, H_(0.95), 'right', '0.06em', true);
+    else cChip(c, tt('limLabel'), X(touch) - cw * 0.85, Y(lim) - 30, { align: 'right', size: 10, mono: true, color: H_(0.95), bg: 'rgba(10,16,28,0.86)', stroke: G_(0.5), padX: 8, ls: '0.06em' });
+    c.restore();
+  }
+
+  /* --- one-tick penetration zone (short shelf under the wick tip) --- */
+  const za = smooth(0.38, 0.5, p);
+  if (za > 0.001) {
+    c.save(); c.globalAlpha = A * za;
+    const ly = Y(lim), tickPx = clamp(h * 0.014, 4, 10);
+    const zx0 = X(touch) - cw * 0.95, zx1 = X(touch) + cw * 0.95;
+    c.fillStyle = R_(0.12); c.fillRect(zx0, ly, zx1 - zx0, tickPx);
+    c.setLineDash([3, 3]); c.strokeStyle = R_(0.7); c.lineWidth = 1; c.strokeRect(zx0 + .5, ly + .5, zx1 - zx0 - 1, tickPx - 1); c.setLineDash([]);
+    /* hatch */
+    c.save(); c.beginPath(); c.rect(zx0, ly, zx1 - zx0, tickPx); c.clip();
+    c.strokeStyle = R_(0.32); c.lineWidth = 1; c.beginPath();
+    for (let hx = zx0 - tickPx; hx < zx1; hx += 8) { c.moveTo(hx, ly + tickPx); c.lineTo(hx + tickPx, ly); }
+    c.stroke(); c.restore();
+    cChip(c, narrow ? tt('penLabelS') : tt('penLabel'), X(touch), ly + tickPx + 8, { align: 'center', size: narrow ? 8.5 : 9.5, mono: true, color: R_(0.95), bg: 'rgba(26,8,16,0.84)', stroke: R_(0.4), padX: 8, ls: '0.08em' });
+    c.restore();
+  }
+
+  /* --- wick sweep pulse at the touch --- */
+  const wa = smooth(0.42, 0.52, p);
+  if (wa > 0.001) {
+    c.save(); c.globalAlpha = A * wa;
+    const tx = X(touch), ty = Y(lim);
+    const pulse = 0.6 + 0.4 * Math.sin(tc * 4.0);
+    let rg = c.createRadialGradient(tx, ty, 0, tx, ty, cw * 2.4);
+    rg.addColorStop(0, G_(0.42 * pulse)); rg.addColorStop(0.4, G_(0.14)); rg.addColorStop(1, G_(0));
+    c.fillStyle = rg; c.beginPath(); c.arc(tx, ty, cw * 2.4, 0, 6.2832); c.fill();
+    /* re-stroke the touch wick bright */
+    c.strokeStyle = H_(0.95); c.lineWidth = Math.max(1.4, cw * 0.09); c.lineCap = 'round';
+    c.beginPath(); c.moveTo(tx, Y(S[touch].h)); c.lineTo(tx, ty); c.stroke();
+    /* ripples */
+    for (let k = 0; k < 2; k++) {
+      const ph = ((tc * 0.55 + k * 0.5) % 1);
+      c.beginPath(); c.arc(tx, ty, cw * (0.35 + ph * 1.25), 0, 6.2832);
+      c.strokeStyle = G_((1 - ph) * 0.55); c.lineWidth = 1.4; c.stroke();
+    }
+    c.restore();
+  }
+
+  /* --- fake touch fill ring (hollow, dashed, rose) --- */
+  const fa = smooth(0.50, 0.62, p);
+  if (fa > 0.001) {
+    const tx = X(touch), ty = Y(lim);
+    c.save(); c.globalAlpha = A * fa;
+    const pulse = 0.85 + 0.15 * Math.sin(tc * 3.2);
+    glowOn(c, R_(0.9), 14);
+    c.setLineDash([5, 4]); c.strokeStyle = R_(1); c.lineWidth = 2.4;
+    c.beginPath(); c.arc(tx, ty, cw * 0.40 * pulse, 0, 6.2832); c.stroke(); c.setLineDash([]);
+    glowOff(c);
+    /* hollow center */
+    c.beginPath(); c.arc(tx, ty, cw * 0.16, 0, 6.2832); c.fillStyle = BG_(0.8); c.fill(); c.strokeStyle = R_(0.95); c.lineWidth = 1.6; c.stroke();
+    /* label below the penetration zone, right-aligned */
+    const zTick = clamp(h * 0.014, 4, 10);
+    const lyL = Y(lim) + zTick + (narrow ? 40 : 44);
+    const chip = cChip(c, narrow ? tt('touchFillS') : tt('touchFill'), x1 - 10, lyL, { align: 'right', size: narrow ? 9.5 : 10.5, color: R_(1), bg: 'rgba(24,8,16,0.9)', stroke: R_(0.65), padX: 9 });
+    c.strokeStyle = R_(0.6); c.lineWidth = 1;
+    c.beginPath(); c.moveTo(tx + cw * 0.3, ty + cw * 0.42); c.lineTo(chip.x - 8, lyL + chip.h / 2); c.lineTo(chip.x, lyL + chip.h / 2); c.stroke();
+    c.restore();
+  }
+
+  /* --- real fill (gold, next bar open) --- */
+  const ra = smooth(0.62, 0.74, p);
+  if (ra > 0.001) {
+    const nx = X(nxt), ny = Y(S[nxt].o);
+    c.save(); c.globalAlpha = A * ra;
+    glowOn(c, G_(0.95), 16);
+    dot(c, nx, ny, narrow ? 5 : 6, H_(1));
+    glowOff(c);
+    c.beginPath(); c.arc(nx, ny, (narrow ? 9 : 11) + 2.5 * Math.sin(tc * 3.6), 0, 6.2832);
+    c.strokeStyle = G_(0.85); c.lineWidth = 1.8; c.stroke();
+    c.beginPath(); c.arc(nx, ny, narrow ? 5 : 6, 0, 6.2832); c.fillStyle = H_(1); c.fill();
+    const lyL = Y(S[nxt].o) - (narrow ? 58 : 68);
+    const chip2 = cChip(c, narrow ? tt('realFillS') : tt('realFill'), x1 - 10, lyL, { align: 'right', size: narrow ? 9.5 : 10.5, color: '#1a1206', bg: G_(0.96), padX: 9 });
+    c.strokeStyle = G_(0.6); c.lineWidth = 1;
+    c.beginPath(); c.moveTo(nx + 8, ny - 8); c.lineTo(chip2.x + 14, lyL + chip2.h + 2); c.stroke();
+    c.restore();
+  }
+
+  /* --- illusion gap bracket --- */
+  const ga = smooth(0.68, 0.80, p);
+  if (ga > 0.001) {
+    const xb = X(nxt) + cw * 0.95;
+    const yT = Y(S[nxt].o), yB = Y(lim);
+    const yT2 = yT + (yB - yT) * ga;
+    c.save(); c.globalAlpha = A;
+    c.strokeStyle = H_(0.85); c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(xb, yT); c.lineTo(xb, yT2); c.stroke();
+    /* caps */
+    c.beginPath(); c.moveTo(xb - 5, yT); c.lineTo(xb + 5, yT); c.moveTo(xb - 5, yT2); c.lineTo(xb + 5, yT2); c.stroke();
+    if (ga > 0.9) {
+      /* arrowheads */
+      c.fillStyle = H_(0.9);
+      c.beginPath(); c.moveTo(xb, yT - 1); c.lineTo(xb - 3.5, yT + 6); c.lineTo(xb + 3.5, yT + 6); c.closePath(); c.fill();
+      c.beginPath(); c.moveTo(xb, yB + 1); c.lineTo(xb - 3.5, yB - 6); c.lineTo(xb + 3.5, yB - 6); c.closePath(); c.fill();
+    }
+    c.restore();
+    if (ga > 0.55) {
+      c.save(); c.globalAlpha = A * smooth(0.55, 0.85, ga);
+      cChip(c, tt('gapLabel'), xb + 8, (yT + yB) / 2 - 9, { size: narrow ? 9 : 10, color: H_(1), bg: 'rgba(10,16,28,0.85)', stroke: H_(0.45), mono: true, padX: 8 });
+      c.restore();
+    }
+  }
+  c.restore(); /* unclip */
+
+  /* caption + legend (outside clip) */
+  c.save(); c.globalAlpha = A * fr;
+  cChip(c, tt('t1cap'), x0 + 12, y0 + 12, { size: narrow ? 9 : 10, color: H_(1), bg: 'rgba(10,16,28,0.72)', stroke: G_(0.5), padX: 9 });
+  if (!narrow) cT(c, tt('tape'), x1 - 12, y0 + 27, 9.5, 600, I_(0.42), 'right', '0.14em', true);
+  c.restore();
+
+  const lg = smooth(0.78, 0.92, p);
+  if (lg > 0.001) {
+    c.save(); c.globalAlpha = A * lg;
+    const lyy = y1 - (narrow ? 26 : 30);
+    let lx = x0 + 14;
+    /* real fill */
+    glowOn(c, G_(0.9), 10); dot(c, lx + 5, lyy - 3, 4.5, H_(1)); glowOff(c);
+    let n1 = cT(c, tt('legReal'), lx + 16, lyy + 1, narrow ? 8.5 : 9.5, 600, I_(0.82), 'left', '0.1em');
+    /* measure for next */
+    c.save(); c.font = '600 ' + (narrow ? 8.5 : 9.5) + 'px ' + VF; c.letterSpacing = '0.1em';
+    let w1 = c.measureText(tt('legReal')).width; c.restore();
+    lx = lx + 16 + w1 + 22;
+    /* touch fill */
+    c.setLineDash([3, 3]); c.strokeStyle = R_(0.95); c.lineWidth = 1.8;
+    c.beginPath(); c.arc(lx + 5, lyy - 3, 4.6, 0, 6.2832); c.stroke(); c.setLineDash([]);
+    cT(c, tt('legTouch'), lx + 16, lyy + 1, narrow ? 8.5 : 9.5, 600, I_(0.82), 'left', '0.1em');
+    c.save(); c.font = '600 ' + (narrow ? 8.5 : 9.5) + 'px ' + VF; c.letterSpacing = '0.1em';
+    let w2 = c.measureText(tt('legTouch')).width; c.restore();
+    lx = lx + 16 + w2 + 22;
+    if (!narrow) {
+      c.setLineDash([5, 4]); c.strokeStyle = G_(0.9); c.lineWidth = 1.6;
+      c.beginPath(); c.moveTo(lx, lyy - 3); c.lineTo(lx + 16, lyy - 3); c.stroke(); c.setLineDash([]);
+      cT(c, tt('legLim'), lx + 22, lyy + 1, 9.5, 600, I_(0.82), 'left', '0.1em');
+    }
+    c.restore();
+  }
+  c.restore();
+}
+
+/* ======================================================================
+   Scene B — scrolling candlesticks + BOLL (hybrid mid-scroll)
+   ====================================================================== */
+function drawSceneB(c, tauV, t) {
+  const A = segFade(tauV, 8.15, 8.7, 13.7, 14.25);
+  if (A <= 0.002) return;
+  const tc = reduced ? 0.6 : t;
+  const p = clamp((tauV - 8.15) / (14.25 - 8.15), 0, 1);
+  const narrow = isNarrowNow;
+  const S = TD.barsB, BB = TD.bollB, N = S.length;
+  const x0 = narrow ? 14 : 54, x1 = tW - (narrow ? 14 : 54);
+  const y0 = narrow ? 96 : 108, y1 = tH - (narrow ? 142 : 150);
+  const w = x1 - x0, h = y1 - y0;
+  const V = narrow ? 24 : 46;
+  const off = p * (N - V - 3);
+  const cw = w / V;
+  let rl = 1e9, rh = -1e9;
+  for (let i = Math.max(0, Math.floor(off) - 2); i <= Math.min(N - 1, Math.ceil(off + V) + 2); i++) {
+    rl = Math.min(rl, S[i].l); rh = Math.max(rh, S[i].h);
+    if (BB.lo[i] !== null) { rl = Math.min(rl, BB.lo[i]); rh = Math.max(rh, BB.up[i]); }
+  }
+  const rp = (rh - rl) * 0.07; rl -= rp; rh += rp;
+  const Y = v => y1 - (v - rl) / (rh - rl) * h;
+  const X = i => x0 + (i - off + 0.5) * cw;
+
+  c.save();
+  c.globalAlpha = A;
+
+  /* backlight */
+  let gr = c.createRadialGradient((x0 + x1) / 2, (y0 + y1) / 2, 30, (x0 + x1) / 2, (y0 + y1) / 2, w * 0.7);
+  gr.addColorStop(0, G_(0.075)); gr.addColorStop(0.5, 'rgba(60,110,200,0.035)'); gr.addColorStop(1, G_(0));
+  c.fillStyle = gr; c.fillRect(0, 0, tW, tH);
+
+  /* panel */
+  cRound(c, x0 - 14, y0 - 16, w + 28, h + 32, 18); c.fillStyle = 'rgba(8,13,24,0.5)'; c.fill();
+  c.strokeStyle = G_(0.13); c.lineWidth = 1; cRound(c, x0 - 13.5, y0 - 15.5, w + 27, h + 31, 18); c.stroke();
+
+  c.save();
+  cRound(c, x0 - 14, y0 - 16, w + 28, h + 32, 18); c.clip();
+
+  /* grid */
+  c.strokeStyle = I_(0.045); c.lineWidth = 1;
+  for (let k = 1; k < 5; k++) { const gy = y0 + h * k / 5; c.beginPath(); c.moveTo(x0, gy); c.lineTo(x1, gy); c.stroke(); }
+  const firstBar = Math.max(0, Math.floor(off) - 1), lastBar = Math.min(N - 1, Math.ceil(off + V) + 1);
+  c.strokeStyle = I_(0.035);
+  for (let i = firstBar; i <= lastBar; i += (narrow ? 5 : 8)) { const gx = X(i); c.beginPath(); c.moveTo(gx, y0); c.lineTo(gx, y1); c.stroke(); }
+
+  /* volume histogram (bottom 12%) */
+  let vmax = 0; const vols = [];
+  for (let i = firstBar; i <= lastBar; i++) { const v = Math.abs(S[i].c - S[i].o) + (S[i].h - S[i].l) * 0.4; vols[i] = v; vmax = Math.max(vmax, v); }
+  const vh = h * 0.085, vbase = y1 - 4;
+  for (let i = firstBar; i <= lastBar; i++) {
+    const up = S[i].c >= S[i].o;
+    const bh = Math.max(1, vols[i] / vmax * vh);
+    c.fillStyle = up ? U_(0.16) : D_(0.16);
+    c.fillRect(X(i) - cw * 0.28, vbase - bh, cw * 0.56, bh);
+  }
+
+  /* BOLL fill */
+  c.beginPath(); let st = false;
+  for (let i = firstBar; i <= lastBar; i++) { if (BB.up[i] === null) continue; if (!st) { c.moveTo(X(i), Y(BB.up[i])); st = true; } else c.lineTo(X(i), Y(BB.up[i])); }
+  for (let i = lastBar; i >= firstBar; i--) { if (BB.up[i] === null) continue; c.lineTo(X(i), Y(BB.lo[i])); }
+  if (st) { c.closePath(); c.fillStyle = G_(0.06); c.fill(); }
+
+  /* candles */
+  const bw = Math.max(2.5, cw * 0.6);
+  for (let i = firstBar; i <= lastBar; i++) {
+    const fx = (X(i) - x0) / w;
+    const ef = smooth(-0.02, 0.07, fx) * (1 - smooth(0.93, 1.02, fx));
+    if (ef <= 0.01) continue;
+    const b = S[i], up = b.c >= b.o;
+    const x = X(i);
+    c.globalAlpha = A * ef;
+    c.strokeStyle = (up ? U_ : D_)(0.8); c.lineWidth = Math.max(1, cw * 0.085);
+    c.beginPath(); c.moveTo(x, Y(b.h)); c.lineTo(x, Y(b.l)); c.stroke();
+    const top = Y(Math.max(b.o, b.c)), bot = Y(Math.min(b.o, b.c));
+    c.fillStyle = (up ? U_ : D_)(0.9);
+    cRound(c, x - bw / 2, top, bw, Math.max(1.5, bot - top), Math.min(2, bw * 0.2)); c.fill();
+    c.fillStyle = (up ? H_ : I_)(0.18);
+    c.fillRect(x - bw / 2, top, bw, Math.min(1.6, Math.max(1, bot - top)));
+    /* touch ring */
+    if (TD.touchSetB.has(i)) {
+      const ph = ((tc * 0.42 + i * 0.19) % 1);
+      c.beginPath(); c.arc(x, Y(b.l), cw * (0.28 + ph * 1.05), 0, 6.2832);
+      c.strokeStyle = G_((1 - ph) * 0.55); c.lineWidth = 1.4; c.stroke();
+    }
+  }
+  c.globalAlpha = A;
+
+  /* BOLL lines */
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  function bpath(key) {
+    c.beginPath(); let s0 = false;
+    for (let i = firstBar; i <= lastBar; i++) { const v = BB[key][i]; if (v === null) continue; const px = X(i), py = Y(v); if (!s0) { c.moveTo(px, py); s0 = true; } else c.lineTo(px, py); }
+    return s0;
+  }
+  if (bpath('up')) { c.strokeStyle = G_(0.6); c.lineWidth = 1.5; c.stroke(); }
+  if (bpath('mid')) { c.setLineDash([5, 5]); c.strokeStyle = G_(0.8); c.lineWidth = 1.3; c.stroke(); c.setLineDash([]); }
+  if (bpath('lo')) {
+    c.strokeStyle = G_(0.16); c.lineWidth = 8; c.stroke();
+    c.strokeStyle = G_(0.95); c.lineWidth = 2.0; c.stroke();
+  }
+  c.restore(); /* unclip */
+
+  /* crosshair */
+  const cxT = 0.57 + 0.05 * Math.sin(p * 2.6);
+  const ci = Math.round(off + cxT * V);
+  if (ci >= 1 && ci < N - 1) {
+    const xc = clamp(X(ci), x0 + 4, x1 - 4);
+    const yc = Y(S[ci].c);
+    c.save();
+    c.globalAlpha = A * 0.5;
+    c.setLineDash([4, 5]); c.strokeStyle = I_(0.45); c.lineWidth = 1;
+    c.beginPath(); c.moveTo(xc, y0); c.lineTo(xc, y1); c.stroke();
+    c.beginPath(); c.moveTo(x0, yc); c.lineTo(x1, yc); c.stroke();
+    c.setLineDash([]);
+    c.restore();
+    c.save(); c.globalAlpha = A * 0.95;
+    const ptxt = S[ci].c.toFixed(2);
+    cChip(c, ptxt, x1 - 6, yc - 10, { align: 'right', size: narrow ? 9 : 10.5, mono: true, color: '#1a1206', bg: G_(0.95), padX: 7, ls: '0.02em' });
+    const hh = ((ci * 2) % 24), dd = new Date(Date.UTC(2026, 11, 27, 0, 0) - (N - ci) * 2 * 3600 * 1000);
+    const lab = ('0' + (dd.getUTCMonth() + 1)).slice(-2) + '-' + ('0' + dd.getUTCDate()).slice(-2) + ' ' + ('0' + dd.getUTCHours()).slice(-2) + ':00';
+    cChip(c, lab, xc, y1 + 8, { align: 'center', size: narrow ? 8.5 : 9.5, mono: true, color: H_(0.95), bg: 'rgba(10,16,28,0.88)', stroke: G_(0.4), padX: 7, ls: '0.04em' });
+    c.restore();
+  }
+
+  /* HUD chips */
+  c.save(); c.globalAlpha = A;
+  if (narrow) {
+    cChip(c, tt('bHud1'), x0, y0 - 4, { size: 8.5, color: H_(1), bg: 'rgba(10,16,28,0.75)', stroke: G_(0.45), padX: 8 });
+    cChip(c, tt('bHud3'), x1, y0 - 4, { align: 'right', size: 8.5, color: '#1a1206', bg: G_(0.95), padX: 8, ls: '0.04em' });
+  } else {
+    cChip(c, tt('bHud1'), x0 + 2, y0 + 8, { size: 10, color: H_(1), bg: 'rgba(10,16,28,0.75)', stroke: G_(0.45), padX: 10 });
+    const w3 = cChip(c, tt('bHud3'), x1 - 2, y0 + 8, { align: 'right', size: 10, color: '#1a1206', bg: G_(0.95), padX: 10 }).w;
+    cChip(c, tt('bHud2'), x1 - 2 - w3 - 8, y0 + 8, { align: 'right', size: 10, color: H_(0.95), bg: 'rgba(10,16,28,0.75)', stroke: G_(0.45), padX: 10 });
+  }
+  c.restore();
+
+  /* bottom timeline */
+  c.save(); c.globalAlpha = A * 0.9;
+  const ty0 = y1 + (narrow ? 40 : 50);
+  cT(c, '2024-12', x0, ty0 + 4, narrow ? 8.5 : 10, 600, I_(0.42), 'left', '0.12em', true);
+  cT(c, '2026-12', x1, ty0 + 4, narrow ? 8.5 : 10, 600, I_(0.42), 'right', '0.12em', true);
+  const tw2 = x1 - x0 - (narrow ? 110 : 150);
+  const tx0 = x0 + (narrow ? 56 : 74);
+  c.fillStyle = I_(0.1); c.fillRect(tx0, ty0 - 4, tw2, 2);
+  c.fillStyle = G_(0.9); c.fillRect(tx0, ty0 - 4, tw2 * p, 2);
+  dot(c, tx0 + tw2 * p, ty0 - 3, 3.4, H_(1));
+  c.restore();
+
+  c.restore();
+}
+
+/* ======================================================================
+   Scene C — diverging dual equity curves (Illusion vs Strict Real-Fill)
+   ====================================================================== */
+function drawSceneC(c, tauV, t) {
+  const A = segFade(tauV, 13.85, 14.35, 16.5, 17.05);
+  if (A <= 0.002) return;
+  const p = clamp((tauV - 13.85) / (16.95 - 13.85), 0, 1);
+  const tc = reduced ? 0.6 : t;
+  const narrow = isNarrowNow;
+  const EI = TD.eqI, ES = TD.eqS, n = EI.length;
+  const x0 = narrow ? 14 : Math.round(tW * 0.105);
+  const x1 = narrow ? tW - 14 : Math.round(tW * 0.895);
+  const y0 = narrow ? 112 : 122;
+  const y1 = narrow ? Math.round(tH * 0.44) : Math.round(tH * 0.565);
+  const w = x1 - x0, h = y1 - y0;
+  const rl = TD.eqRng.lo, rh = TD.eqRng.hi;
+  const X = u => x0 + u * w;
+  const Y = v => y1 - (v - rl) / (rh - rl) * h;
+  const r = easeOutCubic(clamp(p / 0.40, 0, 1));
+  const ri = r * (n - 1);
+  const i0 = Math.floor(ri), fr = ri - i0;
+  const headX = X(ri / (n - 1));
+  const headI = Y(EI[i0] + (EI[Math.min(i0 + 1, n - 1)] - EI[i0]) * fr);
+  const headS = Y(ES[i0] + (ES[Math.min(i0 + 1, n - 1)] - ES[i0]) * fr);
+
+  c.save();
+  c.globalAlpha = A;
+
+  /* backlight */
+  let gr = c.createRadialGradient((x0 + x1) / 2, y0 + h * 0.5, 20, (x0 + x1) / 2, y0 + h * 0.5, w * 0.62);
+  gr.addColorStop(0, 'rgba(120,70,160,0.06)'); gr.addColorStop(0.6, G_(0.02)); gr.addColorStop(1, 'rgba(0,0,0,0)');
+  c.fillStyle = gr; c.fillRect(x0 - 40, y0 - 40, w + 80, h + 80);
+
+  /* grid + baseline */
+  c.strokeStyle = I_(0.05); c.lineWidth = 1;
+  for (let k = 1; k < 4; k++) { const gy = y0 + h * k / 4; c.beginPath(); c.moveTo(x0, gy); c.lineTo(x1, gy); c.stroke(); }
+  const yBase = Y(1.0);
+  c.setLineDash([5, 5]); c.strokeStyle = I_(0.16); c.beginPath(); c.moveTo(x0, yBase); c.lineTo(x1, yBase); c.stroke(); c.setLineDash([]);
+
+  /* Y1 | Y2 divider */
+  const xm = X(0.5);
+  c.setLineDash([4, 5]); c.strokeStyle = I_(0.22); c.lineWidth = 1;
+  c.beginPath(); c.moveTo(xm, y0 - 4); c.lineTo(xm, y1 + 4); c.stroke(); c.setLineDash([]);
+  cT(c, tt('cY1'), x0, y1 + (narrow ? 22 : 26), narrow ? 8.5 : 10, 600, I_(0.5), 'left', '0.1em', true);
+  cT(c, tt('cY2'), x1, y1 + (narrow ? 22 : 26), narrow ? 8.5 : 10, 600, I_(0.5), 'right', '0.1em', true);
+
+  /* curves clipped to reveal */
+  c.save();
+  c.beginPath(); c.rect(x0 - 2, y0 - 30, headX - x0 + 2, h + 60); c.clip();
+
+  /* illusion fill */
+  let fl = c.createLinearGradient(0, y0, 0, y1);
+  fl.addColorStop(0, R_(0.22)); fl.addColorStop(0.6, V_(0.08)); fl.addColorStop(1, R_(0));
+  c.beginPath(); c.moveTo(X(0), y1);
+  for (let i = 0; i < n; i++) c.lineTo(X(i / (n - 1)), Y(EI[i]));
+  c.lineTo(X(1), y1); c.closePath(); c.fillStyle = fl; c.fill();
+
+  /* illusion curve */
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  c.beginPath(); for (let i = 0; i < n; i++) { const px = X(i / (n - 1)), py = Y(EI[i]); if (i === 0) c.moveTo(px, py); else c.lineTo(px, py); }
+  c.strokeStyle = R_(0.16); c.lineWidth = 12; c.stroke();
+  c.strokeStyle = R_(0.24); c.lineWidth = 5.5; c.stroke();
+  let li = c.createLinearGradient(x0, 0, x1, 0);
+  li.addColorStop(0, '#ff7aa8'); li.addColorStop(0.5, '#ff5d8f'); li.addColorStop(1, '#a37bff');
+  c.strokeStyle = li; c.lineWidth = narrow ? 2.2 : 2.8; c.stroke();
+
+  /* strict fill + curve */
+  let fs = c.createLinearGradient(0, y1 - h * 0.19, 0, y1);
+  fs.addColorStop(0, G_(0.16)); fs.addColorStop(1, G_(0));
+  c.beginPath(); c.moveTo(X(0), y1);
+  for (let i = 0; i < n; i++) c.lineTo(X(i / (n - 1)), Y(ES[i]));
+  c.lineTo(X(1), y1); c.closePath(); c.fillStyle = fs; c.fill();
+
+  c.beginPath(); for (let i = 0; i < n; i++) { const px = X(i / (n - 1)), py = Y(ES[i]); if (i === 0) c.moveTo(px, py); else c.lineTo(px, py); }
+  c.strokeStyle = G_(0.2); c.lineWidth = 10; c.stroke();
+  let ls = c.createLinearGradient(x0, 0, x1, 0);
+  ls.addColorStop(0, '#a56e36'); ls.addColorStop(0.45, '#e7bd64'); ls.addColorStop(1, '#f7e6c4');
+  c.strokeStyle = ls; c.lineWidth = narrow ? 2.8 : 3.6; c.stroke();
+  c.restore(); /* unclip */
+
+  /* head dots */
+  if (r > 0.01) {
+    const pl = 0.75 + 0.25 * Math.sin(tc * 4.2);
+    let rg = c.createRadialGradient(headI, headI, 0, headI, headI, narrow ? 20 : 30);
+    rg.addColorStop(0, R_(0.75 * pl)); rg.addColorStop(1, R_(0));
+    c.fillStyle = rg; c.beginPath(); c.arc(headX, headI, narrow ? 20 : 30, 0, 6.2832); c.fill();
+    dot(c, headX, headI, narrow ? 3.5 : 4.5, '#ffd6e4');
+
+    let rg2 = c.createRadialGradient(headX, headS, 0, headX, headS, narrow ? 16 : 24);
+    rg2.addColorStop(0, G_(0.7 * pl)); rg2.addColorStop(1, G_(0));
+    c.fillStyle = rg2; c.beginPath(); c.arc(headX, headS, narrow ? 16 : 24, 0, 6.2832); c.fill();
+    dot(c, headX, headS, narrow ? 3.5 : 4.5, '#fff3da');
+  }
+
+  /* illusion-gap bracket at the right edge */
+  const ga = smooth(0.34, 0.5, p);
+  const yEI = Y(EI[n - 1]), yES = Y(ES[n - 1]);
+  if (ga > 0.001) {
+    const xg = x1 - (narrow ? 170 : 252);
+    c.save(); c.globalAlpha = A * ga;
+    c.strokeStyle = H_(0.55); c.lineWidth = 1.2; c.setLineDash([4, 4]);
+    c.beginPath(); c.moveTo(xg, yEI); c.lineTo(xg, yES); c.stroke(); c.setLineDash([]);
+    c.fillStyle = H_(0.8);
+    c.beginPath(); c.moveTo(xg, yEI - 2); c.lineTo(xg - 3.5, yEI + 6); c.lineTo(xg + 3.5, yEI + 6); c.closePath(); c.fill();
+    c.beginPath(); c.moveTo(xg, yES + 2); c.lineTo(xg - 3.5, yES - 6); c.lineTo(xg + 3.5, yES - 6); c.closePath(); c.fill();
+    c.save(); c.translate(xg - 12, (yEI + yES) / 2); c.rotate(-Math.PI / 2);
+    cT(c, tt('cGap'), 0, 0, narrow ? 9 : 10.5, 600, H_(0.95), 'center', '0.22em', true);
+    c.restore();
+    c.restore();
+  }
+
+  /* end labels */
+  const chipA = smooth(0.2, 0.34, p);
+  if (chipA > 0.001) {
+    c.save(); c.globalAlpha = A * chipA;
+    cChip(c, tt('cIll'), x1 + (narrow ? 10 : 18), y0 - (narrow ? 32 : 34), { align: 'right', size: narrow ? 8.5 : 10.5, color: '#ffd0e0', bg: 'rgba(28,8,20,0.86)', stroke: R_(0.6), padX: 9 });
+    cChip(c, tt('cStr'), x1 + (narrow ? 10 : 18), y1 - (narrow ? 66 : 82), { align: 'right', size: narrow ? 8.5 : 10.5, color: '#1a1206', bg: G_(0.96), padX: 9 });
+    c.restore();
+  }
+
+  c.restore();
+}
+
+/* ======================================================================
+   Scene D — strict re-run audit scan (flagged trades dissolve)
+   ====================================================================== */
+function drawSceneD(c, tauV, t) {
+  const A = segFade(tauV, 16.45, 16.95, 19.55, 20.15);
+  if (A <= 0.002) return;
+  const p = clamp((tauV - 16.45) / (19.55 - 16.45), 0, 1);
+  const tc = reduced ? 0.6 : t;
+  const narrow = isNarrowNow;
+  const S = TD.barsD, BB = TD.bollD, FL = TD.flagD, n = S.length;
+  const x0 = narrow ? 14 : 84, x1 = tW - (narrow ? 14 : 84);
+  const y0 = narrow ? 148 : 168, y1 = narrow ? Math.round(tH * 0.66) : tH - 118;
+  const w = x1 - x0, h = y1 - y0;
+  const cw = w / n;
+  const X = i => x0 + (i + 0.5) * cw;
+  const Y = v => y1 - (v - TD.rngD.lo) / (TD.rngD.hi - TD.rngD.lo) * h;
+  const sp = smooth(0.05, 0.66, p);
+  const scanX = x0 + sp * w;
+  const flagged = Math.round(37 * sp), kept = 72 - flagged;
+
+  c.save();
+  c.globalAlpha = A;
+
+  /* backlight */
+  let gr = c.createRadialGradient(tW / 2, (y0 + y1) / 2, 20, tW / 2, (y0 + y1) / 2, w * 0.6);
+  gr.addColorStop(0, G_(0.06)); gr.addColorStop(0.6, G_(0.015)); gr.addColorStop(1, G_(0));
+  c.fillStyle = gr; c.fillRect(0, 0, tW, tH);
+
+  /* panel */
+  cRound(c, x0 - 16, y0 - 16, w + 32, h + 32, 18); c.fillStyle = 'rgba(8,13,24,0.55)'; c.fill();
+  c.strokeStyle = G_(0.14); c.lineWidth = 1; cRound(c, x0 - 15.5, y0 - 15.5, w + 31, h + 31, 18); c.stroke();
+
+  c.save();
+  cRound(c, x0 - 16, y0 - 16, w + 32, h + 32, 18); c.clip();
+  c.strokeStyle = I_(0.045); c.lineWidth = 1;
+  for (let k = 1; k < 4; k++) { const gy = y0 + h * k / 4; c.beginPath(); c.moveTo(x0, gy); c.lineTo(x1, gy); c.stroke(); }
+  for (let i = 0; i < n; i += 6) { const gx = X(i); c.beginPath(); c.moveTo(gx, y0); c.lineTo(gx, y1); c.stroke(); }
+
+  /* BOLL faint */
+  c.lineJoin = 'round'; c.lineCap = 'round';
+  function bp(key) { c.beginPath(); let st = false; for (let i = 0; i < n; i++) { const v = BB[key][i]; if (v === null) continue; const px = X(i), py = Y(v); if (!st) { c.moveTo(px, py); st = true; } else c.lineTo(px, py); } return st; }
+  if (bp('up')) { c.strokeStyle = G_(0.28); c.lineWidth = 1.3; c.stroke(); }
+  if (bp('mid')) { c.setLineDash([5, 5]); c.strokeStyle = G_(0.4); c.lineWidth = 1.2; c.stroke(); c.setLineDash([]); }
+  if (bp('lo')) { c.strokeStyle = G_(0.4); c.lineWidth = 1.5; c.stroke(); }
+
+  /* candles */
+  const bw = Math.max(4, cw * 0.58);
+  for (let i = 0; i < n; i++) {
+    const b = S[i], up = b.c >= b.o, x = X(i);
+    const passed = x < scanX;
+    const fl = FL[i];
+    const ghost = passed && fl;
+    const boost = Math.exp(-Math.pow((x - scanX) / (w * 0.06), 2));
+    const aBody = ghost ? 0.16 : (0.86 + 0.14 * boost);
+    c.globalAlpha = A * (ghost ? 0.5 : 1);
+    c.strokeStyle = (up ? U_ : D_)(ghost ? 0.2 : 0.82); c.lineWidth = Math.max(1, cw * 0.075);
+    c.beginPath(); c.moveTo(x, Y(b.h)); c.lineTo(x, Y(b.l)); c.stroke();
+    const top = Y(Math.max(b.o, b.c)), bot = Y(Math.min(b.o, b.c));
+    c.fillStyle = (up ? U_ : D_)(aBody);
+    cRound(c, x - bw / 2, top, bw, Math.max(1.5, bot - top), 2); c.fill();
+    if (passed && !fl) {
+      /* kept: small gold tick under the bar */
+      c.fillStyle = G_(0.85); c.beginPath(); c.arc(x, y1 - 12, cw * 0.12 + 1.5, 0, 6.2832); c.fill();
+    }
+    if (ghost) {
+      /* rose cross over the flagged bar */
+      const cy = Y((b.h + b.l) / 2), rr = Math.max(5, cw * 0.34);
+      c.strokeStyle = R_(0.9); c.lineWidth = 1.8; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(x - rr, cy - rr); c.lineTo(x + rr, cy + rr); c.moveTo(x + rr, cy - rr); c.lineTo(x - rr, cy + rr); c.stroke();
+      const age = (scanX - x) / (w * 0.07);
+      if (age >= 0 && age < 1) {
+        c.beginPath(); c.arc(x, cy, rr + age * 22, 0, 6.2832); c.strokeStyle = R_((1 - age) * 0.8); c.lineWidth = 1.6; c.stroke();
+      }
+    }
+  }
+  c.globalAlpha = A;
+
+  /* scanner beam */
+  if (sp > 0.001 && sp < 0.999) {
+    let lg = c.createLinearGradient(scanX - 70, 0, scanX, 0);
+    lg.addColorStop(0, G_(0)); lg.addColorStop(1, G_(0.16));
+    c.fillStyle = lg; c.fillRect(scanX - 70, y0, 70, h);
+    glowOn(c, G_(0.9), 18);
+    c.strokeStyle = H_(0.95); c.lineWidth = 1.6;
+    c.beginPath(); c.moveTo(scanX, y0 - 6); c.lineTo(scanX, y1 + 6); c.stroke();
+    glowOff(c);
+    c.fillStyle = H_(1); c.beginPath(); c.moveTo(scanX - 6, y0 - 16); c.lineTo(scanX + 6, y0 - 16); c.lineTo(scanX, y0 - 5); c.closePath(); c.fill();
+  }
+  c.restore(); /* unclip */
+
+  /* HUD — title + counters */
+  const hud = smooth(0.0, 0.06, p);
+  c.save(); c.globalAlpha = A * hud;
+  cChip(c, tt('dTitle'), x0 - 4, y0 - 62, { size: narrow ? 9 : 11, color: H_(1), bg: 'rgba(10,16,28,0.78)', stroke: G_(0.5), padX: narrow ? 9 : 12, ls: '0.1em' });
+  const fx = narrow ? x1 - 92 : x1 - 190, kx = x1;
+  cT(c, tt('dFlag'), fx, y0 - 36, narrow ? 8.5 : 9.5, 600, R_(0.95), 'right', '0.16em', true);
+  cT(c, tt('dKeep'), kx, y0 - 36, narrow ? 8.5 : 9.5, 600, G_(0.95), 'right', '0.16em', true);
+  c.save();
+  c.font = '500 ' + (narrow ? 24 : 30) + 'px ' + VM; c.letterSpacing = '0px'; c.textBaseline = 'alphabetic';
+  c.fillStyle = R_(1); c.textAlign = 'right'; c.fillText(String(flagged), fx, y0 - 6);
+  c.fillStyle = G_(1); c.textAlign = 'right'; c.fillText(String(kept), kx, y0 - 6);
+  c.restore();
+  c.restore();
+
+  /* verdict chip once the scan finishes */
+  const da = smooth(0.7, 0.82, p);
+  if (da > 0.001) {
+    c.save(); c.globalAlpha = A * da;
+    cChip(c, '✓ ' + tt('dDone'), narrow ? fx - 12 : fx - 98, y0 - 46, { align: 'right', size: narrow ? 8.5 : 11, color: '#1a1206', bg: G_(0.96), padX: narrow ? 9 : 12, ls: '0.08em' });
+    c.restore();
+  }
+
+  /* caption */
+  if (!narrow) {
+    c.save(); c.globalAlpha = A * 0.9;
+    cT(c, tt('dSub'), (x0 + x1) / 2, y1 + 32, 10.5, 500, I_(0.55), 'center', '0.08em');
+    c.restore();
+  }
+  c.restore();
+}
+
+/* ======================================================================
+   Scene E — dashboard backdrop (calm grid + dust + floor tape)
+   ====================================================================== */
+function drawSceneE(c, tauV, t) {
+  const A = segFade(tauV, 19.15, 19.95, 99, 100);
+  if (A <= 0.002) return;
+  const tc = reduced ? 0.6 : t;
+  const narrow = isNarrowNow;
+  c.save();
+  c.globalAlpha = A;
+
+  /* radial gold glow at top */
+  let gr = c.createRadialGradient(tW * 0.5, -tH * 0.12, 20, tW * 0.5, -tH * 0.12, tH * 0.95);
+  gr.addColorStop(0, G_(0.16)); gr.addColorStop(0.5, G_(0.05)); gr.addColorStop(1, G_(0));
+  c.fillStyle = gr; c.fillRect(0, 0, tW, tH);
+
+  /* grid */
+  c.strokeStyle = I_(0.032); c.lineWidth = 1;
+  for (let x = 0; x <= tW; x += 96) { c.beginPath(); c.moveTo(x + .5, 0); c.lineTo(x + .5, tH); c.stroke(); }
+  for (let y = 0; y <= tH; y += 72) { c.beginPath(); c.moveTo(0, y + .5); c.lineTo(tW, y + .5); c.stroke(); }
+
+  /* dust */
+  if (!TD.dust) {
+    const rnd = mulberry32(0xD057);
+    TD.dust = [];
+    for (let i = 0; i < 46; i++) TD.dust.push({ x: rnd(), y: rnd(), sp: 4 + rnd() * 16, r: 1 + rnd() * 2.2, ph: rnd() * 6.28, a: 0.25 + rnd() * 0.5 });
+  }
+  for (let i = 0; i < TD.dust.length; i++) {
+    const d = TD.dust[i];
+    const yy = ((d.y * (tH + 40) - tc * d.sp) % (tH + 40) + (tH + 40)) % (tH + 40) - 20;
+    const xx = d.x * tW + Math.sin(tc * 0.3 + d.ph) * 26;
+    const aa = d.a * (0.55 + 0.45 * Math.sin(tc * 0.8 + d.ph));
+    c.fillStyle = H_(aa * 0.45); c.beginPath(); c.arc(xx, yy, d.r, 0, 6.2832); c.fill();
+  }
+
+  /* floor tape under the dashboard (desktop only) */
+  if (!narrow) {
+    const S = TD.barsD, n = S.length;
+    const fy0 = tH - 142, fy1 = tH - 58;
+    c.globalAlpha = A * 0.5;
+    c.strokeStyle = G_(0.28); c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(0, fy1 + 22);
+    for (let i = 0; i < n; i++) c.lineTo(i / (n - 1) * tW, fy1 + 22 - (S[i].c - TD.rngD.lo) / (TD.rngD.hi - TD.rngD.lo) * 46 - 8);
+    c.stroke();
+    c.globalAlpha = A * 0.34;
+    for (let i = 0; i < n; i++) {
+      const x = (i + 0.5) / n * tW, up = S[i].c >= S[i].o;
+      const yh = fy1 + 22 - (S[i].h - TD.rngD.lo) / (TD.rngD.hi - TD.rngD.lo) * 46 - 8;
+      const yl = fy1 + 22 - (S[i].l - TD.rngD.lo) / (TD.rngD.hi - TD.rngD.lo) * 46 - 8;
+      c.strokeStyle = (up ? U_ : D_)(0.5); c.lineWidth = 1;
+      c.beginPath(); c.moveTo(x, yh); c.lineTo(x, yl); c.stroke();
+    }
+  }
+  c.restore();
+}
+
+/* ======================================================================
+   Hero 3D — institutional trading hero (v2_trading only)
+   ====================================================================== */
+const H3 = { pitch: 0.30, yaw: -0.50, camX: 6.2, camY: 0.6, camZ: -12, K: 800, cx: 0, cy: 0, dx: 0.16 };
+function h3set(narrow) {
+  if (narrow) { H3.cx = tW * 0.485; H3.cy = tH * 0.088; H3.K = tW * 1.36; }
+  else { H3.cx = tW * 0.55; H3.cy = tH * 0.245; H3.K = tH * 0.93; }
+}
+function h3proj(x, y) {
+  const dx0 = x - H3.camX, dy0 = y - H3.camY, dz0 = -H3.camZ;
+  const cy = Math.cos(H3.yaw), sy = Math.sin(H3.yaw);
+  const x1 = dx0 * cy - dz0 * sy;
+  const z1 = dx0 * sy + dz0 * cy;
+  const cp = Math.cos(H3.pitch), sp = Math.sin(H3.pitch);
+  const y2 = dy0 * cp - z1 * sp;
+  const z2 = dy0 * sp + z1 * cp;
+  if (z2 < 0.4) return null;
+  const s = H3.K / z2;
+  return { x: H3.cx + x1 * s, y: H3.cy - y2 * s, s: s };
+}
+
+function drawOrderBook(c, tc, a) {
+  const narrow = isNarrowNow;
+  if (narrow) return;
+  const w = 236, x = tW - w - 38, y = Math.round(tH * 0.215), h = 356;
+  const S = TD.barsH, n = S.length;
+  const last = S[n - 1].c, rg = TD.rngH.hi - TD.rngH.lo, step = rg * 0.012;
+  c.save();
+  c.globalAlpha = a;
+  cRound(c, x, y, w, h, 14); c.fillStyle = 'rgba(8,13,24,0.62)'; c.fill();
+  c.strokeStyle = G_(0.18); c.lineWidth = 1; cRound(c, x + .5, y + .5, w - 1, h - 1, 14); c.stroke();
+  cT(c, tt('heroBook'), x + 14, y + 24, 9.5, 600, H_(0.95), 'left', '0.14em', true);
+  c.strokeStyle = I_(0.08); c.beginPath(); c.moveTo(x + 12, y + 36); c.lineTo(x + w - 12, y + 36); c.stroke();
+
+  const rowH = (h - 48) / 11;
+  const mid = x + w / 2;
+  const maxBar = w / 2 - 10;
+  for (let r = 0; r < 11; r++) {
+    const ry = y + 44 + r * rowH;
+    if (r === 5) {
+      /* mid row */
+      c.fillStyle = G_(0.12); c.fillRect(x + 4, ry, w - 8, rowH);
+      c.strokeStyle = G_(0.4); c.lineWidth = 1; c.beginPath(); c.moveTo(x + 4, ry + .5); c.lineTo(x + w - 4, ry + .5); c.stroke();
+      cT(c, last.toFixed(2), mid, ry + rowH * 0.68, narrow ? 12 : 15, 600, H_(1), 'center', '0.02em', true);
+      continue;
+    }
+    const isAsk = r < 5, lvl = isAsk ? (5 - r) : (r - 5);
+    const px = isAsk ? last + step * lvl : last - step * lvl;
+    const sz = 0.22 + 0.78 * Math.pow(Math.abs(Math.sin(tc * 0.9 + r * 1.7 + 0.4)), 1.6);
+    const bw = Math.max(6, maxBar * sz);
+    if (isAsk) {
+      c.fillStyle = D_(0.24); c.fillRect(mid + 4, ry + 2, bw, rowH - 4);
+      c.fillStyle = D_(0.8); c.fillRect(mid + 4, ry + 2, 2.5, rowH - 4);
+      cT(c, px.toFixed(2), mid + 12, ry + rowH * 0.68, 10.5, 500, D_(0.98), 'left', '0.02em', true);
+    } else {
+      c.fillStyle = U_(0.22); c.fillRect(mid - 4 - bw, ry + 2, bw, rowH - 4);
+      c.fillStyle = U_(0.8); c.fillRect(mid - 4 - 2.5, ry + 2, 2.5, rowH - 4);
+      cT(c, px.toFixed(2), mid - 12, ry + rowH * 0.68, 10.5, 500, U_(0.98), 'right', '0.02em', true);
+    }
+  }
+  c.restore();
+}
+
+function drawHero3D(c, tauV, t) {
+  if (V2MODE !== 'trading') return;
+  const A = 1 - smooth(3.70, 4.30, tauV);
+  if (A <= 0.002) return;
+  const tc = reduced ? 0.6 : t;
+  const narrow = isNarrowNow;
+  h3set(narrow);
+  const S = TD.barsH, BB = TD.bollH, n = S.length;
+  const mid = TD.rngH.mid, rg = TD.rngH.hi - TD.rngH.lo;
+  const YS = narrow ? 6.1 : 4.8;
+  const wy = v => (v - mid) / rg * YS;
+  const XW = i => (i - (n - 1) * 0.52) * H3.dx;
+  const iStart = narrow ? 12 : 0;
+  const rev = easeOutCubic(clamp((t - 0.05) / 1.5, 0, 1));
+  const visN = rev * (n + 2);
+  const swIdx = ((tc * 2.4) % (n + 12)) - 6;
+
+  c.save();
+  c.globalAlpha = A;
+
+  /* backlight */
+  let gr = c.createRadialGradient(H3.cx + 60, tH * 0.56, 20, H3.cx + 60, tH * 0.56, tW * 0.5);
+  gr.addColorStop(0, G_(0.11)); gr.addColorStop(0.45, 'rgba(60,100,190,0.05)'); gr.addColorStop(1, G_(0));
+  c.fillStyle = gr; c.fillRect(0, 0, tW, tH);
+
+  /* left scrim (desktop) so hero copy stays crisp */
+  if (!narrow) {
+    const sg = c.createLinearGradient(0, 0, tW * 0.46, 0);
+    sg.addColorStop(0, BG_(0.97)); sg.addColorStop(0.62, BG_(0.88)); sg.addColorStop(1, BG_(0));
+    c.fillStyle = sg; c.fillRect(0, 0, tW * 0.46, tH);
+  }
+
+  /* plane grid */
+  c.lineWidth = 1;
+  for (let lv = -2; lv <= 2; lv++) {
+    const a = h3proj(XW(iStart), lv), b = h3proj(XW(n - 1), lv);
+    if (!a || !b) continue;
+    c.strokeStyle = G_(0.07);
+    c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke();
+  }
+  for (let i = iStart; i < n; i += 8) {
+    const a = h3proj(XW(i), -2.5), b = h3proj(XW(i), 2.5);
+    if (!a || !b) continue;
+    c.strokeStyle = I_(0.042);
+    c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke();
+  }
+
+  /* BOLL ribbon (projected) */
+  function ribbon(key, col, lw, glowW) {
+    c.beginPath(); let st = false;
+    for (let i = iStart; i < n && i <= visN; i++) {
+      const v = BB[key][i]; if (v === null) continue;
+      const p = h3proj(XW(i), wy(v)); if (!p) continue;
+      if (!st) { c.moveTo(p.x, p.y); st = true; } else c.lineTo(p.x, p.y);
+    }
+    if (!st) return;
+    c.lineJoin = 'round'; c.lineCap = 'round';
+    if (glowW) { c.strokeStyle = col(0.14); c.lineWidth = glowW; c.stroke(); }
+    c.strokeStyle = col(0.9); c.lineWidth = lw; c.stroke();
+  }
+  ribbon('up', G_, narrow ? 1.3 : 1.6, narrow ? 6 : 9);
+  ribbon('mid', C_, narrow ? 1.1 : 1.3, 0);
+  ribbon('lo', G_, narrow ? 1.5 : 2.0, narrow ? 8 : 12);
+
+  /* candles far -> near */
+  const bw = H3.dx * 0.30;
+  for (let i = iStart; i < n; i++) {
+    const ba = clamp((visN - i) * 0.6, 0, 1);
+    if (ba <= 0.01) continue;
+    const b = S[i], up = b.c >= b.o;
+    const xw = XW(i);
+    const pO1 = h3proj(xw - bw, wy(b.o)), pO2 = h3proj(xw + bw, wy(b.o));
+    const pC1 = h3proj(xw - bw, wy(b.c)), pC2 = h3proj(xw + bw, wy(b.c));
+    const pH = h3proj(xw, wy(b.h)), pL = h3proj(xw, wy(b.l));
+    if (!pO1 || !pO2 || !pC1 || !pC2 || !pH || !pL) continue;
+    const boost = Math.exp(-Math.pow((i - swIdx) / 1.5, 2));
+    const depth = clamp((pL.s - 30) / 70, 0, 1);
+    const al = ba * (0.55 + 0.42 * depth + 0.25 * boost);
+    c.globalAlpha = A * clamp(al, 0, 1);
+    /* wick */
+    c.strokeStyle = (up ? U_ : D_)(0.85); c.lineWidth = Math.max(1, pH.s * 0.045);
+    c.lineCap = 'round';
+    c.beginPath(); c.moveTo(pH.x, pH.y); c.lineTo(pL.x, pL.y); c.stroke();
+    /* body */
+    c.beginPath(); c.moveTo(pO1.x, pO1.y); c.lineTo(pO2.x, pO2.y); c.lineTo(pC2.x, pC2.y); c.lineTo(pC1.x, pC1.y); c.closePath();
+    c.fillStyle = (up ? U_ : D_)(0.78 + 0.2 * boost); c.fill();
+    /* top highlight */
+    c.strokeStyle = (up ? H_ : I_)(0.28); c.lineWidth = 1;
+    c.beginPath(); c.moveTo(pO1.x, pO1.y); c.lineTo(pO2.x, pO2.y); c.stroke();
+    /* sweep halo at the wick tip */
+    if (boost > 0.06) {
+      const hr = 20 * (1 + 0.7 * boost);
+      let hg = c.createRadialGradient(pH.x, pH.y, 0, pH.x, pH.y, hr);
+      hg.addColorStop(0, G_(0.45 * boost)); hg.addColorStop(1, G_(0));
+      c.fillStyle = hg; c.beginPath(); c.arc(pH.x, pH.y, hr, 0, 6.2832); c.fill();
+      dot(c, pH.x, pH.y, 2.2 + 1.5 * boost, H_(0.9));
+    }
+  }
+  c.globalAlpha = A;
+
+  /* scanner beam (projected vertical) */
+  if (swIdx > iStart - 1 && swIdx < n) {
+    const xt = XW(swIdx);
+    const a = h3proj(xt, -2.6), b = h3proj(xt, 2.6);
+    if (a && b) {
+      c.save();
+      c.strokeStyle = H_(0.34); c.lineWidth = 1.6; c.lineCap = 'round';
+      c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke();
+      c.strokeStyle = G_(0.12); c.lineWidth = 10;
+      c.beginPath(); c.moveTo(a.x, a.y); c.lineTo(b.x, b.y); c.stroke();
+      c.restore();
+    }
+  }
+  c.restore();
+
+  /* order book + HUD */
+  if (!narrow) {
+    const oa = clamp((t - 0.45) / 0.8, 0, 1);
+    if (oa > 0.01) drawOrderBook(c, tc, A * oa);
+    c.save(); c.globalAlpha = A * clamp((t - 0.2) / 0.6, 0, 1);
+    cChip(c, tt('heroHud1'), H3.cx - 30, 104, { align: 'center', size: 10, color: H_(1), bg: 'rgba(10,16,28,0.7)', stroke: G_(0.45), padX: 10, mono: true });
+    cChip(c, tt('heroHud2'), tW - 44, 104, { align: 'right', size: 10, color: H_(0.95), bg: 'rgba(10,16,28,0.7)', stroke: G_(0.45), padX: 10, mono: true });
+    c.restore();
+  } else {
+    c.save(); c.globalAlpha = A;
+    cChip(c, tt('heroHud1'), 16, 82, { size: 8.5, color: H_(1), bg: 'rgba(10,16,28,0.72)', stroke: G_(0.45), padX: 8, mono: true });
+    c.restore();
+  }
+}
+
+/* ======================================================================
+   Trap walk — six illusion traps drive-through (v2_trading only)
+   ====================================================================== */
+const TRAP_T = [8.25, 9.2, 10.15, 11.3, 12.2, 13.05, 13.95];
+const TRAP_CODES = [
+  ['T1_TOUCH_ONLY', 'T1_SAME_BAR', 'T1_NO_FILL'],
+  ['T2_NO_COSTS', 'T2_THIN_EDGE'],
+  ['T3_LOOKAHEAD', 'T3_SAME_BAR_EXIT'],
+  ['T4_EXIT_OUT_OF_RANGE', 'T4_GAP_THROUGH_STOP'],
+  ['T5_LIQUIDATED', 'T5_STOP_BEHIND_LIQ'],
+  ['T6_SMALL_SAMPLE', 'T6_REGIME_DECAY']
+];
+
+function trapCandle(c, x, yO, yC, yH, yL, cw, alpha) {
+  const up = yC < yO; /* y down => close above open */
+  const bw = Math.max(3, cw * 0.56);
+  c.save();
+  c.globalAlpha = alpha;
+  c.strokeStyle = (up ? U_ : D_)(0.85); c.lineWidth = Math.max(1.2, cw * 0.07);
+  c.beginPath(); c.moveTo(x, yH); c.lineTo(x, yL); c.stroke();
+  const top = Math.min(yO, yC), bot = Math.max(yO, yC);
+  c.fillStyle = (up ? U_ : D_)(0.88);
+  cRound(c, x - bw / 2, top, bw, Math.max(2, bot - top), 2.5); c.fill();
+  c.fillStyle = (up ? H_ : I_)(0.2);
+  c.fillRect(x - bw / 2, top, bw, Math.min(2, Math.max(1, bot - top) * 0.5));
+  c.restore();
+}
+
+function trapPanel(c, b, k, u, tc, sa) {
+  const narrow = isNarrowNow;
+  const x = b.x, y = b.y, w = b.w, h = b.h;
+  c.save();
+  c.globalAlpha = sa;
+
+  /* frame */
+  cRound(c, x, y, w, h, 16); c.fillStyle = 'rgba(8,13,24,0.62)'; c.fill();
+  let rg = c.createRadialGradient(x + w * 0.5, y + h * 0.5, 20, x + w * 0.5, y + h * 0.5, w * 0.62);
+  rg.addColorStop(0, G_(0.07)); rg.addColorStop(0.6, G_(0.02)); rg.addColorStop(1, G_(0));
+  cRound(c, x, y, w, h, 16); c.fillStyle = rg; c.fill();
+  c.strokeStyle = G_(0.17); c.lineWidth = 1; cRound(c, x + .5, y + .5, w - 1, h - 1, 16); c.stroke();
+
+  c.save();
+  cRound(c, x, y, w, h, 16); c.clip();
+
+  const px0 = x + 18, px1 = x + w - 18, py0 = y + 52, py1 = y + h - 36;
+
+  if (k === 5) {
+    /* ---- T6 — decay curve ---- */
+    const P = TD.decay, m = P.length;
+    let mn = 1e9, mx = -1e9; for (let i = 0; i < m; i++) { mn = Math.min(mn, P[i]); mx = Math.max(mx, P[i]); }
+    const pad = (mx - mn) * 0.12; mn -= pad; mx += pad;
+    const XX = i => px0 + i / (m - 1) * (px1 - px0);
+    const YY = v => py1 - (v - mn) / (mx - mn) * (py1 - py0);
+    c.strokeStyle = I_(0.05); c.lineWidth = 1;
+    for (let q = 1; q < 4; q++) { const gy = py0 + (py1 - py0) * q / 4; c.beginPath(); c.moveTo(px0, gy); c.lineTo(px1, gy); c.stroke(); }
+    const xm = (px0 + px1) / 2;
+    c.setLineDash([4, 5]); c.strokeStyle = I_(0.25); c.beginPath(); c.moveTo(xm, py0 - 4); c.lineTo(xm, py1 + 4); c.stroke(); c.setLineDash([]);
+    const rev = easeOutCubic(clamp((u - 0.08) / 0.55, 0, 1));
+    c.save();
+    c.beginPath(); c.rect(px0 - 2, py0 - 10, (px1 - px0 + 4) * rev, py1 - py0 + 30); c.clip();
+    let fg = c.createLinearGradient(0, py0, 0, py1);
+    fg.addColorStop(0, G_(0.22)); fg.addColorStop(0.55, R_(0.1)); fg.addColorStop(1, R_(0));
+    c.beginPath(); c.moveTo(XX(0), py1);
+    for (let i = 0; i < m; i++) c.lineTo(XX(i), YY(P[i]));
+    c.lineTo(XX(m - 1), py1); c.closePath(); c.fillStyle = fg; c.fill();
+    c.beginPath(); for (let i = 0; i < m; i++) { const px = XX(i), py = YY(P[i]); if (i === 0) c.moveTo(px, py); else c.lineTo(px, py); }
+    c.lineJoin = 'round'; c.lineCap = 'round';
+    c.strokeStyle = G_(0.18); c.lineWidth = 12; c.stroke();
+    let lg2 = c.createLinearGradient(px0, 0, px1, 0);
+    lg2.addColorStop(0, '#f4d898'); lg2.addColorStop(0.55, '#e7bd64'); lg2.addColorStop(1, '#ff5d8f');
+    c.strokeStyle = lg2; c.lineWidth = narrow ? 2.4 : 3.2; c.stroke();
+    c.restore();
+    cT(c, tt('t6a'), px0 + 6, py0 + 18, narrow ? 9 : 10.5, 600, H_(0.9), 'left', '0.14em', true);
+    cT(c, tt('t6b'), px1 - 6, py0 + 18, narrow ? 9 : 10.5, 600, R_(0.95), 'right', '0.14em', true);
+    const na = smooth(0.15, 0.35, u);
+    c.save(); c.globalAlpha = sa * na;
+    cChip(c, tt('t6n'), px1 - 6, py0 + 34, { align: 'right', size: narrow ? 10 : 13, mono: true, color: '#1a1206', bg: G_(0.96), padX: 12 });
+    c.restore();
+    c.restore(); /* clip */
+    cChip(c, '0' + (k + 1) + ' / 06', x + 12, y + 12, { size: narrow ? 8.5 : 10, mono: true, color: H_(1), bg: 'rgba(10,16,28,0.75)', stroke: G_(0.5), padX: 8 });
+    c.restore();
+    return;
+  }
+
+  const tr = TD.traps[k];
+  const S = tr.bars, n = S.length;
+  const cw = (px1 - px0) / n;
+  const X = i => px0 + (i + 0.5) * cw;
+  let mn = 1e9, mx = -1e9;
+  for (let i = 0; i < n; i++) { mn = Math.min(mn, S[i].l); mx = Math.max(mx, S[i].h); }
+  if (k === 3) { mn = Math.min(mn, tr.sl - 0.3); mx = Math.max(mx, tr.tp + 0.3); }
+  if (k === 4) { mn = Math.min(mn, tr.stop - 0.25); mx = Math.max(mx, tr.buf + 0.25); }
+  const pad = (mx - mn) * 0.09; mn -= pad; mx += pad;
+  const Y = v => py1 - (v - mn) / (mx - mn) * (py1 - py0);
+
+  /* grid */
+  c.strokeStyle = I_(0.05); c.lineWidth = 1;
+  for (let q = 1; q < 4; q++) { const gy = py0 + (py1 - py0) * q / 4; c.beginPath(); c.moveTo(px0, gy); c.lineTo(px1, gy); c.stroke(); }
+  for (let i = 0; i < n; i += 2) { const gx = X(i); c.beginPath(); c.moveTo(gx, py0); c.lineTo(gx, py1); c.stroke(); }
+
+  /* candles */
+  const dim = k === 1 ? 0.5 : 1;
+  for (let i = 0; i < n; i++) {
+    const ba = clamp((u * 3.4 - (n - i) * 0.06) * 2, 0, 1);
+    trapCandle(c, X(i), Y(S[i].o), Y(S[i].c), Y(S[i].h), Y(S[i].l), cw, sa * dim * (0.35 + 0.65 * ba));
+  }
+
+  const tgt = (k === 0) ? tr.at : (k === 2 ? tr.sig : (k === 3 ? tr.gapAt : (k === 4 ? tr.dipAt : 8)));
+  const cxT = X(tgt), cyT = Y(S[tgt].c);
+
+  /* per-trap annotations */
+  if (k === 0) {
+    const ly = Y(tr.lim);
+    c.save(); c.setLineDash([6, 5]); c.strokeStyle = G_(0.9); c.lineWidth = 1.6;
+    c.beginPath(); c.moveTo(X(4), ly); c.lineTo(px1 - 4, ly); c.stroke(); c.setLineDash([]);
+    glowOn(c, R_(0.9), 12);
+    c.strokeStyle = R_(1); c.lineWidth = 2.4;
+    c.beginPath(); c.arc(cxT, ly, Math.max(9, cw * 0.42) * (0.9 + 0.1 * Math.sin(tc * 4)), 0, 6.2832); c.stroke();
+    glowOff(c);
+    c.fillStyle = BG_(0.65); c.beginPath(); c.arc(cxT, ly, Math.max(3, cw * 0.12), 0, 6.2832); c.fill();
+    cChip(c, tt('t1note'), px1 - 6, ly - 34, { align: 'right', size: narrow ? 9.5 : 12, mono: true, color: R_(1), bg: 'rgba(26,8,16,0.86)', stroke: R_(0.65), padX: 9 });
+    c.restore();
+  } else if (k === 1) {
+    /* cost sweep strip */
+    const sw = Math.min(px1 - px0 - 8, 420), sx = px0 + ((px1 - px0) - sw) / 2;
+    const sy1 = py1 - 12, sy0 = sy1 - (narrow ? 78 : 132);
+    c.save();
+    cRound(c, sx, sy0, sw, sy1 - sy0 + 2, 10); c.fillStyle = 'rgba(6,10,18,0.78)'; c.fill();
+    c.strokeStyle = G_(0.25); c.lineWidth = 1; cRound(c, sx + .5, sy0 + .5, sw - 1, sy1 - sy0 + 1, 10); c.stroke();
+    const vals = [0.42, 0.24, -0.14, -0.5, -0.82], labels = ['0', '1', '2', '4', '6'];
+    const zeroY = sy0 + (sy1 - sy0) * 0.40, hh = (sy1 - sy0) * 0.52;
+    c.setLineDash([4, 4]); c.strokeStyle = I_(0.35); c.lineWidth = 1;
+    c.beginPath(); c.moveTo(sx + 10, zeroY); c.lineTo(sx + sw - 10, zeroY); c.stroke(); c.setLineDash([]);
+    const bwid = (sw - 30) / 5;
+    for (let i = 0; i < 5; i++) {
+      const bx = sx + 15 + i * bwid + bwid / 2;
+      const bh = Math.abs(vals[i]) * hh * smooth(0.1 + i * 0.1, 0.3 + i * 0.1, u);
+      const up = vals[i] > 0;
+      c.fillStyle = up ? G_(0.9) : R_(0.85);
+      const bw2 = Math.min(34, bwid * 0.52);
+      if (up) cRound(c, bx - bw2 / 2, zeroY - bh, bw2, bh, 3), c.fill();
+      else cRound(c, bx - bw2 / 2, zeroY, bw2, bh, 3), c.fill();
+      cT(c, labels[i], bx, sy1 - 8, narrow ? 9 : 11, 600, I_(0.8), 'center', '0.02em', true);
+      if (i === 0) cT(c, 'bp', bx + bw2 / 2 + 2, sy1 - 8, narrow ? 7 : 8.5, 500, I_(0.45), 'left', '0.08em', true);
+    }
+    cT(c, tt('costCap'), sx + 10, sy0 + 14, narrow ? 8 : 9.5, 600, H_(0.9), 'left', '0.12em', true);
+    c.restore();
+  } else if (k === 2) {
+    const bnd = X(tgt) + Math.max(3, cw * 0.28);
+    c.save();
+    c.fillStyle = R_(0.16); c.fillRect(X(tgt), py0, bnd - X(tgt), py1 - py0);
+    c.setLineDash([5, 4]); c.strokeStyle = H_(0.85); c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(bnd, py0); c.lineTo(bnd, py1); c.stroke(); c.setLineDash([]);
+    const ex = X(tgt) - cw * 0.1, ey = Y(S[tgt].c);
+    glowOn(c, G_(0.95), 14); dot(c, ex, ey, narrow ? 5 : 6.5, H_(1)); glowOff(c);
+    c.strokeStyle = G_(0.95); c.lineWidth = 1.6;
+    c.beginPath(); c.moveTo(ex, ey); c.lineTo(bnd - 2, ey); c.stroke();
+    c.fillStyle = G_(1); c.beginPath(); c.moveTo(bnd, ey); c.lineTo(bnd - 8, ey - 4); c.lineTo(bnd - 8, ey + 4); c.closePath(); c.fill();
+    cChip(c, tt('t3note'), ex, ey - 34, { size: narrow ? 9 : 11, mono: true, color: '#1a1206', bg: G_(0.96), padX: 8 });
+    cChip(c, tt('t3close'), Math.min(bnd + 6, px1 - 96), py0 + 4, { size: narrow ? 8 : 9.5, mono: true, color: H_(0.95), bg: 'rgba(10,16,28,0.82)', stroke: H_(0.4), padX: 7 });
+    cChip(c, tt('t3future'), px1 - 6, narrow ? py0 + 26 : py0 + 4, { align: 'right', size: narrow ? 8 : 9.5, mono: true, color: R_(1), bg: 'rgba(26,8,16,0.8)', stroke: R_(0.5), padX: 7 });
+    c.restore();
+  } else if (k === 3) {
+    const ytp = Y(tr.tp), ysl = Y(tr.sl);
+    c.save();
+    c.setLineDash([6, 5]); c.strokeStyle = R_(0.95); c.lineWidth = 1.6;
+    c.beginPath(); c.moveTo(X(4), ytp); c.lineTo(px1 - 4, ytp); c.stroke();
+    c.strokeStyle = G_(0.9); c.beginPath(); c.moveTo(X(6), ysl); c.lineTo(px1 - 4, ysl); c.stroke(); c.setLineDash([]);
+    /* gap bracket between stop and gap open */
+    const gx = X(tr.gapAt) + cw * 0.62, gy0 = ysl, gy1 = Y(S[tr.gapAt].o);
+    c.strokeStyle = H_(0.8); c.lineWidth = 1.4;
+    c.beginPath(); c.moveTo(gx, gy0); c.lineTo(gx, gy1); c.stroke();
+    c.beginPath(); c.moveTo(gx - 5, gy0); c.lineTo(gx + 5, gy0); c.moveTo(gx - 5, gy1); c.lineTo(gx + 5, gy1); c.stroke();
+    /* highlight the high wick of bar 7 touching the TP zone */
+    c.strokeStyle = R_(0.6); c.lineWidth = 1; c.setLineDash([3, 3]);
+    c.beginPath(); c.moveTo(X(4), Y(S[7].h)); c.lineTo(px1 - 4, Y(S[7].h)); c.stroke(); c.setLineDash([]);
+    cChip(c, tt('t4tp'), px1 - 6, ytp - 30, { align: 'right', size: narrow ? 9 : 11, mono: true, color: R_(1), bg: 'rgba(26,8,16,0.86)', stroke: R_(0.6), padX: 8 });
+    cChip(c, tt('t4sl'), px1 - 6, ysl + 8, { align: 'right', size: narrow ? 8.5 : 10, mono: true, color: H_(1), bg: 'rgba(10,16,28,0.84)', stroke: G_(0.5), padX: 8 });
+    cChip(c, tt('t4gap'), gx + 8, (gy0 + gy1) / 2 - 10, { size: narrow ? 9 : 11, mono: true, color: H_(1), bg: 'rgba(10,16,28,0.88)', stroke: H_(0.45), padX: 8 });
+    c.restore();
+  } else if (k === 4) {
+    const yb = Y(tr.buf), ys = Y(tr.stop);
+    c.save();
+    c.strokeStyle = G_(0.95); c.lineWidth = 1.8;
+    c.beginPath(); c.moveTo(X(1), yb); c.lineTo(px1 - 4, yb); c.stroke();
+    c.setLineDash([6, 5]); c.strokeStyle = R_(0.9); c.lineWidth = 1.5;
+    c.beginPath(); c.moveTo(X(1), ys); c.lineTo(px1 - 4, ys); c.stroke(); c.setLineDash([]);
+    const dxp = X(tr.dipAt), dyp = Y(tr.buf);
+    glowOn(c, R_(0.95), 14);
+    c.strokeStyle = R_(1); c.lineWidth = 2.4;
+    c.beginPath(); c.arc(dxp, dyp, Math.max(8, cw * 0.4) * (0.9 + 0.1 * Math.sin(tc * 4)), 0, 6.2832); c.stroke();
+    glowOff(c);
+    cChip(c, tt('t5buf'), X(1) + 2, yb - 26, { size: narrow ? 8.5 : 10, mono: true, color: H_(1), bg: 'rgba(10,16,28,0.86)', stroke: G_(0.55), padX: 8 });
+    cChip(c, tt('t5stop'), X(1) + 2, ys + 6, { size: narrow ? 8.5 : 10, mono: true, color: R_(1), bg: 'rgba(26,8,16,0.86)', stroke: R_(0.55), padX: 8 });
+    cChip(c, tt('t5note'), px1 - 6, py0 + 4, { align: 'right', size: narrow ? 8.5 : 11, mono: true, color: R_(1), bg: 'rgba(26,8,16,0.86)', stroke: R_(0.55), padX: 8 });
+    c.restore();
+  }
+
+  /* crosshair */
+  if (k !== 1) {
+    c.save();
+    c.setLineDash([4, 5]); c.strokeStyle = I_(0.34); c.lineWidth = 1;
+    c.beginPath(); c.moveTo(cxT, py0); c.lineTo(cxT, py1); c.stroke();
+    c.beginPath(); c.moveTo(px0, cyT); c.lineTo(px1, cyT); c.stroke();
+    c.setLineDash([]);
+    c.fillStyle = H_(0.95); c.beginPath(); c.arc(cxT, cyT, 3, 0, 6.2832); c.fill();
+    cChip(c, S[tgt].c.toFixed(2), narrow ? px0 + 2 : px1 - 2, narrow ? py1 - 48 : cyT - 22, { align: narrow ? 'left' : 'right', size: narrow ? 8.5 : 9.5, mono: true, color: '#1a1206', bg: G_(0.95), padX: 6, ls: '0.02em' });
+    cChip(c, 'BAR ' + ('0' + (tgt + 1)).slice(-2), cxT, py1 + 6, { align: 'center', size: narrow ? 8 : 9, mono: true, color: H_(0.9), bg: 'rgba(10,16,28,0.86)', stroke: G_(0.4), padX: 6, ls: '0.06em' });
+    c.restore();
+  }
+
+  c.restore(); /* unclip */
+  cChip(c, '0' + (k + 1) + ' / 06', x + 12, y + 12, { size: narrow ? 8.5 : 10, mono: true, color: H_(1), bg: 'rgba(10,16,28,0.75)', stroke: G_(0.5), padX: 8 });
+  c.restore();
+}
+
+function drawTrapWalk(c, tauV, t) {
+  if (V2MODE !== 'trading') return;
+  const A = segFade(tauV, 8.12, 8.45, 13.72, 14.05);
+  if (A <= 0.002) return;
+  let k = -1;
+  for (let i = 0; i < 6; i++) if (tauV >= TRAP_T[i] && tauV < TRAP_T[i + 1]) k = i;
+  if (k < 0) return;
+  const u = (tauV - TRAP_T[k]) / (TRAP_T[k + 1] - TRAP_T[k]);
+  const sa = A * smooth(0, 0.1, u) * (1 - smooth(0.9, 1, u));
+  if (sa <= 0.002) return;
+  const tc = reduced ? 0.6 : t;
+  const narrow = isNarrowNow;
+  const box = narrow
+    ? { x: 14, y: 84, w: tW - 28, h: Math.round(tH * 0.46) }
+    : { x: 60, y: 140, w: Math.round(tW * 0.60) - 60, h: tH - 256 };
+
+  trapPanel(c, box, k, u, tc, sa);
+
+  /* info column */
+  const ix = narrow ? 20 : Math.round(tW * 0.635);
+  const iw = narrow ? tW - 40 : tW - 56 - ix;
+  let iy = narrow ? box.y + box.h + 20 : 148;
+  c.save();
+  c.globalAlpha = sa;
+
+  cT(c, tt('walkTitle'), ix, iy, narrow ? 8.5 : 11, 600, G_(0.95), 'left', '0.2em');
+  iy += narrow ? 22 : 30;
+
+  if (narrow) {
+    cT(c, '0' + (k + 1) + ' / 06', ix, iy + 14, 20, 500, H_(0.9), 'left', '0.06em', true);
+    iy += 26;
+  } else {
+    c.save();
+    c.font = '300 96px ' + VF; c.letterSpacing = '-0.02em'; c.textBaseline = 'alphabetic'; c.textAlign = 'left';
+    c.fillStyle = H_(0.92); c.fillText('0' + (k + 1), ix, iy + 84);
+    const wnum = c.measureText('0' + (k + 1)).width;
+    c.font = '400 30px ' + VF; c.fillStyle = I_(0.4); c.fillText(' / 06', ix + wnum + 4, iy + 84);
+    c.restore();
+    iy += 108;
+  }
+
+  /* trap title */
+  c.save();
+  c.font = '400 ' + (narrow ? 25 : 40) + 'px ' + VF; c.fillStyle = I_(0.98);
+  c.letterSpacing = '-0.01em';
+  iy = cWrap(c, tt('tn' + (k + 1)), ix, iy + (narrow ? 22 : 32), iw, narrow ? 31 : 46);
+  iy += narrow ? 6 : 14;
+  c.font = '400 ' + (narrow ? 13.5 : 17) + 'px ' + VF; c.fillStyle = I_(0.62);
+  c.letterSpacing = '0';
+  iy = cWrap(c, tt('td' + (k + 1)), ix, iy + (narrow ? 16 : 24), iw, narrow ? 21 : 28);
+  c.restore();
+  iy += narrow ? 8 : 16;
+
+  /* flag code chips */
+  c.save();
+  let chx = ix;
+  const codes = TRAP_CODES[k];
+  for (let i = 0; i < codes.length; i++) {
+    const ch = cChip(c, codes[i], chx, iy, { size: narrow ? 8 : 10, mono: true, color: R_(0.95), bg: 'rgba(255,93,143,0.08)', stroke: R_(0.5), padX: 8, ls: '0.04em' });
+    chx += ch.w + 8;
+    if (chx > ix + iw - 60) { chx = ix; iy += ch.h + 6; }
+  }
+  c.restore();
+
+  /* progress bars */
+  const pyb = narrow ? Math.min(tH - 26, iy + 36) : box.y + box.h - 10;
+  c.save();
+  for (let i = 0; i < 6; i++) {
+    const on = i === k, done = i < k;
+    c.fillStyle = on ? G_(0.95) : (done ? G_(0.4) : I_(0.16));
+    cRound(c, ix + i * (narrow ? 30 : 38), pyb, narrow ? 24 : 32, 3.5, 2); c.fill();
+  }
+  c.restore();
+
+  c.restore();
+}
+
+/* ======================================================================
+   renderTC — dispatch
+   ====================================================================== */
+let tcBroken = false, tcNoScrim = false;
+function renderTC(tauV, tSec) {
+  if (!tctx || tcBroken) return;
+  try {
+    if (!TD.ready) initTD();
+    /* on narrow screens the CSS bottom scrim is only needed when DOM copy sits at the bottom */
+    const midFree = isNarrowNow && ((V2MODE === 'hybrid' && tauV > 8.35 && tauV < 13.95) || (V2MODE === 'trading' && tauV > 8.3 && tauV < 14.0));
+    if (midFree !== tcNoScrim) { tcNoScrim = midFree; stageEl.classList.toggle('noscrim', midFree); }
+    const c = tctx;
+    c.setTransform(tDpr, 0, 0, tDpr, 0, 0);
+    c.clearRect(0, 0, tW, tH);
+    c.globalAlpha = 1;
+    drawHero3D(c, tauV, tSec);
+    drawSceneA(c, tauV, tSec);
+    if (V2MODE === 'hybrid') drawSceneB(c, tauV, tSec);
+    else drawTrapWalk(c, tauV, tSec);
+    drawSceneC(c, tauV, tSec);
+    drawSceneD(c, tauV, tSec);
+    drawSceneE(c, tauV, tSec);
+  } catch (e) {
+    tcBroken = true;
+    console.error('[tc]', e && e.stack || e);
+  }
+}
+
+/* ======================================================================
    main loop + DOM choreography
    ====================================================================== */
 let timeS = 0, nowMs = performance.now(), lastNow = nowMs;
@@ -1452,7 +3048,9 @@ function updateDOM(now, t, tauV) {
   const e = TR.dashE(tauV);
   const dOp = clamp((tauV - 19.3) / 0.45, 0, 1);
   dashEl.style.opacity = dOp.toFixed(3);
-  dashEl.style.transform = 'perspective(calc(1400 * var(--u))) rotateX(' + (48 * (1 - e)).toFixed(2) + 'deg) translate3d(0,' + (0.62 * innerHeight * (1 - e)).toFixed(1) + 'px,0)';
+  dashEl.style.transform = isNarrowNow
+    ? 'translate3d(0,' + (0.62 * innerHeight * (1 - e)).toFixed(1) + 'px,0)'
+    : 'perspective(calc(1400 * var(--u))) rotateX(' + (48 * (1 - e)).toFixed(2) + 'deg) translate3d(0,' + (0.62 * innerHeight * (1 - e)).toFixed(1) + 'px,0)';
 
   /* end CTA */
   const eOp = smooth(21.35, 22.3, tauV);
@@ -1473,6 +3071,7 @@ function frame(now) {
 
   updateDOM(now, t, tau);
   renderGL(tau, t);
+  renderTC(tau, t);
 
   requestAnimationFrame(frame);
 }
